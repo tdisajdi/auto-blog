@@ -5,12 +5,13 @@
   "reason": "미국 10년물 금리 4.848%",
   "candidates": [],
   "created_at": "2026-11-26T22:31:20.643580",
-  "reminder_count": 1,
-  "message_id": 595,
+  "reminder_count": 2,
+  "message_id": 597,
   "message_ids": [
     593,
-    595
+    595,
+    597
   ],
-  "sent_at": "2026-11-27T22:31:13.224686",
-  "last_reminded_at": "2026-11-27T22:31:12.535923"
+  "sent_at": "2026-11-28T22:31:16.944436",
+  "last_reminded_at": "2026-11-28T22:31:16.299916"
 }
