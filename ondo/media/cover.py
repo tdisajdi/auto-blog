@@ -175,7 +175,7 @@ def country_for(title, tags=(), category="etf"):
         return "germany"
     if re.search(r"유럽|프랑스|Europe|France|euro\b", t, re.I):
         return "france"
-    if (category in ("society", "population-society") or re.search(r"\b\d{6}\b|코스피|코스닥|삼성|한국|국내 상장|KOSPI|Samsung|Korea", t)) \
+    if (category in ("society", "population-society") or re.search(r"\b\d{6}\b|코스피|코스닥|삼성|한국|국내 상장|하이닉스|현대차|현대자동차|기아|LG|카카오|네이버|셀트리온|포스코|KOSPI|Samsung|Hynix|Hyundai|Korea", t)) \
             and not re.search(r"해외 상장|미국|S&P|나스닥|Overseas|US-listed", t):
         return "korea"
     return "usa"
@@ -200,20 +200,28 @@ def pick_art(country, key):
     except Exception:
         assigned = {}
     key = str(key)
-    by_file = {a["file"]: a for a in lst}
-    if assigned.get(key) in by_file:
-        return by_file[assigned[key]]
-    used = {}
-    for f in assigned.values():
-        used[f] = used.get(f, 0) + 1
+    every = {a["file"]: a for v in picks.values() for a in v}
+    if assigned.get(key) in every:
+        return every[assigned[key]]
+    # 12-01 그림 중복(공개 글 4쌍이 같은 그림): 한 그림은 한 글만 - 이미 누가 쓴 그림은 다시 주지 않는다.
+    # 그 나라 그림이 다 쓰였으면 다른 나라 풀에서(미국 풀 13장에 글 대부분이 몰렸던 것이 원인).
+    taken = set(assigned.values())
     h = int(hashlib.md5(key.encode()).hexdigest(), 16)
-    best = min(range(len(lst)), key=lambda i: (used.get(lst[i]["file"], 0), (i - h) % len(lst)))
-    assigned[key] = lst[best]["file"]
+    free = [a for a in lst if a["file"] not in taken]
+    if not free:
+        others = [c for c in picks if c != country]
+        others.sort(key=lambda c: -sum(a["file"] not in taken for a in picks[c]))
+        free = [a for c in others for a in picks[c] if a["file"] not in taken]
+    if not free:
+        print("⚠️ 표지 그림이 모두 쓰임 - lab/art/pool에 그림을 더 넣어야 함")
+        return None
+    pick = free[h % len(free)]
+    assigned[key] = pick["file"]
     try:
         json.dump(assigned, open(ap, "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     except Exception:
         pass
-    return lst[best]
+    return pick
 
 
 def _restore(im):
