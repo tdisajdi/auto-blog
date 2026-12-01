@@ -32,3 +32,21 @@ def test_card_crop_matches_cover_layout():
     for k, v in want.items():
         got = float(re.search(r"(?<![-\w])" + k + r": (-?[\d.]+)%", rule).group(1))
         assert abs(got - v) < 0.05, (k, got, v)
+
+
+def test_hero_postcard_crop_matches_cover_layout():
+    """12-01 버그(디자인 지부 발견): 대문 엽서가 표지 아래 출처 글줄까지 잘랐음 → 그림 칸만. 표지 틀이 바뀌면 같이."""
+    import os
+    import re
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    src = open(os.path.join(root, "ondo", "media", "cover.py"), encoding="utf-8").read()
+    css = open(os.path.join(root, "theme", "ondo.css"), encoding="utf-8").read()
+    W, H = map(int, re.search(r"^W, H = (\d+), (\d+)", src, re.M).groups())
+    P = int(re.search(r"^\s+P = (\d+)", src, re.M).group(1))
+    right, top = map(int, re.search(r"px_, py_ = W - P - (\d+), (\d+)", src).groups())
+    x0 = W - P - right
+    m = re.search(r"\.o-hero-cards \.pc i \{[^}]*background-size: ([\d.]+)% auto; background-position: ([\d.]+)% ([\d.]+)%", css)
+    size, px, py = map(float, m.groups())
+    assert abs(size - W / P * 100) < 0.05
+    assert abs(px - (x0 / P) / (W / P - 1) * 100) < 0.2
+    assert abs(py - (top / P) / (H / P - 1) * 100) < 0.2
