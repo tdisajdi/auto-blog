@@ -1,0 +1,38 @@
+/* T8 시안: 세계 시장 큰 사건 연표 (색은 :root 토큰만) */
+.t8 { max-width: 960px; margin: 0 auto; }
+.t8-lede { font-size: 17px; line-height: 1.75; color: var(--o-ink-2); margin: 0 0 22px; }
+.t8-ctrl { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 0 0 14px; }
+.t8-seg { display: inline-flex; border: 2px solid var(--o-ink); background: var(--o-card); }
+.t8-seg button { font: 600 13px/1 var(--o-sans); color: var(--o-ink); background: none; border: 0; border-right: 2px solid var(--o-ink); padding: 9px 12px; cursor: pointer; }
+.t8-seg button:last-child { border-right: 0; }
+.t8-seg button[aria-pressed="true"] { background: var(--o-ink); color: var(--o-card); }
+.t8-chart { position: relative; background: var(--o-card); border: 3px solid var(--o-ink); box-shadow: 6px 6px 0 var(--o-ink); padding: 8px 6px 2px; }
+.t8-tag { position: absolute; left: 10px; top: 8px; z-index: 2; font-family: var(--o-px); font-size: 11px; letter-spacing: .12em; color: var(--o-card); background: var(--o-ink); padding: 3px 7px; }
+.t8-sample { position: absolute; right: 12px; top: 10px; z-index: 2; font-family: var(--o-px); font-size: 11px; letter-spacing: .12em; color: var(--o-hot); border: 2px dashed var(--o-hot); padding: 2px 6px; }
+.t8-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 13px; color: var(--o-ink-3); margin: 16px 0 34px; }
+.t8-key .is-up::before, .t8-key .is-down::before { content: ""; display: inline-block; width: 11px; height: 11px; border: 2px solid var(--o-ink); margin-right: 6px; vertical-align: -1px; }
+.t8-key .is-up::before { background: var(--o-hot); }
+.t8-key .is-down::before { background: var(--o-cold); }
+.t8-note { flex-basis: 100%; font-size: 12.5px; }
+.t8-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--o-ink); }
+.t8-list li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 22px 8px; border-bottom: 1px dashed var(--o-line); scroll-margin-top: 90px; }
+.t8-list li.is-on { background: var(--o-card); box-shadow: inset 4px 0 0 var(--o-ink); }
+.t8-when b { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--o-ink); color: #fff; font-size: 13px; margin-right: 8px; }
+.t8-list li.is-up .t8-when b { background: var(--o-hot); }
+.t8-list li.is-down .t8-when b { background: var(--o-cold); }
+.t8-when span { font: 600 14px/1.4 var(--o-sans); color: var(--o-ink-2); font-variant-numeric: tabular-nums; }
+.t8-body h3 { font-family: var(--o-sub) !important; font-weight: 800 !important; font-size: 19px !important; margin: 0 0 10px !important; color: var(--o-ink); }
+.t8-body dl { display: grid; grid-template-columns: 64px 1fr; gap: 6px 10px; margin: 0; font-size: 15.5px; line-height: 1.6; }
+.t8-body dt { color: var(--o-ink-3); font-size: 13px; padding-top: 2px; }
+.t8-body dd { margin: 0; color: var(--o-ink); }
+.t8-todo { color: var(--o-ink-3); border-bottom: 1px dashed var(--o-ink-3); }
+.t8-src { font-size: 12.5px; color: var(--o-ink-3); margin: 10px 0 0 !important; }
+.t8-src a { color: var(--o-ink); text-decoration: underline; }
+@media (max-width: 620px) {
+  .t8-lede { font-size: 15.5px; }
+  .t8-ctrl { gap: 8px; }
+  .t8-seg button { padding: 8px 9px; font-size: 12.5px; }
+  .t8-chart { box-shadow: 4px 4px 0 var(--o-ink); border-width: 2px; }
+  .t8-list li { grid-template-columns: 1fr; gap: 8px; padding: 18px 4px; }
+  .t8-body dl { grid-template-columns: 52px 1fr; font-size: 15px; }
+}
