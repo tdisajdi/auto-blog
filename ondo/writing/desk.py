@@ -608,6 +608,8 @@ def write_article(*, kind_label, title_seed, facts_text, rules, category_label, 
         # 다시 만들었고, 고쳐쓰기가 반복을 지우면서 표 대신 숫자 해석 문장을 지워 제목 질문에 답을 못 하게 됨)
         html = lint.drop_copied_tables(html, [d.get("text", "") for d in drawer or [] if d["id"] in picked]
                                        + list(visual_texts or ()), fixes)
+        lint_issues = lint_issues + lint.table_rereads(html, [d.get("text", "") for d in drawer or [] if d["id"] in picked]
+                                                       + list(visual_texts or ()))
         nums = numbers.unverified(lint.text_of(html), facts_text)
         score, found = review(html, facts_text, category_label, log, round_no, must=must_answer)
         title_m = re.search(r"<h1[^>]*>(.*?)</h1>", html, flags=re.S)
