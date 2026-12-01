@@ -404,7 +404,52 @@ def fx_effect(data_cache):
              + "\n".join(f"  - {a}: 달러 기준 1년 {b}, 원화 기준 {c}, 환율이 반대로 같은 폭 움직였다면 {e}" for a, b, c, e in rows)
              + f"\n- {note}\n- 국내 상장 해외 자산 ETF 중 환헤지 안 한 상품(예: 360750)의 원화 수익률에는 이미 환율 변화가 들어 있고, "
              "이름에 (H)가 붙은 환헤지 상품은 환율 영향을 줄이는 대신 헤지 비용이 든다.\n")
-    return facts, table + chart
+    # 12-01 1129 지부 보고: 1년 한 기간·표 하나라 고친 본문이 약 2,000자(plan 5,000~7,000) - 기간별(3·6개월·1년)로
+    # 환율 영향이 같은 방향이었는지 코드가 한 표 더 준다(환헤지 상품 비교는 826 글 몫이라 넣지 않음 - 같은 검색어끼리 겹치지 않게).
+    ptable, pfacts = _fx_periods(fx, data_cache)
+    return facts + pfacts, table + ptable + chart
+
+
+FX_PERIODS = (("3개월", 3), ("6개월", 6), ("1년", 12))
+
+
+def _fx_periods(fx, data_cache):
+    """기간별 환율 변화와 ETF 달러·원화 수익률 표. fx: 원/달러 1년 종가(날짜 순). 반환 (표 HTML, 사실 글) 또는 ("", "")."""
+    import pandas as pd
+    from ondo.media import charts
+    end = fx.index[-1]
+    chg = {}
+    for name, m in FX_PERIODS:
+        part = fx[fx.index >= end - pd.DateOffset(months=m)]
+        if len(part) >= 2:
+            chg[name] = float(fx.iloc[-1]) / float(part.iloc[0]) - 1
+    if len(chg) < 2:
+        return "", ""
+    head = ["", *chg.keys()]
+    rows = [["원/달러 환율", *(f"{v * 100:+.1f}%" for v in chg.values())]]
+    lines = []
+    for t, d in data_cache.items():
+        rets = d.get("returns") or {}
+        if t.endswith(".KS") or not all(isinstance(rets.get(n), (int, float)) for n in chg):
+            continue
+        cells, parts = [], []
+        for n, c in chg.items():
+            u = rets[n] / 100
+            k = (1 + u) * (1 + c) - 1
+            cells.append(f"{u * 100:+.1f}% → {k * 100:+.1f}%")
+            parts.append(f"{n} 달러 {u * 100:+.1f}% → 원화 {k * 100:+.1f}%")
+        rows.append([t, *cells])
+        lines.append(f"  - {t}: " + ", ".join(parts))
+    if len(rows) < 2:
+        return "", ""
+    note = "칸마다 '달러 기준 → 원화 기준'. 기간 끝은 같은 날, 환율은 Yahoo Finance 종가, 배당·세금·환전 수수료 제외, ondo 계산."
+    table = charts.table_html("기간별로 보면: 환율 변화와 원화 수익률", head, rows, note)
+    same = all(v < 0 for v in chg.values()) or all(v > 0 for v in chg.values())
+    facts = ("[기간별 계산 - 코드 값. 표는 시스템이 넣으므로 다시 만들지 말고 '기간을 바꿔도 같은 방향이었나'를 해석하세요]\n"
+             + "- 환율 변화: " + ", ".join(f"{n} {v * 100:+.1f}%" for n, v in chg.items())
+             + (" (모든 기간 같은 방향)" if same else " (기간에 따라 방향이 다름 - 짧은 기간만 보면 결론이 바뀔 수 있음)") + "\n"
+             + "\n".join(lines) + "\n- 환헤지(H) 상품 비교는 따로 다룬 글이 있으므로 이 글에서 길게 설명하지 않는다.\n")
+    return table, facts
 
 
 def _weekly(close):
