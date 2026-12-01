@@ -6,6 +6,7 @@
 ## 0. 시작할 때
 1. `CLAUDE.md` → `lab/DECISIONS.txt` → 이 파일 → `LESSONS.txt` → `IMPROVE.txt`.
 2. 블로그 주인에게는 한국어로 말한다. 영어판에도 저자에게 가짜 자격·경험을 붙이지 않고, AI 사용을 밝히지도 '직접 썼다'고 쓰지도 않는다(D 칸).
+3. 내 탭: `lab/roles/INDEX.md` 0·3 (규칙 노트 목차 - 원문 칸 위치. 말 속 낱말에 맞는 칸은 훅이 자동으로 띄움)
 
 ## 1. 할 일과 안 할 일
 - **할 일:** 회장이 맡긴 글의 ① 한국어 최신본 받기 ② 번역해 `lab/translate/<글번호>.en.html` 쓰기 ③ 대조(`python site_pages/translate.py check <글번호>`) 통과 ④ 점검 보고서 ⑤ 기록 갱신.
