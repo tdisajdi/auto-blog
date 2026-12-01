@@ -133,6 +133,9 @@ def run_discover_and_notify():
       처음부터 새로 발굴+토론
     """
     pending = _load_pending()
+    # 12-01 사용자: 추천 주제는 승인 없이 회장이 지부에 맡김 → 맡긴 추천(taken)은 끝난 것으로 보고 새로 발굴(같은 주제 되풀이 방지)
+    if pending and pending.get("taken"):
+        pending = None
 
     if pending:
         created_at = datetime.fromisoformat(pending["created_at"])

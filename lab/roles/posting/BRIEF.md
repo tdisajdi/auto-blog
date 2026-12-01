@@ -18,7 +18,7 @@
 ## 2. 도구 (이 작업 환경)
 - 워드프레스 API는 이 환경에서 막혀 있다 → 깃허브 실행(publish.yml, ref=main)으로 한다. 공개 페이지·`https://ondo99.com/wp-json/...` 읽기는 됨.
 - 실행: GitHub 도구 `actions_run_trigger`(run_workflow, workflow_id=publish.yml, ref=main, inputs).
-  - 새 글(아침 추천 주제 - pending_recommendation.json·pending_topic.json의 ticker, 12-01 사용자): inputs `{"topic": "<ticker 그대로, 예: ISSUE:fx>", "publish": "false"}` → 새 임시글 번호를 PR에 적음. 그 뒤는 3번 순서(받기·읽기·고침·대조)와 같다.
+  - 새 글(아침 추천 주제 - pending_recommendation.json·pending_topic.json의 ticker, 12-01 사용자): inputs `{"topic": "<ticker 그대로, 예: ISSUE:fx>", "publish": "false"}` → 새 임시글 번호를 PR에 적음. (맡길 때 회장이 그 추천 파일에 "taken"을 적어 다음 날 새 주제가 나오게 함) 그 뒤는 3번 순서(받기·읽기·고침·대조)와 같다.
   - 다시 쓰기(임시글): inputs `{"topic": "<주제 ID>", "replace_url": "https://ondo99.com/?p=<글번호>", "publish": "false"}`
   - 최신본 받기: `{"site_pages": "tr:export:<글번호>"}` → 끝나면 `git pull` 후 `lab/translate/<글번호>.ko.html`
 - 10분마다 도는 점검이 대기 중인 실행을 취소할 수 있다 → 실행 목록에서 cancelled면 다시 넣는다.
