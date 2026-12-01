@@ -17,6 +17,7 @@
 - 번역은 Gemini를 쓰지 않는다 - 지부장(Claude)이 직접 번역한다(D 칸 11-19 결정).
 
 ## 2. 도구
+- 글 속 주가·시가총액 숫자가 의심되면 '확실하지 않음'으로 넘기지 말고 `{"site_pages": "price-check:티커,티커"}` 실행 로그의 [price-check] 줄로 원자료 확인(12-01).
 - 워드프레스 API는 이 환경에서 막힘 → 한국어 최신본은 깃허브 실행 `{"site_pages": "tr:export:<글번호>"}`(publish.yml, ref=main) 뒤 `git pull`.
 - 실행 넣기 전에 대기(queued/pending) 중인 실행이 있는지 먼저 본다 - 대기열이 하나라 새 실행이 대기 중인 것을 밀어내 취소시킨다(한글 지부 11-25 기록).
 - CHANGELOG.txt·PROJECT_STATUS.txt는 고치지 않는다(회장 몫 - 합칠 때 충돌). 기록은 LESSONS·IMPROVE와 PR 본문에.

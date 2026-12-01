@@ -42,9 +42,19 @@ def _rule_strings(path):
     """파이썬 파일 안의 '- [태그] …' 규칙 문자열(이어 붙은 문자열은 하나로), 나온 순서대로. f-문자열은 뺌."""
     src = open(os.path.join(ROOT, path), encoding="utf-8").read()
     out = []
-    for node in ast.walk(ast.parse(src)):
-        if isinstance(node, ast.Constant) and isinstance(node.value, str) and "- [" in node.value:
-            for part in ("\n" + node.value).split("\n- [")[1:]:
+    tree = ast.parse(src)
+    # 12-01: 일반 문자열과 f-문자열을 이어 붙인 규칙(C4 세금·계좌)은 JoinedStr 하나가 돼 앞 조각만 뽑혀 잘렸음 → 통째로 읽고 {이름}으로
+    inner = {id(v) for n in ast.walk(tree) if isinstance(n, ast.JoinedStr) for v in n.values}
+    def text(node):
+        if isinstance(node, ast.Constant) and isinstance(node.value, str) and id(node) not in inner:
+            return node.value
+        if isinstance(node, ast.JoinedStr):
+            return "".join(v.value if isinstance(v, ast.Constant) else "{" + ast.unparse(v.value) + "}" for v in node.values)
+        return None
+    for node in ast.walk(tree):
+        val = text(node)
+        if val and "- [" in val:
+            for part in ("\n" + val).split("\n- [")[1:]:
                 line = "- [" + part.strip()
                 if "{" not in line.split("]")[0]:
                     out.append((node.lineno, line))
