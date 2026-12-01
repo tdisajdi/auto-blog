@@ -10,7 +10,10 @@ def main(tickers):
         try:
             h = yf.Ticker(t).history(period="10y", auto_adjust=True)["Close"].dropna()
             hi_d = h.idxmax()
-            cap = (yf.Ticker(t).fast_info or {}).get("market_cap")
+            try:
+                cap = yf.Ticker(t).fast_info["marketCap"]
+            except Exception:
+                cap = None
             capt = f", 시가총액 {cap / 1e12:,.2f}조" if cap else ", 시가총액 못 받음"
             print(f"[price-check] {t}: 10년 최고 종가 {h.max():,.2f} ({hi_d:%Y-%m-%d}), 마지막 종가 {h.iloc[-1]:,.2f} "
                   f"({h.index[-1]:%Y-%m-%d}), 최고가 대비 {(h.iloc[-1] / h.max() - 1) * 100:+.1f}%{capt}")
