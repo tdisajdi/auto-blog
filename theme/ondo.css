@@ -447,6 +447,7 @@ html[lang^="en"] .o-side { display: none !important; }
 .o-list .wp-block-post-featured-image img { aspect-ratio: auto !important; width: 255.32% !important; max-width: none !important; height: 191.49% !important; object-fit: fill !important; position: absolute; left: -142.13%; top: -33.12%; margin: 0 !important; image-rendering: pixelated; }
 /* T14 ②: 글 더 보기(첫 화면 2쪽, 링크라 검색이 옛 글까지 따라감) */
 .o-more { display: flex !important; justify-content: center; gap: 16px; margin-top: 32px !important; }
+.o-more a { font-style: normal !important; }
 /* T14 ③: 휴대폰 대문 위아래 여백 */
 @media (max-width: 860px) { .o-hero .o-wrap { padding-top: 28px; padding-bottom: 36px; gap: 24px; } }
 
