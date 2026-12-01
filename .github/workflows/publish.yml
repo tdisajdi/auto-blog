@@ -597,6 +597,9 @@ jobs:
             elif [ "${{ github.event.inputs.site_pages }}" = "tax-numbers" ]; then
               # 11-22 백로그 103 '세금·계좌 숫자와 날짜' 페이지 - 비공개 초안으로만(공개는 사용자 허락 뒤)
               python site_pages/tax_numbers.py draft || { echo "세금·계좌 페이지 실패"; echo "❌ 세금·계좌 페이지 실패" >> "$GITHUB_STEP_SUMMARY"; }
+            elif [[ "${{ github.event.inputs.site_pages }}" == price-check:* ]]; then
+              # 12-01 글 속 주가 숫자 원자료 확인(이 작업 환경은 Yahoo가 막혀 깃허브에서)
+              python site_pages/price_check.py "$(echo "${{ github.event.inputs.site_pages }}" | cut -c13- | tr -cd 'A-Za-z0-9.,=^-')" || echo "주가 확인 실패"
             elif [[ "${{ github.event.inputs.site_pages }}" == div-dates:* ]]; then
               # 11-22 배당 지급일별 기록 보기(해마다 합계가 들쭉날쭉할 때 원인 확인)
               python site_pages/div_dates.py "$(echo "${{ github.event.inputs.site_pages }}" | cut -c11- | tr -cd 'A-Za-z0-9.,-')" || echo "배당 기록 보기 실패"
