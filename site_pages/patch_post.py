@@ -71,6 +71,17 @@ def _facts_for(pid):
     return ""
 
 
+JUDGE = re.compile(r"다시 볼 때|볼 때는|보면 됩니다|가늠할 수|판단 기준|기준으로 삼")
+
+
+def judgment_lost(before, after):
+    """12-01: 고침이 정리의 판단 기준 문장(G '모든 글이 꼭 답할 질문')을 지우고 본문에 하나도 안 남기면 막음.
+    854·870에서 2번(11-22 옛 고침이 정리의 기준 목록을 지움 - 지부 IMPROVE)."""
+    if JUDGE.search(re.sub(r"<[^>]+>", " ", before or "")) and not JUDGE.search(re.sub(r"<[^>]+>", " ", after or "")):
+        return ["판단 기준 문장(다시 볼 때 무엇을 보나)이 고침으로 모두 사라짐 - 본문 섹션에 하나 남기기(G)"]
+    return []
+
+
 def main(slug):
     import requests
     import blog_engine as be
@@ -92,6 +103,7 @@ def main(slug):
     new_ex, probs2 = apply(j.get("excerpt") or "", ex_p) if ex_p else (None, [])
     new_ti, probs3 = apply(j.get("title") or "", ti_p) if ti_p else (None, [])
     probs += probs2 + probs3
+    probs += judgment_lost(j["content"], new)
     if probs:
         print("고치지 않음:")
         for p in probs:

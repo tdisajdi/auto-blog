@@ -461,6 +461,26 @@ def drop_copied_tables(h, visual_texts, fixes):
     return re.sub(r"<table.*?</table>", _check, h, flags=re.S | re.I)
 
 
+
+def table_rereads(h, visual_texts, min_same=3):
+    """12-01: 계산표(코드가 넣는 표)의 숫자를 문장 하나에 3개 이상 다시 읽으면 [참고] 지적 → 고쳐쓰기에 전달(R9).
+    854(ETF별 100만 원 중 몫)·870(실적표 4년 매출·영업이익 줄글)에서 2번 - 지부 IMPROVE. 연도(19xx·20xx)는 세지 않음."""
+    def nums(t):
+        return {n for n in _nums(t) if len(n.replace(",", "").replace(".", "")) >= 2 and not re.fullmatch(r"(19|20)\d\d", n)}
+    pool = set()
+    for t in visual_texts or []:
+        pool |= nums(t)
+    if not pool:
+        return []
+    out = []
+    body = re.sub(r"<table.*?</table>|<div class=\"ondo-calc\".*?</div>", " ", h or "", flags=re.S | re.I)
+    for para in re.findall(r"<p[^>]*>(.*?)</p>", body, flags=re.S):
+        for sent in _sentences(text_of(para)):
+            same = nums(sent) & pool
+            if len(same) >= min_same:
+                out.append(f"{SOFT}계산표 숫자를 문장으로 다시 읽음(R9 - 표가 이미 보여 줌, 전환점·뜻 하나만): '{sent[:80]}'")
+    return out[:3]
+
 ONE_LINE_LABEL = "한 줄 정리"
 ONE_LINE = re.compile(r"<p[^>]*>\s*(?:<(?:strong|b)>\s*)?(?:📌\s*)?한\s?줄\s?(?:정리|요약|평)\s*[:：]?\s*(?:</(?:strong|b)>)?"
                       r"\s*[:：]?\s*(.+?)</p>", re.S)

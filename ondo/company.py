@@ -196,6 +196,8 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10):
     nm = c.get("ko") or profile.get("name") or code
     lines = [f"[회사 기본 정보 - Yahoo Finance 회사 정보]",
              f"- 이름: {nm} ({profile.get('name', c.get('en', ''))}, 종목 코드 {code}, {'한국' if kr else '미국'} 상장)"]
+    from datetime import datetime, timedelta, timezone   # 12-01 지부 IMPROVE: '자료 받은 날 기준'에 날짜가 없어 작가가 '현재'로 씀
+    lines.append(f"- 자료 받은 날: {(datetime.now(timezone.utc) + timedelta(hours=9)):%Y년 %-m월 %-d일}(한국 시간) - '지금·현재' 대신 이 날짜로 쓸 것")
     for label, key in (("업종(섹터)", "sector"), ("세부 업종", "industry"), ("본사 국가", "country")):
         if profile.get(key):
             lines.append(f"- {label}: {profile[key]}")
@@ -368,7 +370,7 @@ def run_company(ticker, ea):
     # 11-21 알파벳: 배당이 5년치가 안 되면(div=False) 제목·출처에 '배당'을 넣지 않음 - bool(div)
     produce_article(kind_label="기업 소개", title_seed=title_seed(ticker, bool(weights), bool(div)), facts_text=facts,
                     rules=xe._SECTION_RULES + RULES + ("- [표 금지] 이 글에는 시스템이 계산표를 넣습니다. 본문에 <table>을 새로 만들지 말고, "
-                                                       "숫자는 문장으로 해석하세요.\n" if "<table" in visual else ""),
+                                                       "표의 숫자를 문장에서 다시 늘어놓지 말고, 전환점 하나와 그 숫자가 뜻하는 것만 쓰세요(12-01 854·870).\n" if "<table" in visual else ""),
                     category_label="ETF/기업 소개", article_type="company", topic_id=ticker.replace(".KS", ""),
                     closing_html=closing_html(ticker, weights, bool(div)), visual_html=visual,
                     meta={"company": ticker, "company_ko": c["ko"], "tags": [c["ko"], country_tag(ticker)]}, search_seed=c.get("seed", ""))
