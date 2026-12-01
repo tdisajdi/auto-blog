@@ -62,3 +62,25 @@ def test_best_square_picks_colorful_side():
         x, y = random.randrange(200, 295), random.randrange(0, 95)
         d.rectangle([x, y, x + 5, y + 5], fill=tuple(random.randrange(256) for _ in range(3)))
     assert art_auto.best_square(im)[0] > 0.6
+
+
+def test_find_uses_stored_candidates_first(tmp_path, monkeypatch):
+    """12-01 첫 판 버그: 받아 둔 후보를 '이미 가진 것'으로 건너뛰어 미국 0장 → 후보부터, 네트워크 없이."""
+    from PIL import Image
+    from ondo.media import art_auto
+    (tmp_path / "usa").mkdir()
+    im = Image.new("RGB", (120, 80))
+    for x in range(120):
+        for y in range(80):
+            im.putpixel((x, y), ((x * 7) % 256, (y * 11) % 256, ((x + y) * 5) % 256))
+    im.save(tmp_path / "usa" / "cma-1.jpg")
+    json.dump({"usa": [{"src": "cma", "id": 1, "title": "Autumn Hills", "artist": "A (American, 1800-1880)", "date": "1870",
+                        "license": "CC0 (Cleveland Museum of Art)", "score": 1.2, "file": "usa/cma-1.jpg"},
+                       {"src": "cma", "id": 2, "title": "Bathers", "score": 2.0, "file": "usa/cma-1.jpg"}]},
+              open(tmp_path / "index.json", "w"))
+    json.dump({"usa": []}, open(tmp_path / "picks.json", "w"))
+    monkeypatch.setattr(art_auto, "POOL", str(tmp_path))
+    monkeypatch.delenv("ONDO_NO_ART_FETCH", raising=False)
+    monkeypatch.setattr(art_auto, "_candidates", lambda *a, **k: (_ for _ in ()).throw(AssertionError("네트워크로 감")))
+    p = art_auto.find("usa")
+    assert p["file"] == "usa/cma-1.jpg" and p["auto"] and "Autumn Hills" in p["credit"]
