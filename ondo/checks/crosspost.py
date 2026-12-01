@@ -26,6 +26,7 @@ def _body(h):
     """사이트 공통 부품(출처 상자·면책·표지 설명·함께 볼 글·그래프 코드·표·목차)은 원래 같은 꼴이라 뺌."""
     h = h or ""
     h = re.sub(r"<(script|style|table|figure)\b.*?</\1>", " ", h, flags=re.S)
+    h = re.sub(r'<div class="ondo-calc"[^>]*>.*?</div>', " ", h, flags=re.S)   # 12-01 시스템 계산표 제목·설명줄(코드가 넣음)은 되풀이 검사에서 뺌
     h = re.split(r"📌\s*데이터 출처|<h[23][^>]*>\s*(📚\s*)?(출처|참고 자료|Sources)", h)[0]
     h = re.sub(r"<p[^>]*>[^<]*(👉\s*함께 보면 좋은 글|🖼)[\s\S]*?</p>", " ", h)
     h = re.sub(r"<div[^>]*(toc|disclaimer|o-cover)[^>]*>.*?</div>", " ", h, flags=re.S)
