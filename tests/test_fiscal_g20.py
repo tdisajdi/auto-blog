@@ -31,5 +31,8 @@ def test_compute_and_html():
     jp = next(r for r in rows if r["iso"] == "JPN")
     assert jp["pcts"]["debt"] >= 98
     h = f.build_html({"year": year, "rows": rows})
-    assert "G20 나라 재정 온도 (2025년)" in h and "자료 없음" in h and "10년 전(2015년)" in h and "position:sticky" in h
-    assert "AAA" not in h and "위험하다는 판정은 아닙니다" in h
+    assert "G20 · FISCAL TEMPERATURE" in h and "자료 없음" in h and "2015년과의 차이" in h
+    assert "AAA" not in h and "위험하다는 판정은 아닙니다" in h and "코드가" not in h
+    assert 'style="' not in h.split("<script>")[0]          # L30: 인라인 색·모양 없이 theme 클래스만
+    assert h.count('<tr id="g-r-') == 19 and h.count('<li id="g-l-') == 19 and h.count('class="g-dot') == 19
+    assert "정부부채 비율이 가장 높은 3나라</b>: 일본" in h
