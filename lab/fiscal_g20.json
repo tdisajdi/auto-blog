@@ -1,0 +1,765 @@
+{
+ "year": 2025,
+ "rows": [
+  {
+   "iso": "GBR",
+   "ko": "영국",
+   "en": "United Kingdom",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 102.1,
+     "past": 87.3
+    },
+    "balance": {
+     "year": 2025,
+     "v": -5.3,
+     "past": -4.5
+    },
+    "ca": {
+     "year": 2025,
+     "v": -3.0,
+     "past": -4.7
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 3.4,
+     "past": 0.0
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 1.38587499995524,
+     "past": 1.56885775056847
+    }
+   },
+   "pcts": {
+    "debt": 90,
+    "balance": 80,
+    "ca": 61,
+    "cpi": 58,
+    "reserves": 91
+   },
+   "temp": 76
+  },
+  {
+   "iso": "USA",
+   "ko": "미국",
+   "en": "United States",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 124.4,
+     "past": 105.5
+    },
+    "balance": {
+     "year": 2025,
+     "v": -7.1,
+     "past": -3.5
+    },
+    "ca": {
+     "year": 2025,
+     "v": -3.8,
+     "past": -2.1
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 2.7,
+     "past": 0.1
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 2.79908191082269,
+     "past": 1.35745802723959
+    }
+   },
+   "pcts": {
+    "debt": 94,
+    "balance": 90,
+    "ca": 67,
+    "cpi": 46,
+    "reserves": 76
+   },
+   "temp": 75
+  },
+  {
+   "iso": "BRA",
+   "ko": "브라질",
+   "en": "Brazil",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 93.3,
+     "past": 71.7
+    },
+    "balance": {
+     "year": 2025,
+     "v": -7.4,
+     "past": -9.3
+    },
+    "ca": {
+     "year": 2025,
+     "v": -2.9,
+     "past": -3.5
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 5.0,
+     "past": 9.0
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 8.4209144130353,
+     "past": 14.6482488458147
+    }
+   },
+   "pcts": {
+    "debt": 85,
+    "balance": 91,
+    "ca": 60,
+    "cpi": 77,
+    "reserves": 15
+   },
+   "temp": 66
+  },
+  {
+   "iso": "MEX",
+   "ko": "멕시코",
+   "en": "Mexico",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 61.7,
+     "past": 51.0
+    },
+    "balance": {
+     "year": 2025,
+     "v": -4.9,
+     "past": -3.9
+    },
+    "ca": {
+     "year": 2025,
+     "v": -0.5,
+     "past": -2.6
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 3.8,
+     "past": 2.7
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 3.73015745906868,
+     "past": 4.46007738307296
+    }
+   },
+   "pcts": {
+    "debt": 63,
+    "balance": 77,
+    "ca": 42,
+    "cpi": 65,
+    "reserves": 64
+   },
+   "temp": 62
+  },
+  {
+   "iso": "ARG",
+   "ko": "아르헨티나",
+   "en": "Argentina",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 80.1,
+     "past": 52.6
+    },
+    "balance": {
+     "year": 2025,
+     "v": -0.2,
+     "past": -6.0
+    },
+    "ca": {
+     "year": 2025,
+     "v": -1.1,
+     "past": -2.7
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 41.9,
+     "past": null
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 4.02597376292894,
+     "past": 3.36214425707702
+    }
+   },
+   "pcts": {
+    "debt": 77,
+    "balance": 21,
+    "ca": 49,
+    "cpi": 97,
+    "reserves": 57
+   },
+   "temp": 60
+  },
+  {
+   "iso": "CAN",
+   "ko": "캐나다",
+   "en": "Canada",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 113.6,
+     "past": 92.3
+    },
+    "balance": {
+     "year": 2025,
+     "v": -1.7,
+     "past": -0.1
+    },
+    "ca": {
+     "year": 2025,
+     "v": -0.9,
+     "past": -3.5
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 2.1,
+     "past": 1.1
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 1.59601187207307,
+     "past": 1.54392945017431
+    }
+   },
+   "pcts": {
+    "debt": 93,
+    "balance": 36,
+    "ca": 47,
+    "cpi": 35,
+    "reserves": 87
+   },
+   "temp": 60
+  },
+  {
+   "iso": "FRA",
+   "ko": "프랑스",
+   "en": "France",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 115.5,
+     "past": 97.0
+    },
+    "balance": {
+     "year": 2025,
+     "v": -5.1,
+     "past": -3.9
+    },
+    "ca": {
+     "year": 2025,
+     "v": -0.4,
+     "past": -0.3
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 0.9,
+     "past": 0.1
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 3.41994528988313,
+     "past": 1.82304349468037
+    }
+   },
+   "pcts": {
+    "debt": 94,
+    "balance": 78,
+    "ca": 41,
+    "cpi": 18,
+    "reserves": 68
+   },
+   "temp": 60
+  },
+  {
+   "iso": "AUS",
+   "ko": "호주",
+   "en": "Australia",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 51.9,
+     "past": 37.6
+    },
+    "balance": {
+     "year": 2025,
+     "v": -2.9,
+     "past": -2.8
+    },
+    "ca": {
+     "year": 2025,
+     "v": -2.6,
+     "past": -4.7
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 2.8,
+     "past": 1.5
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 1.58289828925787,
+     "past": 1.60125212905097
+    }
+   },
+   "pcts": {
+    "debt": 47,
+    "balance": 54,
+    "ca": 57,
+    "cpi": 48,
+    "reserves": 88
+   },
+   "temp": 59
+  },
+  {
+   "iso": "ZAF",
+   "ko": "남아프리카공화국",
+   "en": "South Africa",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 78.4,
+     "past": 45.2
+    },
+    "balance": {
+     "year": 2025,
+     "v": -5.6,
+     "past": -4.4
+    },
+    "ca": {
+     "year": 2025,
+     "v": -0.5,
+     "past": -4.3
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 3.2,
+     "past": 4.6
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 6.22465629934581,
+     "past": 4.724214132513
+    }
+   },
+   "pcts": {
+    "debt": 76,
+    "balance": 83,
+    "ca": 42,
+    "cpi": 54,
+    "reserves": 29
+   },
+   "temp": 57
+  },
+  {
+   "iso": "IND",
+   "ko": "인도",
+   "en": "India",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 84.3,
+     "past": 69.7
+    },
+    "balance": {
+     "year": 2025,
+     "v": -7.4,
+     "past": -7.3
+    },
+    "ca": {
+     "year": 2025,
+     "v": -0.7,
+     "past": -1.1
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 2.0,
+     "past": 4.9
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 7.85087469673437,
+     "past": 8.00309182929654
+    }
+   },
+   "pcts": {
+    "debt": 81,
+    "balance": 91,
+    "ca": 46,
+    "cpi": 33,
+    "reserves": 19
+   },
+   "temp": 54
+  },
+  {
+   "iso": "TUR",
+   "ko": "튀르키예",
+   "en": "Türkiye",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 23.7,
+     "past": 26.5
+    },
+    "balance": {
+     "year": 2025,
+     "v": -2.8,
+     "past": -1.0
+    },
+    "ca": {
+     "year": 2025,
+     "v": -1.9,
+     "past": -2.5
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 34.9,
+     "past": 7.7
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 5.127654800312,
+     "past": 5.46405803059575
+    }
+   },
+   "pcts": {
+    "debt": 11,
+    "balance": 52,
+    "ca": 52,
+    "cpi": 97,
+    "reserves": 43
+   },
+   "temp": 51
+  },
+  {
+   "iso": "DEU",
+   "ko": "독일",
+   "en": "Germany",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 62.7,
+     "past": 71.0
+    },
+    "balance": {
+     "year": 2025,
+     "v": -2.9,
+     "past": 0.9
+    },
+    "ca": {
+     "year": 2025,
+     "v": 4.5,
+     "past": 8.1
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 2.3,
+     "past": 0.7
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 3.1063708317348,
+     "past": 1.53866263784816
+    }
+   },
+   "pcts": {
+    "debt": 63,
+    "balance": 54,
+    "ca": 22,
+    "cpi": 39,
+    "reserves": 70
+   },
+   "temp": 50
+  },
+  {
+   "iso": "ITA",
+   "ko": "이탈리아",
+   "en": "Italy",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 137.1,
+     "past": 134.8
+    },
+    "balance": {
+     "year": 2025,
+     "v": -3.1,
+     "past": -2.5
+    },
+    "ca": {
+     "year": 2025,
+     "v": 1.1,
+     "past": 1.2
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 1.6,
+     "past": 0.2
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 5.67049211863472,
+     "past": 2.81186210930513
+    }
+   },
+   "pcts": {
+    "debt": 96,
+    "balance": 58,
+    "ca": 35,
+    "cpi": 28,
+    "reserves": 35
+   },
+   "temp": 50
+  },
+  {
+   "iso": "CHN",
+   "ko": "중국",
+   "en": "China",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 98.6,
+     "past": 40.9
+    },
+    "balance": {
+     "year": 2025,
+     "v": -7.9,
+     "past": -2.5
+    },
+    "ca": {
+     "year": 2025,
+     "v": 3.7,
+     "past": 2.6
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 0.0,
+     "past": 1.5
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 11.9430464176221,
+     "past": 17.935784855181
+    }
+   },
+   "pcts": {
+    "debt": 88,
+    "balance": 93,
+    "ca": 23,
+    "cpi": 6,
+    "reserves": 7
+   },
+   "temp": 43
+  },
+  {
+   "iso": "JPN",
+   "ko": "일본",
+   "en": "Japan",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 204.8,
+     "past": 200.1
+    },
+    "balance": {
+     "year": 2025,
+     "v": -0.7,
+     "past": -3.6
+    },
+    "ca": {
+     "year": 2025,
+     "v": 4.9,
+     "past": 3.0
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 3.2,
+     "past": 0.8
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 14.0093945645035,
+     "past": 16.8028215906603
+    }
+   },
+   "pcts": {
+    "debt": 100,
+    "balance": 27,
+    "ca": 19,
+    "cpi": 54,
+    "reserves": 3
+   },
+   "temp": 41
+  },
+  {
+   "iso": "IDN",
+   "ko": "인도네시아",
+   "en": "Indonesia",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 40.9,
+     "past": 27.0
+    },
+    "balance": {
+     "year": 2025,
+     "v": -2.9,
+     "past": -2.7
+    },
+    "ca": {
+     "year": 2025,
+     "v": -0.1,
+     "past": -2.0
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 1.9,
+     "past": 6.4
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 5.51422229377152,
+     "past": 6.446161057664
+    }
+   },
+   "pcts": {
+    "debt": 34,
+    "balance": 54,
+    "ca": 40,
+    "cpi": 33,
+    "reserves": 37
+   },
+   "temp": 40
+  },
+  {
+   "iso": "RUS",
+   "ko": "러시아",
+   "en": "Russia",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 16.6,
+     "past": 15.3
+    },
+    "balance": {
+     "year": 2025,
+     "v": -3.9,
+     "past": -3.4
+    },
+    "ca": {
+     "year": 2025,
+     "v": 1.5,
+     "past": 5.0
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 8.7,
+     "past": 15.5
+    },
+    "reserves": {
+     "year": 2024,
+     "v": 16.7824998848125,
+     "past": 8.51896923617438
+    }
+   },
+   "pcts": {
+    "debt": 8,
+    "balance": 68,
+    "ca": 33,
+    "cpi": 87,
+    "reserves": 0
+   },
+   "temp": 39
+  },
+  {
+   "iso": "SAU",
+   "ko": "사우디아라비아",
+   "en": "Saudi Arabia",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 31.8,
+     "past": 5.5
+    },
+    "balance": {
+     "year": 2025,
+     "v": -5.8,
+     "past": -14.9
+    },
+    "ca": {
+     "year": 2025,
+     "v": -2.6,
+     "past": -7.9
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 2.0,
+     "past": 1.2
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 15.5945460088131,
+     "past": 29.523607332364
+    }
+   },
+   "pcts": {
+    "debt": 21,
+    "balance": 84,
+    "ca": 57,
+    "cpi": 33,
+    "reserves": 0
+   },
+   "temp": 39
+  },
+  {
+   "iso": "KOR",
+   "ko": "한국",
+   "en": "Korea",
+   "cells": {
+    "debt": {
+     "year": 2025,
+     "v": 52.4,
+     "past": 38.8
+    },
+    "balance": {
+     "year": 2025,
+     "v": -2.3,
+     "past": 1.1
+    },
+    "ca": {
+     "year": 2025,
+     "v": 6.5,
+     "past": 6.8
+    },
+    "cpi": {
+     "year": 2025,
+     "v": 2.1,
+     "past": 0.7
+    },
+    "reserves": {
+     "year": 2025,
+     "v": 6.46273036949367,
+     "past": 7.92054537564849
+    }
+   },
+   "pcts": {
+    "debt": 48,
+    "balance": 45,
+    "ca": 15,
+    "cpi": 35,
+    "reserves": 28
+   },
+   "temp": 34
+  }
+ ]
+}
