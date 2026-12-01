@@ -155,6 +155,18 @@ def _mdd_story(m):
     return t + ". 배당 제외 가격 기준"
 
 
+_KR_NON_EQUITY_WORDS = ("채", "금리", "CD", "KOFR", "머니마켓", "MMF", "단기자금", "통안", "레버리지", "인버스", "선물", "커버드콜")
+
+
+def kr_equity_tax_free(d):
+    """국내 주식형이라 매매차익 비과세로 볼 수 있나(자료가 국내 자산 + 채권·파생 낱말 없음). 모르면 False(12-02 1136)."""
+    d = d or {}
+    if not str(d.get("fx_exposure", "")).startswith("없음 (국내 상장, 국내 자산"):
+        return False
+    n = f"{d.get('name') or ''} {d.get('index') or ''}"
+    return not any(w.lower() in n.lower() for w in _KR_NON_EQUITY_WORDS)
+
+
 def ticker_facts(ticker, d, ea, today_label):
     code = ticker.replace(".KS", "")
     overseas = ea._is_overseas_listed(d)
@@ -201,14 +213,17 @@ def ticker_facts(ticker, d, ea, today_label):
         cg = max(0, gain - ea.OVERSEAS_CG_DEDUCTION) * ea.TAX_OVERSEAS_CAPITAL_GAINS
         lines.append(f"- 매매차익 세금 예시(코드 계산): 한 해 이익 1,000만 원이면 연 250만 원 공제 후 22% → 양도소득세 {_won(cg)}"
                      "(다음 해 5월 직접 신고, 해외 주식 이익·손실은 합산해서 계산)")
-    else:
+    elif kr_equity_tax_free(d):     # 12-02: 국내 주식형에 해외지수 세금을 쓰던 것(1136 반도체 ETF)
+        lines.append("- 매매차익 세금: 국내 주식형 ETF라 매매차익은 비과세, 분배금(배당)만 배당소득세 15.4%")
+    elif str(d.get("fx_exposure", "")).startswith("있음 (국내 상장이지만 해외 자산"):
         lines.append(f"- 매매차익 세금 예시(코드 계산): 국내 상장 해외지수 ETF는 한 해 이익 1,000만 원이면 15.4% → {_won(gain * ea.TAX_DOMESTIC_DIVIDEND)}"
-                     f", ISA(일반형)라면 200만 원 공제 후 9.9% → {_won(max(0, gain - ea.ISA_TAX_FREE_LIMIT) * ea.ISA_SEPARATE_TAX)}"
-                     " (국내 주식형 ETF라면 매매차익 비과세)")
+                     f", ISA(일반형)라면 200만 원 공제 후 9.9% → {_won(max(0, gain - ea.ISA_TAX_FREE_LIMIT) * ea.ISA_SEPARATE_TAX)}")
+    # 그 밖(국내 채권형·파생형·분류 모름)은 매매차익 세금 예시를 넣지 않는다 - 틀린 예시보다 없는 게 낫다
     # 금융소득종합과세: 세금 가이드 자료에는 있는데 분석 글 자료에 없어서, 작가가 맞게 써도 '자료에 없음'으로 지적됨(2026-11-07 VOO)
     lines.append("- 금융소득종합과세: 이자·배당 등 금융소득이 한 해 2,000만 원을 넘으면 넘는 부분은 다른 소득과 합쳐 과세"
                  + (" (해외 ETF 배당도 포함, 해외 ETF 매매차익(양도소득)은 포함 안 됨)" if overseas
-                    else " (국내 상장 해외지수 ETF 매매차익은 배당소득으로 잡혀 포함됨)"))
+                    else " (국내 상장 해외지수 ETF 매매차익은 배당소득으로 잡혀 포함됨)"
+                    if str(d.get("fx_exposure", "")).startswith("있음 (국내 상장이지만 해외 자산") else ""))
     fee = d.get("fee_impact_100m_10y")
     if fee not in _EMPTY:
         lines.append(f"- 보수 차이 예시(코드 계산, 수익률 0% 가정 - 보수만 비교): 운용보수가 0.1%p 더 높은 ETF와 비교하면 1억 원을 10년 둘 때 차이 "
