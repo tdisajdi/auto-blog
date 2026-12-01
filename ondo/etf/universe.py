@@ -68,13 +68,36 @@ def _naver_kr_pairs(data):
     return out
 
 
+def _find_key(x, key):
+    if isinstance(x, dict):
+        if key in x:
+            return x[key]
+        x = list(x.values())
+    if isinstance(x, list):
+        for v in x:
+            r = _find_key(v, key)
+            if r is not None:
+                return r
+    return None
+
+
 def _naver_kr_info(code):
     """국내 ETF 펀드보수·기초지수 등(2026-11-08). 깃허브 서버에선 네이버 금융 화면에 '보수'가 안 나와(요소 없음) 국내 운용사
     비교 글의 핵심인 보수가 비었다 → check_sources 진단으로 열리는 것을 확인한 모바일 데이터 주소에서 읽는다. 실패하면 {}."""
     try:
         r = requests.get(NAVER_KR_INFO_URL.format(code=str(code).replace(".KS", "")), timeout=(8, 20),
                          headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"})
-        return _naver_kr_pairs(r.json()) if r.status_code == 200 else {}
+        if r.status_code != 200:
+            return {}
+        data = r.json()
+        out = _naver_kr_pairs(data)
+        ki = _find_key(data, "etfKeyIndicator")     # 12-02: 배당(TTM)·시가총액(1136 - 화면 긁기 실패·0.00%)
+        if isinstance(ki, dict):
+            if isinstance(ki.get("dividendYieldTtm"), (int, float)):
+                out["_div_ttm"] = float(ki["dividendYieldTtm"])
+            if ki.get("marketValue"):
+                out["_market_value"] = str(ki["marketValue"])
+        return out
     except Exception as e:
         print(f"   ⚠️ 네이버 모바일 종목 자료 실패: {type(e).__name__}")
         return {}

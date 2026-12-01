@@ -562,7 +562,7 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
     currency = "KRW" if is_kr else "USD"
     
     # 공통 기본값 초기화
-    returns = {"1개월": 0.0, "3개월": 0.0, "6개월": 0.0, "1년": 0.0}
+    returns = {"1개월": None, "3개월": None, "6개월": None, "1년": None}   # 12-02: 못 잰 기간은 None(0.0이 "+0.00%"로 글에 나감 - 1136)
     mdd_val = "정보 없음"
     mdd_detail = None   # 최대 낙폭의 고점·바닥·회복 날짜와 회복에 걸린 기간(2026-11-06)
     simulated_result = "정보 없음"
@@ -602,7 +602,7 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
                     if len(df) > days:
                         start_p = float(df['Close'].iloc[-(days+1)])
                         return ((current_price - start_p) / start_p) * 100
-                    return 0.0
+                    return None   # 12-02: 상장이 기간보다 짧으면 못 잼(0.0이면 '1년 +0.00%'로 나감 - 1136 0182R0)
                     
                 returns["1개월"] = get_ret(20)
                 returns["3개월"] = get_ret(60)
@@ -639,6 +639,11 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
         if fee and re.search(r"\d", fee):
             expense_ratio = fee if fee.endswith("%") else f"{fee}%"
         kr_index = kr_info.get("기초지수") or None
+        # 12-02: 배당·규모도 같은 모바일 자료에서(화면 선택자 _market_sum이 깨져 규모가 비고, 배당은 '0.00%'로 남음 - 1136)
+        if isinstance(kr_info.get("_div_ttm"), (int, float)):
+            calculated_yield = f"{kr_info['_div_ttm']:.2f}%"
+        if kr_info.get("_market_value"):
+            aum_str = f"약 {kr_info['_market_value']} 원"
         # 2. 메타 정보 (네이버 금융 스크래핑)
         try:
             driver.get(f"https://finance.naver.com/item/main.naver?code={raw_code}")
@@ -654,8 +659,9 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
             
             # AUM (시가총액으로 대체)
             try:
-                market_cap_text = driver.find_element(By.ID, "_market_sum").text
-                aum_str = f"약 {market_cap_text}억 원"
+                if not aum_str:
+                    market_cap_text = driver.find_element(By.ID, "_market_sum").text
+                    aum_str = f"약 {market_cap_text}억 원"
             except Exception as e:
                 print(f"   ⚠️ AUM 스크래핑 실패: {type(e).__name__}: {e}")
             
@@ -671,7 +677,7 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
                 if "분배수익률" in df_str:
                     for _, row in df.iterrows():
                         r_text = " ".join([str(x) for x in row.values])
-                        if "분배수익률" in r_text:
+                        if "분배수익률" in r_text and not isinstance(kr_info.get("_div_ttm"), (int, float)):
                             match = re.search(r"(\d+\.\d+)\s*%", r_text)
                             if match: calculated_yield = f"{match.group(1)}%"
                 # 11-21 백로그 87: 네이버 표 머리글이 '구성종목(구성자산)'·'구성비중(%)'처럼 달라도 찾기(여러 줄 머리글은 이어 붙임)
@@ -720,7 +726,7 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
             for p_key, p_name in {"1mo": "1개월", "3mo": "3개월", "6mo": "6개월", "1y": "1년"}.items():
                 try:
                     h = ticker.history(period=p_key)
-                    returns[p_name] = ((current_price - h['Close'].iloc[0]) / h['Close'].iloc[0] * 100) if not h.empty else 0.0
+                    returns[p_name] = ((current_price - h['Close'].iloc[0]) / h['Close'].iloc[0] * 100) if not h.empty else None
                 except Exception as e:
                     print(f"   ⚠️ 수익률(history {p_key}) 계산 실패: {type(e).__name__}: {e}")
             for w in return_anomalies(returns, raw_code):
@@ -914,7 +920,7 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
         "dividend_yoy": dividend_yoy,
         # [수정] "환헤지 비용"이라는 실제로 계산한 적 없는 값을 계산한 것처럼
         # 보여주던 필드를 "환노출 여부"라는 사실 그대로의 라벨로 변경.
-        "fx_exposure": _fx_exposure_label(is_kr, short_name),
+        "fx_exposure": _fx_exposure_label(is_kr, short_name, kr_index),
         "listing": "국내 상장" if is_kr else "해외 상장",
         # 하루 거래대금(네이버 모바일 자료, 전일 기준) - 거의 같은 두 국내 ETF를 고를 때 남는 차이(2026-11-08 운용사 비교)
         "trade_value": kr_info.get("대금") if is_kr else None,
@@ -971,19 +977,27 @@ def _is_overseas_listed(d):
 # 국내 상장이라도 해외 자산을 담으면 환율 영향을 받는다(예: 360750 TIGER 미국S&P500은 환노출형).
 # 예전에는 "국내 상장 = 환노출 없음"으로 처리해서 글에 사실 오류가 나갔다(2026-10-31).
 _FOREIGN_ASSET_WORDS = ("미국", "S&P", "나스닥", "NASDAQ", "다우", "글로벌", "선진국", "신흥국", "차이나", "중국",
-                        "일본", "인도", "베트남", "유럽", "독일", "필라델피아", "반도체TOP", "빅테크", "MSCI",
+                        "일본", "인도", "베트남", "유럽", "독일", "필라델피아", "빅테크", "MSCI",
                         "달러", "국채", "TLT", "금현물", "골드", "원유", "WTI")
 
 
-def _fx_exposure_label(is_kr, name):
+# 12-02: '반도체TOP'이 낱말 목록에 있어 국내 반도체 ETF(KODEX AI반도체TOP2플러스 등)가 해외 자산·해외지수 세금으로 나감(1136).
+# 이름만 보지 않고 기초지수 이름도 보고, 국내 지수 산출 회사(FnGuide·NICE·KRX·코스피·코스닥) 지수이고 해외 낱말이 없으면 국내 자산.
+_KR_INDEX_WORDS = ("FnGuide", "NICE", "KRX", "코스피", "KOSPI", "코스닥", "KOSDAQ", "에프앤가이드", "KEDI", "iSelect")
+
+
+def _fx_exposure_label(is_kr, name, index_name=None):
     if not is_kr:
         return "있음 (해외 상장, 달러로 거래)"
-    n = str(name or "")
+    n = f"{name or ''} {index_name or ''}"
     if "(H)" in n or "헤지" in n:
         return "환헤지형 (국내 상장, 환율 영향을 줄인 상품)"
     if any(w.lower() in n.lower() for w in _FOREIGN_ASSET_WORDS):
         return "있음 (국내 상장이지만 해외 자산, 환헤지 안 함)"
+    if index_name and any(w.lower() in str(index_name).lower() for w in _KR_INDEX_WORDS):
+        return "없음 (국내 상장, 국내 자산)"
     return "확인 필요"
+
 
 
 def _estimate_account_tax_impact(yield_str, d=None, overseas=False):
