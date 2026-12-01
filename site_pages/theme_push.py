@@ -112,15 +112,50 @@ def empty_categories():
     return _EMPTY
 
 
-def hide_empty(content, slugs=None):
-    """머리글·바닥글 메뉴의 빈 분야 링크는 지우고, 첫 화면 분야 카드는 링크 없는 'COMING SOON' 카드로.
+def popular_tags(n=4, min_posts=2):
+    """12-01 T4 B안: 첫 화면 '인기 태그' - 언어별 공개 글에서 2편 이상 붙은 태그 n개 [(lang, 이름, 주소)]. 실패하면 []."""
+    out = []
+    try:
+        import requests
+        from collections import Counter
+        posts = requests.get("https://ondo99.com/wp-json/wp/v2/posts", params={"per_page": 100, "_fields": "link,tags"}, timeout=30).json()
+        cs = {lang: Counter(tid for p in posts if ("/en/" in p["link"]) == (lang == "en") for tid in p.get("tags") or [])
+              for lang in ("ko", "en")}
+        want = sorted({tid for c in cs.values() for tid, k in c.items() if k >= min_posts})[:100]   # 태그가 100개 넘어 이름은 번호로 받음
+        tags = {t["id"]: t for t in requests.get("https://ondo99.com/wp-json/wp/v2/tags", params={
+                "include": ",".join(map(str, want)), "per_page": 100, "_fields": "id,name,link"}, timeout=30).json()} if want else {}
+        for lang in ("ko", "en"):
+            c = cs[lang]
+            for tid, k in c.most_common():
+                if k < min_posts or sum(1 for x in out if x[0] == lang) >= n:
+                    break
+                if tid in tags and tags[tid]["name"] not in ("한국", "미국", "Korea", "US"):   # 나라 태그는 너무 넓어 뺌
+                    out.append((lang, tags[tid]["name"], tags[tid]["link"]))
+    except Exception as e:
+        print("인기 태그 못 가져옴 - 없이 올림:", type(e).__name__)
+    return out
+
+
+def hide_empty(content, slugs=None, tags=None):
+    """머리글·바닥글 메뉴의 빈 분야 링크는 지우고, 첫 화면 분야 카드도 지운다(12-01 T4 B안 - 전엔 흐린 'COMING SOON' 카드,
+    심사관에게 '만드는 중'으로 보임). 남은 카드 수로 'N TOPICS'를 고치고, 한 개뿐이면 한 줄 가득 + 인기 태그 바로가기.
     분야에 첫 글이 공개되면 theme-push를 다시 하면 돌아온다."""
+    import html as _h
     import re
     for slug in (empty_categories() if slugs is None else slugs):
         href = re.escape(f"/category/{slug}/")
-        content = re.sub(r'<a([^>]*class="[^"]*o-cat[^"]*")[^>]*href="[^"]*' + href + r'"([^>]*)>(.*?)</a>',
-                         lambda m: f'<div{m.group(1).replace("o-cat", "o-cat o-cat-soon", 1)}{m.group(2)}>{m.group(3)}</div>', content, flags=re.S)
+        content = re.sub(r'\s*<a[^>]*class="[^"]*o-cat[^"]*"[^>]*href="[^"]*' + href + r'"[^>]*>.*?</a>', "", content, flags=re.S)
         content = re.sub(r'\s*<a[^>]*href="[^"]*' + href + r'"[^>]*>[^<]*</a>', "", content)
+    m = re.search(r'<div class="o-cats">(.*?)\n</div>', content, re.S)
+    if m:
+        n = len(re.findall(r'class="o-ko o-cat ', m.group(1)))
+        content = re.sub(r'<span class="o-px">\d+ TOPICS?</span>', f'<span class="o-px">{n} TOPIC{"S" if n != 1 else ""}</span>', content, 1)
+        if n == 1:
+            tags = popular_tags() if tags is None else tags
+            chips = "".join(f'<div class="o-cat-tags o-{lang}"><span class="o-px">POPULAR</span>'
+                            + "".join(f'<a href="{_h.escape(u)}">#{_h.escape(nm)}</a>' for l2, nm, u in tags if l2 == lang) + "</div>"
+                            for lang in ("ko", "en") if any(x[0] == lang for x in tags))
+            content = content.replace(m.group(0), '<div class="o-cats o-cats-one">' + m.group(1) + "\n</div>" + chips, 1)
     return content
 
 

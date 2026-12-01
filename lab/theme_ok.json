@@ -1,8 +1,8 @@
 {
- "hash": "a1d41dcefd944c19",
- "note": "사용자 확인: 11-25 첫 화면 문구 추천안 A",
+ "hash": "0d8e06544feef585",
+ "note": "사용자 확인: 첫 화면 빈 분야 카드 지우고 ETF 한 줄 + 인기 태그(T4 B안, 12-01)",
  "shots": [
-  "hero_ko_pc.png",
-  "hero_ko_m.png"
+  "t4_B_pc.png",
+  "t4_B_m.png"
  ]
 }
