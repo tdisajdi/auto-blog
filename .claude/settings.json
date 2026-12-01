@@ -31,6 +31,17 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__Claude_Code_Remote__create_session",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"$CLAUDE_PROJECT_DIR/.claude/hooks/session_guard.py\""
+          }
+        ]
+      }
     ]
   },
   "env": {
