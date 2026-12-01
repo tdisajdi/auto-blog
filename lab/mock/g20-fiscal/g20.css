@@ -80,3 +80,38 @@
   .g-card.is-kr { box-shadow: 4px 4px 0 var(--o-hot); }
 }
 @media (max-width: 620px) { .g-mode-scroll .g-table { min-width: 720px; } }
+/* ── 2차: 지도·정렬·칸 설명·순위 문장·용어 풀이 ── */
+.g-map { margin: 20px 0 14px; }
+.g-map summary { font: 700 13px/1 var(--o-sans); color: var(--o-ink-2); cursor: pointer; margin: 0 0 8px; }
+.g-map svg { display: block; width: 100%; height: auto; background: var(--o-card); border: 2px solid var(--o-ink); padding: 8px; box-sizing: border-box; }
+.g-land rect { fill: var(--o-line); }
+.g-dot rect { fill: var(--t); stroke: var(--o-ink); stroke-width: 1.5; cursor: pointer; }
+.g-dot:hover rect, .g-dot:focus rect { stroke-width: 3; }
+.g-maphint { font-size: 12px; color: var(--o-ink-3); margin: 6px 0 0 !important; }
+.g-ctrl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 12px; }
+.g-seg { display: inline-flex; border: 2px solid var(--o-ink); background: var(--o-card); }
+.g-seg button { font: 600 13px/1 var(--o-sans); color: var(--o-ink); background: none; border: 0; border-right: 2px solid var(--o-ink); padding: 8px 11px; cursor: pointer; }
+.g-seg button:last-child { border-right: 0; }
+.g-seg button[aria-pressed="true"] { background: var(--o-ink); color: var(--o-card); }
+.g-sel { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.g-sel select { font: 600 13px var(--o-sans); color: var(--o-ink); background: var(--o-card); border: 2px solid var(--o-ink); border-radius: 0; padding: 6px 8px; }
+@media (min-width: 621px) { .g-tablewrap { overflow: visible; } }
+.g-table thead .o-term { border-bottom-color: var(--o-mild); }
+.g-table thead th:nth-child(n+5) .o-tip { left: auto; right: 0; }
+.g-table thead .o-tip { text-align: left; font-size: 13.5px; }
+.g-table tr.is-hit th, .g-table tr.is-hit td { background: var(--o-card); box-shadow: inset 0 3px 0 var(--o-mild), inset 0 -3px 0 var(--o-mild); }
+.g-list li.is-hit { background: var(--o-card); box-shadow: inset 0 0 0 3px var(--o-mild); }
+.g-ranks { margin: -8px 0 30px; }
+.g-ranksh { font-weight: 700; font-size: 14px; margin: 0 0 6px !important; }
+.g-ranks ul { margin: 0; padding-left: 18px; }
+.g-ranks li { font-size: 14px; line-height: 1.7; color: var(--o-ink-2); }
+.g-ranks b { color: var(--o-ink); font-weight: 600; }
+.g-gloss { display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; margin: 0; font-size: 15px; line-height: 1.7; }
+.g-gloss dt { font-weight: 700; } .g-gloss dd { margin: 0; color: var(--o-ink); }
+@media (max-width: 620px) {
+  .g-map svg { padding: 4px; }
+  .g-seg button { padding: 7px 8px; font-size: 12.5px; }
+  .g-gloss { grid-template-columns: 1fr; gap: 2px; } .g-gloss dd { margin-bottom: 10px; }
+  .g-mode-list .g-list summary .o-term { border: 0; }
+}
+.g-table thead .o-term { display: inline-block; margin-bottom: 4px; }
