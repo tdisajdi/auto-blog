@@ -26,8 +26,9 @@ POOL = os.path.join(ROOT, "lab", "art", "pool")
 # 노출·폭력만 거름(종교 허용). 작품명 기준이라 놓치는 것은 회장이 표지 한 장 보기로 잡는다.
 BAN = re.compile(r"\b(nude|nudes|naked|nudity|bather|bathers|bathing|odalisque|venus|leda|susanna|"
                  r"battle|war|warrior|massacre|martyr|martyrdom|execution|executed|murder|slaughter|decapitat\w*|"
-                 r"behead\w*|severed|corpse|dead|death|dying|suicide|torture|wounded|blood|killing|combat|fight\w*)\b", re.I)
-MIN_SCORE = 0.9          # art_pool.score 점수(채도/60 + 꽉 참). picks에 사람이 고른 그림은 대개 1.0 이상
+                 r"behead\w*|severed|corpse|dead|death|dying|suicide|torture|wounded|blood|killing|combat|fight\w*|"
+                 r"boxing|boxer\w*|prize ?fight\w*|stag at sharkey\w*)\b", re.I)
+MIN_SCORE = 0.7          # art_pool.score 점수(채도/60 + 꽉 참). 12-01: 사람이 고른 그림 최저 0.75 → 0.9는 너무 높아 미국 새 그림 0장
 MAX_DOWNLOADS = 14       # 한 번 찾을 때 받아 볼 그림 수 한도(시간·예의)
 TIME_LIMIT = 120         # 초
 
@@ -80,6 +81,8 @@ def describe(c):
     artist = _clean_artist(c.get("artist"))
     title = re.sub(r"\s+", " ", str(c.get("title") or "Untitled")).strip()[:90]
     date = re.sub(r"\s+", " ", str(c.get("date") or "")).strip()[:30]
+    if re.match(r"(before|after|by)\b", date, re.I):   # 박물관 정리 연도('before 1956' = 소장 등록)라 제작 연도로 오해됨 → 뺌
+        date = ""
     lic = str(c.get("license") or "")
     short = "CC0" if "cc0" in lic.lower() else ("공공누리 제1유형" if "kogl" in lic.lower() or "공공누리" in lic else "Public domain")
     where = {"aic": ("시카고 미술관", "the Art Institute of Chicago"), "cma": ("클리블랜드 미술관", "the Cleveland Museum of Art"),
@@ -111,6 +114,30 @@ def _candidates(country, log):
         yield from got
 
 
+def _from_pool(country, log):
+    """12-01: 11-21에 받아 둔 후보(index.json, 이미 CC0·사후 70년 거름) 중 아직 picks에 없는 것부터 - 네트워크 없이.
+    첫 판은 이 후보를 '이미 가진 것'으로 보고 건너뛰어, 점수 낮은 새 검색 결과만 보다가 미국 0장이었음."""
+    from PIL import Image
+    idx = _load("index.json", {}).get(country) or []
+    picks = _load("picks.json", {})
+    have = {a["file"] for v in picks.values() for a in v} | set(_load("rejected.json", []))
+    for c in sorted(idx, key=lambda x: -(x.get("score") or 0)):
+        f = c.get("file")
+        if not f or f in have or (c.get("score") or 0) < MIN_SCORE or not os.path.exists(os.path.join(POOL, f)):
+            continue
+        if BAN.search(f"{c.get('title', '')} {c.get('artist_display', '')}"):
+            log.append(f"거름(낱말) {f}")
+            continue
+        im = Image.open(os.path.join(POOL, f)).convert("RGB")
+        pick = {"file": f, "crop": best_square(im), "url": c.get("url"), "license": c.get("license"),
+                "auto": True, "score": c.get("score"), **describe(c)}
+        picks.setdefault(country, []).append(pick)
+        _save("picks.json", picks)
+        print(f"🖼 표지 그림(받아 둔 후보에서): {f} - {pick['credit']}")
+        return pick
+    return None
+
+
 def find(country, log=None):
     """그 나라 새 그림 하나를 받아 picks.json에 넣고 그 항목을 돌려줌. 못 찾으면 None(그때는 다른 나라 그림으로)."""
     if os.environ.get("ONDO_NO_ART_FETCH"):
@@ -120,6 +147,9 @@ def find(country, log=None):
     log = log if log is not None else []
     if country not in ap.QUERIES:
         return None
+    got = _from_pool(country, log)
+    if got:
+        return got
     start, tries, seen = time.time(), 0, used_keys()
     for c in _candidates(country, log):
         if tries >= MAX_DOWNLOADS or time.time() - start > TIME_LIMIT:
@@ -152,7 +182,10 @@ def find(country, log=None):
         log.append(f"새 그림 {rel} (점수 {s})")
         print(f"🖼 표지 그림 새로 찾음: {rel} - {pick['credit']}")
         return pick
-    print(f"⚠️ {country} 새 그림 못 찾음({tries}장 봄) - 다른 나라 그림으로")
+    why = {}
+    for l in log:
+        why[l.split(" ")[0]] = why.get(l.split(" ")[0], 0) + 1
+    print(f"⚠️ {country} 새 그림 못 찾음({tries}장 봄, {why}) - 다른 나라 그림으로")
     return None
 
 
