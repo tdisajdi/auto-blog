@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 SLUG = "g20-fiscal-temperature"
-TITLE = "G20 나라 재정 온도: 정부부채·재정수지·경상수지·물가·외환보유액 한눈에"
+TITLE = "G20 국가부채 순위와 재정 온도"   # 12-01: 휴대폰 제목 4줄 → 2줄, 실제 검색어(국가부채 순위) 앞에
 IMF = "https://www.imf.org/external/datamapper/api/v1/{ind}"
 IMF_PAGE = "https://www.imf.org/external/datamapper/{ind}@WEO"
 WB = "https://api.worldbank.org/v2/country/all/indicator/{ind}"
