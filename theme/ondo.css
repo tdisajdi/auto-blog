@@ -319,7 +319,7 @@ html body .wp-site-blocks > main, html body .wp-site-blocks > .o-post, html body
 .o-hero-cards { position: relative; width: 300px; height: 300px; flex: none; visibility: hidden; }
 .o-hero-cards.is-on { visibility: visible; }
 .o-hero-cards .pc { position: absolute; width: 150px; height: 150px; background: var(--o-card); border: 3px solid var(--o-ink); box-shadow: 5px 5px 0 var(--o-ink); padding: 6px; box-sizing: border-box; }
-.o-hero-cards .pc i { display: block; width: 100%; height: 100%; background-size: 230% auto; background-position: 96% 40%; image-rendering: pixelated; }
+.o-hero-cards .pc i { display: block; width: 100%; height: 100%; background-size: 255.32% auto; background-position: 91.5% 28.3%;   /* 12-01 버그 고침(디자인 지부 발견): 표지의 그림 칸만(출처 글줄 빼고) */ image-rendering: pixelated; }
 .o-hero-cards .pc:nth-child(1) { left: 0; top: 30px; transform: rotate(-6deg); }
 .o-hero-cards .pc:nth-child(2) { left: 95px; top: 0; transform: rotate(3deg); z-index: 2; }
 .o-hero-cards .pc:nth-child(3) { left: 60px; top: 140px; transform: rotate(-2deg); z-index: 3; }
