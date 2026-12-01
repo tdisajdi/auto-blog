@@ -208,7 +208,9 @@ def build_html(data):
     disc = ('<p style="margin-top:20px;font-size:12px;color:#5c6575;line-height:1.7;">이 페이지는 공개 데이터를 정리한 정보 제공용이며, '
             "특정 나라·상품의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</p>")
     warn = ("<h3>자료를 볼 때 주의할 점</h3><ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in flags) + "</ul>") if flags else ""
-    return intro + table + chart + warn + how + invest + src + disc
+    related = ('<p>함께 보면 좋은 페이지: <a href="https://ondo99.com/g20-fiscal-temperature/">G20 국가부채 순위와 재정 온도</a>'
+               ' · <a href="https://ondo99.com/ondo-board/">온도판</a></p>')      # 12-01 G20 재정 페이지와 서로 잇기
+    return intro + table + chart + warn + how + invest + related + src + disc
 
 
 def main(mode="preview"):
