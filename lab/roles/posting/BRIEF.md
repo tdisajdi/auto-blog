@@ -18,6 +18,7 @@
 ## 2. 도구 (이 작업 환경)
 - 워드프레스 API는 이 환경에서 막혀 있다 → 깃허브 실행(publish.yml, ref=main)으로 한다. 공개 페이지·`https://ondo99.com/wp-json/...` 읽기는 됨.
 - 실행: GitHub 도구 `actions_run_trigger`(run_workflow, workflow_id=publish.yml, ref=main, inputs).
+  - 새 글(아침 추천 주제 - pending_recommendation.json·pending_topic.json의 ticker, 12-01 사용자): inputs `{"topic": "<ticker 그대로, 예: ISSUE:fx>", "publish": "false"}` → 새 임시글 번호를 PR에 적음. 그 뒤는 3번 순서(받기·읽기·고침·대조)와 같다.
   - 다시 쓰기(임시글): inputs `{"topic": "<주제 ID>", "replace_url": "https://ondo99.com/?p=<글번호>", "publish": "false"}`
   - 최신본 받기: `{"site_pages": "tr:export:<글번호>"}` → 끝나면 `git pull` 후 `lab/translate/<글번호>.ko.html`
 - 10분마다 도는 점검이 대기 중인 실행을 취소할 수 있다 → 실행 목록에서 cancelled면 다시 넣는다.
@@ -200,7 +201,7 @@ D9. (PROJECT_STATUS.txt) [L16·옛4·6] 기계적인 실수는 코드가 고친�
 D10. (PROJECT_STATUS.txt) [L17·11-24·재발 0] 고침(patch)은 방금 받은 최신본(tr:export)을 보고 쓴다 - 옛 사본으로 쓴 고침이 823·865를 멈춤. 검증 결과는 언제 돌린 것인지(커밋 시각) 확인한다.
 D11. (PROJECT_STATUS.txt) [L18·옛8·9] 시험은 임시글·같은 자리 다시 쓰기(replace_url). 시험 파일은 저장소 폴더에서 직접 돌리지 않고(tests/test_scenarios.py로), 커밋은 바뀐 파일을 골라서.
 D12. (PROJECT_STATUS.txt) [L3·재발 0·코드로 막음] 깃허브 '성공'만 믿지 않는다 - 로그의 '고침 N곳/고치지 않음'·검증 결과를 본다.
-D13. (lab/DECISIONS.txt) 11-20 텔레그램 요청 없이 Claude가 상록 글을 계속 올림: 임시글 → Claude 읽기·고치기 → 좋은 모델 사실 검증 통과만 공개 → 보편 주제면 영어판.
+D13. (lab/DECISIONS.txt) 11-20 텔레그램 승인을 기다리지 않음: 아침(ETF)·낮(두 번째 분야) 자동 추천 주제를 **그대로** 쓴다(12-01 사용자 다시 확인 - 회장이 '상록 글만'으로 좁혀 기록했던 것 고침, L32) → 지부가 임시글로 쓰고 읽기·고치기 → 좋은 모델 사실 검증 통과만 공개 → 보편 주제면 영어판. 보류 글 다시 쓰기·상록 글도 같은 흐름.
 D14. (lab/DECISIONS.txt) 11-20 기업 글엔 회사 이야기만(뉴스·전망·목표주가 없음), 제품·기술 글은 따로 쓰고 링크로 잇기.
 D15. (lab/DECISIONS.txt) 11-21 이미 공개된 글과 같은 계산 자료를 받는 주제는 돌리지 않음('거의 같은 거면 왜 썼나').
 D16. (lab/DECISIONS.txt) 11-21 나라별 시장 글: 기존 ETF·투자 분야에 넣고 나라 태그(noindex). 같은 틀이라 3~4일에 1편. 나라 허브는 한 나라 3편↑, 하위 분야는 10편↑.
