@@ -14,11 +14,17 @@ from korean_reply import last_text  # noqa: E402
 
 PROPOSE = re.compile(r"추천|제안|결론|최선|하는 게 (?:좋|맞)|어떨까|판단|하는 것이 좋|권합니다")
 DEBATE = re.compile(r"반대|토론|찬반|확인한 것|확인 없음|실제로 확인")
+# 12-01 L36: 토론 낱말만 채우고 '받는 사람'과 '방식을 바꾸는 안'을 건너뜀(기업 글 매달 갱신 제안 - 사용자가 후속 시리즈를 대신 냄).
+OUTSIDE = re.compile(r"받는 사람")
+ALT = re.compile(r"다른 방식")
 
 
 def needs_debate(text):
+    """빠진 것 목록(없으면 빈 목록 - 거짓)."""
     t = re.sub(r"```.*?```", " ", text, flags=re.S)
-    return len(re.findall(r"[가-힣]", t)) >= 300 and bool(PROPOSE.search(t)) and not DEBATE.search(t)
+    if len(re.findall(r"[가-힣]", t)) < 300 or not PROPOSE.search(t):
+        return []
+    return [name for name, rx in (("찬반 토론", DEBATE), ("받는 사람", OUTSIDE), ("다른 방식", ALT)) if not rx.search(t)]
 
 
 def main():
@@ -32,8 +38,12 @@ def main():
         text = last_text(inp.get("transcript_path") or "")
     except Exception:
         return 0
-    if text and needs_debate(text):
+    missing = needs_debate(text) if text else []
+    if missing:
         print(json.dumps({"decision": "block", "reason": (
+            f"빠진 것: {', '.join(missing)}. "
+            "'받는 사람: 검색자·독자·심사관이 어디서 무엇을 찾다가 이걸 보나, 누를까' 한 줄과 "
+            "'다른 방식: 지금 방식 안에서 늘리기가 아니라 방식 자체를 바꾸는 안과 왜 고르거나 버렸나' 한 줄을 실제로 따져 보고 적으세요(L10·L36). "
             "제안·판단이 담긴 답인데 토론 요약이 없습니다(CLAUDE.md '결정할 때'). 사슬(DECISIONS 찾기·목표로 다시 쓰기·전제 의심·실제 확인·운영자라면 최선?)과 "
             "찬반 토론을 실제로 거쳤는지 보고, 안 했다면 지금 하세요. 답에는 찬성 핵심·반대 핵심(무엇을 확인했고 결과)·결론을 짧게 붙여 다시 쓰세요. "
             "확인할 게 없는 취향 문제면 '확인 없음'이라고 적습니다.")}, ensure_ascii=False))
