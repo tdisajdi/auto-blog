@@ -347,6 +347,7 @@ jobs:
           git add etf_api_usage_log.json 2>/dev/null || true
           git add indexnow_key.json 2>/dev/null || true
           git add etf/published_articles 2>/dev/null || true
+          git add lab/art 2>/dev/null || true   # 12-01 표지 그림 배정(assigned.json) - 안 남기면 다음 글이 같은 그림을 받음
           git add pending_images.json 2>/dev/null || true
           git add image_inbox.json 2>/dev/null || true
           git add logs 2>/dev/null || true
@@ -373,6 +374,7 @@ jobs:
           git config user.email "github-actions[bot]@users.noreply.github.com"
           git add "${T}_article_state.json" "${T}_generation_state.json" "${T}_api_usage_log.json" 2>/dev/null || true
           git add "${T}/published_articles" 2>/dev/null || true
+          git add lab/art 2>/dev/null || true   # 12-01 표지 그림 배정
           git add pending_images.json 2>/dev/null || true
           git add image_inbox.json 2>/dev/null || true
           git add logs 2>/dev/null || true

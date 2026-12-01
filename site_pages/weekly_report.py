@@ -146,6 +146,11 @@ def growth_section(start, end, root=ROOT, today=None):
         out.append("- 확인 날이 된 확장: " + (", ".join(due) if due else "없음"))
     except Exception:
         pass
+    try:   # 12-01 T12: 표지 그림 남은 수·거절 수(자동 찾기 효과 확인)
+        from ondo.media import art_auto
+        out.append("- " + art_auto.stats())
+    except Exception:
+        pass
     return out
 
 

@@ -21,6 +21,17 @@ def strip_system(content):
     return re.sub(r'<figure class="ondo-chart".*?</figure>', " ", c, flags=re.S)
 
 
+def with_data_date(facts, started_at):
+    """12-01: 다시 검증은 몇 주 뒤에 도는데 자료 줄에는 '자료 받은 날 기준'만 있고 날짜가 없어,
+    글의 'N월 N일 기준'(자료 받은 날)을 '지어낸 날짜'로 치명 판정함(854) → 기록의 받은 시각을 한국 날짜로 붙임."""
+    from datetime import datetime, timedelta
+    try:
+        day = (datetime.fromisoformat(str(started_at)[:19]) + timedelta(hours=9)).strftime("%Y년 %-m월 %-d일")
+    except Exception:
+        return facts
+    return f"[자료 받은 날] {day}(한국 시간) - 자료 줄의 '자료 받은 날 기준'·'지금'은 이 날짜\n" + facts
+
+
 def main(pid):
     import requests
     import blog_engine as be
@@ -39,7 +50,7 @@ def main(pid):
         print("기록(logs) 없음 - 사실 자료를 몰라 검증 못 함")
         return 1
     d = json.load(open(f, encoding="utf-8"))
-    facts = d.get("facts") or ""
+    facts = with_data_date(d.get("facts") or "", d.get("started_at"))
     html = f"<h1>{j['title']}</h1>" + strip_system(j["content"])
     text = desk.review_text(html)
     common = desk.prompt("review_common", today=desk._today(), text=text)
