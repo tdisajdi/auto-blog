@@ -1546,6 +1546,8 @@ def topic_label(c):
 
 def run_discover_and_notify():
     pending = _load_json_file(PENDING_TOPIC_FILE, None)
+    if pending and pending.get("taken"):   # 12-01: 회장이 지부에 맡긴 추천 → 새로 발굴
+        pending = None
     if pending:
         age = (datetime.now() - datetime.fromisoformat(pending["created_at"])).days
         if age < REMINDER_MAX_DAYS:
