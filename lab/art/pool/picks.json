@@ -207,6 +207,60 @@
     "ko": "미국 화가 조지 이니스(1825~1894)의 그림. 누렇게 익은 밀밭과 구름 낀 하늘.",
     "en": "By American painter George Inness (1825–1894): a ripe wheat field under a cloudy sky."
    }
+  },
+  {
+   "file": "usa/cma-102578.jpg",
+   "crop": [
+    0.036,
+    0.0,
+    0.988,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1921.1239",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 2.03,
+   "credit": "William Merritt Chase, Portrait of Dora Wheeler (1882–83) · CC0",
+   "about": {
+    "ko": "William Merritt Chase의 작품 「Portrait of Dora Wheeler」(1882–83). 클리블랜드 미술관 소장 자료.",
+    "en": "“Portrait of Dora Wheeler” (1882–83) by William Merritt Chase. From the Cleveland Museum of Art."
+   }
+  },
+  {
+   "file": "usa/cma-144968.jpg",
+   "crop": [
+    0.219,
+    0.0,
+    0.781,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1970.162",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.599,
+   "credit": "Sanford Robinson Gifford, A Home in the Wilderness (1866) · CC0",
+   "about": {
+    "ko": "Sanford Robinson Gifford의 작품 「A Home in the Wilderness」(1866). 클리블랜드 미술관 소장 자료.",
+    "en": "“A Home in the Wilderness” (1866) by Sanford Robinson Gifford. From the Cleveland Museum of Art."
+   }
+  },
+  {
+   "file": "usa/cma-133151.jpg",
+   "crop": [
+    0.281,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1955.544",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.59,
+   "credit": "George Inness, Cows in a Field · CC0",
+   "about": {
+    "ko": "George Inness의 작품 「Cows in a Field」. 클리블랜드 미술관 소장 자료.",
+    "en": "“Cows in a Field” by George Inness. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
