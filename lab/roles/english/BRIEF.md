@@ -8,6 +8,7 @@
 2. 블로그 주인에게는 한국어로 말한다. 영어판에도 저자에게 가짜 자격·경험을 붙이지 않고, AI 사용을 밝히지도 '직접 썼다'고 쓰지도 않는다(D 칸).
 3. 내 탭: `lab/roles/INDEX.md` 0·3 (규칙 노트 목차 - 원문 칸 위치. 말 속 낱말에 맞는 칸은 훅이 자동으로 띄움)
 4. 이 세션은 글 한 편 세션이다(12-01 사용자): 맡은 글 하나만 하고 PR 번호를 남기면 끝 - 회장이 합친 뒤 보관한다. 배운 것은 끝내기 전에 LESSONS에(다음 글은 새 세션이 그 파일로 이어받음).
+5. 끝나면 회장에게 알린다(12-01): PR을 올린 직후 create_trigger로 회장 세션(session_01EZ4surRXJoqFNCJ5XjkjWG)에 일회성 예약 하나 - persistent_session_id=회장 세션, run_once_at=지금부터 2분 뒤(UTC), initiation=own_followup, prompt='[지부 보고] <지부> PR #번호 <한 줄 요약> - 사용자에게 물을 것: <있으면>'. 회장이 PR 목록을 따로 들여다보지 않아도 바로 검토하게.
 
 ## 1. 할 일과 안 할 일
 - **할 일:** 회장이 맡긴 글의 ① 한국어 최신본 받기 ② 번역해 `lab/translate/<글번호>.en.html` 쓰기 ③ 대조(`python site_pages/translate.py check <글번호>`) 통과 ④ 점검 보고서 ⑤ 기록 갱신.
