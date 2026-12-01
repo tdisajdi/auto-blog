@@ -20,7 +20,7 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 SLUG = "g20-fiscal-temperature"
-TITLE = "G20 나라 재정 한눈에: 정부부채·재정수지·경상수지·물가·외환보유액"
+TITLE = "G20 나라 재정 온도: 정부부채·재정수지·경상수지·물가·외환보유액 한눈에"
 IMF = "https://www.imf.org/external/datamapper/api/v1/{ind}"
 IMF_PAGE = "https://www.imf.org/external/datamapper/{ind}@WEO"
 WB = "https://api.worldbank.org/v2/country/all/indicator/{ind}"
@@ -140,86 +140,176 @@ def collect(year=None):
     return {"year": year, "rows": compute(series, year)}
 
 
-def _cell(c, unit):
-    """값은 크게, 10년 전 대비는 아래 작은 글씨(12-01: 한 칸에 문장을 넣으니 표가 빽빽해 읽기 어려움)."""
+# ── 화면(12-01 T16 디자인 지부 시안 PR 563 → 사용자 '알아서 최선으로'). 색·모양은 theme/ondo.css의 .g20 클래스만(인라인 색 없음, L30).
+#    글은 모두 HTML에 그대로(검색엔진이 봄), 정렬·지도 누르기·풍선만 작은 스크립트.
+SHORT = {"debt": ("정부부채", "GDP 대비"), "balance": ("재정수지", "GDP 대비"), "ca": ("경상수지", "GDP 대비"),
+         "cpi": ("물가 상승률", "한 해"), "reserves": ("외환보유액", "수입 몇 달 치")}
+TIP = {"temp": "다섯 숫자가 전 세계 나라 가운데 얼마나 한쪽 끝에 있는지를 0~100°로 모은 ondo 계산입니다. 높다고 위험하다는 판정은 아닙니다.",
+       "debt": "정부가 진 빚을 그 나라 한 해 경제 규모(GDP)로 나눈 값입니다. 100%면 한 해 경제만큼 빚이 있다는 뜻입니다.",
+       "balance": "정부가 한 해 번 돈에서 쓴 돈을 뺀 값을 GDP로 나눈 것입니다. 마이너스면 적자입니다.",
+       "ca": "물건·서비스를 사고팔고 해외에서 번 돈까지 합친 나라 밖 거래의 결과(GDP 대비)입니다. 마이너스면 나라 밖으로 나간 돈이 더 많았습니다.",
+       "cpi": "한 해 동안 물가가 오른 비율입니다.",
+       "reserves": "중앙은행이 가진 달러 등 외화(금 포함)로 수입을 몇 달 치 낼 수 있는지입니다."}
+RANK = {"debt": "정부부채 비율이 가장 높은 3나라", "balance": "재정 적자가 가장 큰 3나라", "ca": "경상수지 적자가 가장 큰 3나라",
+        "cpi": "물가 상승률이 가장 높은 3나라", "reserves": "외환보유액이 가장 적은 3나라"}
+# 지도 위 점 자리(위도, 경도) - 유럽 4나라는 겹치지 않게 조금 옮김(시안 그대로)
+POS = {"USA": (39, -98), "CAN": (56, -106), "MEX": (23, -102), "BRA": (-10, -52), "ARG": (-34, -64), "GBR": (56, -4), "FRA": (46, 0),
+       "DEU": (53, 13), "ITA": (41, 15), "RUS": (60, 60), "TUR": (39, 35), "SAU": (24, 45), "ZAF": (-29, 24), "IND": (22, 79),
+       "CHN": (35, 104), "KOR": (36, 128), "JPN": (36, 138), "IDN": (-2, 118), "AUS": (-25, 134)}
+PRESSED = ' aria-pressed="true"'
+UP = {"debt": -1, "cpi": -1, "balance": 1, "ca": 1, "reserves": 1}    # 지표별 정렬: 온도를 올리는 쪽이 위로(-1 = 큰 값이 위)
+
+
+def lv(t):
+    return 0 if t < 20 else 1 if t < 40 else 2 if t < 60 else 3 if t < 80 else 4
+
+
+def _num(v, sign=False):
+    v = 0.0 if abs(v) < 0.05 else v
+    return f"{'+' if sign and v > 0 else ''}{v:,.1f}".replace("-", "−")
+
+
+def _unit(u, diff=False):
+    return ("%p" if diff else "%") if u == "%" else "개월"
+
+
+def _bar(t):
+    now = min(19, round(t / 100 * 19))
+    cells = "".join(f'<i class="{("t%d" % min(4, i * 5 // 20)) if i <= now else ""}{" is-now" if i == now else ""}"></i>' for i in range(20))
+    return f'<span class="g-bar" role="img" aria-label="{t}°">{cells}</span>'
+
+
+def _cell(r, key, unit, year):
+    c = r["cells"].get(key)
     if not c:
-        return '<span style="color:#8a96b0;">자료 없음</span>'
-    u = "%" if unit == "%" else "개월"
-    out = f"<b>{c['v']:,.1f}{u}</b>"
+        return '<span class="g-na">자료 없음</span>'
+    p = r["pcts"].get(key)
+    chip = f'<i class="g-chip t{"x" if p is None else lv(p)}" title="{"" if p is None else f"{p} 백분위"}"></i>'
+    sup = f"<sup>{c['year']}</sup>" if c["year"] < year else ""
+    out = f"<b>{chip}{_num(c['v'])}{_unit(unit)}{sup}</b>"
     if c["past"] is not None:
-        d = c["v"] - c["past"]
-        out += f'<br/><small style="color:#5c6575;">{d:+.1f}{"%p" if unit == "%" else "개월"}</small>'
+        out += f"<small>{_num(c['v'] - c['past'], True)}{_unit(unit, True)}</small>"
     return out
 
 
-TD = "border:1px solid #ddd;padding:7px 7px;text-align:right;white-space:nowrap;"
-STICKY = "position:sticky;left:0;background:#fff;z-index:1;text-align:left;"
+def _term(label, key):
+    tip = html.escape(TIP[key])
+    return f'<span class="o-term" tabindex="0" role="button" aria-label="{html.escape(label)}: {tip}">{html.escape(label)}<span class="o-tip">{tip}</span></span>'
 
 
-def table(title, rows_html, header, note):
-    """휴대폰은 옆으로 밀기 + 나라 칸 고정(표 규칙 11-25). charts.table_html은 글자를 그대로 이스케이프해 줄바꿈·작은 글씨를 못 넣음."""
-    th = "".join(f'<th style="{TD}background:#f3f5f9;text-align:center;{STICKY if i == 0 else ""}">{h}</th>' for i, h in enumerate(header))
-    body = "".join("<tr>" + "".join(f'<td style="{TD}{STICKY if i == 0 else ""}">{c}</td>' for i, c in enumerate(r)) + "</tr>"
-                   for r in rows_html)
-    return (f'<div class="ondo-calc" style="margin:24px 0;"><p style="font-weight:700;margin:0 0 8px;">{html.escape(title)}</p>'
-            f'<div style="overflow-x:auto;"><table style="min-width:640px;width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45;">'
-            f"<tr>{th}</tr>{body}</table></div>"
-            f'<p style="font-size:12px;color:#8a96b0;margin-top:6px;">{html.escape(note)}</p></div>')
+def _data_attrs(r):
+    vals = {"temp": r["temp"], "gdp": (r.get("gdp") or {}).get("v")}
+    vals.update({k: (r["cells"].get(k) or {}).get("v") for k, *_ in IND})
+    return " ".join(f'data-{k}="{"" if v is None else round(v, 3)}"' for k, v in vals.items()) + \
+        f' data-name="{html.escape(r["ko"])}" data-group="{r.get("group", "")}" data-iso="{r["iso"]}"'
+
+
+def _map(rows):
+    m = json.load(open(os.path.join(ROOT, "site_pages", "data", "g20_worldmap.json"), encoding="utf-8"))
+    c = 6
+    land = "".join(f'<rect x="{x * c}" y="{y * c}" width="{c - 1}" height="{c - 1}"/>'
+                   for y, row in enumerate(m["map"]) for x, v in enumerate(row) if v == "1")
+    dots = ""
+    for r in rows:
+        if r.get("temp") is None or r["iso"] not in POS:
+            continue
+        la, lo = POS[r["iso"]]
+        x, y = int((lo + 180) // m["S"]) * c, int((m["top"] - la) // m["S"]) * c
+        dots += (f'<a href="#g-r-{r["iso"]}" class="g-dot t{lv(r["temp"])}" data-iso="{r["iso"]}"><title>{html.escape(r["ko"])} {r["temp"]}°</title>'
+                 f'<rect x="{x - 3}" y="{y - 3}" width="{c + 5}" height="{c + 5}"/></a>')
+    return (f'<details class="g-map" open><summary>세계지도로 보기</summary><svg viewBox="0 0 {m["cols"] * c} {m["rows"] * c}" role="img" '
+            f'aria-label="G20 나라를 온도 색으로 찍은 세계지도"><g class="g-land">{land}</g>{dots}</svg>'
+            '<p class="g-maphint">네모를 누르면 표의 그 나라로 갑니다.</p></details>')
+
+
+SCRIPT = """<script>(function(){var R=document.querySelector('.g20');if(!R)return;
+var ST={sort:'temp',grp:'all'},UP={debt:-1,cpi:-1,balance:1,ca:1,reserves:1};
+function key(el,k){var v=el.getAttribute('data-'+k);return v===''||v===null?null:parseFloat(v);}
+function order(box,sel){var it=[].slice.call(box.querySelectorAll(sel)),k=ST.sort;
+ it.sort(function(a,b){if(k==='name')return a.getAttribute('data-name').localeCompare(b.getAttribute('data-name'),'ko');
+  var d=(k==='temp'||k==='gdp')?-1:UP[k],va=key(a,k),vb=key(b,k);if(va===null)return 1;if(vb===null)return -1;return d*(va-vb);});
+ var n=0;it.forEach(function(el){var show=ST.grp==='all'||el.getAttribute('data-group')===ST.grp;el.style.display=show?'':'none';
+  if(show){n++;var g=el.querySelector('.g-rank');if(g)g.textContent=n;}box.appendChild(el);});}
+function redraw(){order(R.querySelector('.g-table tbody'),'tr');order(R.querySelector('.g-list'),'li');}
+[].forEach.call(R.querySelectorAll('.g-seg button'),function(b){b.addEventListener('click',function(){var g=b.parentNode;
+ [].forEach.call(g.querySelectorAll('button'),function(x){x.removeAttribute('aria-pressed');});b.setAttribute('aria-pressed','true');
+ ST[g.getAttribute('data-k')]=b.getAttribute('data-v');if(g.getAttribute('data-k')==='sort')R.querySelector('.g-sel select').value='';redraw();});});
+R.querySelector('.g-sel select').addEventListener('change',function(e){if(!e.target.value)return;ST.sort=e.target.value;
+ [].forEach.call(R.querySelectorAll('.g-seg[data-k="sort"] button'),function(x){x.removeAttribute('aria-pressed');});redraw();});
+function go(iso){var mob=innerWidth<=620,el=document.getElementById((mob?'g-l-':'g-r-')+iso);if(!el)return;
+ [].forEach.call(R.querySelectorAll('.is-hit'),function(x){x.classList.remove('is-hit');});el.classList.add('is-hit');
+ if(mob){var d=el.querySelector('details');if(d)d.open=true;}el.scrollIntoView({behavior:'smooth',block:'center'});}
+[].forEach.call(R.querySelectorAll('.g-dot'),function(a){a.addEventListener('click',function(e){e.preventDefault();go(a.getAttribute('data-iso'));});});
+R.addEventListener('click',function(e){var t=e.target.closest('.o-term');[].forEach.call(R.querySelectorAll('.o-term.is-open'),function(x){if(x!==t)x.classList.remove('is-open');});if(t)t.classList.toggle('is-open');});
+if(innerWidth<=620){var m=R.querySelector('.g-map');if(m)m.removeAttribute('open');}
+})();</script>"""
 
 
 def build_html(data):
     """자료 → 페이지 본문 HTML(인터넷 없이 시험할 수 있게 계산과 분리)."""
-    from ondo.media import charts
-    year = data["year"]
-    rows = data["rows"]
-    trow = []
-    late = []
-    for i, r in enumerate(rows, 1):
-        t = r.get("temp")
-        name = f'<span style="color:#8a96b0;font-size:12px;">{i if t is not None else "-"}</span>&nbsp; <b>{html.escape(r["ko"])}</b>'
-        temp = f"<b>{t}°</b><br/><small>{level(t)}</small>" if t is not None else "자료 부족"
-        trow.append([name, temp] + [_cell(r["cells"].get(k), u) for k, _, u, _, _, _ in IND])
-        old = sorted({c["year"] for c in r["cells"].values() if c["year"] < year})
-        if old:
-            late.append(f"{r['ko']}({', '.join(map(str, old))}년 값 포함)")
-    note = (f"{year}년 값(없으면 가장 최근 연도). 값 아래 작은 숫자는 {COMPARE_YEARS}년 전({year - COMPARE_YEARS}년)과의 차이. "
-            "온도는 지표마다 전 세계 나라 가운데 '한쪽 끝' 쪽으로 몇 %인지(백분위)를 평균한 ondo 계산이며, 공식 신용등급이 아님. 지표가 3개 미만이면 온도를 내지 않음.")
-    head = ["나라", "온도"] + [n.replace("(", "<br/>(") for _, n, _, _, _, _ in IND]
-    tbl = table(f"G20 나라 재정 온도 ({year}년)", trow, head, note)
+    year, rows = data["year"], [r for r in data["rows"]]
+    names = ["차가움", "서늘함", "보통", "따뜻함", "뜨거움"]
     hot = [r for r in rows if r.get("temp") is not None][:3]
     kr = next((r for r in rows if r["iso"] == "KOR"), None)
     intro = ("<p>나라 살림이 어떤 상태인지 보여 주는 숫자 다섯 가지를 G20 19개 나라에 대해 한 표에 모았습니다. "
              "정부가 진 빚, 한 해 나라 살림의 적자·흑자, 다른 나라와 거래해 남긴 돈, 물가, 외환보유액입니다. "
              + (f"{year}년 자료로 보면 온도가 가장 높은 나라는 {', '.join(r['ko'] for r in hot)}입니다. " if hot else "")
-             + (f"한국은 {kr['temp']}°({level(kr['temp'])})입니다. " if kr and kr.get("temp") is not None else "")
-             + "숫자는 모두 코드가 IMF·세계은행 자료에서 받아 계산했습니다.</p>")
-    how = ("<h3>이 표를 읽는 법</h3>"
-           "<p><strong>정부부채</strong>는 정부가 진 빚을 그 나라 한 해 경제 규모(GDP)로 나눈 값입니다. "
-           "<strong>재정수지</strong>가 마이너스면 그해 정부가 번 돈보다 쓴 돈이 많았다는 뜻입니다. "
-           "<strong>경상수지</strong>는 물건·서비스를 사고팔고 해외에서 번 돈까지 합친 나라 밖 거래의 결과로, 마이너스면 나라 밖으로 나간 돈이 더 많았습니다. "
-           "<strong>외환보유액</strong>은 중앙은행이 가진 달러 등 외화(금 포함)가 수입 몇 달 치인지로 나타냈습니다.</p>"
-           "<p><strong>온도</strong>는 다섯 숫자가 전 세계 나라들 가운데 얼마나 한쪽 끝에 있는지를 하나로 모은 것입니다. "
-           "빚이 많을수록, 적자가 클수록, 경상수지 적자가 클수록, 물가가 높을수록, 외환보유액이 적을수록 높게 잡힙니다. "
-           "높다고 위험하다는 판정은 아닙니다. 예를 들어 일본처럼 빚이 아주 많아도 대부분을 자기 나라 안에서 자기 나라 돈으로 빌린 경우는 "
-           "같은 숫자라도 사정이 다를 수 있는데, 이 표는 그런 차이까지 담지는 않습니다.</p>")
-    method = ("<h3>온도 계산 방법</h3>"
-              f"<p>지표마다 {year}년 값이 있는 전 세계 나라를 모아, 이 나라보다 덜 극단적인 나라가 몇 %인지를 셉니다(백분위, 0~100). "
-              "다섯 지표의 백분위를 같은 무게로 평균한 값이 온도(°)입니다. 20° 미만 차가움, 40° 미만 서늘함, 60° 미만 보통, 80° 미만 따뜻함, "
-              "그 이상은 뜨거움으로 부릅니다. 지표가 3개보다 적으면 온도를 내지 않습니다.</p>")
-    warn = ("<h3>자료를 볼 때 주의할 점</h3><ul>"
-            "<li>G20에는 유럽연합과 아프리카연합도 들어 있지만, 나라가 아니라 이 표에서는 뺐습니다.</li>"
+             + (f"한국은 {kr['temp']}°({level(kr['temp'])})입니다." if kr and kr.get("temp") is not None else "") + "</p>")
+    seg = lambda k, arr: (f'<div class="g-seg" data-k="{k}">' + "".join(
+        f'<button type="button" data-v="{v}"{PRESSED if i == 0 else ""}>{l}</button>' for i, (v, l) in enumerate(arr)) + "</div>")
+    ctrl = ('<div class="g-ctrl">' + seg("sort", [("temp", "온도순"), ("gdp", "경제 규모순"), ("name", "가나다")])
+            + '<label class="g-sel"><span>지표별</span><select><option value="">—</option>'
+            + "".join(f'<option value="{k}">{SHORT[k][0]}</option>' for k, *_ in IND) + "</select></label>"
+            + seg("grp", [("all", "전체"), ("advanced", "선진국"), ("emerging", "신흥국")]) + "</div>")
+    legend = ('<div class="g-legend"><span class="g-scale">' + "".join(f'<span><i class="g-chip t{i}"></i>{n}</span>' for i, n in enumerate(names))
+              + f'</span><span class="g-lnote">숫자 앞 작은 네모 = 그 숫자가 전 세계 나라 가운데 어디쯤인지(따뜻할수록 한쪽 끝). '
+              f'아래 작은 숫자 = {year - COMPARE_YEARS}년과의 차이.</span></div>')
+    trs, lis = [], []
+    for i, r in enumerate(rows, 1):
+        t = r.get("temp")
+        kr_cls = ' class="is-kr"' if r["iso"] == "KOR" else ""
+        temp_td = (f'{_bar(t)}<span class="g-deg t{lv(t)}">{t}°</span><span class="g-lv">{level(t)}</span>') if t is not None else '<span class="g-na">자료 부족</span>'
+        trs.append(f'<tr id="g-r-{r["iso"]}"{kr_cls} {_data_attrs(r)}><th><span class="g-rank">{i}</span>{html.escape(r["ko"])}</th>'
+                   f'<td class="g-temp">{temp_td}</td>' + "".join(f"<td>{_cell(r, k, u, year)}</td>" for k, _, u, *_ in IND) + "</tr>")
+        dl = "".join(f'<dt>{_term(SHORT[k][0], k)} <small>{SHORT[k][1]}</small></dt><dd>{_cell(r, k, u, year)}</dd>' for k, _, u, *_ in IND)
+        summ = (f'{_bar(t)}<span class="g-deg t{lv(t)}">{t}°</span>') if t is not None else '<span></span><span class="g-na">-</span>'
+        lis.append(f'<li id="g-l-{r["iso"]}"{kr_cls} {_data_attrs(r)}><details{" open" if r["iso"] == "KOR" else ""}><summary>'
+                   f'<span class="g-rank">{i}</span><b class="g-name">{html.escape(r["ko"])}</b>{summ}</summary><dl>{dl}</dl></details></li>')
+    head = (f'<th>나라</th><th>{_term("온도", "temp")}</th>'
+            + "".join(f"<th>{_term(SHORT[k][0], k)}<small>{SHORT[k][1]}</small></th>" for k, *_ in IND))
+    table = f'<div class="g-tablewrap"><table class="g-table"><thead><tr>{head}</tr></thead><tbody>{"".join(trs)}</tbody></table></div>'
+    lst = f'<ol class="g-list">{"".join(lis)}</ol>'
+    ranks = []
+    for k, _, u, *_ in IND:
+        have = [r for r in rows if k in r["cells"]]
+        top = sorted(have, key=lambda r: UP[k] * r["cells"][k]["v"])[:3]
+        ranks.append(f"<li><b>{RANK[k]}</b>: " + ", ".join(f"{html.escape(r['ko'])} {_num(r['cells'][k]['v'])}{_unit(u)}" for r in top) + "</li>")
+    ranks_html = f'<div class="g-ranks"><p class="g-ranksh">지표별 순위 ({year}년)</p><ul>{"".join(ranks)}</ul></div>'
+    late = [f"{r['ko']}({', '.join(sorted({str(c['year']) for c in r['cells'].values() if c['year'] < year}))}년)"
+            for r in rows if any(c["year"] < year for c in r["cells"].values())]
+    gloss = '<dl class="g-gloss">' + "".join(f"<dt>{l}</dt><dd>{html.escape(TIP[k])}</dd>" for k, l in
+                                             [("temp", "온도")] + [(k, SHORT[k][0]) for k, *_ in IND]) + "</dl>"
+    text = ('<div class="g-text"><h3>용어 풀이</h3>' + gloss
+            + "<h3>자료를 볼 때 주의할 점</h3><ul><li>G20에는 유럽연합과 아프리카연합도 들어 있지만, 나라가 아니라 이 표에서는 뺐습니다.</li>"
             "<li>IMF 자료의 최근 연도 값에는 각 나라 통계가 확정되기 전의 추정치가 섞여 있을 수 있고, 다음 판에서 고쳐질 수 있습니다.</li>"
-            + (f"<li>일부 나라는 가장 최근 값이 더 이른 연도입니다: {html.escape(', '.join(late))}.</li>" if late else "")
-            + "</ul>")
-    src = ('<div style="margin-top:30px;padding:16px;background:#f8f9fa;border-radius:6px;font-size:13px;line-height:1.7;">'
-           "<strong>데이터 출처</strong><br/>"
-           + "".join(f'{html.escape(n)}: <a href="{IMF_PAGE.format(ind=c) if s == "imf" else WB_PAGE.format(ind=c)}" target="_blank" '
-                     f'rel="noopener nofollow">{"IMF 세계경제전망(WEO)" if s == "imf" else "세계은행 WDI"} {c}</a><br/>'
-                     for _, n, _, s, c, _ in IND)
-           + "온도 계산: ondo</div>")
-    disc = ('<p style="margin-top:20px;font-size:12px;color:#5c6575;line-height:1.7;">이 페이지는 공개 데이터를 정리한 정보 제공용이며, '
-            "특정 나라·자산의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</p>")
-    return intro + tbl + warn + how + method + src + disc
+            + (f"<li>일부 나라는 가장 최근 값이 더 이른 연도입니다(작은 연도 표시): {html.escape(', '.join(late))}.</li>" if late else "")
+            + "<li>IMF 세계경제전망은 해마다 4월과 10월에 새로 나오고, 이 페이지 숫자는 한 달에 한 번 새 자료로 바뀝니다.</li></ul>"
+            "<h3>이 표를 읽는 법</h3><p><strong>온도</strong>는 다섯 숫자가 전 세계 나라들 가운데 얼마나 한쪽 끝에 있는지를 하나로 모은 것입니다. "
+            "빚이 많을수록, 적자가 클수록, 경상수지 적자가 클수록, 물가가 높을수록, 외환보유액이 적을수록 높게 잡힙니다. 높다고 위험하다는 판정은 아닙니다. "
+            "예를 들어 일본처럼 빚이 아주 많아도 대부분을 자기 나라 안에서 자기 나라 돈으로 빌린 경우는 같은 숫자라도 사정이 다를 수 있는데, "
+            "이 표는 그런 차이까지 담지는 않습니다.</p>"
+            f"<h3>온도 계산 방법</h3><p>지표마다 {year}년 값이 있는 전 세계 나라를 모아, 이 나라보다 덜 극단적인 나라가 몇 %인지를 셉니다(백분위, 0~100). "
+            "다섯 지표의 백분위를 같은 무게로 평균한 값이 온도(°)입니다. 20° 미만 차가움, 40° 미만 서늘함, 60° 미만 보통, 80° 미만 따뜻함, "
+            "그 이상은 뜨거움으로 부릅니다. 지표가 3개보다 적으면 온도를 내지 않습니다.</p>"
+            '<p>함께 보면 좋은 페이지: <a href="https://ondo99.com/world-stock-markets/">세계 주식시장 지도</a> · '
+            '<a href="https://ondo99.com/ondo-board/">온도판</a></p></div>')
+    src = ('<div class="g-src"><p class="g-srch">데이터 출처</p>'
+           + "".join(f'<p>{SHORT[k][0]}: <a href="{IMF_PAGE.format(ind=c) if s == "imf" else WB_PAGE.format(ind=c)}" target="_blank" rel="noopener nofollow">'
+                     f'{"IMF 세계경제전망(WEO)" if s == "imf" else "세계은행 WDI"} {c}</a></p>' for k, _, _, s, c, _ in IND)
+           + "<p>경제 규모(정렬용): IMF 세계경제전망(WEO) NGDPD · 선진국/신흥국: IMF 분류 · 온도 계산: ondo</p></div>")
+    disc = '<p class="g-disc">이 페이지는 공개 데이터를 정리한 정보 제공용이며, 특정 나라·자산의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</p>'
+    return (f'<div class="g20 g-mode-list"><p class="g-kick">G20 · FISCAL TEMPERATURE</p><p class="g-sub">{year}년 값 · IMF·세계은행</p>'
+            + intro + _map(rows) + ctrl + legend + table + lst + ranks_html + text + src + disc + "</div>" + SCRIPT)
 
 
 def main(mode="preview"):
@@ -236,6 +326,22 @@ def main(mode="preview"):
     if not ok and "이미 있어 건드리지 않음" in msg:
         ok, msg = refresh_page(page)
     print(("✅ " if ok else "❌ ") + msg)
+    if ok:      # 12-01: 워드프레스가 지도(svg)·스크립트·data- 칸을 지우지 않았는지 올린 본문을 다시 받아 셈 → lab/fiscal_g20.wp.html
+        try:
+            import requests
+            import blog_engine as be
+            j = requests.get(f"https://public-api.wordpress.com/rest/v1.1/sites/{be.WP_SITE_ID}/posts/slug:{SLUG}",
+                             headers={"Authorization": f"Bearer {be.WP_OAUTH_TOKEN}"}, params={"context": "edit", "fields": "ID,status,content,URL"},
+                             timeout=30).json()
+            got = j.get("content") or ""
+            open(os.path.join(ROOT, "lab", "fiscal_g20.wp.html"), "w", encoding="utf-8").write(got)
+            marks = ["<svg", "<script", "data-temp=", 'class="g-dot', "<details", "<button", "<select", 'class="o-term"']
+            lost = [m for m in marks if page_html.count(m) != got.count(m)]
+            print(f"올린 본문 대조({j.get('status')} {j.get('URL')}): " + ("지워진 것 없음" if not lost else "❌ 달라짐 " + ", ".join(f"{m} {page_html.count(m)}→{got.count(m)}" for m in lost)))
+            if lost:
+                return 1
+        except Exception as e:
+            print(f"⚠️ 올린 본문 대조 실패: {type(e).__name__}")
     return 0 if ok else 1
 
 
