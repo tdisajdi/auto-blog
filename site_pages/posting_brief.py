@@ -56,6 +56,16 @@ def _rule_strings(path):
     return uniq
 
 
+def _desk_consts():
+    """12-01: 기획 관점(ANGLES)·모든 글이 답할 질문(COMMON_MUST)·기업 글 질문(COMPANY_MUST) - desk.py 상수 원문 그대로."""
+    src = open(os.path.join(ROOT, "ondo", "writing", "desk.py"), encoding="utf-8").read()
+    got = {}
+    for node in ast.parse(src).body:
+        if isinstance(node, ast.Assign) and isinstance(node.targets[0], ast.Name) and node.targets[0].id in ("ANGLES", "COMMON_MUST", "COMPANY_MUST"):
+            got[node.targets[0].id] = ast.literal_eval(node.value)
+    return got
+
+
 def build():
     rules = [l for l in open(os.path.join(P, "rules.txt"), encoding="utf-8").read().split("\n") if l.strip().startswith("- ")]
     out = [START, "", "## 7. 원문 규칙 - 작가·검토가 실제로 받는 규칙 그대로 (요약 없음)",
@@ -71,6 +81,14 @@ def build():
         for r in rs:
             k += 1
             out.append(f"C{k}. {r[2:].strip()}")
+    dc = _desk_consts()
+    out += ["", "### G. 기획 관점·모든 글이 꼭 답할 질문 (ondo/writing/desk.py - 기획·검토가 받음)",
+            "관점(기획이 하나를 무작위로 고름, 기업 소개 글은 '두 선택지'로 시작하는 관점을 뺌 - 12-01):"]
+    out += [f"G-관점{i}. {a}" for i, a in enumerate(dc.get("ANGLES", []), 1)]
+    out += ["모든 글이 답할 질문(기업 소개 글은 2번 대신 '기업 글 질문'):"]
+    out += [f"G-질문{i}. {q}" for i, q in enumerate(dc.get("COMMON_MUST", []), 1)]
+    if dc.get("COMPANY_MUST"):
+        out.append(f"G-기업 글 질문. {dc['COMPANY_MUST']}")
     for fn, title, a, b in BLOCKS:
         lines = open(os.path.join(P, fn), encoding="utf-8").read().split("\n")
         i = next(n for n, l in enumerate(lines) if l.startswith(a))

@@ -156,7 +156,12 @@ def _must_review(must):
 
 
 def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=(), must=None):
-    angles = random.sample(ANGLES, len(ANGLES))
+    pool = ANGLES
+    if kind_label == "기업 소개":
+        # 12-01(832 다시 쓰기 미달 원인, LESSONS 11-25): '두 선택지 나란히'를 고르면 기업 글이 '직접 매수 vs ETF 어느 쪽'으로 짜여
+        # 숫자 없는 고르기 기준(권유에 가까움)·일반론이 생김 → 기업 글에선 이 구성을 빼고, 회사 자체의 숫자로 흐름을 잡는다.
+        pool = [a for a in ANGLES if not a.startswith("두 선택지")]
+    angles = random.sample(pool, len(pool))
     for attempt, angle in enumerate(angles):
         r = llm.call(prompt("plan", kind_label=kind_label, title_seed=title_seed, today=_today(), angle=angle,
                             facts=facts_text, memo=f"[운영자 메모 - 이 관점을 반영하세요] {memo}" if memo else "",
@@ -423,6 +428,10 @@ COMMON_MUST = [
     "독자가 같은 종류의 숫자를 다시 볼 때 무엇을 보면 되는지(판단 기준)를 본문 섹션 안에서 자료의 숫자로 설명하기 - 정리 섹션에 '첫째·둘째' 목록으로 다시 모으지 않음(매수·매도 권유가 아닌 '무엇을 보면 되는지')",
 ]
 
+# 12-01: 기업 소개 글은 위 두 번째 질문 대신 이것(832에서 검토가 '어느 방식을 고를지 기준'을 요구 → 권유에 가까운 일반론이 생김)
+COMPANY_MUST = ("독자가 이 회사의 숫자(매출·낙폭·배당 등)를 다음에 다시 볼 때 무엇을 보면 되는지를 본문 섹션 안에서 이 회사 자료의 숫자로 설명하기 "
+                "- '직접 살지 ETF로 살지' 고르는 기준이나 어느 쪽이 맞는지는 쓰지 않음, 정리 섹션에 목록으로 다시 모으지 않음")
+
 
 _TYPO_FIX = re.compile(r"['‘“\"]([^'’”\"]{1,15})['’”\"]\s*[을를]\s*['‘“\"]([^'’”\"]{1,15})['’”\"]\s*(?:으)?로")
 
@@ -551,7 +560,10 @@ def write_article(*, kind_label, title_seed, facts_text, rules, category_label, 
     if gl and "[용어 풀이" not in facts_text:
         facts_text = facts_text + "\n" + gl
     log.data["facts"] = facts_text[:30000]     # 글쓰기에 넘긴 자료 원문(빠진 사실이 자료 탓인지 작가 탓인지 가리려고)
-    must_answer = list(must_answer or []) + [q for q in COMMON_MUST if q not in (must_answer or [])]
+    common = COMMON_MUST
+    if kind_label == "기업 소개":   # 12-01: 기업 글의 '판단 기준' = 이 회사 숫자를 다시 볼 때 볼 것 - 직접 vs ETF 중 고르는 기준이 아님(832)
+        common = [COMMON_MUST[0], COMPANY_MUST]
+    must_answer = list(must_answer or []) + [q for q in common if q not in (must_answer or [])]
     plan = make_plan(kind_label, title_seed, facts_text, memo, log, drawer=drawer, avoid=avoid_visuals, must=must_answer)
     plan["_drawer"] = drawer or []
     posts = recent_posts or []
