@@ -261,6 +261,24 @@
     "ko": "George Inness의 작품 「Cows in a Field」. 클리블랜드 미술관 소장 자료.",
     "en": "“Cows in a Field” by George Inness. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-136911.jpg",
+   "crop": [
+    0.144,
+    0.0,
+    0.759,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1961.39",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.488,
+   "credit": "Thomas Cole, View of Florence (1837) · CC0",
+   "about": {
+    "ko": "Thomas Cole의 작품 「View of Florence」(1837). 클리블랜드 미술관 소장 자료.",
+    "en": "“View of Florence” (1837) by Thomas Cole. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
