@@ -39,6 +39,11 @@
     "cpi": 58,
     "reserves": 91
    },
+   "gdp": {
+    "year": 2025,
+    "v": 4012.224
+   },
+   "group": "advanced",
    "temp": 76
   },
   {
@@ -79,6 +84,11 @@
     "cpi": 46,
     "reserves": 76
    },
+   "gdp": {
+    "year": 2025,
+    "v": 30861.3
+   },
+   "group": "advanced",
    "temp": 75
   },
   {
@@ -119,6 +129,11 @@
     "cpi": 77,
     "reserves": 15
    },
+   "gdp": {
+    "year": 2025,
+    "v": 2279.918
+   },
+   "group": "emerging",
    "temp": 66
   },
   {
@@ -159,6 +174,11 @@
     "cpi": 65,
     "reserves": 64
    },
+   "gdp": {
+    "year": 2025,
+    "v": 1835.039
+   },
+   "group": "emerging",
    "temp": 62
   },
   {
@@ -199,6 +219,11 @@
     "cpi": 97,
     "reserves": 57
    },
+   "gdp": {
+    "year": 2025,
+    "v": 683.589
+   },
+   "group": "emerging",
    "temp": 60
   },
   {
@@ -239,6 +264,11 @@
     "cpi": 35,
     "reserves": 87
    },
+   "gdp": {
+    "year": 2025,
+    "v": 2321.182
+   },
+   "group": "advanced",
    "temp": 60
   },
   {
@@ -279,6 +309,11 @@
     "cpi": 18,
     "reserves": 68
    },
+   "gdp": {
+    "year": 2025,
+    "v": 3382.595
+   },
+   "group": "advanced",
    "temp": 60
   },
   {
@@ -319,6 +354,11 @@
     "cpi": 48,
     "reserves": 88
    },
+   "gdp": {
+    "year": 2025,
+    "v": 1840.755
+   },
+   "group": "advanced",
    "temp": 59
   },
   {
@@ -359,6 +399,11 @@
     "cpi": 54,
     "reserves": 29
    },
+   "gdp": {
+    "year": 2025,
+    "v": 427.141
+   },
+   "group": "emerging",
    "temp": 57
   },
   {
@@ -399,6 +444,11 @@
     "cpi": 33,
     "reserves": 19
    },
+   "gdp": {
+    "year": 2025,
+    "v": 3908.964
+   },
+   "group": "emerging",
    "temp": 54
   },
   {
@@ -439,6 +489,11 @@
     "cpi": 97,
     "reserves": 43
    },
+   "gdp": {
+    "year": 2025,
+    "v": 1602.867
+   },
+   "group": "emerging",
    "temp": 51
   },
   {
@@ -479,6 +534,11 @@
     "cpi": 39,
     "reserves": 70
    },
+   "gdp": {
+    "year": 2025,
+    "v": 5115.594
+   },
+   "group": "advanced",
    "temp": 50
   },
   {
@@ -519,6 +579,11 @@
     "cpi": 28,
     "reserves": 35
    },
+   "gdp": {
+    "year": 2025,
+    "v": 2550.111
+   },
+   "group": "advanced",
    "temp": 50
   },
   {
@@ -559,6 +624,11 @@
     "cpi": 6,
     "reserves": 7
    },
+   "gdp": {
+    "year": 2025,
+    "v": 19626.191
+   },
+   "group": "emerging",
    "temp": 43
   },
   {
@@ -599,6 +669,11 @@
     "cpi": 54,
     "reserves": 3
    },
+   "gdp": {
+    "year": 2025,
+    "v": 4453.094
+   },
+   "group": "advanced",
    "temp": 41
   },
   {
@@ -639,6 +714,11 @@
     "cpi": 33,
     "reserves": 37
    },
+   "gdp": {
+    "year": 2025,
+    "v": 1445.642
+   },
+   "group": "emerging",
    "temp": 40
   },
   {
@@ -679,6 +759,11 @@
     "cpi": 87,
     "reserves": 0
    },
+   "gdp": {
+    "year": 2025,
+    "v": 2572.315
+   },
+   "group": "emerging",
    "temp": 39
   },
   {
@@ -719,6 +804,11 @@
     "cpi": 33,
     "reserves": 0
    },
+   "gdp": {
+    "year": 2025,
+    "v": 1273.555
+   },
+   "group": "emerging",
    "temp": 39
   },
   {
@@ -759,6 +849,11 @@
     "cpi": 35,
     "reserves": 28
    },
+   "gdp": {
+    "year": 2025,
+    "v": 1881.748
+   },
+   "group": "advanced",
    "temp": 34
   }
  ]
