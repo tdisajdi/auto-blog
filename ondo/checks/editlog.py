@@ -60,6 +60,13 @@ class EditLog:
     def finish(self, **result):
         self.data["result"].update({k: v for k, v in result.items() if v is not None})
         self.data["minutes"] = round((time.time() - self.started) / 60, 1)
+        if result.get("status") == "failed" and os.environ.get("GITHUB_STEP_SUMMARY"):
+            # 12-02: 글이 안 만들어졌는데 실행은 '성공'으로 끝나던 것(846 다시 쓰기 503·429) → ❌ 줄로 실행을 실패로(publish.yml 끝 검사)
+            try:
+                with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as f:
+                    f.write(f"❌ 글 만들기 실패: {str(self.data['result'].get('reason') or '-')[:200]}\n")
+            except OSError:
+                pass
         return self.save()
 
     def models_used(self):
