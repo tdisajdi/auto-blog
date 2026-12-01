@@ -27,5 +27,6 @@ def test_design_hook_topics():
 def test_thinking_check():
     long = "저는 이 방법을 추천합니다. " + "독자가 숫자를 더 빨리 읽게 하려는 이유입니다. " * 25
     assert needs_debate(long)
-    assert not needs_debate(long + " 반대 측: 무늬가 방해 - 확인 결과 문제 없음")
+    assert needs_debate(long + " 반대 측: 무늬가 방해 - 확인 결과 문제 없음") == ["받는 사람", "다른 방식"]
+    assert not needs_debate(long + " 반대 측: 확인 결과 문제 없음. 받는 사람: 검색자가 누름. 다른 방식: 새 글로 - 버림")
     assert not needs_debate("반영 확인했습니다. 추천안대로 올렸습니다.")
