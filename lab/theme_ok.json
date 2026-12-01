@@ -1,8 +1,8 @@
 {
- "hash": "cdc6b598646e8c80",
- "note": "사용자 확인: T14 카드 그림=표지 그림 칸, MORE POSTS, 휴대폰 대문 여백(12-01)",
+ "hash": "0ae5da8b14e7ecc1",
+ "note": "버그 고침: MORE POSTS 글자 기울임을 시안처럼 바로",
  "shots": [
-  "new_pc_latest.png",
+  "more_pc.png",
   "new_m_top.png"
  ]
 }
