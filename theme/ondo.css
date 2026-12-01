@@ -90,10 +90,10 @@ body.admin-bar .o-head { top: 32px; }
 .o-hero h1 { font-family: var(--o-px) !important; font-weight: 700 !important; font-size: clamp(28px, 6vw, 68px) !important; line-height: 1.05 !important; letter-spacing: .02em; margin: 0 0 18px !important; color: #fff !important; text-transform: uppercase; }
 .o-hero h1 span { color: var(--o-warm); }
 .o-hero p.o-hero-sub { font-size: 18px; line-height: 1.7; color: #d4dcec; max-width: 34em; margin: 0 0 28px; }
-.o-btn { display: inline-block; font-family: var(--o-px); font-size: 14px; letter-spacing: .08em; text-decoration: none !important; padding: 12px 18px; color: var(--o-navy) !important; background: var(--o-mild);
+.o-btn, .o-more a { display: inline-block; font-family: var(--o-px); font-size: 14px; letter-spacing: .08em; text-decoration: none !important; padding: 12px 18px; color: var(--o-navy) !important; background: var(--o-mild);
   box-shadow: 0 -4px 0 0 var(--o-mild), 0 4px 0 0 var(--o-mild), -4px 0 0 0 var(--o-mild), 4px 0 0 0 var(--o-mild), 4px 8px 0 0 #000; margin: 4px 12px 4px 4px; }
-.o-btn:hover { background: var(--o-warm); box-shadow: 0 -4px 0 0 var(--o-warm), 0 4px 0 0 var(--o-warm), -4px 0 0 0 var(--o-warm), 4px 0 0 0 var(--o-warm), 2px 4px 0 0 #000; transform: translate(2px, 2px); }
-.o-btn.is-ghost { background: transparent; color: #fff !important; box-shadow: inset 0 0 0 2px #fff; }
+.o-btn:hover, .o-more a:hover { background: var(--o-warm); box-shadow: 0 -4px 0 0 var(--o-warm), 0 4px 0 0 var(--o-warm), -4px 0 0 0 var(--o-warm), 4px 0 0 0 var(--o-warm), 2px 4px 0 0 #000; transform: translate(2px, 2px); }
+.o-btn.is-ghost, .o-more a.wp-block-query-pagination-previous { background: transparent; color: #fff !important; box-shadow: inset 0 0 0 2px #fff; }
 .o-hero-thermo { display: flex; justify-content: center; }
 .o-hero-thermo svg { width: min(220px, 60%); height: auto; shape-rendering: crispEdges; image-rendering: pixelated; }
 .o-mercury { animation: o-rise 2.4s steps(10) infinite alternate; transform-origin: bottom; transform-box: fill-box; }
@@ -336,9 +336,9 @@ html body .wp-site-blocks > main, html body .wp-site-blocks > .o-post, html body
 .o-hero h1 span { color: var(--o-hot); }
 .o-hero p.o-hero-sub { color: #3d4757; }
 .o-hero-kick { color: #c2410c; }
-.o-btn { background: var(--o-ink); color: #fff !important; box-shadow: 0 -4px 0 0 var(--o-ink), 0 4px 0 0 var(--o-ink), -4px 0 0 0 var(--o-ink), 4px 0 0 0 var(--o-ink), 4px 8px 0 0 var(--o-hot); }
-.o-btn:hover { background: var(--o-hot); box-shadow: 0 -4px 0 0 var(--o-hot), 0 4px 0 0 var(--o-hot), -4px 0 0 0 var(--o-hot), 4px 0 0 0 var(--o-hot), 2px 4px 0 0 var(--o-ink); }
-.o-btn.is-ghost { background: #fff; color: var(--o-ink) !important; box-shadow: inset 0 0 0 2px var(--o-ink); }
+.o-btn, .o-more a { background: var(--o-ink); color: #fff !important; box-shadow: 0 -4px 0 0 var(--o-ink), 0 4px 0 0 var(--o-ink), -4px 0 0 0 var(--o-ink), 4px 0 0 0 var(--o-ink), 4px 8px 0 0 var(--o-hot); }
+.o-btn:hover, .o-more a:hover { background: var(--o-hot); box-shadow: 0 -4px 0 0 var(--o-hot), 0 4px 0 0 var(--o-hot), -4px 0 0 0 var(--o-hot), 4px 0 0 0 var(--o-hot), 2px 4px 0 0 var(--o-ink); }
+.o-btn.is-ghost, .o-more a.wp-block-query-pagination-previous { background: #fff; color: var(--o-ink) !important; box-shadow: inset 0 0 0 2px var(--o-ink); }
 /* 분야 카드: 자기 온도색 바탕 */
 .o-cat { border: 0; box-shadow: none; padding-top: 28px; }
 .o-cat:hover { box-shadow: 6px 6px 0 var(--o-line); }
@@ -440,6 +440,15 @@ html[lang^="en"] .o-side { display: none !important; }
 .o-list .wp-block-post-template > li { margin-top: 0 !important; margin-block-start: 0 !important; }
 .o-list .wp-block-post-featured-image:not(:has(img)) { display: none !important; }
 .o-list .wp-block-post-featured-image:not(:has(img)) + .wp-block-post-terms { padding-top: 18px; }
+/* 12-01 사용자 확인 T14 ①: 카드 그림 = 표지의 그림 칸만(제목이 표지 글자·카드 글자로 두 번 나오던 것 정리).
+   표지 틀(ondo/media/cover.py: 1200x675, 그림 470 정사각형 x668 y58)에 맞춘 숫자 - 틀을 바꾸면 여기도(tests/test_front_topics.py가 잡음) */
+.o-list .wp-block-post-featured-image { aspect-ratio: 4/3; overflow: hidden; margin: 0 0 14px !important; border-bottom: 3px solid var(--o-ink); position: relative; }
+.o-list .wp-block-post-featured-image a { display: block; height: 100%; }
+.o-list .wp-block-post-featured-image img { aspect-ratio: auto !important; width: 255.32% !important; max-width: none !important; height: 191.49% !important; object-fit: fill !important; position: absolute; left: -142.13%; top: -33.12%; margin: 0 !important; image-rendering: pixelated; }
+/* T14 ②: 글 더 보기(첫 화면 2쪽, 링크라 검색이 옛 글까지 따라감) */
+.o-more { display: flex !important; justify-content: center; gap: 16px; margin-top: 32px !important; }
+/* T14 ③: 휴대폰 대문 위아래 여백 */
+@media (max-width: 860px) { .o-hero .o-wrap { padding-top: 28px; padding-bottom: 36px; gap: 24px; } }
 
 /* 11-19: KEY NUMBER는 결론 카드가 화면 밖으로 지나간 뒤에만(한 화면에 같은 숫자 두 번 방지) - 스르륵 나타남 */
 @media (min-width: 1101px) { .o-keyn { max-height: 0; overflow: hidden; padding-top: 0 !important; padding-bottom: 0 !important; border-top-width: 0 !important; opacity: 0; transition: max-height .25s, opacity .25s; }
