@@ -39,6 +39,9 @@ IND = [("debt", "정부부채(GDP 대비)", "%", "imf", "GGXWDG_NGDP", +1),
        ("ca", "경상수지(GDP 대비)", "%", "imf", "BCA_NGDPD", -1),
        ("cpi", "물가 상승률", "%", "imf", "PCPIPCH", +1),
        ("reserves", "외환보유액(수입 몇 달)", "개월", "wb", "FI.RES.TOTL.MO", -1)]
+# 12-01: 정렬용(온도에는 안 들어감) - 경제 규모(IMF NGDPD, 10억 달러)와 IMF WEO 분류(선진국/신흥·개도국)
+GDP_CODE = "NGDPD"
+ADVANCED = {"AUS", "CAN", "FRA", "DEU", "ITA", "JPN", "KOR", "GBR", "USA"}
 LEVELS = [(20, "차가움"), (40, "서늘함"), (60, "보통"), (80, "따뜻함"), (101, "뜨거움")]
 COMPARE_YEARS = 10      # '10년 전 대비'(5년 전이면 2020 코로나 해라 비교가 비뚤어짐)
 
@@ -101,6 +104,10 @@ def compute(series, year):
             p = percentile(s[y], others, direction)
             if p is not None:
                 r["pcts"][key] = p
+        g = (series.get("gdp") or {}).get(iso) or {}
+        gy = sorted(y for y in g if y <= year)
+        r["gdp"] = {"year": gy[-1], "v": g[gy[-1]]} if gy else None
+        r["group"] = "advanced" if iso in ADVANCED else "emerging"
         ps = list(r["pcts"].values())
         r["temp"] = round(sum(ps) / len(ps)) if len(ps) >= 3 else None
         rows.append(r)
@@ -118,6 +125,10 @@ def collect(year=None):
         except Exception as e:
             print(f"⚠️ {code} 받기 실패: {type(e).__name__}")
             series[key] = {}
+    try:
+        series["gdp"] = imf_series(GDP_CODE)
+    except Exception as e:
+        print(f"⚠️ {GDP_CODE} 받기 실패: {type(e).__name__}")
     # IMF 묶음 코드(유럽연합·세계 등)는 3글자가 아니거나 나라가 아님 - 세계은행 나라 목록(묶음 빼고)으로 거름
     try:
         import requests
