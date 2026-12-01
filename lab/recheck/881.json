@@ -1,8 +1,8 @@
 {
  "post": "881",
- "status": "draft",
+ "status": "publish",
  "model": "gemini-3.6-flash",
  "log": "22-company-googl.json",
  "issues": [],
- "patch_applied": true
+ "patch_applied": false
 }
