@@ -6,7 +6,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 INDEX = os.path.join(ROOT, "lab", "roles", "INDEX.md")
 # 칸까지 빠짐 검사를 하는 규칙 파일 → 칸 머리 찾는 법
 RULE_FILES = {"CLAUDE.md": r"^## (.+)", "design/DESIGN_NOTES.txt": r"^(\[.+)",
-              "lab/roles/posting/BRIEF.md": r"^###? (.+)", "lab/roles/english/BRIEF.md": r"^###? (.+)"}
+              "lab/roles/posting/BRIEF.md": r"^###? (.+)", "lab/roles/english/BRIEF.md": r"^###? (.+)",
+              "lab/roles/design/BRIEF.md": r"^###? (.+)"}
 
 
 def heads(rel):

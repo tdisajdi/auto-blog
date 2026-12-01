@@ -22,7 +22,14 @@
 - CLAUDE.md § 배우고 넓히기
 - lab/BACKLOG.txt
 
-### 1-a. 디자인 (나중에 디자인 지부 BRIEF로 - T11)
+### 1-a. 디자인 (디자인 지부 lab/roles/design/ - 12-01 T11)
+- lab/roles/design/BRIEF.md § 0. 시작할 때
+- lab/roles/design/BRIEF.md § 1. 할 일과 안 할 일
+- lab/roles/design/BRIEF.md § 2. 도구
+- lab/roles/design/BRIEF.md § 3. 작업 순서
+- lab/roles/design/BRIEF.md § 4. 점검표
+- lab/roles/design/BRIEF.md § 5. 오류를 찾았을 때
+- lab/roles/design/LESSONS.txt
 - design/DESIGN_NOTES.txt § [순서
 - design/DESIGN_NOTES.txt § [콘셉트
 - design/DESIGN_NOTES.txt § [색·글꼴]
