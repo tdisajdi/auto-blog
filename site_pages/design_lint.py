@@ -72,13 +72,33 @@ def added_since_ok():
     return out
 
 
+def comments_closed(text, where=""):
+    """12-01 T6: 닫히지 않은 /* 주석이 뒤 규칙을 통째로 삼켜 엽서 모양이 사라짐 → 주석 짝·중괄호 짝 검사."""
+    import re as _re
+    probs = []
+    opened = text.count("/*")
+    closed = len(_re.findall(r"\*/", text))
+    if opened != closed:
+        probs.append(f"{where} 주석 '/*' {opened}개 · '*/' {closed}개 - 닫히지 않은 주석이 뒤 규칙을 삼킴")
+    body = _re.sub(r"/\*.*?\*/", "", text, flags=_re.S)
+    if True:
+        if body.count("{") != body.count("}"):
+            probs.append(f"{where} 중괄호 '{{' {body.count('{')}개 · '}}' {body.count('}')}개")
+    return probs
+
+
 def run(files=None):
     probs = []
     if files:
         for f in files:
+            if f.endswith(".css"):
+                probs += comments_closed(open(f, encoding="utf-8").read(), f + ":")
             probs += lint_lines([(i + 1, l) for i, l in enumerate(open(f, encoding="utf-8").read().split("\n"))], f + ":")
     else:
         probs = lint_lines(added_since_ok())
+        css = os.path.join(ROOT, "theme", "ondo.css") if "ROOT" in globals() else "theme/ondo.css"
+        if os.path.exists(css):
+            probs += comments_closed(open(css, encoding="utf-8").read(), "theme/ondo.css:")
     for p in probs:
         print("❌", p)
     print(f"디자인 검사: 문제 {len(probs)}개")

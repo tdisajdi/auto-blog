@@ -1,8 +1,8 @@
 {
- "hash": "544fc9f52d97dd21",
- "note": "버그 고침: 대문 엽서가 표지 아래 출처 글줄까지 잘라 보이던 것 - 그림 칸만",
+ "hash": "b8b4870bef141458",
+ "note": "사용자 확인: T6 소개 B안 - 대문 아래 2줄 띠 + 소개 페이지 전문·나라별 엽서",
  "shots": [
-  "final_pc.png",
-  "final_m.png"
+  "t6-home-pc.png",
+  "t6-about-m.png"
  ]
 }
