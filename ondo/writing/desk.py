@@ -155,6 +155,16 @@ def _must_review(must):
             + "\n".join(f"  · {q}" for q in must) + "\n")
 
 
+_TAX_WORDS = re.compile(r"세금|계좌|ISA|연금|IRP|과세|절세")
+
+
+def _stray_tax_heading(plan, must):
+    """필수 질문에 세금·계좌가 없는데 소제목이 세금·계좌면 그 소제목(아니면 None)."""
+    if any(_TAX_WORDS.search(str(q)) for q in (must or [])):
+        return None
+    return next((s["heading"] for s in plan["sections"] if _TAX_WORDS.search(s["heading"])), None)
+
+
 def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=(), must=None):
     pool = ANGLES
     if kind_label == "기업 소개":
@@ -169,6 +179,10 @@ def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=
                      step="기획", log=log, tier="fast", json_out=True, thinking=8192, start_key=attempt * 3)
         raw = llm.parse_json(r.text)
         plan = _valid_plan(raw)
+        bad_tax = plan and _stray_tax_heading(plan, must)
+        if bad_tax:     # 12-02: 846·1136 기획이 plan.txt '세금·계좌 섹션 따로 만들지 말 것'을 안 지킴 → 다음 관점으로 다시
+            log.step("기획 다시", attempt=attempt + 1, reason=f"필수 질문에 없는 세금·계좌 섹션: {bad_tax[:40]}")
+            continue
         if plan:
             plan["visuals"] = choose_visuals(raw.get("visuals"), drawer, len(plan["sections"]), avoid) if drawer else []
             log.step("기획", title=plan["title"], sections=[s["heading"] for s in plan["sections"]],
