@@ -38,7 +38,7 @@ IND = [("debt", "정부부채(GDP 대비)", "%", "imf", "GGXWDG_NGDP", +1),
        ("balance", "재정수지(GDP 대비)", "%", "imf", "GGXCNL_NGDP", -1),
        ("ca", "경상수지(GDP 대비)", "%", "imf", "BCA_NGDPD", -1),
        ("cpi", "물가 상승률", "%", "imf", "PCPIPCH", +1),
-       ("reserves", "외환보유액(수입 몇 달 치)", "개월", "wb", "FI.RES.TOTL.MO", -1)]
+       ("reserves", "외환보유액(수입 몇 달)", "개월", "wb", "FI.RES.TOTL.MO", -1)]
 LEVELS = [(20, "차가움"), (40, "서늘함"), (60, "보통"), (80, "따뜻함"), (101, "뜨거움")]
 COMPARE_YEARS = 10      # '10년 전 대비'(5년 전이면 2020 코로나 해라 비교가 비뚤어짐)
 
@@ -130,13 +130,30 @@ def collect(year=None):
 
 
 def _cell(c, unit):
+    """값은 크게, 10년 전 대비는 아래 작은 글씨(12-01: 한 칸에 문장을 넣으니 표가 빽빽해 읽기 어려움)."""
     if not c:
-        return "자료 없음"
-    v = f"{c['v']:,.1f}{'%' if unit == '%' else '개월'}"
+        return '<span style="color:#8a96b0;">자료 없음</span>'
+    u = "%" if unit == "%" else "개월"
+    out = f"<b>{c['v']:,.1f}{u}</b>"
     if c["past"] is not None:
         d = c["v"] - c["past"]
-        v += f" ({COMPARE_YEARS}년 전보다 {d:+.1f}{'%p' if unit == '%' else '개월'})"
-    return v
+        out += f'<br/><small style="color:#5c6575;">{d:+.1f}{"%p" if unit == "%" else "개월"}</small>'
+    return out
+
+
+TD = "border:1px solid #ddd;padding:7px 7px;text-align:right;white-space:nowrap;"
+STICKY = "position:sticky;left:0;background:#fff;z-index:1;text-align:left;"
+
+
+def table(title, rows_html, header, note):
+    """휴대폰은 옆으로 밀기 + 나라 칸 고정(표 규칙 11-25). charts.table_html은 글자를 그대로 이스케이프해 줄바꿈·작은 글씨를 못 넣음."""
+    th = "".join(f'<th style="{TD}background:#f3f5f9;text-align:center;{STICKY if i == 0 else ""}">{h}</th>' for i, h in enumerate(header))
+    body = "".join("<tr>" + "".join(f'<td style="{TD}{STICKY if i == 0 else ""}">{c}</td>' for i, c in enumerate(r)) + "</tr>"
+                   for r in rows_html)
+    return (f'<div class="ondo-calc" style="margin:24px 0;"><p style="font-weight:700;margin:0 0 8px;">{html.escape(title)}</p>'
+            f'<div style="overflow-x:auto;"><table style="min-width:640px;width:100%;border-collapse:collapse;font-size:13.5px;line-height:1.45;">'
+            f"<tr>{th}</tr>{body}</table></div>"
+            f'<p style="font-size:12px;color:#8a96b0;margin-top:6px;">{html.escape(note)}</p></div>')
 
 
 def build_html(data):
@@ -148,14 +165,16 @@ def build_html(data):
     late = []
     for i, r in enumerate(rows, 1):
         t = r.get("temp")
-        trow.append([str(i) if t is not None else "-", r["ko"], f"{t}° {level(t)}" if t is not None else "자료 부족"]
-                    + [_cell(r["cells"].get(k), u) for k, _, u, _, _, _ in IND])
+        name = f'<span style="color:#8a96b0;font-size:12px;">{i if t is not None else "-"}</span>&nbsp; <b>{html.escape(r["ko"])}</b>'
+        temp = f"<b>{t}°</b><br/><small>{level(t)}</small>" if t is not None else "자료 부족"
+        trow.append([name, temp] + [_cell(r["cells"].get(k), u) for k, _, u, _, _, _ in IND])
         old = sorted({c["year"] for c in r["cells"].values() if c["year"] < year})
         if old:
             late.append(f"{r['ko']}({', '.join(map(str, old))}년 값 포함)")
-    note = (f"{year}년 값(없으면 가장 최근 연도). 괄호 안은 {COMPARE_YEARS}년 전과의 차이. 온도는 지표마다 전 세계 나라 가운데 "
-            "'한쪽 끝' 쪽으로 몇 %인지(백분위)를 평균한 ondo 계산이며, 공식 신용등급이 아님. 지표가 3개 미만이면 온도를 내지 않음.")
-    table = charts.table_html(f"G20 나라 재정 온도 ({year}년)", ["순위", "나라", "온도"] + [n for _, n, _, _, _, _ in IND], trow, note)
+    note = (f"{year}년 값(없으면 가장 최근 연도). 값 아래 작은 숫자는 {COMPARE_YEARS}년 전({year - COMPARE_YEARS}년)과의 차이. "
+            "온도는 지표마다 전 세계 나라 가운데 '한쪽 끝' 쪽으로 몇 %인지(백분위)를 평균한 ondo 계산이며, 공식 신용등급이 아님. 지표가 3개 미만이면 온도를 내지 않음.")
+    head = ["나라", "온도"] + [n.replace("(", "<br/>(") for _, n, _, _, _, _ in IND]
+    tbl = table(f"G20 나라 재정 온도 ({year}년)", trow, head, note)
     hot = [r for r in rows if r.get("temp") is not None][:3]
     kr = next((r for r in rows if r["iso"] == "KOR"), None)
     intro = ("<p>나라 살림이 어떤 상태인지 보여 주는 숫자 다섯 가지를 G20 19개 나라에 대해 한 표에 모았습니다. "
@@ -189,7 +208,7 @@ def build_html(data):
            + "온도 계산: ondo</div>")
     disc = ('<p style="margin-top:20px;font-size:12px;color:#5c6575;line-height:1.7;">이 페이지는 공개 데이터를 정리한 정보 제공용이며, '
             "특정 나라·자산의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</p>")
-    return intro + table + warn + how + method + src + disc
+    return intro + tbl + warn + how + method + src + disc
 
 
 def main(mode="preview"):
