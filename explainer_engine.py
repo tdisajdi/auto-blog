@@ -417,6 +417,8 @@ def _fx_periods(fx, data_cache):
     """기간별 환율 변화와 ETF 달러·원화 수익률 표. fx: 원/달러 1년 종가(날짜 순). 반환 (표 HTML, 사실 글) 또는 ("", "")."""
     import pandas as pd
     from ondo.media import charts
+    if not isinstance(fx.index, pd.DatetimeIndex):   # 날짜가 없는 자료(시험용 가짜 등)면 기간을 못 나눔 - 표 없이
+        return "", ""
     end = fx.index[-1]
     chg = {}
     for name, m in FX_PERIODS:
