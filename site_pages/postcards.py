@@ -73,16 +73,22 @@ def cards_for(en=False, session=None):
         return pick(posts, assigned)
     by_slug = {p["slug"]: p for p in posts}
     from site_pages.translate import load_en
-    out = []
-    for c, p in pick(posts, assigned):
+
+    def en_of(p):
+        """그 글의 영어판(공개된 것만) → {URL, featured_image, title} 또는 None."""
         try:
             slug = load_en(p["ID"])["slug"]
         except Exception:
-            continue
+            return None
         e = by_slug.get(slug)
         if not e:
             r = s.get(base + "slug:" + slug, headers=h, params={"fields": "status,URL,featured_image"}, timeout=20)
             e = r.json() if r.ok and (r.json() or {}).get("status") == "publish" else None
-        if e and e.get("featured_image"):
-            out.append((c, e))
-    return out
+        return e if e and e.get("featured_image") else None
+    # 12-01: 나라의 가장 최근 글에 영어판이 아직 없으면 그 나라가 통째로 빠졌음(영어 엽서 0장) → 영어판 있는 글 중에서 고름
+    ko_with_en = []
+    for p in posts:
+        e = en_of(p)
+        if e:
+            ko_with_en.append({**p, "URL": e["URL"], "featured_image": e["featured_image"]})
+    return pick(ko_with_en, assigned)
