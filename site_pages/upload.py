@@ -92,6 +92,11 @@ def refresh_slug(slug):
     """이미 공개된 기본 페이지 하나의 본문만 저장소 파일 내용으로 바꾼다(공개 상태·제목·주소 그대로). 11-19 개인정보처리방침 한 줄 추가용."""
     for p in load_pages(include_en=True):
         if p["slug"] == slug:
+            if 'id="o-postcards"' in p["html"]:      # 12-01 T6: 소개 페이지 엽서를 공개 글에서 채움
+                from site_pages import postcards
+                cards = postcards.cards_for(en=slug.endswith("-en"))
+                p["html"] = postcards.fill(p["html"], cards, en=slug.endswith("-en"))
+                print(f"엽서 {len(cards)}장: {', '.join(c for c, _ in cards)}")
             ok, msg = refresh_page(p)
             print(("✅ " if ok else "❌ ") + msg)
             return 0 if ok else 1

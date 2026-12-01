@@ -50,3 +50,33 @@ def test_hero_postcard_crop_matches_cover_layout():
     assert abs(size - W / P * 100) < 0.05
     assert abs(px - (x0 / P) / (W / P - 1) * 100) < 0.2
     assert abs(py - (top / P) / (H / P - 1) * 100) < 0.2
+
+
+def test_about_postcard_crop_and_pick():
+    """12-01 T6: 소개 페이지 엽서도 표지의 그림 칸만(정사각) + 나라마다 '그 나라 그림이 든 가장 최근 글' 하나."""
+    import os
+    import re
+    import sys
+    root = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    sys.path.insert(0, root)
+    src = open(os.path.join(root, "ondo", "media", "cover.py"), encoding="utf-8").read()
+    css = open(os.path.join(root, "theme", "ondo.css"), encoding="utf-8").read()
+    W, H = map(int, re.search(r"^W, H = (\d+), (\d+)", src, re.M).groups())
+    P = int(re.search(r"^\s+P = (\d+)", src, re.M).group(1))
+    right, top = map(int, re.search(r"px_, py_ = W - P - (\d+), (\d+)", src).groups())
+    m = re.search(r"\.o-pcard i img \{[^}]*width: ([\d.]+)%[^}]*height: ([\d.]+)%[^}]*left: (-[\d.]+)%; top: (-[\d.]+)%", css)
+    w, h, l, t = map(float, m.groups())
+    assert abs(w - W / P * 100) < 0.05 and abs(h - H / P * 100) < 0.05
+    assert abs(l + (W - P - right) / P * 100) < 0.05 and abs(t + top / P * 100) < 0.05
+    from site_pages import postcards
+    posts = [{"title": "알파벳은 어떤 회사인가", "URL": "u1", "featured_image": "i1"},
+             {"title": "삼성전자는 어떤 회사인가", "URL": "u2", "featured_image": "i2"},      # 한국 글 + 한국 그림
+             {"title": "애플은 어떤 회사인가", "URL": "u3", "featured_image": "i3"},          # 미국 두 번째 - 안 씀
+             {"title": "닛케이 ETF", "URL": "u4", "featured_image": "i4"}]                  # 일본 글인데 미국 그림 빌림 - 안 씀
+    assigned = {"알파벳은 어떤 회사인가": "usa/a.jpg", "삼성전자는 어떤 회사인가": "korea/b.jpg",
+                "애플은 어떤 회사인가": "usa/c.jpg", "닛케이 ETF": "usa/d.jpg"}
+    got = postcards.pick(posts, assigned)
+    assert [(c, p["URL"]) for c, p in got] == [("korea", "u2"), ("usa", "u1")]
+    page = '<div class="o-about-lead"></div>\n<div class="o-postcards" id="o-postcards"></div>\n<p>x</p>'
+    out = postcards.fill(page, got)
+    assert "지금까지 2개 나라" in out and 'href="u2"' in out and "NEXT ?" in out and out.endswith("<p>x</p>")
