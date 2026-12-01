@@ -442,10 +442,11 @@ html[lang^="en"] .o-side { display: none !important; }
 @media (min-width: 1101px) { .o-post { grid-template-columns: 240px minmax(0, var(--o-read)) !important; gap: 40px; } }
 .o-post > .o-side { display: none !important; }
 
-/* 11-19: 글이 아직 없는 분야 카드(첫 화면) - 링크 없이 'COMING SOON'. 메뉴(머리·바닥)에선 숨김(theme_push.hide_empty) */
-.o-cat.o-cat-soon { opacity: .55; cursor: default; position: relative; }
-.o-cat.o-cat-soon::after { content: "COMING SOON"; position: absolute; right: 14px; bottom: 12px; font-family: var(--o-px); font-size: 10px; letter-spacing: .1em; color: var(--o-ink-3); }
-html[lang^="en"] .o-cat.o-cat-soon::after { content: "SOON"; }
+/* 12-01 T4 B안(사용자 확인): 글 없는 분야 카드는 첫 화면에서 지움(theme_push.hide_empty). 남은 분야가 하나면 한 줄 가득 + 인기 태그 바로가기 */
+.o-cats.o-cats-one { grid-template-columns: 1fr; }
+.o-cat-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.o-cat-tags .o-px { font-size: 10px; letter-spacing: .1em; color: var(--o-ink-3); margin-right: 4px; }
+.o-cat-tags a { font-size: 14px; padding: 6px 12px; border: 2px solid var(--o-ink); background: var(--o-paper); color: var(--o-ink); text-decoration: none; box-shadow: 3px 3px 0 var(--o-ink); }
 
 /* 11-19: 글 화면 결론 카드 위 빈 여백 54px - 본문 묶음의 자동 위 여백(32px, 숨은 휴대폰 목차 다음이라 붙음) + 빈 문단(22px) */
 .o-read > .wp-block-post-content { margin-top: 0 !important; margin-block-start: 0 !important; }
