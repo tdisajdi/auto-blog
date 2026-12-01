@@ -175,7 +175,7 @@ def country_for(title, tags=(), category="etf"):
         return "germany"
     if re.search(r"유럽|프랑스|Europe|France|euro\b", t, re.I):
         return "france"
-    if (category in ("society", "population-society") or re.search(r"\b\d{6}\b|코스피|코스닥|삼성|한국|국내 상장|하이닉스|현대차|현대자동차|기아|LG|카카오|네이버|셀트리온|포스코|KOSPI|Samsung|Hynix|Hyundai|Korea", t)) \
+    if (category in ("society", "population-society") or re.search(r"\b\d{6}\b|코스피|코스닥|삼성|한국|국내 상장|CD금리|KOFR|파킹형|하이닉스|현대차|현대자동차|기아|LG|카카오|네이버|셀트리온|포스코|KOSPI|Samsung|Hynix|Hyundai|Korea", t)) \
             and not re.search(r"해외 상장|미국|S&P|나스닥|Overseas|US-listed", t):
         return "korea"
     return "usa"
@@ -208,6 +208,17 @@ def pick_art(country, key):
     taken = set(assigned.values())
     h = int(hashlib.md5(key.encode()).hexdigest(), 16)
     free = [a for a in lst if a["file"] not in taken]
+    if not free and country in picks:
+        # 12-01 T12: 그 나라 빈 그림이 없으면 그 자리에서 박물관에서 새로 찾음(실패하면 아래 다른 나라 풀)
+        try:
+            from ondo.media import art_auto
+            art_auto.POOL = ART_DIR
+            new = art_auto.find(country)
+        except Exception as e:
+            print(f"⚠️ 표지 그림 새로 찾기 실패: {type(e).__name__}: {e}")
+            new = None
+        if new:
+            free = [new]
     if not free:
         others = [c for c in picks if c != country]
         others.sort(key=lambda c: -sum(a["file"] not in taken for a in picks[c]))
