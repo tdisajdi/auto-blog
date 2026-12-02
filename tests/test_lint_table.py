@@ -20,3 +20,15 @@ def test_patch_judgment_lost():
     assert judgment_lost(before, "<p>끝.</p>")
     assert judgment_lost(before, before) == []
     assert judgment_lost("<p>끝.</p>", "<p>끝.</p>") == []
+
+
+def test_table_reread_in_list_and_split_sentences():
+    """12-02 T17: 목록으로 옮긴 표 칸, 문장마다 2개씩 나눠 읽은 문단도 잡는다(1129). 해석 문단(표 숫자 1개)은 안 잡음."""
+    from ondo.checks.lint import table_rereads
+    tab = "<table><tr><td>-3.5%</td><td>-6.4%</td><td>-2.9%</td><td>-14.5%</td><td>+7.1%</td><td>-3.0%</td><td>-14.8%</td><td>-22.9%</td></tr></table>"
+    li = tab + "<ul><li>SPY: 3개월 달러 -3.5% → 원화 -6.4%</li><li>6개월 달러 -2.9% → 원화 -14.5%</li></ul>"
+    assert any("목록으로" in x for x in table_rereads(li, [tab]))
+    split = tab + "<p>QQQ는 달러 기준 +7.1%였지만 원화로는 -3.0%였습니다. GLD는 달러 -14.8%, 원화 -22.9%였습니다.</p>"
+    assert any("나눠" in x for x in table_rereads(split, [tab]))
+    ok = tab + "<p>손실의 대부분은 환율에서 나왔습니다. 6개월 원화 -14.5% 중 주가 몫은 작았습니다.</p>"
+    assert table_rereads(ok, [tab]) == []
