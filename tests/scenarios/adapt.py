@@ -132,6 +132,7 @@ import trend_engine
 trend_engine.get_trending_searches=lambda geo: ["단풍 명소","홍길동","공기 튀김기"]
 trend_engine.get_interest=lambda kws, geo, timeframe: {kws[0]:{"momentum_pct":50.0,"latest":80,"series":[10.0]*60+[80.0]*30}}
 te._ask_json=lambda *a, **k: {"picks":[{"keyword":"단풍 명소","why":"계절"},{"keyword":"없는말","why":""}]}
+te._trend_bodies=lambda kw: [("연합뉴스", "본문 "*100), ("KBS", "본문 "*100)]   # 12-02 기사 본문 2개 필요
 tr=te.discover_trend(); assert len(tr)==1 and tr[0]["score"]==1.5 and "검색 관심도 - 구글 트렌드" in tr[0]["facts_text"], tr
 trend_engine.get_interest=lambda kws, geo, timeframe: {}
 assert te.discover_trend()==[]           # 관심도 자료가 없으면 쓰지 않음

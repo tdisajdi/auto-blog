@@ -9,8 +9,8 @@ def test_skip_without_bodies(monkeypatch):
     monkeypatch.setattr(te, "_ask_json", lambda *a, **k: {"picks": [{"keyword": "임금피크제", "why": "x"}]})
     monkeypatch.setattr(te, "google_news", lambda kw, n: [{"title": f"t{i}", "source": "s", "url": f"https://a/{i}"} for i in range(6)])
     monkeypatch.setattr(te, "trend_interest_block", lambda kw, i: "[관심도]\n")
-    monkeypatch.setattr(te, "scrape_text", lambda url, limit=3000: "")
+    monkeypatch.setattr(te, "_trend_bodies", lambda kw: [])
     assert te.discover_trend() == []
-    monkeypatch.setattr(te, "scrape_text", lambda url, limit=3000: "본문 " * 100)
+    monkeypatch.setattr(te, "_trend_bodies", lambda kw: [("연합", "본문 " * 100), ("KBS", "본문")])
     got = te.discover_trend()
     assert len(got) == 1 and "[기사 본문 발췌" in got[0]["facts_text"]
