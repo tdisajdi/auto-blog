@@ -1,0 +1,15 @@
+// 2판 시안 사건 목록 - 날짜·사건은 실제, 숫자는 적용 때 지수로 계산(시안은 자리만). 번호는 날짜순으로 코드가 매김.
+window.T8_EVENTS = [
+ {d:'1987-10', end:null, up:false, ko:['블랙먼데이','프로그램 매매와 고평가 우려가 겹침','10월 19일 하루에 미국 주가가 크게 떨어짐'], en:['Black Monday','Program trading met worries about high valuations','U.S. stocks fell sharply in a single day on 19 October']},
+ {d:'1995-01', end:'2000-03', up:true, ko:['닷컴 상승','인터넷 기업에 대한 기대가 커짐','기술주 중심으로 오래 오름'], en:['Dot-com boom','Expectations for internet companies grew','A long rally led by tech stocks']},
+ {d:'1997-07', end:null, up:false, ko:['아시아 외환위기','달러 빚이 많던 아시아 나라에서 돈이 빠져나감','태국 바트화 폭락 뒤 한국은 IMF 구제금융'], en:['Asian financial crisis','Money fled Asian economies with heavy dollar debt','After the Thai baht collapsed, Korea turned to an IMF bailout']},
+ {d:'2000-03', end:'2002-10', up:false, ko:['닷컴 붕괴','이익 없는 기업 주가가 버티지 못함','나스닥 중심으로 2년 넘게 내림'], en:['Dot-com bust','Share prices of companies without profits gave way','A slide of more than two years led by the Nasdaq']},
+ {d:'2008-09', end:'2009-03', up:false, ko:['리먼 브러더스 파산','미국 주택 대출 부실이 금융회사로 번짐','세계 금융시장이 함께 흔들림'], en:['Lehman Brothers collapse','Bad U.S. mortgages spread to financial firms','Markets around the world were shaken together']},
+ {d:'2009-03', end:null, up:true, ko:['미국 양적완화 확대','연준이 국채·주택채권을 대규모로 사들이기로 함','금융위기 바닥 뒤 긴 상승의 출발점'], en:['U.S. quantitative easing expanded','The Fed decided to buy Treasuries and mortgage bonds at scale','The starting point of a long rise after the crisis low']},
+ {d:'2011-08', end:null, up:false, ko:['미국 신용등급 강등·유럽 재정위기','S&P가 미국 신용등급을 처음 낮추고 남유럽 나라 빚 걱정이 커짐','8월 초 세계 주가가 함께 내림'], en:['U.S. downgrade and euro debt crisis','S&P cut the U.S. credit rating for the first time as southern European debt fears grew','Stocks around the world fell together in early August']},
+ {d:'2015-06', end:'2015-08', up:false, ko:['중국 증시 폭락','빚을 낸 주식 투자가 몰린 뒤 거품이 꺼짐','상하이 증시가 크게 내리고 8월 위안화 절하로 세계 시장도 흔들림'], en:['China stock crash','A bubble built on borrowed money burst','Shanghai stocks fell hard, and the August yuan devaluation shook markets worldwide']},
+ {d:'2018-03', end:'2018-12', up:false, ko:['미중 무역전쟁','미국과 중국이 서로 관세를 올림','연말에 금리 걱정까지 겹쳐 주가가 내림'], en:['U.S.-China trade war','The U.S. and China raised tariffs on each other','Rate worries added to the fall late in the year']},
+ {d:'2020-02', end:'2020-03', up:false, ko:['코로나19 폭락','전염병으로 경제 활동이 멈춤','몇 주 만에 크게 떨어진 뒤 빠르게 회복'], en:['COVID-19 crash','A pandemic stopped economic activity','A sharp fall within weeks, then a quick recovery']},
+ {d:'2022-01', end:'2022-10', up:false, ko:['금리 급등','물가를 잡으려 미국 금리가 빠르게 오름','주식과 채권이 함께 내림'], en:['Rate shock','U.S. rates rose fast to fight inflation','Stocks and bonds fell together']},
+ {d:'2022-11', end:'', up:true, ko:['ChatGPT와 AI 상승','생성형 AI 공개 뒤 반도체·빅테크에 돈이 몰림','엔비디아 등 AI 관련주 중심으로 오름'], en:['ChatGPT and the AI rally','After generative AI went public, money poured into chips and big tech','A rise led by AI-related stocks such as Nvidia']},
+].sort((a,b)=>a.d<b.d?-1:1).map((e,i)=>Object.assign(e,{n:i+1}));
