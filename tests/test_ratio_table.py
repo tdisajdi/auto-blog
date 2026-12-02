@@ -23,6 +23,8 @@ def test_build_html():
     assert '<a href="https://ondo99.com/2026/11/21/apple">애플</a>' in h
     assert "(비교) S&amp;P 500 ETF(SPY)" in h and "+9.8%" in h
     assert "한국 회사 PER은" in h and "(비교) KODEX 200" in h
+    kr = h[h.index("한국 상장 대형주"):h.index("이 표를 읽는 법")]
+    assert ">PER<" not in kr and ">PER<" in h[:h.index("한국 상장 대형주")]
     assert "2026-12-01 종가 기준" in h and "-66.3% (2020~)" in h and "금융회사는" in h
     for bad in ("저평가", "싸다", "추천", "매수하"):
         assert bad not in h.replace("매수·매도를 권유하지", "")
