@@ -483,13 +483,56 @@ def render_fx_hedge(r, asset, hedged_name, more=()):
 # usd: 그 나라 주식을 담은 미국 상장 대표 ETF(달러), kr: 국내 상장 같은 나라 ETF(원화, 추종 지수가 다를 수 있음)
 COUNTRIES = {
     "japan": {"ko": "일본", "usd": "EWJ", "usd_name": "EWJ(iShares MSCI Japan)", "usd_index": "MSCI 일본 지수",
-              "kr": "241180.KS", "kr_name": "TIGER 일본니케이225", "kr_index": "닛케이225 지수"},
+              "kr": "241180.KS", "kr_name": "TIGER 일본니케이225", "kr_index": "닛케이225 지수",
+              "local": "^N225", "local_name": "닛케이225 지수(엔화 기준)", "ccy": "JPYKRW=X", "ccy_name": "엔/원 환율(1엔당 원)",
+              "lead": {"q": "일본 증시 자체(닛케이225, 엔화 기준)는 얼마나 올랐고, 엔화 약세·강세가 원화로 투자한 사람의 수익을 얼마나 바꿨나",
+                       "words": ["엔화", "엔저", "엔/원", "엔·원", "엔 약세", "엔 강세"]}},
     "india": {"ko": "인도", "usd": "INDA", "usd_name": "INDA(iShares MSCI India)", "usd_index": "MSCI 인도 지수",
-              "kr": "453870.KS", "kr_name": "TIGER 인도니프티50", "kr_index": "니프티50 지수"},
+              "kr": "453870.KS", "kr_name": "TIGER 인도니프티50", "kr_index": "니프티50 지수",
+              "local": "^NSEI", "local_name": "니프티50 지수(루피 기준)", "ccy": "INRKRW=X", "ccy_name": "루피/원 환율(1루피당 원)",
+              "lead": {"q": "인도 증시 자체(니프티50, 루피 기준)는 얼마나 움직였고, 루피 약세가 원화로 투자한 사람의 수익을 얼마나 깎았나",
+                       "words": ["루피"]}},
     "china": {"ko": "중국", "usd": "MCHI", "usd_name": "MCHI(iShares MSCI China)", "usd_index": "MSCI 중국 지수(홍콩·미국 상장 중국 기업 포함)",
-              "kr": "192090.KS", "kr_name": "TIGER 차이나CSI300", "kr_index": "CSI300 지수(중국 본토 상하이·선전 상장 300개)"},
-    "taiwan": {"ko": "대만", "usd": "EWT", "usd_name": "EWT(iShares MSCI Taiwan)", "usd_index": "MSCI 대만 지수"},
+              "kr": "192090.KS", "kr_name": "TIGER 차이나CSI300", "kr_index": "CSI300 지수(중국 본토 상하이·선전 상장 300개)",
+              "local": "000300.SS", "local_name": "CSI300 지수(위안화 기준)", "ccy": "CNYKRW=X", "ccy_name": "위안/원 환율(1위안당 원)",
+              "lead": {"q": "중국 본토 주식(CSI300)과 홍콩·미국에 상장된 중국 기업(MSCI 중국)은 같은 기간 얼마나 다르게 움직였나",
+                       "words": ["본토", "CSI300", "CSI 300", "홍콩"]}},
+    "taiwan": {"ko": "대만", "usd": "EWT", "usd_name": "EWT(iShares MSCI Taiwan)", "usd_index": "MSCI 대만 지수",
+               "local": "^TWII", "local_name": "대만 가권지수(대만달러 기준)", "ccy": "TWDKRW=X", "ccy_name": "대만달러/원 환율"},
 }
+# 12-02: 나라 글 3편(846·857·884)이 같은 자료(달러·원화·SPY 표 하나)를 받아 뼈대가 같아짐 → 나라마다 '그 나라 증시 자체(현지 통화)'와
+# '그 나라 통화 대 원화'를 따로 계산해 주고(lead 질문의 자료), 제목이 약속한 질문(lead)을 첫 섹션에 둔다(desk.make_plan이 확인).
+
+
+def calc_local(index_close, ccy_close):
+    """현지 지수(현지 통화, 배당 제외)와 그 통화의 원화 값 변화를 1·3·5년 창으로. 원화 환산 ≈ (1+지수)×(1+통화)-1."""
+    import pandas as pd
+    i, c = index_close.copy(), ccy_close.copy()
+    i.index, c.index = i.index.normalize(), c.index.normalize()       # 거래소·환율 시각이 달라도 날짜로 맞춤
+    i, c = i[~i.index.duplicated(keep="last")], c[~c.index.duplicated(keep="last")]
+    a = pd.concat([i.rename("i"), c.rename("c")], axis=1, join="inner").dropna()
+    rows = []
+    for label, days in (("1년", 252), ("3년", 756), ("5년", 1260)):
+        if len(a) <= days:
+            continue
+        seg = a.iloc[-days - 1:]
+        ri = (seg["i"].iloc[-1] / seg["i"].iloc[0] - 1) * 100
+        rc = (seg["c"].iloc[-1] / seg["c"].iloc[0] - 1) * 100
+        rows.append({"label": label, "start": f"{seg.index[0]:%Y-%m-%d}", "index": ri, "ccy": rc,
+                     "krw": ((1 + ri / 100) * (1 + rc / 100) - 1) * 100})
+    return rows or None
+
+
+def render_local(rows, cfg):
+    if not rows or not cfg.get("local"):
+        return ""
+    out = [f"[{cfg['ko']} 증시 자체와 통화 - 코드 계산. 이 글의 첫 섹션 질문에 답하는 자료]"]
+    for x in rows:
+        out.append(f"- 최근 {x['label']}({x['start']}부터): {cfg['local_name']} {_pct(x['index'])}, {cfg['ccy_name']} {_pct(x['ccy'])} "
+                   f"→ 둘을 합친 원화 기준 지수 변화 약 {_pct(x['krw'])}")
+    out.append(f"- 지수는 배당 제외 가격, 통화는 원화로 본 그 나라 돈의 값 변화(+면 그 나라 돈이 원화보다 비싸짐). ETF 수익률과는 보수·배당·담은 종목 차이로 다름. "
+               + PAST_NOTE)
+    return "\n".join(out) + "\n"
 
 
 def _ret(close, days):
@@ -741,9 +784,14 @@ def guide_facts(topic_id, data_cache, rates_effect=None):
             up = _hist(cfg["usd"], period="5y", adjust=False)
             ref = _hist("SPY", period="6y")
             kr = _hist(cfg["kr"], period="6y") if cfg.get("kr") else None
-            return render_country(calc_country(u["Close"], fx["Close"], ref["Close"] if ref is not None else None,
-                                               kr["Close"] if kr is not None else None,
-                                               up["Close"] if up is not None else None), cfg)
+            facts, table = render_country(calc_country(u["Close"], fx["Close"], ref["Close"] if ref is not None else None,
+                                                       kr["Close"] if kr is not None else None,
+                                                       up["Close"] if up is not None else None), cfg)
+            if facts and cfg.get("local"):      # 12-02: 나라마다 다른 첫 질문의 자료(현지 지수·통화)
+                li, lc = _hist(cfg["local"], period="6y", adjust=False), _hist(cfg["ccy"], period="6y")
+                if li is not None and lc is not None:
+                    facts += render_local(calc_local(li["Close"], lc["Close"]), cfg)
+            return facts, table
         if topic_id == "parking-etf":
             res = {}
             for t in data_cache:

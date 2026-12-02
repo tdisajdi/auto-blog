@@ -141,11 +141,24 @@ def choose_visuals(raw, drawer, n_sections, avoid=()):
     return picks
 
 
-def _must_plan(must):
+def _must_plan(must, lead=None):
+    head = ""
+    if lead:    # 12-02: 제목이 약속한 질문 - 첫 섹션에서 바로 답한다(나라 글 3편이 같은 뼈대가 된 일)
+        head = ("[첫 섹션 질문 - 제목이 약속한 이 글만의 질문. 첫 번째 섹션이 이 질문에 바로 답하고, 소제목에 이 질문의 핵심 말을 넣으세요]\n"
+                f"- {lead['q']}\n")
     if not must:
-        return ""
-    return ("[이 글이 꼭 답해야 할 질문 - 섹션에 나눠 담으세요(순서·제목·관점은 자유)]\n"
-            + "\n".join(f"- {q}" for q in must) + "\n")
+        return head
+    return head + ("[이 글이 꼭 답해야 할 질문 - 섹션에 나눠 담으세요(순서·제목·관점은 자유" + (", 첫 섹션 질문은 빼고" if lead else "") + ")]\n"
+                   + "\n".join(f"- {q}" for q in must if not lead or q != lead["q"]) + "\n")
+
+
+def _lead_missed(plan, lead):
+    """12-02: 첫 섹션 소제목·목표에 lead 핵심 말이 없으면 그 소제목(맞으면 None)."""
+    if not lead or not plan or not plan.get("sections"):
+        return None
+    s = plan["sections"][0]
+    text = f"{s.get('heading', '')} {s.get('goal', '')}"
+    return None if any(w in text for w in lead.get("words", [])) else s.get("heading", "")
 
 
 def _must_review(must):
@@ -165,7 +178,7 @@ def _stray_tax_heading(plan, must):
     return next((s["heading"] for s in plan["sections"] if _TAX_WORDS.search(s["heading"])), None)
 
 
-def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=(), must=None):
+def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=(), must=None, lead=None):
     pool = ANGLES
     if kind_label == "기업 소개":
         # 12-01(832 다시 쓰기 미달 원인, LESSONS 11-25): '두 선택지 나란히'를 고르면 기업 글이 '직접 매수 vs ETF 어느 쪽'으로 짜여
@@ -175,13 +188,17 @@ def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=
     for attempt, angle in enumerate(angles):
         r = llm.call(prompt("plan", kind_label=kind_label, title_seed=title_seed, today=_today(), angle=angle,
                             facts=facts_text, memo=f"[운영자 메모 - 이 관점을 반영하세요] {memo}" if memo else "",
-                            drawer=drawer_text(drawer), must=_must_plan(must)),
+                            drawer=drawer_text(drawer), must=_must_plan(must, lead)),
                      step="기획", log=log, tier="fast", json_out=True, thinking=8192, start_key=attempt * 3)
         raw = llm.parse_json(r.text)
         plan = _valid_plan(raw)
         bad_tax = plan and _stray_tax_heading(plan, must)
         if bad_tax:     # 12-02: 846·1136 기획이 plan.txt '세금·계좌 섹션 따로 만들지 말 것'을 안 지킴 → 다음 관점으로 다시
             log.step("기획 다시", attempt=attempt + 1, reason=f"필수 질문에 없는 세금·계좌 섹션: {bad_tax[:40]}")
+            continue
+        missed = plan and _lead_missed(plan, lead)
+        if plan and missed is not None and attempt < len(angles) - 1:
+            log.step("기획 다시", attempt=attempt + 1, reason=f"첫 섹션이 제목 질문이 아님: {str(missed)[:40]}")
             continue
         if plan:
             plan["visuals"] = choose_visuals(raw.get("visuals"), drawer, len(plan["sections"]), avoid) if drawer else []
@@ -566,7 +583,7 @@ def apply_patches(html, edits, facts_text, log=None):
 
 
 def write_article(*, kind_label, title_seed, facts_text, rules, category_label, log, memo="", recent_posts=None,
-                  drawer=None, avoid_visuals=(), must_answer=None, visual_texts=()):
+                  drawer=None, avoid_visuals=(), must_answer=None, visual_texts=(), lead=None):
     """반환: {"html", "plan", "score", "issues", "clean"} 또는 None(실패 - 이유는 log에 있음).
     clean=True는 "검토 통과"(점수 기준 이상 + 치명·중요 문제 없음 + 교열 지적 없음). 아니면 임시글로."""
     # 자료에 나오는 어려운 말의 뜻(코드가 정한 그대로)을 자료 끝에 붙인다 - 작가·사실 검증 모두 같은 뜻을 본다(2026-11-06)
@@ -578,7 +595,9 @@ def write_article(*, kind_label, title_seed, facts_text, rules, category_label, 
     if kind_label == "기업 소개":   # 12-01: 기업 글의 '판단 기준' = 이 회사 숫자를 다시 볼 때 볼 것 - 직접 vs ETF 중 고르는 기준이 아님(832)
         common = [COMMON_MUST[0], COMPANY_MUST]
     must_answer = list(must_answer or []) + [q for q in common if q not in (must_answer or [])]
-    plan = make_plan(kind_label, title_seed, facts_text, memo, log, drawer=drawer, avoid=avoid_visuals, must=must_answer)
+    if lead and lead["q"] not in must_answer:
+        must_answer = [lead["q"]] + must_answer       # 검토도 이 질문에 답했는지 봄
+    plan = make_plan(kind_label, title_seed, facts_text, memo, log, drawer=drawer, avoid=avoid_visuals, must=must_answer, lead=lead)
     plan["_drawer"] = drawer or []
     posts = recent_posts or []
     link_rule = ("[내부 링크] 아래 글 중 이 글과 주제가 직접 이어지는 것이 있을 때만 1개를 골라, 정리 문단 끝에 "

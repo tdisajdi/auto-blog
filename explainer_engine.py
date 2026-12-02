@@ -702,6 +702,14 @@ def _closing_block(news, include_tax, tickers=None):
 # 진입점
 # ------------------------------------------------------------
 
+def _topic_lead(topic_id):
+    """12-02: 나라 글의 첫 섹션 질문(guide_calcs.COUNTRIES lead). 없으면 None."""
+    if not topic_id.startswith("market-"):
+        return None
+    import guide_calcs
+    return (guide_calcs.COUNTRIES.get(topic_id[7:]) or {}).get("lead")
+
+
 def run_explainer(topic, etf_module):
     global ea
     ea = etf_module
@@ -785,4 +793,5 @@ def run_explainer(topic, etf_module):
               # 11-21 나라 태그(백로그 95): 나라 시장 글에 나라 이름 - 나중에 나라 허브(3편↑)로 묶는 고리. 태그 화면은 검색 제외(noindex)
               "tags": _country_tags(topic_id)},
         search_seed=SEARCH_SEEDS.get(topic_id, ""),
+        lead=_topic_lead(topic_id),
     )
