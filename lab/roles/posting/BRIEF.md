@@ -18,6 +18,7 @@
 ## 2. 도구 (이 작업 환경)
 - 워드프레스 API는 이 환경에서 막혀 있다 → 깃허브 실행(publish.yml, ref=main)으로 한다. 공개 페이지·`https://ondo99.com/wp-json/...` 읽기는 됨.
 - 글 속 주가·시가총액 숫자가 의심되면 '확실하지 않음'으로 넘기지 말고 `{"site_pages": "price-check:티커,티커"}` 실행 로그의 [price-check] 줄로 원자료 확인(12-01).
+- 다시 쓰기 전에 자료가 의심되면(기간·숫자·빠진 항목) 글을 쓰지 말고 `{"topic": "dry:원래 주제"}`(예 dry:guide:market-japan, dry:company:NVDA)로 작가가 받을 자료만 먼저 본다 - Gemini를 쓰지 않음(12-02). 기업 자료만은 `{"site_pages": "company-facts:티커"}`도 됨.
 - 실행: GitHub 도구 `actions_run_trigger`(run_workflow, workflow_id=publish.yml, ref=main, inputs).
   - 새 글(아침 추천 주제 - pending_recommendation.json·pending_topic.json의 ticker, 12-01 사용자): inputs `{"topic": "<ticker 그대로, 예: ISSUE:fx>", "publish": "false"}` → 새 임시글 번호를 PR에 적음. 낮 분야 추천(pending_topic.json - energy:BZ=F 같은 topic_key)은 topic이 아니라 inputs `{"topic2_test": "<topic_key 그대로>"}`(임시글로 만듦). (맡길 때 회장이 그 추천 파일에 "taken"을 적어 다음 날 새 주제가 나오게 함) 그 뒤는 3번 순서(받기·읽기·고침·대조)와 같다.
   - 다시 쓰기(임시글): inputs `{"topic": "<주제 ID>", "replace_url": "https://ondo99.com/?p=<글번호>", "publish": "false"}`

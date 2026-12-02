@@ -270,6 +270,13 @@ def produce_article(*, kind_label, title_seed, facts_text, rules, category_label
     print(f"📋 [{kind_label}] {title_seed} - 편집국 시작")
     if search_seed and "[독자가 실제로 검색하는 말" not in facts_text:
         facts_text = facts_text + "\n" + search_questions_block(search_seed, facts=facts_text)
+    if os.environ.get("FACTS_ONLY"):      # 12-02 dry:주제 - 작가가 받을 자료만 출력하고 멈춤(기록부·Gemini 없음)
+        print(f"===== 자료만 보기: {kind_label} · {topic_id} · {title_seed} =====")
+        if lead:
+            print(f"[첫 섹션 질문] {lead.get('q', lead) if isinstance(lead, dict) else lead}")
+        print(facts_text)
+        print(f"[자료 글자 수] {len(facts_text):,} / 시스템 표 {visual_html.count('<table')}개 / 필수 질문 {len(must_answer or [])}개")
+        return "dry", title_seed, ""
     log = EditLog(article_type, topic_id, title_seed, category=os.environ.get("BLOG_CATEGORY", ""))
     try:
         result = write_article(kind_label=kind_label, title_seed=title_seed, facts_text=facts_text, rules=rules,
