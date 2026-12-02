@@ -64,3 +64,17 @@ def test_plan_problem_bait_and_thin():
     assert "낚시어" in ns["_plan_problem"]({"title": "환율의 비밀", "sections": secs})
     assert "분량" in ns["_plan_problem"]({"title": "t", "sections": [{"heading": "a", "chars": 800}] * 3})
     assert ns["_plan_problem"]({"title": "t", "sections": secs}) is None
+
+
+def test_title_matches_lead():
+    """12-02: 제목 질문과 첫 섹션 질문이 다르면 도입이 lead에만 답해 '제목 질문에 답함'이 빠짐(846 1차, 857 dry:에서 발견).
+    lead가 있는 나라는 제목에 lead의 핵심 말(통화·지수 이름)이 하나는 있어야 한다."""
+    import re
+    import guide_calcs as g
+    src = open(os.path.join(ROOT, "explainer_engine.py"), encoding="utf-8").read()
+    for k, c in g.COUNTRIES.items():
+        if not c.get("lead"):
+            continue
+        m = re.search(r'"id": "market-%s", "title": "([^"]+)"' % k, src)
+        assert m, k
+        assert any(w in m.group(1) for w in c["lead"]["words"]), (k, m.group(1))

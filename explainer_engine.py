@@ -54,7 +54,7 @@ GUIDE_TOPICS = [
     # 11-21 나라별 시장(사용자 '주식시장 큰 나라들') - 계산은 guide_calcs.COUNTRIES
     {"id": "market-japan", "title": "일본 ETF, 국내 상장 vs 미국 상장: 엔화가 원화 수익을 얼마나 바꿨나",
      "tickers": ["EWJ", "241180.KS"]},
-    {"id": "market-india", "title": "인도 주식 ETF, 달러로 볼 때와 원화로 볼 때 수익률은 얼마나 달랐을까",
+    {"id": "market-india", "title": "인도 ETF, 루피 약세가 원화 수익을 얼마나 깎았나: 니프티50과 원화 수익 비교",
      "tickers": ["INDA", "453870.KS"]},
     {"id": "market-china", "title": "중국 주식 ETF, 본토(CSI300)와 MSCI 중국은 무엇이 달랐을까",
      "tickers": ["MCHI", "192090.KS"]},
