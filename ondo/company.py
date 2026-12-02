@@ -193,6 +193,9 @@ def ratios(info, fin):
     if isinstance(pe, (int, float)) and 0 < pe < 1000:
         out["pe"] = float(pe)
     pb = info.get("priceToBook")
+    fc, pc = info.get("financialCurrency"), info.get("currency")
+    if fc and pc and fc != pc:      # 12-02: TSM(ADR) PBR 72.7배 - 대만 달러 장부가 ÷ 미국 달러 주가가 섞인 값
+        pb = None
     if isinstance(pb, (int, float)) and 0 < pb < 200:
         out["pb"] = float(pb)
     return out
