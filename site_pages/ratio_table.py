@@ -64,6 +64,8 @@ def collect():
                 row["rets"] = {y: list(v) for y, v in co.calc_returns(h["Close"], b["Close"] if b is not None else None,
                                                                          years=(1, 3, 5)).items()}
                 row["asof"] = f"{h.index[-1]:%Y-%m-%d}"
+                if (h.index[-1] - h.index[0]).days < 3600:      # 10년이 안 되는 회사(팔란티어·LG에너지솔루션) - 낙폭 칸에 시작 해
+                    row["since"] = h.index[0].year
         except Exception as e:
             print(f"⚠️ {tk} 자료 실패: {type(e).__name__}: {e}")
         rows.append(row)
@@ -92,13 +94,15 @@ def _table(rows, mk, links):
         body.append([r["ko"], (_pct(g) + span) if g is not None else "-",
                      _pct(r.get("margin"), sign=False) + (f" ({r['year']})" if r.get("margin") is not None and r.get("year") else ""),
                      f"{r['pe']:.1f}배" if r.get("pe") else "-",
-                     _pct(r.get("mdd")), _pct(r.get("vs_high")),
+                     _pct(r.get("mdd")) + (f" ({r['since']}~)" if r.get("since") and r.get("mdd") is not None else ""),
+                     _pct(r.get("vs_high")),
                      _pct((rets.get(1) or [None])[0]), _pct((rets.get(3) or [None])[0]), _pct((rets.get(5) or [None])[0])])
     tk, bn = BENCH[mk]
     body.append([f"(비교) {bn}", "-", "-", "-", "-", "-"] + [_pct(bench_rets.get(y)) for y in (1, 3, 5)])
     asof = max((r.get("asof") or "" for r in rs), default="")
     note = ("매출 연평균 = 최근 4개 회계연도 첫해→마지막 해 연평균 증가(괄호는 회계연도), 영업이익률 = 마지막 회계연도 영업이익 ÷ 매출, "
-            "PER = Yahoo Finance 지난 12개월 이익 기준, 최대 낙폭·최고가 대비 = 최근 10년 종가(배당 제외), 주가 변화 = 배당 반영 종가. "
+            "은행·보험 같은 금융회사는 손익계산서에 영업이익 항목이 없어 영업이익률을 '-'로 둡니다. "
+            "PER = Yahoo Finance 지난 12개월 이익 기준, 최대 낙폭·최고가 대비 = 최근 10년 종가(배당 제외, 상장한 지 10년이 안 되면 괄호의 해부터), 주가 변화 = 배당 반영 종가. "
             + ("한국 회사 PER은 Yahoo Finance에 없는 경우가 많아 '-'로 둡니다. " if mk == "kr" else "")
             + "회계연도가 회사마다 달라 같은 줄이라도 기간이 다를 수 있음. 시가총액 큰 순. ondo 계산, 과거 숫자일 뿐 앞으로도 같다는 보장은 없음.")
     title = ("미국 상장 대형주" if mk == "us" else "한국 상장 대형주") + (f" ({asof} 종가 기준)" if asof else "")

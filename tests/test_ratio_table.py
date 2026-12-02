@@ -10,7 +10,7 @@ def test_build_html():
     from site_pages import ratio_table as rt
     rows = [
         {"ticker": "NVDA", "ko": "엔비디아", "market": "us", "cap": 3e12, "growth": 100.0, "growth_span": "2023~2026",
-         "margin": 60.4, "year": 2026, "pe": 16.4, "mdd": -66.3, "vs_high": -34.5,
+         "margin": 60.4, "year": 2026, "pe": 16.4, "mdd": -66.3, "vs_high": -34.5, "since": 2020,
          "rets": {"1": [-12.7, 9.8], "3": [300.0, 60.0]}, "asof": "2026-12-01"},
         {"ticker": "AAPL", "ko": "애플", "market": "us", "cap": 4e12, "growth": 2.0, "growth_span": "2022~2025",
          "margin": 31.0, "year": 2025, "pe": 30.0, "mdd": -33.0, "vs_high": -5.0, "rets": {"1": [5.0, 9.8]}, "asof": "2026-12-01"},
@@ -23,6 +23,6 @@ def test_build_html():
     assert '<a href="https://ondo99.com/2026/11/21/apple">애플</a>' in h
     assert "(비교) S&amp;P 500 ETF(SPY)" in h and "+9.8%" in h
     assert "한국 회사 PER은" in h and "(비교) KODEX 200" in h
-    assert "2026-12-01 종가 기준" in h
+    assert "2026-12-01 종가 기준" in h and "-66.3% (2020~)" in h and "금융회사는" in h
     for bad in ("저평가", "싸다", "추천", "매수하"):
         assert bad not in h.replace("매수·매도를 권유하지", "")
