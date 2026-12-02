@@ -629,20 +629,36 @@ def search_questions_block(seed, limit=12, facts=""):
 _TREND_EXCLUDE_HINT = "사람 이름(연예인·정치인·운동선수 포함), 사건사고·범죄·재난·사망, 정치·선거, 스포츠 경기 결과, 특정 방송 회차"
 
 
-def _trend_bodies(news, need=3, limit=1200):
-    """12-02: 트렌드 뉴스의 기사 본문 발췌 [(언론, 본문)] - 구글 뉴스 주소는 따라가 원문을 읽음. 못 읽으면 뺌."""
+def _naver_article(url, limit):
+    """네이버 뉴스 기사(n.news.naver.com) 본문·언론사. 못 읽으면 ("", "")."""
+    try:
+        from bs4 import BeautifulSoup
+        r = requests.get(url, headers=UA, timeout=12)
+        r.raise_for_status()
+        soup = BeautifulSoup(r.text, "html.parser")
+        box = soup.select_one("#dic_area") or soup.select_one("#newsct_article")
+        txt = re.sub(r"\s+", " ", box.get_text(" ", strip=True)) if box else ""
+        m = soup.find("meta", attrs={"property": "og:article:author"})
+        src = (m.get("content", "") if m else "").split("|")[0].strip()
+        return (txt[:limit], src) if len(txt) > 200 else ("", "")
+    except Exception:
+        return "", ""
+
+
+def _trend_bodies(kw, need=3, limit=1200):
+    """12-02: 트렌드 검색어의 기사 본문 발췌 [(언론, 본문)]. 구글 뉴스 주소는 원문으로 안 풀려(dry:trend 0개) 네이버 뉴스 검색의 기사 주소를 읽음."""
+    try:
+        r = requests.get("https://m.search.naver.com/search.naver", headers=UA, timeout=12,
+                         params={"where": "m_news", "query": kw, "sort": "1"})
+        urls = list(dict.fromkeys(re.findall(r"https://n\.news\.naver\.com/mnews/article/\d+/\d+", r.text)))
+    except Exception as e:
+        print(f"ℹ️ 네이버 뉴스 검색 실패: {type(e).__name__}")
+        urls = []
     out = []
-    for n in news:
-        url = n.get("url", "")
-        if "news.google.com" in url:
-            try:
-                r = requests.get(url, headers=UA, timeout=10, allow_redirects=True)
-                url = r.url if "news.google.com" not in r.url else ""
-            except Exception:
-                url = ""
-        txt = scrape_text(url, limit) if url else ""
+    for u in urls[:8]:
+        txt, src = _naver_article(u, limit)
         if txt:
-            out.append((n.get("source", ""), txt))
+            out.append((src or "네이버 뉴스", txt))
         if len(out) >= need:
             break
     return out
@@ -672,7 +688,7 @@ def discover_trend():
         if not block:
             continue                   # 검색 관심도 자료가 없으면 뉴스 제목만으로는 쓰지 않는다(2026-11-08)
         momentum = interest["momentum_pct"]
-        bodies = _trend_bodies(news)
+        bodies = _trend_bodies(kw)
         if len(bodies) < 2:
             # 12-02 임금피크제(1152): 관심도 3줄 + 기사 제목만으로 쓰니 원인·전망을 지어내 미달(0.76) - 본문 2개 미만이면 쓰지 않음
             print(f"ℹ️ 트렌드 '{kw}' 건너뜀: 기사 본문을 {len(bodies)}개만 확인(2개 필요)")
