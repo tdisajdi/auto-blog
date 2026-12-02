@@ -34,3 +34,11 @@ def test_table_reread_in_list_and_split_sentences():
     assert any("나눠" in x for x in table_rereads(split, [tab]))
     ok = tab + "<p>손실의 대부분은 환율에서 나왔습니다. 6개월 원화 -14.5% 중 주가 몫은 작았습니다.</p>"
     assert table_rereads(ok, [tab]) == []
+
+
+def test_unlinked_refs_skips_linked():
+    """12-02 846: 링크 바로 뒤 '글에 정리'는 링크 있는 언급(오탐이었음), 링크 없는 언급은 그대로 잡음."""
+    from ondo.checks import crosspost as c
+    h = '<p>세금 차이는 <a href="x">세금 비교</a> 글에 정리되어 있습니다.</p><p>자세한 건 세금 비교 글에서 확인하세요.</p>'
+    got = c.unlinked_refs(1, h)
+    assert len(got) == 1 and "자세한" in got[0][2]
