@@ -20,6 +20,8 @@ def test_patch_judgment_lost():
     assert judgment_lost(before, "<p>끝.</p>")
     assert judgment_lost(before, before) == []
     assert judgment_lost("<p>끝.</p>", "<p>끝.</p>") == []
+    # 12-02 846: 기준 문장을 다른 꼴로 고쳐 쓴 것은 남은 것으로 봄
+    assert judgment_lost(before, "<p>수익률을 다시 비교할 때는 환율이 얼마나 움직였는지도 같이 보면, 차이를 읽을 수 있습니다.</p>") == []
 
 
 def test_table_reread_in_list_and_split_sentences():
