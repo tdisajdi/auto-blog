@@ -600,6 +600,9 @@ jobs:
             elif [[ "${{ github.event.inputs.site_pages }}" == price-check:* ]]; then
               # 12-01 글 속 주가 숫자 원자료 확인(이 작업 환경은 Yahoo가 막혀 깃허브에서)
               python site_pages/price_check.py "$(echo "${{ github.event.inputs.site_pages }}" | cut -c13- | tr -cd 'A-Za-z0-9.,=^-')" || echo "주가 확인 실패"
+            elif [[ "${{ github.event.inputs.site_pages }}" == company-facts:* ]]; then
+              # 12-02 기업 글 자료만 뽑아 보기(Gemini 없음)
+              python site_pages/company_facts.py "$(echo "${{ github.event.inputs.site_pages }}" | cut -c15- | tr -cd 'A-Za-z0-9.,-')" || echo "기업 자료 보기 실패"
             elif [[ "${{ github.event.inputs.site_pages }}" == div-dates:* ]]; then
               # 11-22 배당 지급일별 기록 보기(해마다 합계가 들쭉날쭉할 때 원인 확인)
               python site_pages/div_dates.py "$(echo "${{ github.event.inputs.site_pages }}" | cut -c11- | tr -cd 'A-Za-z0-9.,-')" || echo "배당 기록 보기 실패"

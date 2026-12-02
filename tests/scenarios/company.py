@@ -98,3 +98,23 @@ assert "판단 기준" in _p["sections"][0]["goal"] and all("판단 기준" not 
 _p = _dk._valid_plan({"sections": [{"heading": "a", "goal": "x"}, {"heading": "b", "goal": "y 판단 기준: z"}, {"heading": "c", "goal": "w"}]})
 assert "판단 기준" not in _p["sections"][0]["goal"]
 print("criteria assign ok")
+
+# 12-02 T15 분기·기간 수익률·같은 업종 비율
+qcols = [pd.Timestamp(x) for x in ("2024-09-30", "2024-12-31", "2025-03-31", "2025-06-30", "2025-09-30")][::-1]
+qinc = pd.DataFrame([[102e9, 94e9, 95e9, 124e9, 95e9], [32e9, 28e9, 29e9, 42e9, 29e9]], index=["Total Revenue", "Operating Income"], columns=qcols)
+qs = co.parse_quarters(qinc)
+assert len(qs) == 5 and qs[-1][1] == 102e9 and co.quarter_label(qs[-1][0]) == "2025년 7~9월" and co.quarter_label(pd.Timestamp("2025-02-28")) == "2024년 12월~2025년 2월"
+cl = pd.Series([100 + i * 0.05 for i in range(2600)], index=pd.bdate_range("2016-01-04", periods=2600))
+rt = co.calc_returns(cl, cl * 0 + 50)
+assert set(rt) == {1, 3, 5} and abs(rt[1][1]) < 1e-9 and rt[1][0] > 0, rt      # 10년은 자료가 모자라 뺌
+own = co.ratios({"trailingPE": 35.2, "priceToBook": -3}, fin)
+assert own["pe"] == 35.2 and "pb" not in own and round(own["margin"], 1) == 32.0 and own["growth_span"] == "2022~2025"
+f3, h3 = co.build("AAPL", profile=p, fin=fin, dd=dd, div=None, weights=[], quarters=qs, rets=rt, bench_name="S&P 500 ETF(SPY)",
+                  own=own, peers=[("MSFT", "마이크로소프트", {"margin": 45.0, "year": 2025, "pe": 33.0})])
+for s in ["[최근 분기 실적", "2025년 7~9월: 매출 1,020억 달러", "1년 전 같은 분기(2024년 7~9월)보다 매출 +7.4%",
+          "1년: +", "(같은 기간 S&P 500 ETF(SPY) +0.0%)", "- 애플: 매출 연평균", "PER 35.2배", "- 마이크로소프트: 영업이익률 45.0%(2025년), PER 33.0배", "낫다·싸다·비싸다고 판단하지 말 것"]:
+    assert s in f3, (s, f3)
+assert "같은 업종 회사 비율 비교" in h3 and "33.0배" in h3
+f4, h4 = co.build("AAPL", profile=p, fin=fin, dd=dd, div=None, weights=[], own=own, peers=[])
+assert "비율 비교" not in h4          # 비교 회사가 없으면 표 없음
+print("company T15 ok")
