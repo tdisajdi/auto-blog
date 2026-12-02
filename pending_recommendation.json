@@ -1,36 +1,35 @@
 {
-  "ticker": "395160.KS,0182R0.KS,475300.KS",
-  "label": "KODEX AI반도체TOP2플러스(섹터) vs 1Q K반도체TOP2+(섹터) vs SOL 반도체전공정(섹터)",
+  "ticker": "EFA,0273T0.KS",
+  "label": "EFA(해외 주식) vs TIGER 미국3개지수액티브(해외 주식)",
   "article_type": "비교",
-  "reason": "검색량 94.3% 폭증이라는 압도적인 데이터와 더불어 주가 상승 및 거래량 수반까지 완벽한 모멘텀을 갖추고 있어 독자들의 클릭을 유도하기 가장 좋은 주제입니다. 단순히 반도체 섹터를 나열하는 것이 아니라 '상위 2개 기업 집중'이라는 확실한 투자 논리를 전개할 수 있어, 독자들에게 실질적인 전략적 인사이트를 제공하기에 가장 적합합니다.",
+  "reason": "구글 검색 관심도가 1,214% 폭증하며 투자자들의 새로운 시장 탐색 욕구가 압도적으로 높게 나타나고 있어 오늘 포스팅으로 가장 적합합니다. 단순한 상품 소개를 넘어 미국 편중 위험을 해소하고 선진국 시장으로 자산을 배분해야 하는 시의적절한 투자 당위성을 제시할 수 있어 독자들에게 높은 가치를 제공할 것입니다.",
   "candidates": [
     {
-      "ticker": "DBC",
-      "signal_score": 12.19
-    },
-    {
-      "ticker": "462900.KS",
-      "signal_score": 10.32
-    },
-    {
       "ticker": "148070.KS",
-      "signal_score": 8.18
+      "signal_score": 14.04
     },
     {
-      "ticker": "0117V0.KS",
-      "signal_score": 5.98
+      "ticker": "423160.KS",
+      "signal_score": 4.64
     },
     {
-      "ticker": "395160.KS",
-      "signal_score": 5.91
+      "ticker": "132030.KS",
+      "signal_score": 3.24
+    },
+    {
+      "ticker": "SLV",
+      "signal_score": 3.15
+    },
+    {
+      "ticker": "EFA",
+      "signal_score": 2.46
     }
   ],
-  "created_at": "2026-12-01T22:33:52.540212",
+  "created_at": "2026-12-02T22:33:39.823154",
   "reminder_count": 0,
-  "message_id": 617,
+  "message_id": 635,
   "message_ids": [
-    617
+    635
   ],
-  "sent_at": "2026-12-01T22:33:53.266305",
-  "taken": "12-02 한글 포스팅 지부장 · 새글-반도체"
+  "sent_at": "2026-12-02T22:33:40.515147"
 }
