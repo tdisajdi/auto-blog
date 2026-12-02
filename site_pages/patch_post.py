@@ -71,7 +71,7 @@ def _facts_for(pid):
     return ""
 
 
-JUDGE = re.compile(r"다시 볼 때|볼 때는|보면 됩니다|가늠할 수|판단 기준|기준으로 삼")
+JUDGE = re.compile(r"다시 볼 때|볼 때는|보면 됩니다|가늠할 수|판단 기준|기준으로 삼|할 때는[^.]{0,80}(같이 |함께 |먼저 )?보")   # 12-02 846: '다시 비교할 때는 … 같이 보면'도 기준 문장
 
 
 def judgment_lost(before, after):
