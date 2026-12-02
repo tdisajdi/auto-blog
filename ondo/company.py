@@ -244,11 +244,11 @@ def div_odd_lines(div, f2):
         nb = [ser[j][1] for j in (i - 1, i + 1) if 0 <= j < len(ser) and ser[j][0] not in moved]
         if nb and min(nb) > 0 and v >= max(nb) * 1.5:
             odd.append(y)
-    out = ["- 해마다 주당 배당: " + ", ".join(f"{y}년 {f2(v)}" for y, v in ser)]
+    out = ["- 해마다 주당 배당(흐름을 읽는 데만 - 본문에 해마다 늘어놓지 말 것, 12-02 832): " + ", ".join(f"{y}년 {f2(v)}" for y, v in ser)]
     for y, prev, m in shifts:
         out.append(f"- 지급 달이 해를 넘김: {prev}년까지는 12월 지급 기록이 있었는데 {y}년에는 12월 기록이 없고 {y + 1}년 {m}월에 기록이 있음. "
                    f"그래서 {y}년 합계는 다른 해보다 적게, {y + 1}년 합계는 많게 잡혔을 수 있음 - {y}년·{y + 1}년 합계로 "
-                   f"'배당을 줄였다·늘렸다·두 배'라고 쓰지 말 것. 해마다 숫자를 쓸 때 {y}년을 빼지 말고 '{y}년에는 12월 지급 기록이 없고 {y + 1}년 {m}월에 있음'을 바로 옆에 붙일 것"
+                   f"'배당을 줄였다·늘렸다·두 배'라고 쓰지 말 것. {y}년·{y + 1}년을 언급하면 '{y}년에는 12월 지급 기록이 없고 {y + 1}년 {m}월에 있음'을 바로 옆에 붙일 것(해마다 늘어놓지는 말 것)"
                    f"(왜 바뀌었는지는 자료에 없으니 짐작해 쓰지 말 것). 연평균 증가율은 {ser[0][0]}년과 {ser[-1][0]}년 두 해만 비교한 숫자")
     if odd:
         # 11-21 SK하이닉스: 마지막 해(2025년)가 튄 경우에도 '시작 해…나쁘게'라고 적어 틀린 안내 → 자리별로 다르게
@@ -261,7 +261,7 @@ def div_odd_lines(div, f2):
         else:
             effect = "중간에 튄 해가 있어 연평균 증가율만으로는 해마다 흐름이 안 보임"
         out.append(f"- {', '.join(f'{y}년' for y in odd)}은 {where}보다 지급이 크게 많았음(1.5배 넘음). "
-                   f"{effect}. 해마다 숫자를 함께 볼 것. 많았던 이유는 자료에 없으니 짐작해 쓰지 말 것")
+                   f"{effect}. 연평균과 함께 이 해를 한 문장으로 짚을 것(해마다 늘어놓지는 말 것). 많았던 이유는 자료에 없으니 짐작해 쓰지 말 것")
     return out
 
 
@@ -495,6 +495,35 @@ def title_seed(ticker, has_weights=True, has_div=True):
     return f"{eun(nm)} 어떤 회사인가: {head}{tail}"
 
 
+def company_lead(ticker, fin=None, dd=None, rets=None, bench_name="", own=None):
+    """12-02 832: 제목·첫 섹션을 '네 가지 나열' 대신 자료에서 가장 눈에 띄는 대비 하나로(나라 글 lead와 같은 꼴).
+    숫자는 자료 문구와 같은 꼴(+100.0%)로 - 제목 숫자가 자료에 있어야 함. 반환 (제목 씨앗, lead) 또는 (None, None)."""
+    nm = COMPANIES.get(ticker, {}).get("ko") or ticker
+    own, rets, fin = own or {}, rets or {}, fin or []
+    g, span = own.get("growth"), own.get("growth_span", "")
+    r1 = rets.get(1)
+    m0 = fin[0][2] / fin[0][1] * 100 if fin and fin[0][1] and fin[0][2] is not None else None
+    m1 = own.get("margin")
+    if g is not None and g >= 15 and r1 and r1[1] is not None and r1[0] < r1[1]:
+        return (f"{nm}, 매출이 연평균 {g:+.1f}% 늘 때 주가는 얼마나 따라왔나",
+                {"q": f"{nm}의 매출은 연평균 {g:+.1f}%({span}) 늘었는데, 주가는 최근 1년 {r1[0]:+.1f}%로 같은 기간 {bench_name or '시장'} {r1[1]:+.1f}%보다 낮았다 - 실적과 주가는 어떻게 따로 움직였나",
+                 "words": ["매출", "주가"]})
+    if m0 is not None and m1 is not None and m0 - m1 >= 5:
+        return (f"{nm}, 영업이익률이 {m0:.1f}%에서 {m1:.1f}%로 줄어드는 동안 주가는 어떻게 움직였나",
+                {"q": f"{nm}의 영업이익률은 {fin[0][0]}년 {m0:.1f}%에서 {fin[-1][0]}년 {m1:.1f}%로 줄었다 - 그동안 매출과 주가는 어떻게 움직였나",
+                 "words": ["영업이익률", "이익률"]})
+    if dd and dd.get("now_vs_peak") is not None and dd["now_vs_peak"] <= -25:
+        hd = f"({dd['high_date']})" if dd.get("high_date") else ""
+        return (f"{nm} 주가는 최고가에서 얼마나 내려와 있고, 그동안 실적은 어떻게 변했나",
+                {"q": f"{nm} 주가는 10년 최고가{hd}보다 {dd['now_vs_peak']:.1f}% 낮다 - 그동안 매출·이익은 어떻게 변했나",
+                 "words": ["최고가"]})
+    if g is not None and m1 is not None:
+        return (f"{nm}, 매출 연평균 {g:+.1f}%·영업이익률 {m1:.1f}%는 같은 업종과 비교하면 어떤가",
+                {"q": f"{nm}의 매출 연평균 {g:+.1f}%({span})·영업이익률 {m1:.1f}%는 같은 업종 회사와 비교하면 어느 정도인가(비율만, 낫다·싸다 판단 없이)",
+                 "words": ["같은 업종", "업종"]})
+    return None, None
+
+
 def closing_html(ticker, weights, has_div=True):
     from ondo.media import sources
     links = [sources.ticker_link(ticker)] + [sources.ticker_link(e) for e, _, _ in weights]
@@ -526,7 +555,8 @@ def run_company(ticker, ea):
     import explainer_engine as xe
     c = COMPANIES[ticker]
     # 11-21 알파벳: 배당이 5년치가 안 되면(div=False) 제목·출처에 '배당'을 넣지 않음 - bool(div)
-    produce_article(kind_label="기업 소개", title_seed=title_seed(ticker, bool(weights), bool(div)), facts_text=facts,
+    t_lead, lead = company_lead(ticker, fin=fin, dd=dd, rets=extra.get("rets"), bench_name=extra.get("bench_name", ""), own=extra.get("own"))
+    produce_article(kind_label="기업 소개", title_seed=t_lead or title_seed(ticker, bool(weights), bool(div)), facts_text=facts, lead=lead,
                     rules=xe._SECTION_RULES + RULES + ("- [표 금지] 이 글에는 시스템이 계산표를 넣습니다. 본문에 <table>을 새로 만들지 말고, "
                                                        "표의 숫자를 문장에서 다시 늘어놓지 말고, 전환점 하나와 그 숫자가 뜻하는 것만 쓰세요(12-01 854·870).\n" if "<table" in visual else ""),
                     category_label="ETF/기업 소개", article_type="company", topic_id=ticker.replace(".KS", ""),

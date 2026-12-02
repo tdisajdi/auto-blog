@@ -42,3 +42,12 @@ def test_unlinked_refs_skips_linked():
     h = '<p>세금 차이는 <a href="x">세금 비교</a> 글에 정리되어 있습니다.</p><p>자세한 건 세금 비교 글에서 확인하세요.</p>'
     got = c.unlinked_refs(1, h)
     assert len(got) == 1 and "자세한" in got[0][2]
+
+
+def test_direct_vs_etf_soft():
+    """12-02 832: 직접 vs ETF 고르기 문장은 [참고]로 고쳐쓰기에 전달(막지는 않음)."""
+    from ondo.checks import lint
+    _, issues, _ = lint.fix_and_check("<h1>엔비디아</h1><p>직접 투자와 ETF 중 어느 방식이 맞는지 종합적으로 고려해야 합니다.</p>")
+    assert any("직접 투자 vs ETF" in i and i.startswith(lint.SOFT) for i in issues)
+    _, issues, _ = lint.fix_and_check("<h1>엔비디아</h1><p>SPY에 100만 원을 넣으면 약 7만 원이 엔비디아 몫입니다.</p>")
+    assert not any("직접 투자 vs ETF" in i for i in issues)
