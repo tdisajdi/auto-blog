@@ -1624,6 +1624,13 @@ def run_confirmed():
 def run_test(category):
     """시험용: 승인 없이 그 분야 후보 중 가장 강한 것으로 바로 글을 쓴다(공개 안 됨 - 자동 발행이 꺼져 있으면 임시글).
     두 번째 글(에너지·사회 등)을 텔레그램 승인을 기다리지 않고 시험하려고 만들었다(2026-11-02)."""
+    pend = _load_json_file(PENDING_TOPIC_FILE, {}) or {}
+    if ":" in category and pend.get("topic_key") == category and pend.get("facts_text"):
+        # 12-02 낮 추천(예 trend:임금피크제)을 그대로 쓰기 - 'trend'만 넣으면 오늘 검색어를 새로 골라 다른 주제가 됨
+        print(f"🧪 시험 글(낮 추천 그대로): {pend.get('title_seed', '')}")
+        _save_json_file(CONFIRMED_TOPIC_FILE, dict(pend, memo=""))
+        run_confirmed()
+        return
     category, _, ticker = category.partition(":")
     if ticker:
         os.environ["TEST_TICKER"] = ticker
