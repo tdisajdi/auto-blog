@@ -832,9 +832,12 @@ def _eia_weekly(kind):
         return ""
     route, series, name, unit = spec
     try:
-        r = requests.get(f"https://api.eia.gov/v2/{route}/data/", timeout=20, params={
-            "api_key": key, "frequency": "weekly", "data[0]": "value", "facets[series][]": series,
-            "sort[0][column]": "period", "sort[0][direction]": "desc", "length": 53})
+        q = {"api_key": key, "frequency": "weekly", "data[0]": "value", "facets[series][]": series,
+             "sort[0][column]": "period", "sort[0][direction]": "desc", "length": 53}
+        try:
+            r = requests.get(f"https://api.eia.gov/v2/{route}/data/", timeout=20, params=q)
+        except requests.exceptions.Timeout:      # 12-02 1140: 시간 초과 한 번에 재고가 통째로 빠짐 → 한 번 더(길게)
+            r = requests.get(f"https://api.eia.gov/v2/{route}/data/", timeout=40, params=q)
         rows = r.json().get("response", {}).get("data", [])
         if not rows:
             return ""
@@ -871,9 +874,15 @@ def _price_stats(h):
     avg = float(h.mean())
     day = lambda d: f"({d:%Y-%m-%d})" if hasattr(d, "strftime") else ""
     out = (f"1년 최고 {hi:,.2f}{day(hi_d)}, 1년 최저 {lo:,.2f}{day(lo_d)}, "
-           f"지금은 1년 범위(최저=0%, 최고=100%) 중 {pos:.0f}% 지점, 1년 평균 {avg:,.2f} 대비 {(last / avg - 1) * 100:+.1f}%")
+           f"지금은 1년 범위(최저=0%, 최고=100%) 중 {pos:.0f}% 지점, 지금 가격이 1년 평균 {avg:,.2f}보다 {(last / avg - 1) * 100:+.1f}%")
     if m3 is not None:
         out += f", 3개월 {m3:+.1f}%"
+        if len(h) > 64:
+            # 12-02 1140: 3개월 -3.0%·한 달 -22.0%를 '완만한 조정 뒤 한 달에 집중'으로 거꾸로 읽음 → 둘 사이 관계를 코드가 줌
+            m1_ago, m3_ago = float(h.iloc[-22]), float(h.iloc[-64])
+            mid = (m1_ago / m3_ago - 1) * 100
+            if abs(mid) >= 5:
+                out += f" (읽을 점: 한 달 전 가격은 3개월 전보다 {mid:+.1f}% - 그 두 달 동안 {'올랐다가' if mid > 0 else '내렸다가'} 최근 한 달에 움직인 것)"
     return out
 
 
@@ -1306,7 +1315,8 @@ def discover_energy():
     rows = []
     only = os.environ.get("TEST_TICKER", "")      # 시험용: 'energy:NG=F'처럼 종목을 정해 그 주제로 다시 쓰기(11-18 성적표: 천연가스 재시험)
     for t, name in _COMMODITIES.items():
-        if only and t != only:
+        # 12-02 1140: 정한 종목만 받으면 같은 묶음(브렌트유↔WTI)이 빠져 자료가 얇아짐 → 같은 묶음은 받고, 주제 고르기만 정한 종목으로
+        if only and t != only and (_COMMODITY_GROUP.get(only) is None or _COMMODITY_GROUP.get(t) != _COMMODITY_GROUP.get(only)):
             continue
         try:
             h = yf.Ticker(t).history(period="1y")["Close"].dropna()
@@ -1336,7 +1346,7 @@ def discover_energy():
     # 반복 금지 기간(21일) 안에 쓴 종목은 고르기 전에 뺀다(11-18: 가장 많이 움직인 종목을 이미 썼으면 choose_topic이 버려
     # 그날 에너지 후보가 0 - 신기술·바이오와 같은 문제). 시험에서 종목을 정했으면(TEST_TICKER) 그대로.
     recent = set() if only else _recent_keys("energy")
-    fresh = [x for x in rows if f"energy:{x['ticker']}" not in recent]
+    fresh = [x for x in rows if f"energy:{x['ticker']}" not in recent and (not only or x["ticker"] == only)]
     if not fresh:
         return []
     best = max(fresh, key=lambda x: abs(x["m1"]) / 10 + abs(x["w1"]) / 5)
