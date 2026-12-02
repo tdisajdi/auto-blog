@@ -1,0 +1,4 @@
+# 12-02: 지부 기록(끝에 이어 쓰는 파일)은 양쪽 줄을 다 남기며 합침 - 하루 3번 충돌(PR #632·#633·#635)
+lab/roles/*/LESSONS.txt merge=union
+lab/roles/*/IMPROVE.txt merge=union
+CHANGELOG.txt merge=union
