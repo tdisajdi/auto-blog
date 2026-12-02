@@ -125,4 +125,12 @@ assert "최고가(2099-01-02) 대비" in f5 and "최고가 날짜는 최대 낙�
 assert "회계연도가 달라 기간이 다름" in f5 and "10.9% (2026)" in h5, (f5, h5)
 f6, _ = co.build("AAPL", profile=p, fin=fin, dd=dd, div=None, weights=[("SPY", "SPDR", 1.73)])
 assert "날짜를 붙이지 말 것" in f6 and "자료 받은 날 기준]" not in f6
+# 12-02 832: 제목·첫 섹션 = 자료에서 가장 눈에 띄는 대비 하나
+t_, l_ = co.company_lead("NVDA", fin=[(2023, 27e9, 4e9, 4e9), (2026, 216e9, 130e9, 120e9)], rets={1: (-12.7, 9.8)},
+                         bench_name="S&P 500 ETF(SPY)", own={"growth": 100.0, "growth_span": "2023~2026", "margin": 60.4})
+assert t_ == "엔비디아, 매출이 연평균 +100.0% 늘 때 주가는 얼마나 따라왔나" and "-12.7%" in l_["q"] and "매출" in l_["words"], (t_, l_)
+t_, l_ = co.company_lead("TSLA", fin=[(2022, 81e9, 13.77e9, 12e9), (2025, 97e9, 4.95e9, 4e9)], rets={1: (20.0, 10.0)},
+                         own={"growth": 6.2, "margin": 5.1})
+assert "17.0%에서 5.1%로" in t_ and "2022년 17.0%" in l_["q"], (t_, l_)
+assert co.company_lead("AAPL") == (None, None)
 print("company T15 ok")

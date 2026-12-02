@@ -271,6 +271,11 @@ def fix_and_check(html):
         # ('이익에 따라 유리한 계좌가 달라집니다'처럼 중립 설명) → 막으면 좋은 글을 해침
         issues.append(f"{SOFT}숫자 없는 판단 비교 {len(vague)}곳('{vague[0]}…') - '유리하다·훨씬' 대신 두 숫자를 나란히 쓸 것"
                       "(예: '거치식 -32.6%, 적립식 -14.9%로 적립식의 하락 폭이 작았다')")
+    m = DIRECT_VS_ETF.search(text_of(h))
+    if m:
+        # 12-02 832: '직접 투자와 ETF 중 어느 방식이 맞는지 고려'(C11·G) 2번째(11-25도 같은 꼴) - 검토가 못 잡아 코드로
+        issues.append(f"{SOFT}직접 투자 vs ETF 고르기 문장('{m.group(0)[:60]}…') - 어느 쪽이 맞는지 권하거나 고르라고 하지 말고, "
+                      "비중 숫자로 '얼마가 들어가는지'만 보여 줄 것(C11)")
     eng = english_phrases(h)
     if eng:
         issues.append(f"영어 문구 '{eng[0]}' - 한국어 글이므로 한국어로 바꿀 것(종목 코드·고유명사는 괜찮음)")
@@ -499,6 +504,7 @@ def table_rereads(h, visual_texts, min_same=3):
 ONE_LINE_LABEL = "한 줄 정리"
 ONE_LINE = re.compile(r"<p[^>]*>\s*(?:<(?:strong|b)>\s*)?(?:📌\s*)?한\s?줄\s?(?:정리|요약|평)\s*[:：]?\s*(?:</(?:strong|b)>)?"
                       r"\s*[:：]?\s*(.+?)</p>", re.S)
+DIRECT_VS_ETF = re.compile(r"(직접|단일 종목|개별 종목)[^.!?]{0,30}(ETF|간접)[^.!?]{0,40}(맞는지|맞는 방식|고려해|선택하|적합)")
 SOFT = "[참고] "     # 이 표시가 붙은 지적은 고쳐쓰기에 전달만 하고 발행을 막지는 않는다
 
 
