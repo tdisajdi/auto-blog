@@ -60,9 +60,12 @@ def summary_pattern(pid, h):
 
 
 def unlinked_refs(pid, h):
-    no_links = re.sub(r"<a\b[^>]*>.*?</a>", " ", _body(h), flags=re.S)
-    return [("링크 없는 글 언급", (pid,), m.group(0).strip()[:50]) for m in REF_PAT.finditer(_text(no_links))
-            if not re.search(r"(이|그|이번|아래|위)\s*(글|페이지)", m.group(1))]
+    no_links = re.sub(r"<a\b[^>]*>.*?</a>", " ☞ ", _body(h), flags=re.S)
+    t = _text(no_links)
+    # 12-02 846: '<a>세금 비교</a> 글에 정리'는 링크가 있는 언급 - 지운 링크 자리(☞) 바로 뒤면 건너뜀
+    return [("링크 없는 글 언급", (pid,), m.group(0).strip()[:50]) for m in REF_PAT.finditer(t)
+            if not re.search(r"(이|그|이번|아래|위)\s*(글|페이지)", m.group(1)) and not t[:m.start()].rstrip().endswith("☞")
+            and not m.group(1).lstrip().startswith("☞")]
 
 
 def time_words(pid, h):
