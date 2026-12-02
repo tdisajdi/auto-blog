@@ -91,3 +91,16 @@ def test_hist_expr_cross(monkeypatch):
     c = g._hist_expr("KRW=X/CNY=X")
     assert abs(c["Close"].iloc[-1] - 200.0) < 1e-9
     assert g.COUNTRIES["china"]["ccy"] == "KRW=X/CNY=X" and "000300.SS" not in g.COUNTRIES["china"]["local"]
+
+
+def test_calc_years():
+    import guide_calcs as g
+    d = pd.bdate_range("2021-01-04", "2024-03-29")
+    u = pd.Series([100 * (1.0004 ** i) for i in range(len(d))], index=d)
+    f = pd.Series(1300.0, index=d)
+    k = pd.Series([1000 * (1.0002 ** i) for i in range(len(d))], index=d)[d >= "2022-06-01"]
+    rows = g.calc_years(u, f, k)
+    assert [r[0] for r in rows] == [2022, 2023]           # 2021은 전년 자료 없음, 2024는 덜 찬 해
+    assert rows[0][2] is None and rows[1][2] is not None   # 국내 ETF는 2022 중간 상장 → 2022 비움
+    txt = g.render_years(rows, {"usd_name": "INDA(iShares)", "kr_name": "TIGER 인도"})
+    assert "2023년: INDA(원화 환산) +" in txt and "가장 크게 갈린 해: 2023년" in txt
