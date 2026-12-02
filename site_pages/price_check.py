@@ -17,6 +17,8 @@ def main(tickers):
             capt = f", 시가총액 {cap / 1e12:,.2f}조" if cap else ", 시가총액 못 받음"
             print(f"[price-check] {t}: 10년 최고 종가 {h.max():,.2f} ({hi_d:%Y-%m-%d}), 마지막 종가 {h.iloc[-1]:,.2f} "
                   f"({h.index[-1]:%Y-%m-%d}), 최고가 대비 {(h.iloc[-1] / h.max() - 1) * 100:+.1f}%{capt}")
+            yrs = h.groupby(h.index.year).size()      # 12-02 자료 빈 구간 확인(CSI300 현지 블록 빠짐)
+            print(f"[price-check] {t}: 행 {len(h):,}개, 첫 날 {h.index[0]:%Y-%m-%d}, 해마다 행 수 " + ", ".join(f"{y}:{n}" for y, n in yrs.items()))
         except Exception as e:
             print(f"[price-check] {t}: 실패 {type(e).__name__}: {e}")
 
