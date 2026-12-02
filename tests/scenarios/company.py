@@ -111,7 +111,7 @@ own = co.ratios({"trailingPE": 35.2, "priceToBook": -3}, fin)
 assert own["pe"] == 35.2 and "pb" not in own and round(own["margin"], 1) == 32.0 and own["growth_span"] == "2022~2025"
 f3, h3 = co.build("AAPL", profile=p, fin=fin, dd=dd, div=None, weights=[], quarters=qs, rets=rt, bench_name="S&P 500 ETF(SPY)",
                   own=own, peers=[("MSFT", "마이크로소프트", {"margin": 45.0, "year": 2025, "pe": 33.0})])
-for s in ["[최근 분기 실적", "2025년 7~9월: 매출 1,020억 달러", "1년 전 같은 분기(2024년 7~9월)보다 매출 +7.4%",
+for s in ["[최근 분기 실적", "2025년 7~9월: 매출 1,020억 달러", "1년 전 같은 분기(2024년 7~9월)보다 매출 +7.4%", "최근 4개 분기 합계(2024년 10월~2025년 9월): 매출 4,150억 달러, 영업이익 1,310억 달러(영업이익률 31.6%)",
           "1년: +", "(같은 기간 S&P 500 ETF(SPY) +0.0%)", "- 애플: 매출 연평균", "PER 35.2배", "- 마이크로소프트: 영업이익률 45.0%(2025년), PER 33.0배", "낫다·싸다·비싸다고 판단하지 말 것"]:
     assert s in f3, (s, f3)
 assert "같은 업종 회사 비율 비교" in h3 and "33.0배" in h3
