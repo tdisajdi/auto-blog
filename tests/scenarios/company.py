@@ -133,4 +133,17 @@ t_, l_ = co.company_lead("TSLA", fin=[(2022, 81e9, 13.77e9, 12e9), (2025, 97e9, 
                          own={"growth": 6.2, "margin": 5.1})
 assert "17.0%에서 5.1%로" in t_ and "2022년 17.0%" in l_["q"], (t_, l_)
 assert co.company_lead("AAPL") == (None, None)
+# 12-02 832 2차: lead에 답할 경로 한 줄(1년 전 → 최고가 → 지금) + 최고가 뒤 분기 실적 없음
+_d = pd.bdate_range("2016-12-01", "2026-12-01")
+_px = pd.Series(100.0, index=_d)
+_px[_d >= pd.Timestamp("2025-12-01")] = 150.0
+_px[_d >= pd.Timestamp("2026-10-06")] = 200.0
+_px[_d > pd.Timestamp("2026-10-06")] = 131.0
+_dd = gc.calc_drawdown(_px)
+assert _dd["high_date"] == "2026-10-06" and round(_dd["y1_to_high"], 1) == 33.3, _dd
+assert "y1_to_high" not in gc.calc_drawdown(pd.Series(range(500, 0, -1), index=_d[-500:], dtype=float))   # 최고가가 1년보다 앞
+_, l_ = co.company_lead("NVDA", fin=[(2023, 27e9, 4e9, 4e9), (2026, 216e9, 130e9, 120e9)], dd=_dd, rets={1: (-12.7, 9.8)},
+                        own={"growth": 100.0, "growth_span": "2023~2026", "margin": 60.4},
+                        quarters=[(pd.Timestamp("2026-07-31"), 50e9, 30e9)])
+assert "+33.3% 올랐다가" in l_["read"][0] and "-34.5%" in l_["read"][0] and "자료에 아직 없음" in l_["read"][1], l_
 print("company T15 ok")

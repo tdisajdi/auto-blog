@@ -495,7 +495,7 @@ def title_seed(ticker, has_weights=True, has_div=True):
     return f"{eun(nm)} 어떤 회사인가: {head}{tail}"
 
 
-def company_lead(ticker, fin=None, dd=None, rets=None, bench_name="", own=None):
+def company_lead(ticker, fin=None, dd=None, rets=None, bench_name="", own=None, quarters=None):
     """12-02 832: 제목·첫 섹션을 '네 가지 나열' 대신 자료에서 가장 눈에 띄는 대비 하나로(나라 글 lead와 같은 꼴).
     숫자는 자료 문구와 같은 꼴(+100.0%)로 - 제목 숫자가 자료에 있어야 함. 반환 (제목 씨앗, lead) 또는 (None, None)."""
     nm = COMPANIES.get(ticker, {}).get("ko") or ticker
@@ -507,7 +507,7 @@ def company_lead(ticker, fin=None, dd=None, rets=None, bench_name="", own=None):
     if g is not None and g >= 15 and r1 and r1[1] is not None and r1[0] < r1[1]:
         return (f"{nm}, 매출이 연평균 {g:+.1f}% 늘 때 주가는 얼마나 따라왔나",
                 {"q": f"{nm}의 매출은 연평균 {g:+.1f}%({span}) 늘었는데, 주가는 최근 1년 {r1[0]:+.1f}%로 같은 기간 {bench_name or '시장'} {r1[1]:+.1f}%보다 낮았다 - 실적과 주가는 어떻게 따로 움직였나",
-                 "words": ["매출", "주가"]})
+                 "words": ["매출", "주가"], "read": _y1_read(dd, r1, quarters)})
     if m0 is not None and m1 is not None and m0 - m1 >= 5:
         return (f"{nm}, 영업이익률이 {m0:.1f}%에서 {m1:.1f}%로 줄어드는 동안 주가는 어떻게 움직였나",
                 {"q": f"{nm}의 영업이익률은 {fin[0][0]}년 {m0:.1f}%에서 {fin[-1][0]}년 {m1:.1f}%로 줄었다 - 그동안 매출과 주가는 어떻게 움직였나",
@@ -522,6 +522,21 @@ def company_lead(ticker, fin=None, dd=None, rets=None, bench_name="", own=None):
                 {"q": f"{nm}의 매출 연평균 {g:+.1f}%({span})·영업이익률 {m1:.1f}%는 같은 업종 회사와 비교하면 어느 정도인가(비율만, 낫다·싸다 판단 없이)",
                  "words": ["같은 업종", "업종"]})
     return None, None
+
+
+def _y1_read(dd, r1, quarters):
+    """12-02 832 2차(같은 원인 2번째): '매출↑·1년 주가↓'에 답할 경로 한 줄 - 작가가 조각(최고가 날짜·낙폭)을 못 이어
+    '시장 여건' 같은 원인을 지어냄. 최고가 뒤 기간의 분기 실적이 자료에 없으면 그 점도 적음."""
+    out = []
+    if dd and dd.get("y1_to_high") is not None and dd.get("now_vs_peak") is not None:
+        out.append(f"1년 전({dd['y1_start']}) 가격에서 10년 최고가({dd['high_date']})까지 {dd['y1_to_high']:+.1f}% 올랐다가 "
+                   f"지금은 그 최고가보다 {dd['now_vs_peak']:.1f}% 낮음 - 1년 {r1[0]:+.1f}%는 최고가 뒤 하락이 만든 숫자")
+        if quarters:
+            last = quarters[-1][0]
+            if f"{last:%Y-%m-%d}" < dd["high_date"]:
+                out.append(f"주가가 내린 기간({dd['high_date']} 뒤)의 분기 실적은 이 자료에 아직 없음(분기 자료 끝 {quarter_label(last)}) "
+                           "- 이 하락을 실적·시장 여건 때문이라고 쓰지 말고, 자료에 없다고 쓸 것")
+    return out
 
 
 def closing_html(ticker, weights, has_div=True):
@@ -555,7 +570,10 @@ def run_company(ticker, ea):
     import explainer_engine as xe
     c = COMPANIES[ticker]
     # 11-21 알파벳: 배당이 5년치가 안 되면(div=False) 제목·출처에 '배당'을 넣지 않음 - bool(div)
-    t_lead, lead = company_lead(ticker, fin=fin, dd=dd, rets=extra.get("rets"), bench_name=extra.get("bench_name", ""), own=extra.get("own"))
+    t_lead, lead = company_lead(ticker, fin=fin, dd=dd, rets=extra.get("rets"), bench_name=extra.get("bench_name", ""), own=extra.get("own"),
+                                 quarters=extra.get("quarters"))
+    if lead and lead.get("read"):       # 12-02 832 2차: 첫 섹션 질문에 답할 경로(코드 계산)
+        facts += "\n[첫 섹션 질문을 읽을 점 - 코드 계산, 이 순서로 이어 쓸 것]\n" + "\n".join(f"- {x}" for x in lead["read"]) + "\n"
     produce_article(kind_label="기업 소개", title_seed=t_lead or title_seed(ticker, bool(weights), bool(div)), facts_text=facts, lead=lead,
                     rules=xe._SECTION_RULES + RULES + ("- [표 금지] 이 글에는 시스템이 계산표를 넣습니다. 본문에 <table>을 새로 만들지 말고, "
                                                        "표의 숫자를 문장에서 다시 늘어놓지 말고, 전환점 하나와 그 숫자가 뜻하는 것만 쓰세요(12-01 854·870).\n" if "<table" in visual else ""),
