@@ -643,7 +643,7 @@ def render_years(rows, cfg):
     both = [(y, a, b) for y, a, b in rows if b is not None]
     if both:
         y, a, b = max(both, key=lambda r: abs(r[1] - r[2]))
-        out.append(f"- 두 ETF가 가장 크게 갈린 해: {y}년({un} {_pct(a)} vs {kn} {_pct(b)}, 차이 {abs(a - b):.1f}%p) - 따르는 지수가 달라서(담은 종목 차이)")
+        out.append(f"- 두 ETF가 가장 크게 갈린 해: {y}년({un} {_pct(a)} vs {kn} {_pct(b)}, 차이 {abs(a - b):.1f}%p) - 따르는 지수(담은 종목)·보수·배당 처리가 다름, 그해 왜 갈렸는지는 자료에 없으니 짐작해 쓰지 말 것")
     return "\n".join(out) + "\n"
 
 
