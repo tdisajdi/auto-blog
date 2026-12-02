@@ -100,8 +100,10 @@ def main(slug):
     ti_p = [p for p in patches if p.get("field") == "title"]          # 11-21: 제목도 고칠 수 있게(새 숫자 금지 같음)
     facts = _facts_for(str(j["ID"]))
     new, probs = apply(j["content"], body_p, facts) if body_p else (j["content"], [])
-    new_ex, probs2 = apply(j.get("excerpt") or "", ex_p) if ex_p else (None, [])
-    new_ti, probs3 = apply(j.get("title") or "", ti_p) if ti_p else (None, [])
+    # 12-02 1136: 제목·요약문 숫자는 본문·계산 자료에 있으면 지어낸 게 아님(상품 이름 'TOP2'·'1Q'·'3종'에서 멈춤)
+    _base = j["content"] + " " + (facts or "")
+    new_ex, probs2 = apply(j.get("excerpt") or "", ex_p, _base) if ex_p else (None, [])
+    new_ti, probs3 = apply(j.get("title") or "", ti_p, _base) if ti_p else (None, [])
     probs += probs2 + probs3
     probs += judgment_lost(j["content"], new)
     if probs:
