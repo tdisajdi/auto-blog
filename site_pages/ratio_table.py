@@ -103,11 +103,15 @@ def _table(rows, mk, links):
     note = ("매출 연평균 = 최근 4개 회계연도 첫해→마지막 해 연평균 증가(괄호는 회계연도), 영업이익률 = 마지막 회계연도 영업이익 ÷ 매출, "
             "은행·보험 같은 금융회사는 손익계산서에 영업이익 항목이 없어 영업이익률을 '-'로 둡니다. "
             "PER = Yahoo Finance 지난 12개월 이익 기준, 최대 낙폭·최고가 대비 = 최근 10년 종가(배당 제외, 상장한 지 10년이 안 되면 괄호의 해부터), 주가 변화 = 배당 반영 종가. "
-            + ("한국 회사 PER은 Yahoo Finance에 없는 경우가 많아 '-'로 둡니다. " if mk == "kr" else "")
+            + ("한국 회사 PER은 Yahoo Finance에 없어 이 표에서 뺐습니다. " if mk == "kr" else "")
             + "회계연도가 회사마다 달라 같은 줄이라도 기간이 다를 수 있음. 시가총액 큰 순. ondo 계산, 과거 숫자일 뿐 앞으로도 같다는 보장은 없음.")
+    if not any(r.get("pe") for r in rs):      # 12-02 한국 회사 PER은 Yahoo에 다 없음 → 빈 열을 빼고 안내만
+        body = [b[:3] + b[4:] for b in body]
     title = ("미국 상장 대형주" if mk == "us" else "한국 상장 대형주") + (f" ({asof} 종가 기준)" if asof else "")
-    t = charts.table_html(title, ["회사", "매출 연평균", "영업이익률", "PER", "10년 최대 낙폭", "최고가 대비 지금",
-                                  "1년 주가", "3년 주가", "5년 주가"], body, note)
+    head = ["회사", "매출 연평균", "영업이익률", "PER", "10년 최대 낙폭", "최고가 대비 지금", "1년 주가", "3년 주가", "5년 주가"]
+    if len(body[0]) < len(head):
+        head.remove("PER")
+    t = charts.table_html(title, head, body, note)
     # 회사 이름 → 그 회사 글(표는 escape된 글자라 이름 칸만 바꿈)
     for r in rs:
         if r["ko"] in links:
