@@ -629,6 +629,25 @@ def search_questions_block(seed, limit=12, facts=""):
 _TREND_EXCLUDE_HINT = "사람 이름(연예인·정치인·운동선수 포함), 사건사고·범죄·재난·사망, 정치·선거, 스포츠 경기 결과, 특정 방송 회차"
 
 
+def _trend_bodies(news, need=3, limit=1200):
+    """12-02: 트렌드 뉴스의 기사 본문 발췌 [(언론, 본문)] - 구글 뉴스 주소는 따라가 원문을 읽음. 못 읽으면 뺌."""
+    out = []
+    for n in news:
+        url = n.get("url", "")
+        if "news.google.com" in url:
+            try:
+                r = requests.get(url, headers=UA, timeout=10, allow_redirects=True)
+                url = r.url if "news.google.com" not in r.url else ""
+            except Exception:
+                url = ""
+        txt = scrape_text(url, limit) if url else ""
+        if txt:
+            out.append((n.get("source", ""), txt))
+        if len(out) >= need:
+            break
+    return out
+
+
 def discover_trend():
     import trend_engine
     words = trend_engine.get_trending_searches("KR")[:40]
@@ -653,8 +672,15 @@ def discover_trend():
         if not block:
             continue                   # 검색 관심도 자료가 없으면 뉴스 제목만으로는 쓰지 않는다(2026-11-08)
         momentum = interest["momentum_pct"]
+        bodies = _trend_bodies(news)
+        if len(bodies) < 2:
+            # 12-02 임금피크제(1152): 관심도 3줄 + 기사 제목만으로 쓰니 원인·전망을 지어내 미달(0.76) - 본문 2개 미만이면 쓰지 않음
+            print(f"ℹ️ 트렌드 '{kw}' 건너뜀: 기사 본문을 {len(bodies)}개만 확인(2개 필요)")
+            continue
         facts = (f"[사실 자료]\n- 구글 급상승 검색어(한국, {datetime.now():%Y-%m-%d})에 '{kw}'가 올랐습니다.\n{block}"
-                 + f"[관련 뉴스 - 제목만 확인됨(기사 본문은 확인 안 됨)]\n{_news_block(news)}\n")
+                 + f"[관련 뉴스 - 제목]\n{_news_block(news)}\n"
+                 + "[기사 본문 발췌 - 원인·전망은 이 안에 있는 것만 쓸 것(출처 언론명을 함께)]\n"
+                 + "\n".join(f"- ({src}) {txt}" for src, txt in bodies) + "\n")
         series = (interest or {}).get("series") or []
         chart = ({"title": f"'{kw}' 구글 검색 관심도 (최근 3개월)", "unit": "", "kind": "line",
                   "source": "Google Trends (기간 내 최고점 = 100인 상대지수)", "values": series,

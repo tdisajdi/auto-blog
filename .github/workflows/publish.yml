@@ -544,6 +544,7 @@ jobs:
             exit $?
           fi
           if [ -n "$TOPIC2_TEST" ]; then
+            if [[ "$TOPIC2_TEST" == dry:* ]]; then export FACTS_ONLY=1; TOPIC2_TEST="${TOPIC2_TEST#dry:}"; fi   # 12-02 자료만 보기(Gemini 글쓰기 없음)
             case "$TOPIC2_TEST" in trend|tech|bio|energy|society|trend:*|tech:*|bio:*|energy:*|society:*) ;; *) echo "❌ 분야 이름 확인: $TOPIC2_TEST"; exit 1;; esac
             BLOG_CATEGORY="${TOPIC2_TEST%%:*}" python topic_engine.py --test "$TOPIC2_TEST"
             exit $?
