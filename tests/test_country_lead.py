@@ -40,3 +40,27 @@ def test_plan_lead_check():
     assert ns["_lead_missed"](bad, lead) and ns["_lead_missed"](good, lead) is None and ns["_lead_missed"](bad, None) is None
     txt = ns["_must_plan"]([lead["q"], "판단 기준"], lead)
     assert txt.startswith("[첫 섹션 질문") and txt.count(lead["q"]) == 1 and "판단 기준" in txt
+
+
+def test_calc_local_uses_etf_table_starts():
+    """12-02 846: 현지 지수 창은 ETF 표와 같은 시작일(행 수로 자르면 15~51일 어긋남)."""
+    import guide_calcs as g
+    d = pd.date_range("2020-01-01", periods=1700, freq="B")
+    idx = pd.Series(range(1, 1701), index=d, dtype=float)
+    ccy = pd.Series(10.0, index=d)
+    start = d[-240].strftime("%Y-%m-%d")
+    rows = g.calc_local(idx, ccy, {"1년": start})
+    assert [r["label"] for r in rows] == ["1년"] and rows[0]["start"] == start
+    txt = g.render_local(g.calc_local(idx, ccy), g.COUNTRIES["japan"])
+    assert txt.count("\n- ") <= 3          # 가장 긴 기간 + 통화 영향 가장 큰 기간 + 주석
+
+
+def test_plan_problem_bait_and_thin():
+    ns = _pick("ondo/writing/desk.py", "_plan_problem")
+    import re
+    ns["re"] = re
+    ns["_BAIT"] = re.compile(r"비밀|충격|진실|완벽|총정리|무조건|대박|모르면 손해")
+    secs = [{"heading": "a", "chars": 1200}] * 3
+    assert "낚시어" in ns["_plan_problem"]({"title": "환율의 비밀", "sections": secs})
+    assert "분량" in ns["_plan_problem"]({"title": "t", "sections": [{"heading": "a", "chars": 800}] * 3})
+    assert ns["_plan_problem"]({"title": "t", "sections": secs}) is None
