@@ -141,7 +141,8 @@ def export(pid):
     cats = [c.get("slug") for c in (j.get("categories") or {}).values()]
     meta = {"ID": j["ID"], "title": j["title"], "slug": j["slug"], "status": j["status"], "URL": j.get("URL"),
             "excerpt": re.sub(r"<[^>]+>", "", j.get("excerpt") or "").strip(), "categories": cats,
-            "tags": [tg.get("name") for tg in (j.get("tags") or {}).values() if tg.get("name")]}
+            "tags": [tg.get("name") for tg in (j.get("tags") or {}).values() if tg.get("name")],
+            "featured_image": j.get("featured_image") or ""}     # 12-03 공개 전 표지 보기(검토 순서 ⑦) - 임시글은 공개 화면으로 못 봄
     open(os.path.join(DIR, f"{pid}.ko.html"), "w", encoding="utf-8").write(j["content"])
     open(os.path.join(DIR, f"{pid}.ko.json"), "w", encoding="utf-8").write(json.dumps(meta, ensure_ascii=False, indent=1))
     print("받음:", meta["title"], meta["status"], cats, len(j["content"]), "글자")
