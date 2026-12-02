@@ -52,7 +52,7 @@ GUIDE_TOPICS = [
     {"id": "leverage-decay", "title": "3배 레버리지 ETF를 오래 들고 있으면 생기는 일",
      "tickers": ["QQQ", "TQQQ"]},
     # 11-21 나라별 시장(사용자 '주식시장 큰 나라들') - 계산은 guide_calcs.COUNTRIES
-    {"id": "market-japan", "title": "일본 주식에 투자하는 두 가지 길: 국내 상장 vs 미국 상장 ETF, 환율까지 계산해 보니",
+    {"id": "market-japan", "title": "일본 ETF, 국내 상장 vs 미국 상장: 엔화가 원화 수익을 얼마나 바꿨나",
      "tickers": ["EWJ", "241180.KS"]},
     {"id": "market-india", "title": "인도 주식 ETF, 달러로 볼 때와 원화로 볼 때 수익률은 얼마나 달랐을까",
      "tickers": ["INDA", "453870.KS"]},

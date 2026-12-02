@@ -152,6 +152,23 @@ def _must_plan(must, lead=None):
                    + "\n".join(f"- {q}" for q in must if not lead or q != lead["q"]) + "\n")
 
 
+_BAIT = re.compile(r"비밀|충격|진실|완벽|총정리|무조건|대박|모르면 손해")
+
+
+def _plan_problem(plan):
+    """12-02 846: 기획(가벼운 모델)이 제목 '환율의 비밀'(R14·R17 낚시어)·얇은 설계(3섹션 2,484자)를 냄 → 다시 받을 이유(없으면 None)."""
+    if not plan:
+        return None
+    for t in [plan.get("title", "")] + [s.get("heading", "") for s in plan.get("sections", [])]:
+        m = _BAIT.search(str(t))
+        if m:
+            return f"낚시어 '{m.group(0)}': {str(t)[:30]}"
+    total = sum(int(s.get("chars") or 0) for s in plan.get("sections", []))
+    if total and total < 3000:
+        return f"설계 분량 {total}자(3,000자 미만)"
+    return None
+
+
 def _lead_missed(plan, lead):
     """12-02: 첫 섹션 소제목·목표에 lead 핵심 말이 없으면 그 소제목(맞으면 None)."""
     if not lead or not plan or not plan.get("sections"):
@@ -195,6 +212,10 @@ def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=
         bad_tax = plan and _stray_tax_heading(plan, must)
         if bad_tax:     # 12-02: 846·1136 기획이 plan.txt '세금·계좌 섹션 따로 만들지 말 것'을 안 지킴 → 다음 관점으로 다시
             log.step("기획 다시", attempt=attempt + 1, reason=f"필수 질문에 없는 세금·계좌 섹션: {bad_tax[:40]}")
+            continue
+        prob = _plan_problem(plan)
+        if prob and attempt < len(angles) - 1:
+            log.step("기획 다시", attempt=attempt + 1, reason=prob)
             continue
         missed = plan and _lead_missed(plan, lead)
         if plan and missed is not None and attempt < len(angles) - 1:
