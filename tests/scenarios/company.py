@@ -116,5 +116,6 @@ for s in ["[최근 분기 실적", "2025년 7~9월: 매출 1,020억 달러", "1�
     assert s in f3, (s, f3)
 assert "같은 업종 회사 비율 비교" in h3 and "33.0배" in h3
 f4, h4 = co.build("AAPL", profile=p, fin=fin, dd=dd, div=None, weights=[], own=own, peers=[])
+assert "pb" not in co.ratios({"priceToBook": 72.7, "financialCurrency": "TWD", "currency": "USD"}, [])
 assert "비율 비교" not in h4          # 비교 회사가 없으면 표 없음
 print("company T15 ok")
