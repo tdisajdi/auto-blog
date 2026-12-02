@@ -202,36 +202,56 @@ def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=
         # 숫자 없는 고르기 기준(권유에 가까움)·일반론이 생김 → 기업 글에선 이 구성을 빼고, 회사 자체의 숫자로 흐름을 잡는다.
         pool = [a for a in ANGLES if not a.startswith("두 선택지")]
     angles = random.sample(pool, len(pool))
+    redo = []          # 12-02 846 2차: 버린 이유를 다음 요청에 알려 줌(관점만 바꿔 같은 요청 5번 → 5번 같은 이유로 버려짐)
+    kept = None        # 검사에 걸렸지만 형식은 맞는 마지막 기획 - 다 버려도 뉴스용 기본 설계 대신 이것을 손봐 씀
+    last = len(angles) - 1
     for attempt, angle in enumerate(angles):
+        note = ("[앞 설계를 버린 이유 - 이번 설계에서 고치세요]\n" + "\n".join(f"- {x}" for x in redo[-3:]) + "\n") if redo else ""
         r = llm.call(prompt("plan", kind_label=kind_label, title_seed=title_seed, today=_today(), angle=angle,
-                            facts=facts_text, memo=f"[운영자 메모 - 이 관점을 반영하세요] {memo}" if memo else "",
+                            facts=facts_text, memo=(f"[운영자 메모 - 이 관점을 반영하세요] {memo}\n" if memo else "") + note,
                             drawer=drawer_text(drawer), must=_must_plan(must, lead)),
                      step="기획", log=log, tier="fast", json_out=True, thinking=8192, start_key=attempt * 3)
         raw = llm.parse_json(r.text)
         plan = _valid_plan(raw)
-        bad_tax = plan and _stray_tax_heading(plan, must)
-        if bad_tax:     # 12-02: 846·1136 기획이 plan.txt '세금·계좌 섹션 따로 만들지 말 것'을 안 지킴 → 다음 관점으로 다시
-            log.step("기획 다시", attempt=attempt + 1, reason=f"필수 질문에 없는 세금·계좌 섹션: {bad_tax[:40]}")
+        if not plan:
+            log.step("기획 실패", attempt=attempt + 1,
+                     reason="답이 없음(한도·오류)" if r.text is None else "설계도 형식이 맞지 않음")
             continue
-        prob = _plan_problem(plan)
-        if prob and attempt < len(angles) - 1:
-            log.step("기획 다시", attempt=attempt + 1, reason=prob)
+        kept = (plan, raw, r, angle)
+        why = None
+        bad_tax = _stray_tax_heading(plan, must)
+        if bad_tax:     # 12-02: 846·1136 기획이 plan.txt '세금·계좌 섹션 따로 만들지 말 것'을 안 지킴
+            why = (f"필수 질문에 없는 세금·계좌 섹션 '{bad_tax[:40]}' - 소제목에 세금·계좌·ISA·연금을 넣지 말고, "
+                   "계좌 차이는 다른 섹션 안에서 한 문장으로만")
+        else:
+            why = _plan_problem(plan)
+            if not why:
+                missed = _lead_missed(plan, lead)
+                if missed is not None:
+                    why = f"첫 섹션 '{str(missed)[:40]}'이 첫 섹션 질문에 답하지 않음 - 첫 섹션 소제목에 그 질문의 핵심 말을 넣을 것"
+        if why and attempt < last:
+            log.step("기획 다시", attempt=attempt + 1, reason=why[:80])
+            redo.append(why)
             continue
-        missed = plan and _lead_missed(plan, lead)
-        if plan and missed is not None and attempt < len(angles) - 1:
-            log.step("기획 다시", attempt=attempt + 1, reason=f"첫 섹션이 제목 질문이 아님: {str(missed)[:40]}")
-            continue
-        if plan:
-            plan["visuals"] = choose_visuals(raw.get("visuals"), drawer, len(plan["sections"]), avoid) if drawer else []
-            log.step("기획", title=plan["title"], sections=[s["heading"] for s in plan["sections"]],
-                     visuals=[f"{v['id']}→섹션{v['after_section']}" for v in plan["visuals"]],
-                     model=r.model, angle=angle[:30])
-            return plan
-        log.step("기획 실패", attempt=attempt + 1,
-                 reason="답이 없음(한도·오류)" if r.text is None else "설계도 형식이 맞지 않음")
+        return _plan_done(plan, raw, r, angle, drawer, avoid, must, log)
+    if kept:
+        return _plan_done(*kept, drawer, avoid, must, log, fallback=True)
     plan = dict(DEFAULT_PLAN)
     plan["visuals"] = choose_visuals([], drawer, len(plan["sections"]), avoid) if drawer else []
     log.step("기획", sections=[s["heading"] for s in plan["sections"]], reason="기본 설계도 사용")
+    return plan
+
+
+def _plan_done(plan, raw, r, angle, drawer, avoid, must, log, fallback=False):
+    """기획 확정. 끝까지 세금·계좌 섹션이 남으면 3섹션 이상 남을 때만 그 섹션을 뺀다(12-02: 다 버리고 뉴스용 기본 설계로 가던 일)."""
+    if _stray_tax_heading(plan, must):
+        rest = [x for x in plan["sections"] if not _TAX_WORDS.search(x["heading"])]
+        if len(rest) >= 3:
+            plan["sections"] = rest
+    plan["visuals"] = choose_visuals(raw.get("visuals"), drawer, len(plan["sections"]), avoid) if drawer else []
+    log.step("기획", title=plan["title"], sections=[x["heading"] for x in plan["sections"]],
+             visuals=[f"{v['id']}→섹션{v['after_section']}" for v in plan["visuals"]],
+             model=r.model, angle=angle[:30], **({"reason": "검사에 걸린 마지막 기획을 손봐 씀"} if fallback else {}))
     return plan
 
 
