@@ -474,11 +474,26 @@ def table_rereads(h, visual_texts, min_same=3):
         return []
     out = []
     body = re.sub(r"<table.*?</table>|<div class=\"ondo-calc\".*?</div>", " ", h or "", flags=re.S | re.I)
-    for para in re.findall(r"<p[^>]*>(.*?)</p>", body, flags=re.S):
-        for sent in _sentences(text_of(para)):
+    for blk in re.findall(r"<p[^>]*>.*?</p>|<[uo]l[^>]*>.*?</[uo]l>", body, flags=re.S):
+        txt = text_of(blk)
+        if blk.startswith(("<ul", "<ol")):
+            # 12-02 T17: 표 칸을 목록으로 옮기면 문장 검사를 빠져나감(1129 기간별 표 12칸 중 6칸 <li>, 지부 IMPROVE 12-01)
+            same = nums(txt) & pool
+            if len(same) >= 4:
+                out.append(f"{SOFT}계산표 숫자를 목록으로 다시 읽음(R9 - 표가 이미 보여 줌, 핵심 하나만): '{txt[:80]}'")
+            continue
+        hit = False
+        for sent in _sentences(txt):
             same = nums(sent) & pool
             if len(same) >= min_same:
                 out.append(f"{SOFT}계산표 숫자를 문장으로 다시 읽음(R9 - 표가 이미 보여 줌, 전환점·뜻 하나만): '{sent[:80]}'")
+                hit = True
+        if not hit:
+            # 12-02 T17: 문장마다 2개씩 나눠 읽기(1129 'QQQ 달러 +7.1%·원화 -3.0% / GLD -14.8%·-22.9%') - 문단 숫자 대부분이 표 숫자
+            n = nums(txt)
+            same = n & pool
+            if len(same) >= 4 and len(same) / len(n) >= 0.8:
+                out.append(f"{SOFT}계산표 숫자를 문장마다 나눠 다시 읽음(R9 - 표가 이미 보여 줌, 전환점·뜻 하나만): '{txt[:80]}'")
     return out[:3]
 
 ONE_LINE_LABEL = "한 줄 정리"
