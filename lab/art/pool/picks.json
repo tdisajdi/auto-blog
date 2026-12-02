@@ -333,6 +333,24 @@
     "ko": "Winslow Homer의 작품 「The Brierwood Pipe」(1864). 클리블랜드 미술관 소장 자료.",
     "en": "“The Brierwood Pipe” (1864) by Winslow Homer. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-109238.jpg",
+   "crop": [
+    0.0,
+    0.0,
+    0.573,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1927.387",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.231,
+   "credit": "George Inness, Durham, Connecticut (1858) · CC0",
+   "about": {
+    "ko": "George Inness의 작품 「Durham, Connecticut」(1858). 클리블랜드 미술관 소장 자료.",
+    "en": "“Durham, Connecticut” (1858) by George Inness. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
