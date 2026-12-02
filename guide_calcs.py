@@ -805,7 +805,12 @@ def guide_facts(topic_id, data_cache, rates_effect=None):
                     li, lc = _hist(cfg["local"], period="6y", adjust=False), _hist(cfg["ccy"], period="6y")
                     if li is not None and lc is not None:
                         starts = {x["label"]: x["start"] for x in (cc or {}).get("rows", [])}
-                        facts += render_local(calc_local(li["Close"], lc["Close"], starts), cfg)
+                        _loc = calc_local(li["Close"], lc["Close"], starts)
+                        if not _loc:      # 12-02 884: 조용히 빠져 원인을 몰랐음
+                            print(f"ℹ️ 현지 지수·통화 창이 모자라 뺌({topic_id}): 지수 {len(li)}행·통화 {len(lc)}행, 시작일 {starts}")
+                        facts += render_local(_loc, cfg)
+                    else:
+                        print(f"ℹ️ 현지 지수·통화 자료 없음({topic_id}): {cfg['local']} {li is not None}, {cfg['ccy']} {lc is not None}")
                 except Exception as e:
                     print(f"ℹ️ 현지 지수·통화 계산 실패({topic_id}): {type(e).__name__}: {e}")
             return facts, table
