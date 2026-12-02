@@ -10,30 +10,30 @@ import re
 
 COMPANIES = {
     # etfs: 이 회사를 상위에 담은 대표 ETF(보유 비중은 실행 때 자료로 확인 - 상위 10위 밖이면 표에서 빠짐)
-    "AAPL": {"ko": "애플", "en": "Apple", "etfs": ["SPY", "QQQ", "XLK"], "seed": "애플 주식"},
-    "MSFT": {"ko": "마이크로소프트", "en": "Microsoft", "etfs": ["SPY", "QQQ", "XLK"], "seed": "마이크로소프트 주식"},
-    "NVDA": {"ko": "엔비디아", "en": "NVIDIA", "etfs": ["SPY", "QQQ", "SMH"], "seed": "엔비디아 주식"},
-    "005930.KS": {"ko": "삼성전자", "en": "Samsung Electronics", "etfs": ["069500.KS", "091160.KS"], "seed": "삼성전자 주식"},
+    "AAPL": {"ko": "애플", "en": "Apple", "etfs": ["SPY", "QQQ", "XLK"], "seed": "애플 주식", "peers": [("MSFT", "마이크로소프트"), ("GOOGL", "알파벳")]},
+    "MSFT": {"ko": "마이크로소프트", "en": "Microsoft", "etfs": ["SPY", "QQQ", "XLK"], "seed": "마이크로소프트 주식", "peers": [("AAPL", "애플"), ("GOOGL", "알파벳"), ("AMZN", "아마존")]},
+    "NVDA": {"ko": "엔비디아", "en": "NVIDIA", "etfs": ["SPY", "QQQ", "SMH"], "seed": "엔비디아 주식", "peers": [("AVGO", "브로드컴"), ("TSM", "TSMC")]},
+    "005930.KS": {"ko": "삼성전자", "en": "Samsung Electronics", "etfs": ["069500.KS", "091160.KS"], "seed": "삼성전자 주식", "peers": [("000660.KS", "SK하이닉스"), ("MU", "마이크론")]},
     # 11-21 사용자 '주식시장 큰 곳 알아보자' - 서학개미 보관금액 상위(예탁결제원 11-18: 테슬라·엔비디아·팔란티어·애플·알파벳·
     # 아이온큐·MS 순)와 시가총액 상위(11월 애플·엔비디아·MS·알파벳·아마존·브로드컴·TSMC·일라이 릴리·버크셔·SK하이닉스)를 합침
-    "TSLA": {"ko": "테슬라", "en": "Tesla", "etfs": ["SPY", "QQQ", "XLY"], "seed": "테슬라 주식"},
-    "GOOGL": {"ko": "알파벳", "en": "Alphabet", "etfs": ["SPY", "QQQ", "XLC"], "seed": "구글 주식"},
-    "AMZN": {"ko": "아마존", "en": "Amazon", "etfs": ["SPY", "QQQ", "XLY"], "seed": "아마존 주식"},
-    "META": {"ko": "메타", "en": "Meta Platforms", "etfs": ["SPY", "QQQ", "XLC"], "seed": "메타 주식"},
-    "AVGO": {"ko": "브로드컴", "en": "Broadcom", "etfs": ["SPY", "QQQ", "SMH"], "seed": "브로드컴 주식"},
-    "PLTR": {"ko": "팔란티어", "en": "Palantir", "etfs": ["SPY", "QQQ", "XLK"], "seed": "팔란티어 주식"},
-    "TSM": {"ko": "TSMC", "en": "TSMC", "etfs": ["SMH", "SOXX"], "seed": "TSMC 주식"},
-    "LLY": {"ko": "일라이 릴리", "en": "Eli Lilly", "etfs": ["SPY", "XLV"], "seed": "일라이릴리 주식"},
+    "TSLA": {"ko": "테슬라", "en": "Tesla", "etfs": ["SPY", "QQQ", "XLY"], "seed": "테슬라 주식", "peers": [("TM", "도요타"), ("GM", "제너럴 모터스")]},
+    "GOOGL": {"ko": "알파벳", "en": "Alphabet", "etfs": ["SPY", "QQQ", "XLC"], "seed": "구글 주식", "peers": [("META", "메타"), ("MSFT", "마이크로소프트")]},
+    "AMZN": {"ko": "아마존", "en": "Amazon", "etfs": ["SPY", "QQQ", "XLY"], "seed": "아마존 주식", "peers": [("MSFT", "마이크로소프트"), ("WMT", "월마트")]},
+    "META": {"ko": "메타", "en": "Meta Platforms", "etfs": ["SPY", "QQQ", "XLC"], "seed": "메타 주식", "peers": [("GOOGL", "알파벳"), ("SNAP", "스냅")]},
+    "AVGO": {"ko": "브로드컴", "en": "Broadcom", "etfs": ["SPY", "QQQ", "SMH"], "seed": "브로드컴 주식", "peers": [("NVDA", "엔비디아"), ("QCOM", "퀄컴")]},
+    "PLTR": {"ko": "팔란티어", "en": "Palantir", "etfs": ["SPY", "QQQ", "XLK"], "seed": "팔란티어 주식", "peers": [("SNOW", "스노우플레이크"), ("MSFT", "마이크로소프트")]},
+    "TSM": {"ko": "TSMC", "en": "TSMC", "etfs": ["SMH", "SOXX"], "seed": "TSMC 주식", "peers": [("INTC", "인텔"), ("005930.KS", "삼성전자")]},
+    "LLY": {"ko": "일라이 릴리", "en": "Eli Lilly", "etfs": ["SPY", "XLV"], "seed": "일라이릴리 주식", "peers": [("NVO", "노보 노디스크"), ("MRK", "머크")]},
     "BRK-B": {"ko": "버크셔 해서웨이", "en": "Berkshire Hathaway", "etfs": ["SPY", "XLF"], "seed": "버크셔 해서웨이 주식"},
-    "JPM": {"ko": "JP모건", "en": "JPMorgan Chase", "etfs": ["SPY", "XLF"], "seed": "JP모건 주식"},
+    "JPM": {"ko": "JP모건", "en": "JPMorgan Chase", "etfs": ["SPY", "XLF"], "seed": "JP모건 주식", "peers": [("BAC", "뱅크오브아메리카"), ("WFC", "웰스파고")]},
     # 한국: 'ko'는 네이버 금융 보유 종목 표의 이름과 같아야 비중을 찾음(NAVER는 영문 표기)
-    "000660.KS": {"ko": "SK하이닉스", "en": "SK hynix", "etfs": ["069500.KS", "091160.KS"], "seed": "SK하이닉스 주식"},
-    "005380.KS": {"ko": "현대차", "en": "Hyundai Motor", "etfs": ["069500.KS", "091180.KS"], "seed": "현대차 주식"},
-    "000270.KS": {"ko": "기아", "en": "Kia", "etfs": ["069500.KS", "091180.KS"], "seed": "기아 주식"},
-    "373220.KS": {"ko": "LG에너지솔루션", "en": "LG Energy Solution", "etfs": ["069500.KS", "305720.KS"], "seed": "LG에너지솔루션 주식"},
-    "207940.KS": {"ko": "삼성바이오로직스", "en": "Samsung Biologics", "etfs": ["069500.KS", "244580.KS"], "seed": "삼성바이오로직스 주식"},
-    "105560.KS": {"ko": "KB금융", "en": "KB Financial Group", "etfs": ["069500.KS", "091170.KS"], "seed": "KB금융 주식"},
-    "035420.KS": {"ko": "NAVER", "en": "NAVER", "etfs": ["069500.KS"], "seed": "네이버 주식"},
+    "000660.KS": {"ko": "SK하이닉스", "en": "SK hynix", "etfs": ["069500.KS", "091160.KS"], "seed": "SK하이닉스 주식", "peers": [("005930.KS", "삼성전자"), ("MU", "마이크론")]},
+    "005380.KS": {"ko": "현대차", "en": "Hyundai Motor", "etfs": ["069500.KS", "091180.KS"], "seed": "현대차 주식", "peers": [("000270.KS", "기아"), ("TM", "도요타")]},
+    "000270.KS": {"ko": "기아", "en": "Kia", "etfs": ["069500.KS", "091180.KS"], "seed": "기아 주식", "peers": [("005380.KS", "현대차"), ("TM", "도요타")]},
+    "373220.KS": {"ko": "LG에너지솔루션", "en": "LG Energy Solution", "etfs": ["069500.KS", "305720.KS"], "seed": "LG에너지솔루션 주식", "peers": [("006400.KS", "삼성SDI")]},
+    "207940.KS": {"ko": "삼성바이오로직스", "en": "Samsung Biologics", "etfs": ["069500.KS", "244580.KS"], "seed": "삼성바이오로직스 주식", "peers": [("068270.KS", "셀트리온")]},
+    "105560.KS": {"ko": "KB금융", "en": "KB Financial Group", "etfs": ["069500.KS", "091170.KS"], "seed": "KB금융 주식", "peers": [("055550.KS", "신한지주")]},
+    "035420.KS": {"ko": "NAVER", "en": "NAVER", "etfs": ["069500.KS"], "seed": "네이버 주식", "peers": [("035720.KS", "카카오")]},
 }
 
 EMPTY = (None, "", "N/A", "nan")
@@ -122,6 +122,82 @@ def parse_financials(income_stmt, years=4):
     return out[-years:]
 
 
+def parse_quarters(q_stmt, n=5):
+    """yfinance quarterly_income_stmt → [(분기 말일 Timestamp, 매출, 영업이익)] 오래된 것부터(12-02 T15: 기업 글이 연간 4줄뿐이라 짧음)."""
+    if q_stmt is None or getattr(q_stmt, "empty", True):
+        return []
+    out = []
+    rev = next((q_stmt.loc[k] for k in ("Total Revenue", "Operating Revenue") if k in q_stmt.index), None)
+    opr = q_stmt.loc["Operating Income"] if "Operating Income" in q_stmt.index else None
+    if rev is None:
+        return []
+    for col in q_stmt.columns:
+        try:
+            r = float(rev.get(col))
+        except (TypeError, ValueError):
+            continue
+        if r != r or r <= 0:
+            continue
+        o = opr.get(col) if opr is not None else None
+        try:
+            o = float(o) if o is not None and o == o else None
+        except (TypeError, ValueError):
+            o = None
+        out.append((col, r, o))
+    out.sort(key=lambda x: x[0])
+    return out[-n:]
+
+
+def quarter_label(end):
+    """분기 말일 → '2025년 7~9월'(회계 분기 이름은 회사마다 달라 달력 달로)."""
+    m0 = (end.month - 3) % 12 + 1
+    return f"{end.year}년 {m0}~{end.month}월" if m0 < end.month else f"{end.year - 1}년 {m0}월~{end.year}년 {end.month}월"
+
+
+def calc_returns(close, bench=None, years=(1, 3, 5, 10)):
+    """종가 → {해: (이 회사 %, 비교 지수 %)} - 달력 기준 같은 시작일, 시작일 열흘 안에 자료가 있을 때만."""
+    import pandas as pd
+    c = close.dropna()
+    b = bench.dropna() if bench is not None else None
+    out = {}
+    if len(c) < 30:
+        return out
+    end = c.index[-1]
+    for y in years:
+        start = end - pd.DateOffset(years=y)
+        s = c[c.index >= start]
+        if s.empty or (s.index[0] - start).days > 10:
+            continue
+        bp = None
+        if b is not None:
+            bs = b[(b.index >= start) & (b.index <= end)]
+            if not bs.empty and (bs.index[0] - start).days <= 10:
+                bp = (bs.iloc[-1] / bs.iloc[0] - 1) * 100
+        out[y] = ((s.iloc[-1] / s.iloc[0] - 1) * 100, bp)
+    return out
+
+
+def ratios(info, fin):
+    """비율(통화와 무관): 최근 회계연도, 매출 연평균 증가, 영업이익률, PER(지난 12개월 이익), PBR."""
+    info = info or {}
+    out = {}
+    if fin:
+        y, r, op, _ = fin[-1]
+        out["year"] = y
+        if op is not None and r:
+            out["margin"] = op / r * 100
+        if len(fin) >= 2 and fin[0][1] > 0 and fin[-1][0] > fin[0][0]:
+            out["growth"] = ((fin[-1][1] / fin[0][1]) ** (1 / (fin[-1][0] - fin[0][0])) - 1) * 100
+            out["growth_span"] = f"{fin[0][0]}~{fin[-1][0]}"
+    pe = info.get("trailingPE")
+    if isinstance(pe, (int, float)) and 0 < pe < 1000:
+        out["pe"] = float(pe)
+    pb = info.get("priceToBook")
+    if isinstance(pb, (int, float)) and 0 < pb < 200:
+        out["pb"] = float(pb)
+    return out
+
+
 def weight_in(holdings, symbol, name=""):
     """ETF 상위 보유 종목 표(DataFrame: index=Symbol, 'Holding Percent'(0~1) / 또는 [{'symbol','name','weight'(%)}]) → 비중 %."""
     if holdings is None:
@@ -186,7 +262,7 @@ def div_odd_lines(div, f2):
     return out
 
 
-def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10):
+def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, quarters=None, rets=None, bench_name="", own=None, peers=None):
     """모은 자료 → (사실 자료 글, 시스템이 넣는 표 HTML). weights: [(ETF, 이름, 비중%)]."""
     from ondo.media import charts
     import guide_calcs as gc
@@ -225,6 +301,19 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10):
             if n > 0:
                 lines.append(f"- 매출 변화: {fin[0][0]}년 → {fin[-1][0]}년 {(fin[-1][1] / fin[0][1] - 1) * 100:+.1f}% "
                              f"(연평균 {((fin[-1][1] / fin[0][1]) ** (1 / n) - 1) * 100:+.1f}%)")
+    if quarters:      # 12-02 T15
+        lines.append("[최근 분기 실적 - Yahoo Finance 분기 손익계산서, 달력 달 기준(회사의 회계 분기 이름과 다를 수 있음)]")
+        for end, r, op in quarters:
+            lines.append(f"- {quarter_label(end)}: 매출 {money(r, kr)}" + (f", 영업이익 {money(op, kr)}(영업이익률 {op / r * 100:.1f}%)" if op is not None else ""))
+        last = quarters[-1]
+        prev = [q for q in quarters if abs((last[0] - q[0]).days - 365) <= 20]
+        if prev:
+            lines.append(f"- 1년 전 같은 분기({quarter_label(prev[0][0])})보다 매출 {(last[1] / prev[0][1] - 1) * 100:+.1f}%")
+    if rets:
+        lines.append(f"[기간별 주가 변화 - Yahoo Finance 수정 종가(배당 포함), 같은 시작일로 {bench_name or '시장'}과 비교, ondo 계산]")
+        for y in sorted(rets):
+            a, b = rets[y]
+            lines.append(f"- {y}년: {a:+.1f}%" + (f" (같은 기간 {bench_name} {b:+.1f}%)" if b is not None else ""))
     if dd:
         rec = f"{dd['recover_days']:,}일 뒤({dd['recovered']}) 고점 가격 회복" if dd["recovered"] else "아직 고점 가격을 못 되찾음"
         lines += [f"[가격 흔들림 - 최근 {years_dd}년 일별 종가(배당 제외 가격), ondo 계산]",
@@ -248,11 +337,38 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10):
             lines.append(f"- {etf.replace('.KS', '')}({ename}): {nm} 비중 {w:.2f}% → 이 ETF에 100만 원을 넣으면 그중 약 {gc._won(share)}이 {nm} 몫")
             rows_w.append([f"{etf.replace('.KS', '')}" + (f" {ename}" if ename and ename != etf else ""), f"{w:.2f}%", gc._won(share)])
         lines.append("- 비중은 매일 조금씩 바뀜(가격 변동·리밸런싱). 직접 사면 산 돈 전부가 이 회사(내 자산 전부가 아님), ETF로 사면 나머지는 다른 종목에 나뉨 - 어느 쪽이 낫다고 판단하지 말 것")
+    rows_p = []
+    if own and (own.get("pe") or own.get("margin") is not None):
+        lines.append("[같은 업종 회사와 비율로 보기 - Yahoo Finance, 자료 받은 날 기준. PER은 지난 12개월 이익 기준(앞으로의 예상 아님). "
+                     "비율만 비교하고 어느 회사가 낫다·싸다·비싸다고 판단하지 말 것]")
+        def _pline(nm_, r):
+            parts = []
+            if r.get("growth") is not None:
+                parts.append(f"매출 연평균 {r['growth']:+.1f}%({r['growth_span']})")
+            if r.get("margin") is not None:
+                parts.append(f"영업이익률 {r['margin']:.1f}%({r['year']}년)")
+            if r.get("pe"):
+                parts.append(f"PER {r['pe']:.1f}배")
+            if r.get("pb"):
+                parts.append(f"PBR {r['pb']:.1f}배")
+            return parts
+        for nm_, r in [(nm, own)] + [(pk, pr) for _pt, pk, pr in (peers or [])]:
+            parts = _pline(nm_, r)
+            if parts:
+                lines.append(f"- {nm_}: " + ", ".join(parts))
+                rows_p.append([nm_, f"{r['growth']:+.1f}%" if r.get("growth") is not None else "-",
+                               f"{r['margin']:.1f}%" if r.get("margin") is not None else "-",
+                               f"{r['pe']:.1f}배" if r.get("pe") else "-"])
+        if len(rows_p) < 2:
+            rows_p = []
     facts = "\n".join(lines) + "\n"
     html = ""
     if rows_fin:
         html += charts.table_html(f"{nm} 연간 실적", ["회계연도", "매출", "영업이익", "영업이익률", "순이익"], rows_fin,
                                   "Yahoo Finance 손익계산서(회계연도 기준), ondo 정리." + ("" if kr else " 달러 기준."))
+    if rows_p:
+        html += charts.table_html(f"{nm} · 같은 업종 회사 비율 비교", ["회사", "매출 연평균 증가", "영업이익률", "PER"], rows_p,
+                                  "Yahoo Finance(자료 받은 날 기준), ondo 계산. 매출 증가는 최근 회계연도까지의 연평균, PER은 지난 12개월 이익 기준. 회사마다 회계연도가 다를 수 있음.")
     if rows_w:
         html += charts.table_html(f"ETF로 사면 {eun(nm)} 얼마나 들어갈까", ["ETF", f"{nm} 비중", "100만 원 중 몫"], rows_w,
                                   "각 ETF 상위 보유 종목 자료(자료 받은 날 기준), ondo 계산. 비중은 매일 바뀜. " + PAST_NOTE.replace("과거 자료로 계산한 값일 뿐 ", ""))
@@ -267,6 +383,8 @@ RULES = (
     "- [직접 vs ETF] 직접 사는 것과 ETF로 사는 것 중 무엇이 낫다고 판단하지 마세요. 비중 숫자로 '얼마가 들어가는지'만 보여 주세요.\n"
     "- [ETF 몫 나열 금지] 시스템 표에 ETF별 '100만 원 중 몫'이 이미 있습니다. 본문에서 ETF마다 'A에 100만 원을 넣으면 약 N만 원…'을 다시 늘어놓지 말고, "
     "가장 큰 비중 하나와 그 숫자가 독자에게 뜻하는 것(그 회사 주가가 떨어질 때 내 돈 가운데 얼마가 그 하락을 겪는지)만 쓰세요(12-01 854·832·881·887 같은 꼴).\n"
+    "- [비율 비교] 같은 업종 비교 자료가 있으면 숫자를 회사마다 늘어놓지 말고, 이 회사가 어디서 갈리는지(성장·이익률·PER 중 가장 크게 다른 것 하나)와 그 비율이 뜻하는 것(PER 30배 = 지금 주가가 1주당 지난 12개월 이익의 30배)만 쓰세요. 싸다·비싸다·낫다는 판단 금지.\n"
+    "- [분기·기간 수익률] 최근 분기는 연간 흐름과 같은 방향인지 다른지 한 가지로, 기간별 주가 변화는 시장(비교 ETF)보다 앞섰는지 뒤졌는지와 그 차이가 가장 큰 기간 하나로 쓰세요.\n"
 )
 
 
@@ -290,6 +408,31 @@ def _collect(ticker, ea, macro_data):
         fin = []
     h = gc._hist(ticker, period="10y")
     dd = gc.calc_drawdown(h["Close"]) if h is not None else None
+    extra = {"quarters": [], "rets": {}, "bench_name": "", "own": {}, "peers": []}     # 12-02 T15
+    try:
+        extra["quarters"] = parse_quarters(t.quarterly_income_stmt)
+    except Exception as e:
+        print(f"⚠️ 분기 실적 실패: {type(e).__name__}: {e}")
+    try:
+        bt, bn = ("069500.KS", "KODEX 200(코스피 200 ETF)") if is_kr(ticker) else ("SPY", "S&P 500 ETF(SPY)")
+        bh = gc._hist(bt, period="10y")
+        if h is not None:
+            extra["rets"] = calc_returns(h["Close"], bh["Close"] if bh is not None else None)
+            extra["bench_name"] = bn
+    except Exception as e:
+        print(f"⚠️ 기간 수익률 실패: {type(e).__name__}: {e}")
+    try:
+        extra["own"] = ratios(t.info, fin)
+    except Exception as e:
+        print(f"⚠️ 비율 실패: {type(e).__name__}: {e}")
+    for pt, pk in COMPANIES.get(ticker, {}).get("peers", []):
+        try:
+            pt_ = yf.Ticker(pt)
+            r = ratios(pt_.info, parse_financials(pt_.income_stmt))
+            if r:
+                extra["peers"].append((pt, pk, r))
+        except Exception as e:
+            print(f"⚠️ 비교 회사 {pt} 실패: {type(e).__name__}: {e}")
     div = None
     try:
         hd = gc._hist(ticker, period="10y", adjust=False)
@@ -326,7 +469,7 @@ def _collect(ticker, ea, macro_data):
     finally:
         if driver:
             driver.quit()
-    return profile, fin, dd, div, weights
+    return profile, fin, dd, div, weights, extra
 
 
 def title_seed(ticker, has_weights=True, has_div=True):
@@ -359,11 +502,11 @@ def run_company(ticker, ea):
         usd_krw = float(str(macro.get("usd_krw", "")).replace("원", "").replace(",", ""))
     except ValueError:
         usd_krw = None
-    profile, fin, dd, div, weights = _collect(ticker, ea, macro)
+    profile, fin, dd, div, weights, extra = _collect(ticker, ea, macro)
     if not profile and not fin and not dd:
         print("❌ 자료를 거의 못 받아 글을 쓰지 않음")
         return
-    facts, visual = build(ticker, profile=profile, fin=fin, dd=dd, div=div, weights=weights, usd_krw=usd_krw)
+    facts, visual = build(ticker, profile=profile, fin=fin, dd=dd, div=div, weights=weights, usd_krw=usd_krw, **extra)
     from topic_engine import produce_article
     import explainer_engine as xe
     c = COMPANIES[ticker]
