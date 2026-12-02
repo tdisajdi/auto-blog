@@ -173,6 +173,8 @@ def ticker_facts(ticker, d, ea, today_label):
     r = d.get("returns") or {}
     rets = ", ".join(f"{k} {_pct(v)}" for k, v in r.items() if _pct(v))
     cagr = d.get("cagr")
+    if short_history(d):
+        cagr = None          # 12-02 1136: 상장 1년이 안 된 ETF의 '연평균'은 몇 달 수익을 1년으로 늘린 숫자라 뺌(기간 수익률만)
     divs = "; ".join(f"{x.get('date')} {x.get('val')} (직전 대비 {x.get('change', '-')})" for x in d.get("div_history") or [])
     lines = [f"[{code} - {d.get('name', code)}]",
              _line("상장", f"{d.get('listing') or ('해외 상장' if overseas else '국내 상장')}"
@@ -267,40 +269,53 @@ def _closes(ticker):
 
 
 def same_period_block(etf_list, closes=None):
-    """두 ETF를 '같은 기간'으로 맞춰 비교(2026-11-07). 상장일이 달라 CAGR을 직접 비교할 수 없어서 비교 글의 핵심이 비었다.
+    """ETF들을 '같은 기간'으로 맞춰 비교(2026-11-07). 상장일이 달라 CAGR을 직접 비교할 수 없어서 비교 글의 핵심이 비었다.
+    12-02 1136: 3종 비교에서 앞 둘만 비교해 셋째가 빠짐 → 최대 3개를 모두 자료가 있는 기간으로. 그 기간이 너무 짧으면(막 상장한 상품) 앞 둘로.
     closes: {티커: 종가 시리즈}(시험용). 반환: 사실 자료 글(못 만들면 '')."""
     import pandas as pd
-    if len(etf_list) < 2:
+    tickers = list(dict.fromkeys(etf_list))[:3]
+    if len(tickers) < 2:
         return ""
-    a, b = etf_list[0], etf_list[1]
-    closes = closes or {t: _closes(t) for t in (a, b)}
-    if closes.get(a) is None or closes.get(b) is None:
+    closes = closes or {t: _closes(t) for t in tickers}
+    tickers = [t for t in tickers if closes.get(t) is not None]
+    if len(tickers) < 2:
         return ""
-    df = pd.DataFrame({a: closes[a], b: closes[b]}).dropna()
+    df = pd.DataFrame({t: closes[t] for t in tickers}).dropna()
+    if len(df) < 120 and len(tickers) > 2:
+        return same_period_block(tickers[:2], closes)
     if len(df) < 120:
         return ""
     start, end = df.index[0], df.index[-1]
     years = max((end - start).days / 365.25, 0.1)
-    lines = [f"[같은 기간 비교 - 코드 계산, 두 ETF 모두 자료가 있는 {start:%Y-%m-%d}~{end:%Y-%m-%d}(약 {years:.1f}년), 배당 제외 가격 기준. "
+    n_word = "두" if len(tickers) == 2 else f"{len(tickers)}개"
+    lines = [f"[같은 기간 비교 - 코드 계산, {n_word} ETF 모두 자료가 있는 {start:%Y-%m-%d}~{end:%Y-%m-%d}(약 {years:.1f}년), 배당 제외 가격 기준. "
              "연평균(CAGR) 대신 이 숫자로 비교하세요]"]
-    for t in (a, b):
+    for t in tickers:
         c = df[t]
         tot = c.iloc[-1] / c.iloc[0] - 1
         ann = (1 + tot) ** (1 / years) - 1 if tot > -1 else None
         mdd = (c / c.cummax() - 1).min()
         lines.append(f"- {t}: 이 기간 가격 변화 {tot * 100:+.1f}%, 연평균 {ann * 100:+.1f}%, 이 기간 최대 낙폭 {mdd * 100:.1f}%"
                      if ann is not None else f"- {t}: 이 기간 가격 변화 {tot * 100:+.1f}%, 이 기간 최대 낙폭 {mdd * 100:.1f}%")
-    wins, detail = {a: 0, b: 0}, []
+    wins, detail = {t: 0 for t in tickers}, []
     for y in sorted(set(df.index.year)):
         sub = df[df.index.year == y]
         if len(sub) < 60:          # 너무 짧은 해(시작·끝 연도 일부)는 빼서 공정하게
             continue
-        ra, rb = sub[a].iloc[-1] / sub[a].iloc[0] - 1, sub[b].iloc[-1] / sub[b].iloc[0] - 1
-        w = a if ra > rb else b
-        wins[w] += 1
-        detail.append(f"{y}년 {a} {ra * 100:+.1f}% / {b} {rb * 100:+.1f}%")
+        r = {t: sub[t].iloc[-1] / sub[t].iloc[0] - 1 for t in tickers}
+        wins[max(r, key=r.get)] += 1
+        detail.append(f"{y}년 " + " / ".join(f"{t} {r[t] * 100:+.1f}%" for t in tickers))
     if detail:
-        lines.append(f"- 해마다 비교(그 해 안의 가격 변화): " + "; ".join(detail) + f" → {a}가 더 오른 해 {wins[a]}번, {b}가 더 오른 해 {wins[b]}번")
+        lines.append(f"- 해마다 비교(그 해 안의 가격 변화): " + "; ".join(detail) + " → "
+                     + ", ".join(f"{t}가 가장 많이 오른 해 {wins[t]}번" if len(tickers) > 2 else f"{t}가 더 오른 해 {wins[t]}번" for t in tickers))
+    if len(tickers) > 2:
+        wk = df.resample("W-FRI").last().pct_change().dropna()
+        if len(wk) >= 30:
+            from itertools import combinations
+            lines.append("- 주간 수익률 상관계수(-1~+1, 1에 가까우면 거의 같이 움직임): "
+                         + ", ".join(f"{x}·{y} {wk[x].corr(wk[y]):.2f}" for x, y in combinations(tickers, 2)))
+        return "\n".join(lines)
+    a, b = tickers
     wk = df.resample("W-FRI").last().pct_change().dropna()
     if len(wk) >= 30:
         corr = wk[a].corr(wk[b])
@@ -373,6 +388,12 @@ def _mdd_window(d):
     return f"상장 이후 약 {y:.1f}년" if isinstance(y, (int, float)) and y < 4.9 else "최근 5년"
 
 
+def short_history(d):
+    """12-02 1136: 잰 기간이 1년이 안 되면 연평균(CAGR)·5년 시뮬레이션을 내지 않는다(몇 달 수익을 늘려 부풀림)."""
+    y = d.get("cagr_years")
+    return isinstance(y, (int, float)) and y < 1
+
+
 def cagr_label(d):
     """연평균 수익률 이름표. 11-10: 코드는 최근 5년 자료(5년이 안 되면 있는 만큼)로 CAGR을 재는데 이름표가 '상장 이후(2010-09-07부터)'여서
     VOO 글이 '상장 이후 연평균 11.7%'라고 잘못 씀(실제는 최근 5년). 잰 기간을 그대로 이름표에 쓴다."""
@@ -393,7 +414,7 @@ def fact_sheet(etf_list, cache, ea, macro, news, drawer_html, today_label, previ
     if any("scenario" in str(k) for k in (drawer_html or {})):
         parts = ["\n".join(l for l in p.split("\n") if not l.startswith("- 1,000만 원을 한 번에 넣었다면")) for p in parts]
     if len(etf_list) >= 2:
-        pair = [t for t in etf_list if t in cache][:2]
+        pair = [t for t in etf_list if t in cache][:3]       # 12-02: 3종 비교도 셋 다(1136)
         parts.append(same_period_block(pair))
         if is_twin(parts[-1]):
             parts[1:-1] = ["\n".join(l for l in p.split("\n") if not _TWIN_DROP.match(l)) for p in parts[1:-1]]

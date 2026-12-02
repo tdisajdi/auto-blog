@@ -122,6 +122,14 @@ blk2 = _an.same_period_block(["360750.KS", "360200.KS"], {"360750.KS": _A, "3602
 assert _an.is_twin(blk2) and "거의 같이 움직였다" in blk2, blk2
 assert "comparison_twin" in _an.MUST_ANSWER and any("억지로 차이를 만들지" in q for q in _an.MUST_ANSWER["comparison_twin"])
 print("twin comparison ok")
+# 2026-12-02 1136: 3종 비교는 셋 다 같은 기간으로(앞 둘만 비교해 셋째가 빠졌음), 셋째가 너무 늦게 상장하면 앞 둘로
+_C = _A.iloc[200:] * 1.01
+blk3 = _an.same_period_block(["A1", "B1", "C1"], {"A1": _A, "B1": _B, "C1": _C})
+assert "3개 ETF" in blk3 and "- C1:" in blk3 and _d[200].strftime("%Y-%m-%d") in blk3 and "A1·C1" in blk3 and not _an.is_twin(blk3), blk3
+_late = _A.iloc[-50:]
+blk4 = _an.same_period_block(["A1", "B1", "C1"], {"A1": _A, "B1": _B, "C1": _late})
+assert "- C1:" not in blk4 and "- B1:" in blk4 and "두 ETF" in blk4, blk4
+print("three-way comparison ok")
 # 2026-11-08: 국내 ETF 보수 - 네이버 모바일 종목 자료(JSON)에서 key/value 묶음을 모두 모음
 _js = {"totalInfos": [{"code": "nav", "key": "NAV", "value": "24,708.04"}, {"code": "fundPay", "key": "펀드보수", "value": "0.007%"},
                       {"code": "etfBaseIdx", "key": "기초지수", "value": "S&P 500"}], "other": {"deep": [{"key": "시총", "value": "10조"}]}}
