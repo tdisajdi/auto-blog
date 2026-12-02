@@ -18,6 +18,7 @@ def test_pending_used(tmp_path, monkeypatch):
 
 def test_other_key_falls_back(tmp_path, monkeypatch):
     monkeypatch.chdir(tmp_path)
+    monkeypatch.setenv("TEST_TICKER", "")   # run_test가 바꾸는 환경을 시험 뒤 되돌림(다른 시나리오에 새지 않게)
     (tmp_path / te.PENDING_TOPIC_FILE).write_text(json.dumps({"topic_key": "trend:다른것", "facts_text": "x"}))
     monkeypatch.setitem(te.ADAPTERS, "trend", lambda: [])
     monkeypatch.setattr(te, "run_confirmed", lambda: (_ for _ in ()).throw(AssertionError("안 돌아야 함")))
