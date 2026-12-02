@@ -787,10 +787,13 @@ def guide_facts(topic_id, data_cache, rates_effect=None):
             facts, table = render_country(calc_country(u["Close"], fx["Close"], ref["Close"] if ref is not None else None,
                                                        kr["Close"] if kr is not None else None,
                                                        up["Close"] if up is not None else None), cfg)
-            if facts and cfg.get("local"):      # 12-02: 나라마다 다른 첫 질문의 자료(현지 지수·통화)
-                li, lc = _hist(cfg["local"], period="6y", adjust=False), _hist(cfg["ccy"], period="6y")
-                if li is not None and lc is not None:
-                    facts += render_local(calc_local(li["Close"], lc["Close"]), cfg)
+            if facts and cfg.get("local"):      # 12-02: 나라마다 다른 첫 질문의 자료(현지 지수·통화) - 실패해도 기본 자료는 살림
+                try:
+                    li, lc = _hist(cfg["local"], period="6y", adjust=False), _hist(cfg["ccy"], period="6y")
+                    if li is not None and lc is not None:
+                        facts += render_local(calc_local(li["Close"], lc["Close"]), cfg)
+                except Exception as e:
+                    print(f"ℹ️ 현지 지수·통화 계산 실패({topic_id}): {type(e).__name__}: {e}")
             return facts, table
         if topic_id == "parking-etf":
             res = {}
