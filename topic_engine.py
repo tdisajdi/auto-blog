@@ -647,16 +647,23 @@ def _naver_article(url, limit):
 
 def _trend_bodies(kw, need=3, limit=1200):
     """12-02: 트렌드 검색어의 기사 본문 발췌 [(언론, 본문)]. 구글 뉴스 주소는 원문으로 안 풀려(dry:trend 0개) 네이버 뉴스 검색의 기사 주소를 읽음."""
-    try:
-        r = requests.get("https://m.search.naver.com/search.naver", headers=UA, timeout=12,
-                         params={"where": "m_news", "query": kw, "sort": "1"})
-        urls = list(dict.fromkeys(re.findall(r"https://n\.news\.naver\.com/mnews/article/\d+/\d+", r.text)))
-    except Exception as e:
-        print(f"ℹ️ 네이버 뉴스 검색 실패: {type(e).__name__}")
-        urls = []
+    urls = []
+    for base, where in (("https://search.naver.com/search.naver", "news"), ("https://m.search.naver.com/search.naver", "m_news")):
+        try:
+            r = requests.get(base, headers=UA, timeout=12, params={"where": where, "query": kw, "sort": "1"})
+            found = re.findall(r"https?://(?:n|m)\.news\.naver\.com/(?:mnews/)?article/(\d+)/(\d+)", r.text)
+            print(f"ℹ️ 네이버 뉴스 검색({where}) '{kw}': 상태 {r.status_code}, {len(r.text):,}자, 기사 주소 {len(set(found))}개")
+            urls += [f"https://n.news.naver.com/mnews/article/{a}/{b}" for a, b in found]
+        except Exception as e:
+            print(f"ℹ️ 네이버 뉴스 검색 실패({where}): {type(e).__name__}")
+        if urls:
+            break
+    urls = list(dict.fromkeys(urls))
     out = []
     for u in urls[:8]:
         txt, src = _naver_article(u, limit)
+        if not txt and not out:
+            print(f"ℹ️ 기사 본문 못 읽음: {u}")
         if txt:
             out.append((src or "네이버 뉴스", txt))
         if len(out) >= need:
