@@ -253,7 +253,17 @@ def calc_drawdown(close):
             "recovered": f"{recovered:%Y-%m-%d}" if recovered is not None else None,
             "recover_days": int((recovered - trough).days) if recovered is not None else None,
             "now_vs_peak": (float(c.iloc[-1]) / float(c.max()) - 1) * 100,
-            "high_date": f"{c.idxmax():%Y-%m-%d}"}   # 12-02 854: 최고가 날짜(최대 낙폭 고점과 다를 수 있음)
+            "high_date": f"{c.idxmax():%Y-%m-%d}",   # 12-02 854: 최고가 날짜(최대 낙폭 고점과 다를 수 있음)
+            **_y1_path(c)}
+
+
+def _y1_path(c):
+    """12-02 832 2차: 10년 최고가가 최근 1년 안이면 '1년 전 가격 → 최고가' 변화(작가가 1년 수익률을 경로로 읽게)."""
+    import pandas as pd
+    y1 = c.loc[c.index >= c.index[-1] - pd.Timedelta(days=365)]
+    if len(y1) < 30 or y1.idxmax() != c.idxmax():
+        return {}
+    return {"y1_start": f"{y1.index[0]:%Y-%m-%d}", "y1_to_high": (float(c.max()) / float(y1.iloc[0]) - 1) * 100}
 
 
 def render_drawdown(results, amount=10_000_000):

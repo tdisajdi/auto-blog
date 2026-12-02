@@ -178,6 +178,21 @@ def _lead_missed(plan, lead):
     return None if any(w in text for w in lead.get("words", [])) else s.get("heading", "")
 
 
+_WHY = re.compile(r"왜(?!곡)")
+
+
+def _why_drift(plan, title_seed):
+    """12-02 832 2차: 코드 씨앗('얼마나 따라왔나')에 없는 '왜'를 기획이 제목·첫 섹션에 넣음 → 자료에 이유가 없어 원인을 지어냄.
+    씨앗에 '왜'가 없는데 기획 제목·첫 소제목에 있으면 그 말(아니면 None)."""
+    if not plan or _WHY.search(title_seed or ""):
+        return None
+    secs = plan.get("sections") or [{}]
+    for t in (plan.get("title", ""), secs[0].get("heading", "")):
+        if _WHY.search(str(t)):
+            return str(t)
+    return None
+
+
 def _must_review(must):
     if not must:
         return ""
@@ -225,6 +240,11 @@ def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=
                    "계좌 차이는 다른 섹션 안에서 한 문장으로만")
         else:
             why = _plan_problem(plan)
+            if not why and lead:
+                drift = _why_drift(plan, title_seed)
+                if drift is not None:
+                    why = (f"'{drift[:40]}' - 씨앗 제목에 없는 '왜'를 넣음. 자료에 원인이 없으니 씨앗 질문 꼴(얼마나·어떻게) 그대로 쓰고, "
+                           "원인 대신 자료 숫자의 흐름으로 답할 것")
             if not why:
                 missed = _lead_missed(plan, lead)
                 if missed is not None:

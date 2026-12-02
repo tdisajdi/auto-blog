@@ -104,3 +104,16 @@ def test_calc_years():
     assert rows[0][2] is None and rows[1][2] is not None   # 국내 ETF는 2022 중간 상장 → 2022 비움
     txt = g.render_years(rows, {"usd_name": "INDA(iShares)", "kr_name": "TIGER 인도"})
     assert "2023년: INDA(원화 환산) +" in txt and "가장 크게 갈린 해: 2023년" in txt
+
+
+def test_why_drift():
+    """12-02 832 2차: 씨앗에 없는 '왜'를 기획 제목·첫 섹션에 넣으면 다시 받음."""
+    import re
+    ns = _pick("ondo/writing/desk.py", "_why_drift")
+    ns["_WHY"] = re.compile(r"왜(?!곡)")
+    seed = "엔비디아, 매출이 연평균 +100.0% 늘 때 주가는 얼마나 따라왔나"
+    plan = {"title": "엔비디아 성장 속 최근 주가는 왜 다를까", "sections": [{"heading": "a"}]}
+    assert ns["_why_drift"](plan, seed)
+    assert ns["_why_drift"]({"title": "t", "sections": [{"heading": "주가는 왜 -12.7%일까"}]}, seed)
+    assert ns["_why_drift"]({"title": "주가 왜곡 없이 보기", "sections": [{"heading": "a"}]}, seed) is None
+    assert ns["_why_drift"](plan, "왜 엔화는 약할까") is None
