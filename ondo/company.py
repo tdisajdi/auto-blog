@@ -329,7 +329,8 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
         lines += [f"[가격 흔들림 - 최근 {years_dd}년 일별 종가(배당 제외 가격), ondo 계산]",
                   f"- 최대 낙폭: {dd['pct']:.1f}% (고점 {dd['peak']} → 바닥 {dd['trough']}, 떨어지는 데 {dd['fall_days']:,}일)",
                   f"- 회복: {rec}",
-                  f"- 지금 가격의 {years_dd}년 최고가 대비: {dd['now_vs_peak']:.1f}%",
+                  f"- 지금 가격의 {years_dd}년 최고가" + (f"({dd['high_date']})" if dd.get("high_date") else "") + f" 대비: {dd['now_vs_peak']:.1f}%"
+                  + (" - 최고가 날짜는 최대 낙폭의 고점 날짜와 다름: '최고가'에는 이 날짜를 쓸 것" if dd.get("high_date") and dd["high_date"] != dd["peak"] else ""),
                   f"- 1,000만 원을 그 고점에 넣었다면 가장 낮을 때 평가액: {gc._won(10_000_000 * (1 + dd['pct'] / 100))}"]
     if div:
         f2 = (lambda v: f"{v:,.0f}원") if kr else (lambda v: f"${v:.3f}" if abs(v) < 0.1 else f"${v:.2f}")   # 11-21 아주 작은 배당($0.016)이 $0.02로 뭉개짐
@@ -341,7 +342,7 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
         lines.append("[배당] - 배당 기록이 짧거나 없어 계산하지 않음(배당 이야기는 쓰지 말 것)")
     rows_w = []
     if weights:
-        lines.append(f"[이 회사를 담은 ETF - 각 ETF 상위 보유 종목 자료(Yahoo Finance{'·네이버 금융' if kr else ''}), 자료 받은 날 기준]")
+        lines.append(f"[이 회사를 담은 ETF - 각 ETF 상위 보유 종목 자료(Yahoo Finance{'·네이버 금융' if kr else ''}). 제공처가 갱신한 날은 확인 안 됨(12-02 854: Yahoo 비중이 열흘 넘게 그대로) - '○월 ○일 기준'이라고 날짜를 붙이지 말 것]")
         for etf, ename, w in weights:
             share = 1_000_000 * w / 100
             lines.append(f"- {etf.replace('.KS', '')}({ename}): {nm} 비중 {w:.2f}% → 이 ETF에 100만 원을 넣으면 그중 약 {gc._won(share)}이 {nm} 몫")
@@ -362,13 +363,17 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
             if r.get("pb"):
                 parts.append(f"PBR {r['pb']:.1f}배")
             return parts
+        _yrs_all = {r.get("year") for _n, r in [(nm, own)] + [(pk, pr) for _pt, pk, pr in (peers or [])] if r.get("year")}
         for nm_, r in [(nm, own)] + [(pk, pr) for _pt, pk, pr in (peers or [])]:
             parts = _pline(nm_, r)
             if parts:
                 lines.append(f"- {nm_}: " + ", ".join(parts))
                 rows_p.append([nm_, f"{r['growth']:+.1f}%" if r.get("growth") is not None else "-",
-                               f"{r['margin']:.1f}%" if r.get("margin") is not None else "-",
+                               (f"{r['margin']:.1f}% ({r['year']})" if len(_yrs_all) >= 2 else f"{r['margin']:.1f}%") if r.get("margin") is not None else "-",
                                f"{r['pe']:.1f}배" if r.get("pe") else "-"])
+        _yrs = {r.get("year") for _n, r in [(nm, own)] + [(pk, pr) for _pt, pk, pr in (peers or [])] if r.get("year")}
+        if len(_yrs) >= 2:   # 12-02 854: 도요타 2023~2026 vs 테슬라 2022~2025
+            lines.append(f"- 주의: 회사마다 회계연도가 달라 기간이 다름({', '.join(str(y) for y in sorted(_yrs))}년) - 기간이 다른 숫자를 한 문장에 나란히 놓고 비교하지 말고, 쓸 때는 각 숫자 옆에 기간을 붙일 것")
         if len(rows_p) < 2:
             rows_p = []
     facts = "\n".join(lines) + "\n"
@@ -381,7 +386,7 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
                                   "Yahoo Finance(자료 받은 날 기준), ondo 계산. 매출 증가는 최근 회계연도까지의 연평균, PER은 지난 12개월 이익 기준. 회사마다 회계연도가 다를 수 있음.")
     if rows_w:
         html += charts.table_html(f"ETF로 사면 {eun(nm)} 얼마나 들어갈까", ["ETF", f"{nm} 비중", "100만 원 중 몫"], rows_w,
-                                  "각 ETF 상위 보유 종목 자료(자료 받은 날 기준), ondo 계산. 비중은 매일 바뀜. " + PAST_NOTE.replace("과거 자료로 계산한 값일 뿐 ", ""))
+                                  "각 ETF 상위 보유 종목 자료(제공처 갱신 시점 기준), ondo 계산. 비중은 매일 바뀜. " + PAST_NOTE.replace("과거 자료로 계산한 값일 뿐 ", ""))
     return facts, html
 
 

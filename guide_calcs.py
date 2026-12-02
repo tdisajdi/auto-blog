@@ -252,7 +252,8 @@ def calc_drawdown(close):
             "fall_days": int((trough - peak).days),
             "recovered": f"{recovered:%Y-%m-%d}" if recovered is not None else None,
             "recover_days": int((recovered - trough).days) if recovered is not None else None,
-            "now_vs_peak": (float(c.iloc[-1]) / float(c.max()) - 1) * 100}
+            "now_vs_peak": (float(c.iloc[-1]) / float(c.max()) - 1) * 100,
+            "high_date": f"{c.idxmax():%Y-%m-%d}"}   # 12-02 854: 최고가 날짜(최대 낙폭 고점과 다를 수 있음)
 
 
 def render_drawdown(results, amount=10_000_000):

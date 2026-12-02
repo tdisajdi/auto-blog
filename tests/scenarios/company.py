@@ -118,4 +118,11 @@ assert "같은 업종 회사 비율 비교" in h3 and "33.0배" in h3
 f4, h4 = co.build("AAPL", profile=p, fin=fin, dd=dd, div=None, weights=[], own=own, peers=[])
 assert "pb" not in co.ratios({"priceToBook": 72.7, "financialCurrency": "TWD", "currency": "USD"}, [])
 assert "비율 비교" not in h4          # 비교 회사가 없으면 표 없음
+# 12-02 854: 최고가 날짜·회계연도 다름·ETF 비중 날짜
+f5, h5 = co.build("AAPL", profile=p, fin=fin, dd=dict(dd, high_date="2099-01-02"), div=None, weights=[], own=own,
+                  peers=[("TM", "도요타", {"margin": 10.9, "year": 2026})])
+assert "최고가(2099-01-02) 대비" in f5 and "최고가 날짜는 최대 낙폭의 고점 날짜와 다름" in f5, f5
+assert "회계연도가 달라 기간이 다름" in f5 and "10.9% (2026)" in h5, (f5, h5)
+f6, _ = co.build("AAPL", profile=p, fin=fin, dd=dd, div=None, weights=[("SPY", "SPDR", 1.73)])
+assert "날짜를 붙이지 말 것" in f6 and "자료 받은 날 기준]" not in f6
 print("company T15 ok")
