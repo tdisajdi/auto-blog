@@ -205,6 +205,9 @@ def _ticker_fact_line(ticker, d):
     r = d.get("returns", {}) or {}
     one_year = r.get("1년")
     cagr = d.get("cagr")
+    _yh = d.get("cagr_years")
+    if isinstance(_yh, (int, float)) and _yh < 1:
+        cagr = None          # 12-02: 상장 1년 미만은 연평균을 내지 않음(analysis.short_history와 같은 기준)
     yld = d.get("yield")
     # 국내 ETF 배당수익률은 수집이 안 되면 0.00%로 찍힌다(360750도 실제로는 분배금을 줌) → 0이면 뺀다
     if ticker.endswith(".KS") and str(yld).strip() in ("0.00%", "0%", "0.0%"):

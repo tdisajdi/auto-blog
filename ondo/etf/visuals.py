@@ -17,6 +17,15 @@ def _add_scenario_analysis(etf_data_cache, title_tickers):
 
         principal = 10_000_000
         annual_return_estimate = d.get('cagr')
+        _yh = d.get("cagr_years")
+        if isinstance(_yh, (int, float)) and _yh < 1:
+            # 12-02 1136: 상장 1년이 안 된 ETF는 몇 달 수익을 5년으로 늘린 숫자가 됨 → 시뮬레이션 대신 이유만
+            html += f"""
+<div style="margin-top:20px;padding:15px;background:#fafafa;border:1px solid #e0e0e0;border-radius:6px;">
+<p style="margin:0;font-size:13px;color:#7f8c8d;"><em>※ {ticker_clean}은(는) 상장한 지 1년이 되지 않아 5년 보유 시뮬레이션을 계산하지 않았습니다. 짧은 기간의 수익을 5년으로 늘리면 실제보다 크게 부풀려지기 때문입니다.</em></p>
+</div>
+"""
+            continue
 
         if annual_return_estimate is None:
             html += f"""
