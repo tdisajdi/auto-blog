@@ -494,7 +494,7 @@ COUNTRIES = {
                        "words": ["루피"]}},
     "china": {"ko": "중국", "usd": "MCHI", "usd_name": "MCHI(iShares MSCI China)", "usd_index": "MSCI 중국 지수(홍콩·미국 상장 중국 기업 포함)",
               "kr": "192090.KS", "kr_name": "TIGER 차이나CSI300", "kr_index": "CSI300 지수(중국 본토 상하이·선전 상장 300개)",
-              "local": "000300.SS", "local_name": "CSI300 지수(위안화 기준)", "ccy": "CNYKRW=X", "ccy_name": "위안/원 환율(1위안당 원)",
+              "local": "ASHR*CNY=X", "local_name": "CSI300 지수(위안화 기준, CSI300을 따르는 ASHR을 위안으로 환산)", "ccy": "KRW=X/CNY=X", "ccy_name": "위안/원 환율(1위안당 원)",
               "lead": {"q": "중국 본토 주식(CSI300)과 홍콩·미국에 상장된 중국 기업(MSCI 중국)은 같은 기간 얼마나 다르게 움직였나",
                        "words": ["본토", "CSI300", "CSI 300", "홍콩"]}},
     "taiwan": {"ko": "대만", "usd": "EWT", "usd_name": "EWT(iShares MSCI Taiwan)", "usd_index": "MSCI 대만 지수",
@@ -502,6 +502,26 @@ COUNTRIES = {
 }
 # 12-02: 나라 글 3편(846·857·884)이 같은 자료(달러·원화·SPY 표 하나)를 받아 뼈대가 같아짐 → 나라마다 '그 나라 증시 자체(현지 통화)'와
 # '그 나라 통화 대 원화'를 따로 계산해 주고(lead 질문의 자료), 제목이 약속한 질문(lead)을 첫 섹션에 둔다(desk.make_plan이 확인).
+
+
+def _hist_expr(expr, period="6y", adjust=True):
+    """'A*B'·'A/B' 꼴이면 두 종가를 날짜로 맞춰 곱하거나 나눔(12-02 884: Yahoo 000300.SS·CNYKRW=X가 하루치만 줌 →
+    CSI300 = ASHR(달러) × 달러/위안, 위안/원 = 달러/원 ÷ 달러/위안). 반환은 _hist처럼 Close 열이 있는 표."""
+    import pandas as pd
+    op = "*" if "*" in expr else "/" if "/" in expr else None
+    if not op:
+        return _hist(expr, period=period, adjust=adjust)
+    a_t, b_t = expr.split(op)
+    a, b = _hist(a_t, period=period, adjust=adjust), _hist(b_t, period=period)
+    if a is None or b is None:
+        return None
+    x, y = a["Close"].copy(), b["Close"].copy()
+    x.index, y.index = x.index.normalize(), y.index.normalize()
+    x, y = x[~x.index.duplicated(keep="last")], y[~y.index.duplicated(keep="last")]
+    j = pd.concat([x.rename("a"), y.rename("b")], axis=1, join="inner").dropna()
+    if j.empty:
+        return None
+    return pd.DataFrame({"Close": j["a"] * j["b"] if op == "*" else j["a"] / j["b"]})
 
 
 def calc_local(index_close, ccy_close, starts=None):
@@ -802,7 +822,7 @@ def guide_facts(topic_id, data_cache, rates_effect=None):
             facts, table = render_country(cc, cfg)
             if facts and cfg.get("local"):      # 12-02: 나라마다 다른 첫 질문의 자료(현지 지수·통화) - 실패해도 기본 자료는 살림
                 try:
-                    li, lc = _hist(cfg["local"], period="6y", adjust=False), _hist(cfg["ccy"], period="6y")
+                    li, lc = _hist_expr(cfg["local"], period="6y", adjust=False), _hist_expr(cfg["ccy"], period="6y")
                     if li is not None and lc is not None:
                         starts = {x["label"]: x["start"] for x in (cc or {}).get("rows", [])}
                         _loc = calc_local(li["Close"], lc["Close"], starts)
