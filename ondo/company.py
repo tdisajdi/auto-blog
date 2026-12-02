@@ -307,10 +307,17 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
             lines.append(f"- {quarter_label(end)}: 매출 {money(r, kr)}" + (f", 영업이익 {money(op, kr)}(영업이익률 {op / r * 100:.1f}%)" if op is not None else ""))
         last = quarters[-1]
         prev = [q for q in quarters if abs((last[0] - q[0]).days - 365) <= 20]
+        if len(quarters) >= 4:
+            q4 = quarters[-4:]
+            r4 = sum(q[1] for q in q4)
+            o4 = sum(q[2] for q in q4) if all(q[2] is not None for q in q4) else None
+            lines.append(f"- 최근 4개 분기 합계({q4[0][0].year - (q4[0][0].month < 3)}년 {(q4[0][0].month - 3) % 12 + 1}월~{q4[-1][0].year}년 {q4[-1][0].month}월): 매출 {money(r4, kr)}"
+                         + (f", 영업이익 {money(o4, kr)}(영업이익률 {o4 / r4 * 100:.1f}%)" if o4 is not None else "")
+                         + " - 연간 실적의 마지막 해와 크게 다르면 그 차이가 최근 흐름")
         if prev:
             lines.append(f"- 1년 전 같은 분기({quarter_label(prev[0][0])})보다 매출 {(last[1] / prev[0][1] - 1) * 100:+.1f}%")
     if rets:
-        lines.append(f"[기간별 주가 변화 - Yahoo Finance 수정 종가(배당 포함), 같은 시작일로 {bench_name or '시장'}과 비교, ondo 계산]")
+        lines.append(f"[기간별 주가 변화 - Yahoo Finance 수정 종가(배당 포함), ondo 계산. 비교 대상: {bench_name or '시장'}(같은 시작일)]")
         for y in sorted(rets):
             a, b = rets[y]
             lines.append(f"- {y}년: {a:+.1f}%" + (f" (같은 기간 {bench_name} {b:+.1f}%)" if b is not None else ""))
