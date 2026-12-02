@@ -297,6 +297,24 @@
     "ko": "Thomas Moran의 작품 「Fort George Island, Florida」(1878). 클리블랜드 미술관 소장 자료.",
     "en": "“Fort George Island, Florida” (1878) by Thomas Moran. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-160938.jpg",
+   "crop": [
+    0.302,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1999.210",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.347,
+   "credit": "John Frederick Kensett, View of Niagara Falls (c. 1851–52) · CC0",
+   "about": {
+    "ko": "John Frederick Kensett의 작품 「View of Niagara Falls」(c. 1851–52). 클리블랜드 미술관 소장 자료.",
+    "en": "“View of Niagara Falls” (c. 1851–52) by John Frederick Kensett. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [

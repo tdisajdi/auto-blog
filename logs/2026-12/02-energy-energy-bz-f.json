@@ -1,0 +1,299 @@
+{
+ "article_type": "energy",
+ "topic_id": "energy:BZ=F",
+ "title_seed": "브렌트유 가격 한 달 새 22% 내린 지금 위치: 1년 범위로 보기",
+ "category": "energy",
+ "started_at": "2026-12-02T09:04:27",
+ "mode": "single",
+ "calls": [
+  {
+   "step": "기획",
+   "model": "gemini-3.5-flash-lite",
+   "key": 1,
+   "status": "ok",
+   "reason": "",
+   "sec": 8.6,
+   "chars": 1562
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 1,
+   "status": "ok",
+   "reason": "",
+   "sec": 20.0,
+   "chars": 3168
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 10,
+   "status": "ok",
+   "reason": "",
+   "sec": 12.4,
+   "chars": 462
+  },
+  {
+   "step": "검토 1(독자 편집)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 1,
+   "status": "ok",
+   "reason": "",
+   "sec": 4.5,
+   "chars": 147
+  },
+  {
+   "step": "검토 1(정책·신뢰)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 3,
+   "status": "ok",
+   "reason": "",
+   "sec": 3.1,
+   "chars": 136
+  },
+  {
+   "step": "검토 1(독자 가치)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 7,
+   "status": "ok",
+   "reason": "",
+   "sec": 6.2,
+   "chars": 924
+  },
+  {
+   "step": "고쳐쓰기 1",
+   "model": "gemini-3.6-flash",
+   "key": 4,
+   "status": "ok",
+   "reason": "",
+   "sec": 32.2,
+   "chars": 3529
+  },
+  {
+   "step": "검토 2(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 4,
+   "status": "ok",
+   "reason": "",
+   "sec": 19.0,
+   "chars": 169
+  },
+  {
+   "step": "검토 2(독자 편집)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 5,
+   "status": "ok",
+   "reason": "",
+   "sec": 5.1,
+   "chars": 411
+  },
+  {
+   "step": "검토 2(정책·신뢰)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 6,
+   "status": "ok",
+   "reason": "",
+   "sec": 0.7,
+   "chars": 140
+  },
+  {
+   "step": "검토 2(독자 가치)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 1,
+   "status": "ok",
+   "reason": "",
+   "sec": 5.7,
+   "chars": 994
+  },
+  {
+   "step": "고쳐쓰기 2",
+   "model": "gemini-3.6-flash",
+   "key": 6,
+   "status": "ok",
+   "reason": "",
+   "sec": 24.8,
+   "chars": 4306
+  },
+  {
+   "step": "검토 3(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "ok",
+   "reason": "",
+   "sec": 12.6,
+   "chars": 174
+  },
+  {
+   "step": "검토 3(독자 편집)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 9,
+   "status": "ok",
+   "reason": "",
+   "sec": 5.0,
+   "chars": 418
+  },
+  {
+   "step": "검토 3(정책·신뢰)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 10,
+   "status": "ok",
+   "reason": "",
+   "sec": 0.8,
+   "chars": 169
+  },
+  {
+   "step": "검토 3(독자 가치)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 5,
+   "status": "ok",
+   "reason": "",
+   "sec": 1.6,
+   "chars": 1000
+  },
+  {
+   "step": "검토 13(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 5,
+   "status": "ok",
+   "reason": "",
+   "sec": 26.1,
+   "chars": 180
+  },
+  {
+   "step": "검토 13(독자 편집)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 6,
+   "status": "ok",
+   "reason": "",
+   "sec": 6.7,
+   "chars": 425
+  },
+  {
+   "step": "검토 13(정책·신뢰)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 7,
+   "status": "ok",
+   "reason": "",
+   "sec": 0.8,
+   "chars": 195
+  }
+ ],
+ "steps": [
+  {
+   "step": "기획",
+   "at": "09:04:40",
+   "title": "브렌트유 한 달 새 22% 내린 지금, 1년 범위에서 어디쯤일까?",
+   "sections": [
+    "한 달 만에 22% 하락한 브렌트유, 최근 가격 변동 흐름",
+    "1년 최고·최저점 범위로 본 브렌트유의 현재 위치 55%",
+    "1년 수익률 45.3%와 최근 시장을 둘러싼 뉴스 배경"
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "angle": "시간 순서대로 무엇이 언제 바뀌었는지 따라가며, 전환점"
+  },
+  {
+   "step": "쓰기 방식",
+   "at": "09:05:03",
+   "mode": "single",
+   "reason": "모델 gemini-3.6-flash"
+  },
+  {
+   "step": "편집장 검토 1",
+   "at": "09:05:41",
+   "score": 0.88,
+   "passed": false,
+   "value": 0.8,
+   "value_missing": [
+    "제목 질문에 답함"
+   ],
+   "value_tip": "최근 1주일 반등(+2.7%) 및 지정학적 리스크 뉴스의 의미를 현재 55% 지점의 가격 해석과 더 긴밀하게 연결하기",
+   "issues": [
+    "[중요·사실 검증] → [누락] 질문: 독자가 같은 종류의 숫자를 다시 볼 때 무엇을 보면 되는지(판단 기준)에 대한 설명이 본문 섹션에 빠져 있습니다. / 고칠 방법: 본문 섹션 내에 독자가 향후 유가 숫자를 다시 확인할 때 1년 최저가(58.92달러)와 최고가(118.35달러) 범위 내 % 위치와 1년 평균가(88.89달러) 대비 비율을 어떻게 확인하고 판단하면 되는지 설명하는 내용을 추가해 보세요."
+   ],
+   "lint": [
+    "너무 얇음: 본문 1964자 - 같은 말을 늘리지 말고, 자료에 있는데 안 쓴 사실로 설명을 보탤 것",
+    "[참고] 한 줄 정리에 숫자가 많음 - 숫자는 많아야 1개, 기억할 핵심 하나만 남길 것",
+    "[참고] 같은 숫자 '22.0%'를 5번 씀 - 같은 사실을 되풀이한 것이면 줄일 것(다른 사실이면 그대로 둠)",
+    "[참고] 같은 숫자 '55%'를 4번 씀 - 같은 사실을 되풀이한 것이면 줄일 것(다른 사실이면 그대로 둠)"
+   ],
+   "fixes": [
+    "마크다운 표기를 HTML로 변환",
+    "맨 글자 줄을 문단(<p>)으로 감쌈"
+   ],
+   "chars": 2001
+  },
+  {
+   "step": "고쳐쓰기 1",
+   "at": "09:06:16",
+   "model": "gemini-3.6-flash",
+   "todo": 5
+  },
+  {
+   "step": "편집장 검토 2",
+   "at": "09:06:58",
+   "score": 0.88,
+   "passed": false,
+   "value": 0.8,
+   "value_missing": [
+    "이 글만의 정보"
+   ],
+   "value_tip": "1년 평균가(88.89달러)와 현재가(91.78달러)를 바탕으로 독자가 시황을 점검할 수 있는 구체적인 행동 요령을 한 줄 추가하기",
+   "issues": [
+    "[중요·독자 편집] '계산법은 1년 최저가(58.92달러)를 0%, 1년 최고가(118.35달러)를 100%로 설정한 뒤 현재 가' → 앞선 문단에서 이미 설명한 55% 지점 산출 방식을 다시 풀어서 반복하고 있습니다. / 고칠 방법: 중복되는 계산법 설명 문장을 삭제하세요."
+   ],
+   "lint": [
+    "너무 얇음: 본문 2188자 - 같은 말을 늘리지 말고, 자료에 있는데 안 쓴 사실로 설명을 보탤 것",
+    "[참고] 같은 섹션 숫자 되풀이: '계산법은 1년 최저가(58.92달러)를 0%, 1년 최고가(118.35달러)를 100%로 설정한 뒤 현재 가…'(1년 최고·최저점 범위로 본 브렌트유) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것"
+   ],
+   "fixes": [
+    "강조 규칙에 맞지 않는 굵게 1곳을 풂(섹션당 1개·숫자 든 사실 문장만)"
+   ],
+   "chars": 2225
+  },
+  {
+   "step": "고쳐쓰기 2",
+   "at": "09:07:26",
+   "model": "gemini-3.6-flash",
+   "todo": 3
+  },
+  {
+   "step": "통과 확인 검토",
+   "at": "09:08:41",
+   "score": 0.97
+  },
+  {
+   "step": "편집장 검토 3",
+   "at": "09:08:41",
+   "score": 0.97,
+   "passed": true,
+   "value": 1.0,
+   "value_tip": "1년 평균가 대비 비율(+3.3%)이 구체적으로 어떤 의미를 갖는지 해석하는 문장을 한 줄 더 추가하기",
+   "issues": [
+    "[사소·독자 편집] '1년 전체 범위에서 최저가는 2025년 12월 16일 기록한 58.92달러이며 최고가는 2026년 3월 31' → 표에 이미 상세히 제시된 최고·최저가와 날짜를 본문 문장에서 다시 그대로 풀어서 반복하고 있습니다. / 고칠 방법: 해당 문장을 생략하고 표 내용에 대한 해석 중심으로 본문을 구성하십시오."
+   ],
+   "lint": [
+    "[참고] 조금 얇음: 본문 2352자 - 같은 말을 늘리지 말고, 자료에 있는데 안 쓴 사실이 있으면 보탤 것",
+    "[참고] 앞 섹션 숫자 되풀이: '2025년 12월 16일 최저점을 찍은 이후 형성된 장기 상승 흐름이 하락 폭보다…'(1년 수익률 45.3%와 최근 시장을) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것"
+   ],
+   "chars": 2389
+  }
+ ],
+ "result": {
+  "status": "passed_draft",
+  "title": "브렌트유 한 달 새 22% 내린 지금, 1년 범위에서 어디쯤일까?",
+  "url": "https://ondo99.com/?p=1140",
+  "score": 0.97,
+  "issues": [
+   "[참고] 조금 얇음: 본문 2352자 - 같은 말을 늘리지 말고, 자료에 있는데 안 쓴 사실이 있으면 보탤 것",
+   "[참고] 앞 섹션 숫자 되풀이: '2025년 12월 16일 최저점을 찍은 이후 형성된 장기 상승 흐름이 하락 폭보다…'(1년 수익률 45.3%와 최근 시장을) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것",
+   "[사소·독자 편집] '1년 전체 범위에서 최저가는 2025년 12월 16일 기록한 58.92달러이며 최고가는 2026년 3월 31' → 표에 이미 상세히 제시된 최고·최저가와 날짜를 본문 문장에서 다시 그대로 풀어서 반복하고 있습니다. / 고칠 방법: 해당 문장을 생략하고 표 내용에 대한 해석 중심으로 본문을 구성하십시오."
+  ]
+ },
+ "facts": "[사실 자료 - 원자재 선물 가격(가장 가까운 만기 계약), 야후 파이낸스 2026-12-02 기준]\n- 브렌트유(BZ=F): 최근가 91.78 달러/배럴, 1주 +2.7%, 한 달 -22.0%, 1년 +45.3%\n  · 1년 최고 118.35(2026-03-31), 1년 최저 58.92(2025-12-16), 지금은 1년 범위(최저=0%, 최고=100%) 중 55% 지점, 1년 평균 88.89 대비 +3.3%, 3개월 -3.0%\n\n[관련 뉴스 - 제목만 확인됨(기사 본문은 확인 안 됨)]\n- 오늘의 브렌트 원유 가격 | UKOIL 가격 차트 - Mitrade (Mitrade) https://news.google.com/rss/articles/CBMibkFVX3lxTE85ZTlkYVotaXVwRzNJa3MtSmU2VWE1Y2o5QWdBa2V5UVJVdWtOamQ1dm0xZWxDWFljbk5Wci04OEFKbTJzLVBJdmxOV1BDWTNfd0xDVGZDLXNCYmZZMVlJRURwdXZ4MExuSEFuOW5R?oc=5\n- 호르무즈 해협 공격에 국제유가 다시 들썩…브렌트유 92달러 돌파 - 뉴시스 (뉴시스) https://news.google.com/rss/articles/CBMiYEFVX3lxTE1qUXlIY18wbU1FZ2xmdlEyNS0zZHcwOXhGTE81bGFaRmhnTE9XQXUwUUcyUWNNbVVZczBESk5sTzZsZW1sbU5HTmFRWTFfSmdGT2NCaTItbFpUNnpVcHdWZtIBeEFVX3lxTE1qWTFqY0NZcjRrX0laN0NrcldEcE5vNC1oeVlFMzlYS0o1V2xrVmxVcC00aVJHUUJBOGU2TXg3bTAwbmtwRzYxZlpoQjVEemJkWkJpdmFWSWI1aWhGa0RKakFpRGhseEEtLUluRGFEUmt1a3QtVG9yQg?oc=5\n- “기름값 내려가나 했는데”…다시 고개 드는 국제유가 100달러 경고 [이슈+] - 에너지경제신문 (에너지경제신문) https://news.google.com/rss/articles/CBMiW0FVX3lxTE84dUhvM2FETWVYUDhWOHZ2WTlES29uaERPNUJpcnY4eFU3V2xqbkJsOTRKVVByOExEd2ZEVjJXZFIxQ3N4WE9qbU9nNmZYZVVGU25kYy1NN0JMQXM?oc=5\n- 브렌트유 한 달 만에 고점 대비 20% 하락, 유가는 정점을 찍었나? 2027년 추세 분석 및 전망 - TradingKey (TradingKey) https://news.google.com/rss/articles/CBMiwwFBVV95cUxPOFJ6MjY0cFk4dFNWWTlnTTNydENWY2paYVBjOW5YdjZWUU5QeXIxWFhBWjdEeVpxQXdGOFlqc09JYnRnR2ZSNFFkNnB1WEJoaUd4UGxJQXFQNDJQQ0RoRTlxMnNSWjFIczFwcURQN2lHX1dKUVJJWGV2X3lkd3djck5EZVU1VHVxQkFOanFzRmd5ZU5JZEE0TXBkVFhRenNlSS1WTU5YRFluMENFT2ptRU5RdUJaTi1hY2l3S1VKc01OZGs?oc=5\n- 오일프라이스\"원유시장 공급 부족 조짐\"...브렌트유 100달러 돌파 가능성 - CNews (CNews) https://news.google.com/rss/articles/CBMid0FVX3lxTFBnWldrNTNvQmtMSVE1SllzRTVycWpzbjQta0l1SURBOGtHQzJ2MS1UQXQxd21NNWpla1VodVRjWHZzUzBiQUpmZmpPeVJaQXFlMXo0aG1PWEdkVHRuSTNRbll4cXdLN3lHQVFla0FIeEtBYVhqS08w?oc=5\n- 골드만삭스, 2027년 브렌트유 가격 전망 발표 - Investing.com 한국어 (Investing.com 한국어) https://news.google.com/rss/articles/CBMib0FVX3lxTFBqTjN6WG1TQ2tVWUtJXzZ6ajhyVHgtaW5zaF91UW9PTDk2WnRMVDZHT2xEWmJrNUtpVGpSMnNGY3R4RWhTODZHNVZ3Y1hRN1prQVpqMG9XTUQ5VTV6ZGk2ZTN4MElzSDVtblpVUlFEOA?oc=5\n\n\n[용어 풀이 - 이 말이 본문에 처음 나올 때 괄호나 한 문장으로 쉽게 풀어 주세요. 뜻은 아래 그대로(다르게 설명하지 말 것). 본문에 안 쓰는 말은 풀지 않아도 됩니다]\n- 선물: 미래의 정해진 날에 정해진 값으로 사고팔기로 한 계약. 원자재 가격 뉴스의 숫자는 대개 가장 가까운 만기 선물 가격\n",
+ "drafts": {
+  "1": "<h1>브렌트유 한 달 새 22% 내린 지금, 1년 범위에서 어디쯤일까?</h1>\n<!-- 브렌트유 가격이 한 달 동안 22% 하락하며 91.78달러를 기록했습니다. 최근 1년 최저점과 최고점 사이에서 현재 가격 위치와 시장 배경을 정리합니다. -->\n\n<p>2026년 12월 02일 기준 브렌트유(BZ=F) 선물(미래의 정해진 날에 정해진 값으로 사고팔기로 한 계약. 원자재 가격 뉴스의 숫자는 대개 가장 가까운 만기 선물 가격) 가격은 배럴당 91.78달러입니다. 한 달 전과 비교하면 가격이 22.0% 하락했습니다.</p>\n\n<p>단기 급락으로 유가 흐름에 대한 관심이 커진 상황에서, 최근 1년 전체 가격 범위로 보면 현재 가격이 어느 지점에 있는지 확인할 필요가 있습니다. 브렌트유의 현재 가격은 지난 1년간 형성된 최저점과 최고점 범위 중 정확히 55% 지점에 위치하고 있습니다.</p>\n\n<p>원자재 시장에서 한 달 만에 20%가 넘는 급격한 변동이 발생했을 때, 이것이 장기 추세의 반전인지 혹은 범위를 벗어난 기이한 수치인지를 판단하려면 1년간의 가격 기록을 함께 살펴봐야 합니다.</p>\n\n<h3>한 달 만에 22% 하락한 브렌트유, 최근 가격 변동 흐름</h3>\n\n<p>최근 브렌트유 시장은 단기 하락세와 극단적인 변동성을 동시에 보여주고 있습니다. <strong>브렌트유 선물 가격은 한 달 만에 22.0% 하락하며 가파른 내림세를 기록했습니다.</strong></p>\n\n<p>기간별 변화를 나누어 살펴보면 단기 흐름과 중기 흐름의 방향이 서로 다르게 나타납니다. 최근 기간별 브렌트유 가격 등락률은 다음과 같습니다.</p>\n\n<ul>\n  <li>1주 등락률: +2.7%</li>\n  <li>한 달 등락률: -22.0%</li>\n  <li>3개월 등락률: -3.0%</li>\n</ul>\n\n<p>3개월 기준으로 보면 3.0% 하락하며 비교적 완만한 조정세를 보였으나, 최근 한 달 사이에 하락 폭이 집중되었습니다. 반면 가장 최근인 1주일 동안에는 2.7% 반등하며 단기 하락세가 다소 주춤하는 모습을 보였습니다.</p>\n\n<h3>1년 최고·최저점 범위로 본 브렌트유의 현재 위치 55%</h3>\n\n<p>최근 한 달간의 급락에도 불구하고 1년 전체 범위에서 현재 위치를 살펴보면 중심선 위에 자리 잡고 있습니다. 지난 1년간 브렌트유가 기록한 최고가와 최저가, 그리고 평균 가격과의 차이는 아래 표에서 확인할 수 있습니다.</p>\n\n<table>\n  <tr>\n    <th>구분</th>\n    <th>가격 (달러/배럴)</th>\n    <th>날짜 / 비고</th>\n  </tr>\n  <tr>\n    <td>1년 최고가</td>\n    <td>118.35</td>\n    <td>2026-03-31</td>\n  </tr>\n  <tr>\n    <td>1년 최저가</td>\n    <td>58.92</td>\n    <td>2025-12-16</td>\n  </tr>\n  <tr>\n    <td>1년 평균가</td>\n    <td>88.89</td>\n    <td>현재가 대비 +3.3%</td>\n  </tr>\n  <tr>\n    <td>최근 가격</td>\n    <td>91.78</td>\n    <td>2026-12-02 기준</td>\n  </tr>\n</table>\n\n<p>1년 최저점인 58.92달러를 0%, 최고점인 118.35달러를 100%로 보았을 때 현재 가격인 91.78달러는 55% 지점에 해당합니다. <strong>현재 브렌트유 가격은 1년 평균 가격인 88.89달러보다 3.3% 높은 수준을 유지하고 있습니다.</strong></p>\n\n<p>단기적으로 한 달 동안 22.0% 하락했음에도 불구하고, 지난 1년 평균치와 비교하면 여전히 높은 구간에 위치해 있다는 점을 알 수 있습니다. 이는 2025년 말 형성된 최저점 대비 상방 압력이 여전히 잔존해 있음을 보여줍니다.</p>\n\n<h3>1년 수익률 45.3%와 최근 시장을 둘러싼 뉴스 배경</h3>\n\n<p>최근 한 달간 22.0% 하락을 겪었지만, 브렌트유의 1년 수익률은 +45.3%를 기록하고 있습니다. 2025년 12월 16일 최저점을 찍은 이후 형성된 장기 상승 흐름이 한 달간의 하락 폭보다 크게 작용했기 때문입니다.</p>\n\n<p>최근 유가가 91.78달러선에서 다시 반등을 시도하는 배경에는 지정학적 리스크와 공급 이슈가 자리 잡고 있습니다. <a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTE1qUXlIY18wbU1FZ2xmdlEyNS0zZHcwOXhGTE81bGFaRmhnTE9XQXUwUUcyUWNNbVVZczBESk5sTzZsZW1sbU5HTmFRWTFfSmdGT2NCaTItbFpUNnpVcHdWZtIBeEFVX3lxTE1qWTFqY0NZcjRrX0laN0NrcldEcE5vNC1oeVlFMzlYS0o1V2xrVmxVcC00aVJHUUJBOGU2TXg3bTAwbmtwRzYxZlpoQjVEemJkWkJpdmFWSWI1aWhGa0RKakFpRGhseEEtLUluRGFEUmt1a3QtVG9yQg?oc=5\" target=\"_blank\" rel=\"noopener\">뉴시스</a>는 호르무즈 해협 공격 영향으로 국제유가가 다시 들썩이며 브렌트유가 92달러를 돌파했다고 보도했습니다.</p>\n\n<strong>원유 시장 내 공급 부족 조짐이 나타나면서 브렌트유가 다시 100달러를 돌파할 가능성이 제기되고 있습니다.</strong> <a href=\"https://news.google.com/rss/articles/CBMid0FVX3lxTFBnWldrNTNvQmtMSVE1SllzRTVycWpzbjQta0l1SURBOGtHQzJ2MS1UQXQxd21NNWpla1VodVRjWHZzUzBiQUpmZmpPeVJaQXFlMXo0aG1PWExkVHRuSTNRbll4cXdLN3lHQVFla0FIeEtBYVhqS08w?oc=5\" target=\"_blank\" rel=\"noopener\">CNews</a>는 오일프라이스 보도를 인용해 원유 시장의 공급 부족 조짐과 함께 브렌트유의 100달러 돌파 가능성을 전달했습니다.\n\n<h3>정리</h3>\n\n<p>한 달간의 가파른 하락세에도 불구하고 1년 전체 수익률과 평균 가격을 함께 펼쳐보면, 현재 유가는 장기 상승 폭을 일부 반납하고 중간 지점에 수렴한 상태임을 알 수 있습니다. 지정학적 리스크와 공급 수급 변화가 단기 반등과 추가 변동성을 결정짓는 주요 변수로 작용하고 있습니다.</p>\n\n<p><strong>한 줄 정리:</strong> 한 달 22% 하락한 브렌트유는 1년 범위 55% 지점이자 평균보다 높은 위치입니다.</p>\n\n태그: 브렌트유 원유선물 국제유가 원자재투자 유가전망",
+  "2": "<h1>브렌트유 한 달 새 22% 내린 지금, 1년 범위에서 어디쯤일까?</h1>\n<!-- 브렌트유 가격이 한 달 동안 22% 하락하며 91.78달러를 기록했습니다. 최근 1년 최저점과 최고점 사이에서 현재 가격 위치와 시장 배경을 정리합니다. -->\n\n<p>2026년 12월 02일 기준 브렌트유(BZ=F) 선물(미래의 정해진 날에 정해진 값으로 사고팔기로 한 계약. 원자재 가격 뉴스의 숫자는 대개 가장 가까운 만기 선물 가격) 가격은 배럴당 91.78달러입니다. 한 달 전과 비교하면 가격이 22.0% 하락했습니다.</p>\n\n<p>단기 급락으로 유가 흐름에 대한 관심이 커진 상황에서, 최근 1년 전체 가격 범위로 보면 현재 가격이 어느 지점에 있는지 확인할 필요가 있습니다. 브렌트유의 현재 가격은 지난 1년간 형성된 최저점과 최고점 범위 중 55% 지점에 위치하고 있습니다.</p>\n\n<p>원자재 시장에서 급격한 변동이 발생했을 때, 이것이 장기 추세의 반전인지 혹은 범위를 벗어난 수치인지를 판단하려면 1년간의 가격 기록을 함께 살펴봐야 합니다.</p>\n\n<h3>한 달 만에 내린 브렌트유, 최근 가격 변동 흐름</h3>\n\n<p>최근 브렌트유 시장은 단기 하락세와 변동성을 보여주고 있습니다. 브렌트유 선물 가격은 한 달 사이 가파른 내림세를 기록하며 조정받았습니다.</p>\n\n<p>기간별 변화를 나누어 살펴보면 단기 흐름과 중기 흐름의 방향이 서로 다르게 나타납니다. 최근 기간별 브렌트유 가격 등락률은 다음과 같습니다.</p>\n\n<ul>\n  <li>1주 등락률: +2.7%</li>\n  <li>한 달 등락률: -22.0%</li>\n  <li>3개월 등락률: -3.0%</li>\n</ul>\n\n<p>3개월 기준으로 보면 3.0% 하락하며 비교적 완만한 조정세를 보였으나, 최근 한 달 사이에 하락 폭이 집중되었습니다. 반면 가장 최근인 1주일 동안에는 2.7% 반등하며 단기 하락세가 다소 주춤하는 모습을 보였습니다.</p>\n\n<h3>1년 최고·최저점 범위로 본 브렌트유의 현재 위치</h3>\n\n<p>최근 급락에도 불구하고 1년 전체 범위에서 현재 위치를 살펴보면 중심선 위에 자리 잡고 있습니다. 지난 1년간 브렌트유가 기록한 최고가와 최저가, 그리고 평균 가격과의 차이는 아래 표에서 확인할 수 있습니다.</p>\n\n<table>\n  <tr>\n    <th>구분</th>\n    <th>가격 (달러/배럴)</th>\n    <th>날짜 / 비고</th>\n  </tr>\n  <tr>\n    <td>1년 최고가</td>\n    <td>118.35</td>\n    <td>2026-03-31</td>\n  </tr>\n  <tr>\n    <td>1년 최저가</td>\n    <td>58.92</td>\n    <td>2025-12-16</td>\n  </tr>\n  <tr>\n    <td>1년 평균가</td>\n    <td>88.89</td>\n    <td>현재가 대비 +3.3%</td>\n  </tr>\n  <tr>\n    <td>최근 가격</td>\n    <td>91.78</td>\n    <td>2026-12-02 기준</td>\n  </tr>\n</table>\n\n<p>1년 최저점인 58.92달러를 0%, 최고점인 118.35달러를 100%로 보았을 때 현재 가격인 91.78달러는 55% 지점에 해당합니다. <strong>현재 브렌트유 가격은 1년 평균 가격인 88.89달러보다 3.3% 높은 수준을 유지하고 있습니다.</strong></p>\n\n<p>향후 유가 숫자를 다시 확인할 때는 1년 범위 내 % 위치와 1년 평균가 대비 비율을 함께 검토하면 흐름을 쉽게 읽을 수 있습니다. 계산법은 1년 최저가(58.92달러)를 0%, 1년 최고가(118.35달러)를 100%로 설정한 뒤 현재 가격이 그 사이 몇 % 지점에 위치하는지 파악하는 방식입니다. 이 숫자가 50% 위에 있다면 단기 하락에도 불구하고 장기 흐름상 여전히 중간 이상의 가격대를 유지하고 있음을 뜻합니다.</p>\n\n<p>또한 현재 가격을 1년 평균가(88.89달러)로 나누어 상회 폭을 계산해 보면 시장의 장기 기준점 대비 과열이나 저평가 정도를 파악할 수 있습니다. 예를 들어 1년 평균가 대비 비율이 양수(+)로 유지되면 1년 평균보다는 높은 시세가 형성되어 있음을 의미하며, 음수(-)로 내려가면 평균 이하의 약세 구간에 진입했다고 판단할 수 있습니다.</p>\n\n<h3>1년 수익률 45.3%와 최근 시장을 둘러싼 뉴스 배경</h3>\n\n<p>최근 하락을 겪었지만, 브렌트유의 1년 수익률은 +45.3%를 기록하고 있습니다. 2025년 12월 16일 최저점을 찍은 이후 형성된 장기 상승 흐름이 하락 폭보다 크게 작용했기 때문입니다.</p>\n\n<p>최근 유가가 91.78달러선에서 다시 반등을 시도하는 배경에는 지정학적 리스크와 공급 이슈가 자리 잡고 있습니다. <a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTE1qUXlIY18wbU1FZ2xmdlEyNS0zZHcwOXhGTE81bGFaRmhnTE9XQXUwUUcyUWNNbVVZczBESk5sTzZsZW1sbU5HTmFRWTFfSmdGT2NCaTItbFpUNnpVcHdWZtIBeEFVX3lxTE1qWTFqY0NZcjRrX0laN0NrcldEcE5vNC1oeVlFMzlYS0o1V2xrVmxVcC00aVJHUUJBOGU2TXg3bTAwbmtwRzYxZlpoQjVEemJkWkJpdmFWSWI1aWhGa0RKakFpRGhseEEtLUluRGFEUmt1a3QtVG9yQg?oc=5\" target=\"_blank\" rel=\"noopener\">뉴시스</a>는 호르무즈 해협 공격 영향으로 국제유가가 다시 들썩이며 브렌트유가 92달러를 돌파했다고 보도했습니다.</p>\n\n<p><strong>원유 시장 내 공급 부족 조짐이 나타나면서 브렌트유가 다시 100달러를 돌파할 가능성이 제기되고 있습니다.</strong> <a href=\"https://news.google.com/rss/articles/CBMid0FVX3lxTFBnWldrNTNvQmtMSVE1SllzRTVycWpzbjQta0l1SURBOGtHQzJ2MS1UQXQxd21NNWpla1VodVRjWHZzUzBiQUpmZmpPeVJaQXFlMXo0aG1PWExkVHRuSTNRbll4cXdLN3lHQVFla0FIeEtBYVhqS08w?oc=5\" target=\"_blank\" rel=\"noopener\">CNews</a>는 오일프라이스 보도를 인용해 원유 시장의 공급 부족 조짐과 함께 브렌트유의 100달러 돌파 가능성을 전달했습니다.</p>\n\n<h3>정리</h3>\n\n<p>가파른 하락세에도 불구하고 1년 전체 수익률과 평균 가격을 함께 펼쳐보면, 현재 유가는 장기 상승 폭을 일부 반납하고 중간 지점에 수렴한 상태임을 알 수 있습니다. 지정학적 리스크와 공급 수급 변화가 단기 반등과 추가 변동성을 결정짓는 주요 변수로 작용하고 있습니다.</p>\n\n<p><strong>한 줄 정리:</strong> 브렌트유는 최근 하락에도 불구하고 1년 범위 55% 지점이자 평균보다 높은 위치입니다.</p>\n\n태그: 브렌트유 원유선물 국제유가 원자재투자 유가전망",
+  "3": "<h1>브렌트유 한 달 새 22% 내린 지금, 1년 범위에서 어디쯤일까?</h1>\n<!-- 브렌트유 가격이 한 달 동안 22% 하락하며 91.78달러를 기록했습니다. 최근 1년 최저점과 최고점 사이에서 현재 가격 위치와 시장 배경을 정리합니다. -->\n\n<p>2026년 12월 02일 기준 브렌트유(BZ=F) 선물(미래의 정해진 날에 정해진 값으로 사고팔기로 한 계약. 원자재 가격 뉴스의 숫자는 대개 가장 가까운 만기 선물 가격) 가격은 배럴당 91.78달러입니다. 한 달 전과 비교하면 가격이 22.0% 하락했습니다.</p>\n\n<p>단기 급락으로 유가 흐름에 대한 관심이 커진 상황에서, 최근 1년 전체 가격 범위로 보면 현재 가격이 어느 지점에 있는지 확인할 필요가 있습니다. 브렌트유의 현재 가격은 지난 1년간 형성된 최저점과 최고점 범위 중 55% 지점에 위치하고 있습니다.</p>\n\n<p>원자재 시장에서 급격한 변동이 발생했을 때, 이것이 장기 추세의 반전인지 혹은 범위를 벗어난 수치인지를 판단하려면 1년간의 가격 기록을 함께 살펴봐야 합니다.</p>\n\n<h3>한 달 만에 내린 브렌트유, 최근 가격 변동 흐름</h3>\n\n<p>최근 브렌트유 시장은 단기 하락세와 변동성을 보여주고 있습니다. 브렌트유 선물 가격은 한 달 사이 가파른 내림세를 기록하며 조정받았습니다.</p>\n\n<p>기간별 변화를 나누어 살펴보면 단기 흐름과 중기 흐름의 방향이 서로 다르게 나타납니다. 최근 기간별 브렌트유 가격 등락률은 다음과 같습니다.</p>\n\n<ul>\n  <li>1주 등락률: +2.7%</li>\n  <li>한 달 등락률: -22.0%</li>\n  <li>3개월 등락률: -3.0%</li>\n</ul>\n\n<p><strong>3개월 기준으로 보면 3.0% 하락하며 비교적 완만한 조정세를 보였으나, 최근 한 달 사이에 하락 폭이 집중되었습니다.</strong> 반면 가장 최근인 1주일 동안에는 2.7% 반등하며 단기 하락세가 다소 주춤하는 모습을 보였습니다.</p>\n\n<h3>1년 최고·최저점 범위로 본 브렌트유의 현재 위치</h3>\n\n<p>최근 급락에도 불구하고 1년 전체 범위에서 현재 위치를 살펴보면 중심선 위에 자리 잡고 있습니다. 지난 1년간 브렌트유가 기록한 최고가와 최저가, 그리고 평균 가격과의 차이는 아래 표에서 확인할 수 있습니다.</p>\n\n<table>\n  <tr>\n    <th>구분</th>\n    <th>가격 (달러/배럴)</th>\n    <th>날짜 / 비고</th>\n  </tr>\n  <tr>\n    <td>1년 최고가</td>\n    <td>118.35</td>\n    <td>2026-03-31</td>\n  </tr>\n  <tr>\n    <td>1년 최저가</td>\n    <td>58.92</td>\n    <td>2025-12-16</td>\n  </tr>\n  <tr>\n    <td>1년 평균가</td>\n    <td>88.89</td>\n    <td>현재가 대비 +3.3%</td>\n  </tr>\n  <tr>\n    <td>최근 가격</td>\n    <td>91.78</td>\n    <td>2026-12-02 기준</td>\n  </tr>\n</table>\n\n<p>1년 최저점인 58.92달러를 0%, 최고점인 118.35달러를 100%로 보았을 때 현재 가격인 91.78달러는 55% 지점에 해당합니다. <strong>현재 브렌트유 가격은 1년 평균 가격인 88.89달러보다 3.3% 높은 수준을 유지하고 있습니다.</strong></p>\n\n<p>향후 유가 숫자를 다시 확인할 때는 1년 범위 내 % 위치와 1년 평균가 대비 비율을 함께 검토하면 흐름을 쉽게 읽을 수 있습니다. 이 숫자가 50% 위에 있다면 단기 하락에도 불구하고 장기 흐름상 여전히 중간 이상의 가격대를 유지하고 있음을 뜻합니다.</p>\n\n<p>또한 현재 가격을 1년 평균가로 나누어 상회 폭을 계산해 보면 시장의 장기 기준점 대비 과열이나 저평가 정도를 파악할 수 있습니다. 예를 들어 1년 평균가 대비 비율이 양수(+)로 유지되면 1년 평균보다는 높은 시세가 형성되어 있음을 의미하며, 음수(-)로 내려가면 평균 이하의 약세 구간에 진입했다고 판단할 수 있습니다.</p>\n\n<p>1년 전체 범위에서 최저가는 2025년 12월 16일 기록한 58.92달러이며 최고가는 2026년 3월 31일 기록한 118.35달러입니다. 최저가 대비 최고가는 100.9% 높은 수준까지 상승했던 흐름이 존재합니다.</p>\n\n<h3>1년 수익률 45.3%와 최근 시장을 둘러싼 뉴스 배경</h3>\n\n<p>최근 하락을 겪었지만, 브렌트유의 1년 수익률은 +45.3%를 기록하고 있습니다. 2025년 12월 16일 최저점을 찍은 이후 형성된 장기 상승 흐름이 하락 폭보다 크게 작용했기 때문입니다.</p>\n\n<p>최근 유가가 91.78달러선에서 다시 반등을 시도하는 배경에는 지정학적 리스크와 공급 이슈가 자리 잡고 있습니다. <a href=\"https://news.google.com/rss/articles/CBMiYEFVX3lxTE1qUXlIY18wbU1FZ2xmdlEyNS0zZHcwOXhGTE81bGFaRmhnTE9XQXUwUUcyUWNNbVVZczBESk5sTzZsZW1sbU5HTmFRWTFfSmdGT2NCaTItbFpUNnpVcHdWZtIBeEFVX3lxTE1qWTFqY0NZcjRrX0laN0NrcldEcE5vNC1oeVlFMzlYS0o1V2xrVmxVcC00aVJHUUJBOGU2TXg3bTAwbmtwRzYxZlpoQjVEemJkWkJpdmFWSWI1aWhGa0RKakFpRGhseEEtLUluRGFEUmt1a3QtVG9yQg?oc=5\" target=\"_blank\" rel=\"noopener\">뉴시스</a>는 호르무즈 해협 공격 영향으로 국제유가가 다시 들썩이며 브렌트유가 92달러를 돌파했다고 보도했습니다.</p>\n\n<p><strong>원유 시장 내 공급 부족 조짐이 나타나면서 브렌트유가 다시 100달러를 돌파할 가능성이 제기되고 있습니다.</strong> <a href=\"https://news.google.com/rss/articles/CBMid0FVX3lxTFBnWldrNTNvQmtMSVE1SllzRTVycWpzbjQta0l1SURBOGtHQzJ2MS1UQXQxd21NNWpla1VodVRjWHZzUzBiQUpmZmpPeVJaQXFlMXo0aG1PWExkVHRuSTNRbll4cXdLN3lHQVFla0FIeEtBYVhqS08w?oc=5\" target=\"_blank\" rel=\"noopener\">CNews</a>는 오일프라이스 보도를 인용해 원유 시장의 공급 부족 조짐과 함께 브렌트유의 100달러 돌파 가능성을 전달했습니다.</p>\n\n<p>향후 유가 전망에 대해 시장 기관들의 분석도 이어지고 있습니다. <a href=\"https://news.google.com/rss/articles/CBMib0FVX3lxTFBqTjN6WG1TQ2tVWUtJXzZ6ajhyVHgtaW5zaF91UW9PTDk2WnRMVDZHT2xEWmJrNUtpVGpSMnNGY3R4RWhTODZHNVZ3Y1hRN1prQVpqMG9XTUQ5VTV6ZGk2ZTN4MElzSDVtblpVUlFEOA?oc=5\" target=\"_blank\" rel=\"noopener\">Investing.com 한국어</a>는 골드만삭스가 2027년 브렌트유 가격 전망을 발표했다고 보도했으며, <a href=\"https://news.google.com/rss/articles/CBMiwwFBVV95cUxPOFJ6MjY0cFk4dFNWWTlnTTNydENWY2paYVBjOW5YdjZWUU5QeXIxWFhBWjdEeVpxQXdGOFlqc09JYnRnR2ZSNFFkNnB1WEJoaUd4UGxJQXFQNDJQQ0RoRTlxMnNSWjFIczFwcURQN2lHX1dKUVJJWGV2X3lkd3djck5EZVU1VHVxQkFOanFzRmd5ZU5JZEE0TXBkVFhRenNlSS1WTU5YRFluMENFT2ptRU5RdUJaTi1hY2l3S1VKc01OZGs?oc=5\" target=\"_blank\" rel=\"noopener\">TradingKey</a> 역시 유가가 정점을 찍었는지 여부와 함께 2027년 추세를 분석했습니다.</p>\n\n<h3>정리</h3>\n\n<p>가파른 하락세에도 불구하고 1년 전체 수익률과 평균 가격을 함께 펼쳐보면, 현재 유가는 장기 상승 폭을 일부 반납하고 중간 지점에 수렴한 상태임을 알 수 있습니다. 지정학적 리스크와 공급 수급 변화가 단기 반등과 추가 변동성을 결정짓는 주요 변수로 작용하고 있습니다.</p>\n\n<p><strong>한 줄 정리:</strong> 브렌트유는 최근 하락에도 불구하고 1년 범위 55% 지점이자 평균보다 높은 위치입니다.</p>\n\n태그: 브렌트유 원유선물 국제유가 원자재투자 유가전망"
+ },
+ "minutes": 6.4
+}

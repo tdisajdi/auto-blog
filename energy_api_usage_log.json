@@ -194,5 +194,17 @@
     "model_switch_events": {
       "gemini-3.5-flash-lite": 1
     }
+  },
+  {
+    "timestamp": "2026-12-02T00:12:16.706337",
+    "total_calls": 21,
+    "by_model": {
+      "gemini-3.5-flash-lite": 12,
+      "gemini-3.6-flash": 7,
+      "gemini-3.1-flash-lite": 2
+    },
+    "model_switch_events": {
+      "gemini-3.5-flash-lite": 1
+    }
   }
 ]
