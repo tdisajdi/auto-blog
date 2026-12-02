@@ -640,6 +640,8 @@ jobs:
             elif [ "${{ github.event.inputs.site_pages }}" = "fiscal-g20" ] || [ "${{ github.event.inputs.site_pages }}" = "fiscal-g20-draft" ] || [ "${{ github.event.inputs.site_pages }}" = "fiscal-g20-publish" ]; then
               # 12-01 G20 나라 재정 한 페이지(IMF·세계은행) - fiscal-g20=자료만(lab/fiscal_g20.*), -draft 초안, -publish는 사용자 확인 뒤
               M=$(echo "${{ github.event.inputs.site_pages }}" | sed 's/^fiscal-g20-\?//'); python site_pages/fiscal_g20.py "${M:-preview}" || { echo "재정 페이지 실패"; echo "❌ 재정 페이지 실패" >> "$GITHUB_STEP_SUMMARY"; }
+            elif [[ "${{ github.event.inputs.site_pages }}" == ratio-table* ]]; then
+              M=$(echo "${{ github.event.inputs.site_pages }}" | cut -c13-); python site_pages/ratio_table.py "${M:-preview}" || echo "❌ 비율표 실패" >> "$GITHUB_STEP_SUMMARY"
             elif [ "${{ github.event.inputs.site_pages }}" = "market-map-publish" ]; then
               # 11-21 사용자 '공개하자' - 세계 주식시장 지도 공개(이미 공개면 숫자만 갱신)
               python site_pages/market_map.py publish || { echo "시장 지도 공개 실패"; echo "❌ 시장 지도 공개 실패" >> "$GITHUB_STEP_SUMMARY"; }
@@ -769,6 +771,7 @@ jobs:
           git add lab/sitekit_probe.txt lab/weekly_report.md 2>/dev/null || true
           git add lab/art 2>/dev/null || true
           git add lab/market_map.json lab/market_map.html 2>/dev/null || true
+          git add lab/ratio_table.json lab/ratio_table.html 2>/dev/null || true
           git add lab/fiscal_g20.json lab/fiscal_g20.html lab/fiscal_g20.wp.html 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "ℹ️ 변경 없음"
