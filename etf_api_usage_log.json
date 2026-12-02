@@ -1,13 +1,5 @@
 [
   {
-    "timestamp": "2026-11-21T07:08:27.194527",
-    "total_calls": 1,
-    "by_model": {
-      "gemini-3.6-flash": 1
-    },
-    "model_switch_events": {}
-  },
-  {
     "timestamp": "2026-11-21T09:49:25.689261",
     "total_calls": 15,
     "by_model": {
@@ -813,5 +805,13 @@
     "model_switch_events": {
       "gemini-3.5-flash-lite": 1
     }
+  },
+  {
+    "timestamp": "2026-12-02T00:23:34.886433",
+    "total_calls": 1,
+    "by_model": {
+      "gemini-3.6-flash": 1
+    },
+    "model_switch_events": {}
   }
 ]
