@@ -608,6 +608,45 @@ def calc_country(usd_close, fx_close, ref_close=None, kr_close=None, usd_price=N
     return {"rows": rows, "dd": dd}
 
 
+def calc_years(usd_close, fx_close, kr_close=None):
+    """해마다(달력 해, 다 찬 해만) 원화 수익률 - 미국 상장 ETF(달러×원/달러)와 국내 상장 ETF(원화). 12-02 나라 글 자료 얇음(T15와 같은 꼴)."""
+    import pandas as pd
+    u, f = usd_close.copy(), fx_close.copy()
+    u.index, f.index = u.index.normalize(), f.index.normalize()
+    u, f = u[~u.index.duplicated(keep="last")], f[~f.index.duplicated(keep="last")]
+    a = pd.concat([u.rename("u"), f.rename("f")], axis=1, join="inner").dropna()
+    w = a["u"] * a["f"]
+    k = kr_close.dropna() if kr_close is not None else None
+    out, last_year = [], a.index[-1].year
+    for y in sorted(set(w.index.year)):
+        if y >= last_year:
+            continue
+        prev, cur = w[w.index.year == y - 1], w[w.index.year == y]
+        if prev.empty or cur.empty:
+            continue
+        kr = None
+        if k is not None:
+            kp, kc = k[k.index.year == y - 1], k[k.index.year == y]
+            if not kp.empty and not kc.empty and (kp.index[-1].month == 12):
+                kr = (kc.iloc[-1] / kp.iloc[-1] - 1) * 100
+        out.append((y, (cur.iloc[-1] / prev.iloc[-1] - 1) * 100, kr))
+    return out
+
+
+def render_years(rows, cfg):
+    if not rows:
+        return ""
+    un, kn = cfg["usd_name"].split("(")[0], cfg.get("kr_name")
+    out = [f"[해마다 원화 수익률 - 달력 해(전년 마지막 거래일 → 그해 마지막 거래일), 배당 반영 종가, ondo 계산. 목록으로 옮기지 말고 가장 크게 갈린 해·가장 좋았던/나빴던 해만 문장으로]"]
+    for y, a, b in rows:
+        out.append(f"- {y}년: {un}(원화 환산) {_pct(a)}" + (f", {kn} {_pct(b)}" if b is not None else ""))
+    both = [(y, a, b) for y, a, b in rows if b is not None]
+    if both:
+        y, a, b = max(both, key=lambda r: abs(r[1] - r[2]))
+        out.append(f"- 두 ETF가 가장 크게 갈린 해: {y}년({un} {_pct(a)} vs {kn} {_pct(b)}, 차이 {abs(a - b):.1f}%p) - 따르는 지수가 달라서(담은 종목 차이)")
+    return "\n".join(out) + "\n"
+
+
 def render_country(r, cfg):
     from ondo.media import charts
     if not r:
@@ -820,6 +859,11 @@ def guide_facts(topic_id, data_cache, rates_effect=None):
             cc = calc_country(u["Close"], fx["Close"], ref["Close"] if ref is not None else None,
                               kr["Close"] if kr is not None else None, up["Close"] if up is not None else None)
             facts, table = render_country(cc, cfg)
+            if facts:
+                try:
+                    facts += render_years(calc_years(u["Close"], fx["Close"], kr["Close"] if kr is not None else None), cfg)
+                except Exception as e:
+                    print(f"ℹ️ 해마다 수익률 실패({topic_id}): {type(e).__name__}: {e}")
             if facts and cfg.get("local"):      # 12-02: 나라마다 다른 첫 질문의 자료(현지 지수·통화) - 실패해도 기본 자료는 살림
                 try:
                     li, lc = _hist_expr(cfg["local"], period="6y", adjust=False), _hist_expr(cfg["ccy"], period="6y")
