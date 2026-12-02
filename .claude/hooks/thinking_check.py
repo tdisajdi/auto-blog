@@ -17,12 +17,14 @@ DEBATE = re.compile(r"반대|토론|찬반|확인한 것|확인 없음|실제로
 # 12-01 L36: 토론 낱말만 채우고 '받는 사람'과 '방식을 바꾸는 안'을 건너뜀(기업 글 매달 갱신 제안 - 사용자가 후속 시리즈를 대신 냄).
 OUTSIDE = re.compile(r"받는 사람")
 ALT = re.compile(r"다른 방식")
+# 12-02 사용자 '전부 줄여'(토큰): 작은 보고까지 형식을 채우려 답을 다시 써서 토큰이 듦 → 큰 결정(공개·삭제·돈·구조·규칙·새 기능)만 막음
+BIG = re.compile(r"공개(?:할지| 여부|해도|하자|를 할)|삭제|지울|비용|유료|돈이|구조|워크플로|규칙(?:을|도|에서)? ?(?:바꾸|빼|넣|추가)|확장|새 (?:페이지|기능|글 종류)|사용자 제안")
 
 
 def needs_debate(text):
     """빠진 것 목록(없으면 빈 목록 - 거짓)."""
     t = re.sub(r"```.*?```", " ", text, flags=re.S)
-    if len(re.findall(r"[가-힣]", t)) < 300 or not PROPOSE.search(t):
+    if len(re.findall(r"[가-힣]", t)) < 300 or not PROPOSE.search(t) or not BIG.search(t):
         return []
     return [name for name, rx in (("찬반 토론", DEBATE), ("받는 사람", OUTSIDE), ("다른 방식", ALT)) if not rx.search(t)]
 
