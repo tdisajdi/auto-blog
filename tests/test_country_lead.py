@@ -78,3 +78,16 @@ def test_title_matches_lead():
         m = re.search(r'"id": "market-%s", "title": "([^"]+)"' % k, src)
         assert m, k
         assert any(w in m.group(1) for w in c["lead"]["words"]), (k, m.group(1))
+
+
+def test_hist_expr_cross(monkeypatch):
+    """12-02 884: 하루치만 주는 Yahoo 티커 대신 두 종가를 곱하거나 나눠 만든다."""
+    import guide_calcs as g
+    d = pd.date_range("2024-01-01", periods=5, freq="B")
+    data = {"ASHR": [30.0, 31, 32, 33, 34], "CNY=X": [7.0, 7, 7.1, 7.2, 7.2], "KRW=X": [1400.0, 1410, 1420, 1430, 1440]}
+    monkeypatch.setattr(g, "_hist", lambda t, period="5y", interval="1d", adjust=True: pd.DataFrame({"Close": data[t]}, index=d + pd.Timedelta(hours=5 if t == "ASHR" else 0)))
+    a = g._hist_expr("ASHR*CNY=X")
+    assert abs(a["Close"].iloc[0] - 210.0) < 1e-9 and len(a) == 5
+    c = g._hist_expr("KRW=X/CNY=X")
+    assert abs(c["Close"].iloc[-1] - 200.0) < 1e-9
+    assert g.COUNTRIES["china"]["ccy"] == "KRW=X/CNY=X" and "000300.SS" not in g.COUNTRIES["china"]["local"]
