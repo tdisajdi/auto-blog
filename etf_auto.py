@@ -123,6 +123,11 @@ def run_automation():
         raw_inputs = auto_pick["ticker"]
         print(f"ℹ️ 무인 실행 모드 - 자동 선정된 티커로 진행합니다: {raw_inputs} (사유: {auto_pick['reason']})")
 
+    if raw_inputs.strip().upper().startswith("DRY:"):     # 12-02 지부 제안: 쓰기 전 자료만 뽑아 원자료와 대조(Gemini 안 씀)
+        os.environ["FACTS_ONLY"] = "1"
+        raw_inputs = raw_inputs.strip()[4:]
+        print(f"ℹ️ 자료만 보기(글 안 씀): {raw_inputs}")
+
     if raw_inputs.strip().upper().startswith("COMPANY:"):     # 11-20 기업 소개 글(ondo/company.py)
         from ondo import company
         company.run_company(raw_inputs.strip().partition(":")[2], sys.modules[__name__])
@@ -195,7 +200,7 @@ def write_etf_article(etf_list, today_str, now):
             confirmed_set = {_normalize_ticker(x) for x in str(confirmed_context.get("ticker", "")).split(",") if x.strip()}
             if confirmed_set == {_normalize_ticker(x) for x in etf_list}:
                 operator_memo = (confirmed_context.get("memo") or "").strip()
-            if os.path.exists("confirmed_topic_context.json"):
+            if os.path.exists("confirmed_topic_context.json") and not os.environ.get("FACTS_ONLY"):   # dry:는 메모를 쓰지 않으니 지우지 않음
                 os.remove("confirmed_topic_context.json")
 
         def _tax_visual():
