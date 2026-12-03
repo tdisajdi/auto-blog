@@ -62,7 +62,8 @@ def main():
             r = svc.urlInspection().index().inspect(body={"inspectionUrl": p["link"], "siteUrl": SITE}).execute()
             ir = r.get("inspectionResult", {}).get("indexStatusResult", {})
             status[str(p["id"])] = {"url": p["link"], "verdict": ir.get("verdict"), "state": ir.get("coverageState"),
-                                    "last_crawl": ir.get("lastCrawlTime")}
+                                    "last_crawl": ir.get("lastCrawlTime"),
+                                    "fetch": ir.get("pageFetchState"), "robots": ir.get("robotsTxtState")}
         except Exception as e:
             status[str(p["id"])] = {"url": p["link"], "error": f"{type(e).__name__}: {str(e)[:120]}"}
     n_ok = sum(1 for v in status.values() if v.get("verdict") == "PASS")
@@ -70,6 +71,10 @@ def main():
            "posts": status}
     json.dump(out, open(os.path.join(ROOT, "lab", "gsc_status.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"[gsc] 공개 글 {len(status)}편 중 색인 {n_ok}편")
+    blocked = {k: v for k, v in status.items() if v.get("fetch") not in (None, "SUCCESSFUL", "PAGE_FETCH_STATE_UNSPECIFIED")}
+    if blocked:      # 403·robots 차단처럼 구글이 글을 못 가져간 경우는 실패로 띄움(기다려도 안 풀림)
+        print(f"❌ 구글이 가져가지 못한 글 {len(blocked)}편: " + ", ".join(f"{k}({v['fetch']})" for k, v in blocked.items()))
+        bad += 1
     for k, v in status.items():
         if v.get("verdict") != "PASS":
             print(f"  - {k} {v.get('state') or v.get('error')}")
