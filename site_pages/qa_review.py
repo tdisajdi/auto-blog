@@ -8,7 +8,7 @@
 '무조건 맞다'를 막는 장치: ①누가 바꿨는지 숨김, 사용자 결정도 검사 대상 ②지적마다 번호+원문 인용 - 코드가 대조해
 없는 인용은 '지어냄'으로 셈 ③매주 다른 함정 변경 한 줄을 몰래 섞어 잡았는지 셈.
 모델: 그 시점에 쓸 수 있는 가장 높은 등급(Pro 먼저) + 생각 예산 최대, 막히면 좋은 Flash로. 쓴 모델을 보고서에 적음.
-결과: lab/roles/qa/report.md(회장이 읽고 지적마다 맞음/틀림을 적음) + lab/roles/qa/history.json(주별 숫자).
+결과: lab/roles/qa/report.md(회장이 지적마다 코드·기록으로 대조한 뒤에만 맞음 - 12-03 대조 없이 받은 '표지 소진'이 틀림) + lab/roles/qa/history.json(주별 숫자).
 """
 import datetime as dt
 import json

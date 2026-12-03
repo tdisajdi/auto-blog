@@ -10,7 +10,7 @@
   - picks.json에 'auto': true로 남김 → 공개 전 회장이 표지 한 장을 봄(이상하면 reject → 다시 찾기)
 
   python -m ondo.media.art_auto reject usa/cma-123.jpg   그 그림을 거절(배정 풀고 다시 안 씀)
-  python -m ondo.media.art_auto stats                      나라별 남은 그림·자동·거절 수(주간 성적표 한 줄)
+  python -m ondo.media.art_auto stats                      자동 찾기·거절 수(주간 성적표 한 줄)
 """
 import io
 import json
@@ -209,14 +209,11 @@ def reject(rel):
 
 
 def stats():
-    """나라별 '남은 그림 / 전체(자동)' + 거절 수 - 주간 성적표 한 줄."""
-    picks, taken = _load("picks.json", {}), set(_load("assigned.json", {}).values())
-    parts = []
-    for c, lst in picks.items():
-        free = sum(a["file"] not in taken for a in lst)
-        auto = sum(bool(a.get("auto")) for a in lst)
-        parts.append(f"{c} {free}/{len(lst)}" + (f"(자동 {auto})" if auto else ""))
-    return f"표지 그림 남은 수: {' · '.join(parts)} | 거절 {len(_load('rejected.json', []))}장"
+    """표지 자동 찾기 효과 - 주간 성적표 한 줄. 12-03: '남은 수'는 QA가 '그림 바닥'으로 오해(글마다 박물관에서 새로 찾으므로 부족 없음)."""
+    picks = _load("picks.json", {})
+    auto = sum(bool(a.get("auto")) for lst in picks.values() for a in lst)
+    return (f"표지: 글마다 박물관에서 자동으로 찾음(부족 없음) - 지금까지 자동 {auto}장 · 거절 {len(_load('rejected.json', []))}장"
+            " (거절이 늘면 검색·거르기 손볼 신호)")
 
 
 if __name__ == "__main__":
