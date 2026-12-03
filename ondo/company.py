@@ -374,6 +374,12 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
         _yrs = {r.get("year") for _n, r in [(nm, own)] + [(pk, pr) for _pt, pk, pr in (peers or [])] if r.get("year")}
         if len(_yrs) >= 2:   # 12-02 854: 도요타 2023~2026 vs 테슬라 2022~2025
             lines.append(f"- 주의: 회사마다 회계연도가 달라 기간이 다름({', '.join(str(y) for y in sorted(_yrs))}년) - 기간이 다른 숫자를 한 문장에 나란히 놓고 비교하지 말고, 쓸 때는 각 숫자 옆에 기간을 붙일 것")
+        _pes = [(pk, pr["pe"]) for _pt, pk, pr in (peers or []) if pr.get("pe")]
+        if own.get("pe") and _pes:   # 12-03 832 1·3차: 업종 비교를 회사마다 줄글로 늘어놓음(C8 2번) → 쓸 문장 하나를 코드가 짚어 줌
+            lines.append(f"[업종 비교를 읽을 점 - 코드 계산, 문장 하나로만(회사마다 숫자를 늘어놓지 말 것 - 표가 보여 줌)] "
+                         f"PER은 모든 회사가 같은 기준(지난 12개월 이익)이라 나란히 둘 수 있음: {nm} {own['pe']:.1f}배 = 주가가 1주당 지난 12개월 이익의 {own['pe']:.1f}배"
+                         f"(같은 업종 " + ", ".join(f"{k} {v:.1f}배" for k, v in _pes) + "). "
+                         + ("매출 증가·이익률은 회계연도가 달라 나란히 두지 말고 이 회사 숫자만 그 기간과 함께." if len(_yrs) >= 2 else ""))
         if len(rows_p) < 2:
             rows_p = []
     facts = "\n".join(lines) + "\n"

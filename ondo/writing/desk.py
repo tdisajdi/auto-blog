@@ -178,7 +178,7 @@ def _lead_missed(plan, lead):
     return None if any(w in text for w in lead.get("words", [])) else s.get("heading", "")
 
 
-_WHY = re.compile(r"왜(?!곡)")
+_WHY = re.compile(r"왜(?!곡)|이유|원인|때문")   # 12-03 832 3차: '왜' 대신 '이유는 무엇인가'로 빠져나감
 
 
 def _why_drift(plan, title_seed):
@@ -702,6 +702,8 @@ def write_article(*, kind_label, title_seed, facts_text, rules, category_label, 
         # 다시 만들었고, 고쳐쓰기가 반복을 지우면서 표 대신 숫자 해석 문장을 지워 제목 질문에 답을 못 하게 됨)
         html = lint.drop_copied_tables(html, [d.get("text", "") for d in drawer or [] if d["id"] in picked]
                                        + list(visual_texts or ()), fixes)
+        html = lint.drop_list_rereads(html, [d.get("text", "") for d in drawer or [] if d["id"] in picked]
+                                      + list(visual_texts or ()), fixes)
         lint_issues = lint_issues + lint.table_rereads(html, [d.get("text", "") for d in drawer or [] if d["id"] in picked]
                                                        + list(visual_texts or ()))
         nums = numbers.unverified(lint.text_of(html), facts_text)
