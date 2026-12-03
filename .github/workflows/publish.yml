@@ -795,7 +795,7 @@ jobs:
           git add lab/sitekit_probe.txt lab/weekly_report.md 2>/dev/null || true
           git add lab/art 2>/dev/null || true
           git add lab/market_map.json lab/market_map.html 2>/dev/null || true
-          git add lab/ratio_table.json lab/ratio_table.html lab/gsc_status.json 2>/dev/null || true
+          git add lab/ratio_table.json lab/ratio_table.html lab/gsc_status.json lab/roles/qa 2>/dev/null || true
           git add lab/fiscal_g20.json lab/fiscal_g20.html lab/fiscal_g20.wp.html 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "ℹ️ 변경 없음"
