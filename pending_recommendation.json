@@ -1,36 +1,35 @@
 {
-  "ticker": "EFA,0273T0.KS",
-  "label": "EFA(해외 주식) vs TIGER 미국3개지수액티브(해외 주식)",
+  "ticker": "0173Y0.KS,EEM",
+  "label": "KODEX 미국AI광통신네트워크(해외 주식) vs EEM(해외 주식)",
   "article_type": "비교",
-  "reason": "구글 검색 관심도가 1,214% 폭증하며 투자자들의 새로운 시장 탐색 욕구가 압도적으로 높게 나타나고 있어 오늘 포스팅으로 가장 적합합니다. 단순한 상품 소개를 넘어 미국 편중 위험을 해소하고 선진국 시장으로 자산을 배분해야 하는 시의적절한 투자 당위성을 제시할 수 있어 독자들에게 높은 가치를 제공할 것입니다.",
+  "reason": "전일 대비 5.91%라는 가장 높은 상승률과 거래량 급증은 시장이 광통신 네트워크 테마를 오늘 가장 뜨겁게 반응하고 있음을 의미합니다. 단순한 테마 언급을 넘어 'AI의 혈관'이라는 독창적인 관점에서 GPU 성장의 필수 기술적 연결고리를 분석하는 것은, 독자들에게 실질적인 투자 인사이트와 지적 흥미를 동시에 제공할 수 있는 최적의 콘텐츠입니다.",
   "candidates": [
     {
-      "ticker": "148070.KS",
-      "signal_score": 14.04
+      "ticker": "487230.KS",
+      "signal_score": 9.79
     },
     {
-      "ticker": "423160.KS",
-      "signal_score": 4.64
+      "ticker": "0173Y0.KS",
+      "signal_score": 6.25
     },
     {
-      "ticker": "132030.KS",
-      "signal_score": 3.24
+      "ticker": "278530.KS",
+      "signal_score": 5.38
     },
     {
-      "ticker": "SLV",
-      "signal_score": 3.15
+      "ticker": "226490.KS",
+      "signal_score": 3.69
     },
     {
-      "ticker": "EFA",
-      "signal_score": 2.46
+      "ticker": "GLD",
+      "signal_score": 3.59
     }
   ],
-  "created_at": "2026-12-02T22:33:39.823154",
+  "created_at": "2026-12-03T22:34:27.563919",
   "reminder_count": 0,
-  "message_id": 635,
+  "message_id": 643,
   "message_ids": [
-    635
+    643
   ],
-  "sent_at": "2026-12-02T22:33:40.515147",
-  "taken": "12-03 한글 포스팅 지부장 · 새글-EFA"
+  "sent_at": "2026-12-03T22:34:28.121770"
 }
