@@ -128,6 +128,10 @@ if __name__ == "__main__":
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import gsc
         sys.exit(gsc.main())
+    if len(sys.argv) > 1 and sys.argv[1].split(":")[0] == "qa":     # 주간 QA(qa / qa:ox) - 12-03
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import qa_review
+        sys.exit(qa_review.run("ox" if sys.argv[1] == "qa:ox" else "audit"))
     if len(sys.argv) > 1 and sys.argv[1].startswith("hide:"):
         sys.exit(hide_pages(sys.argv[1][5:]))
     if len(sys.argv) > 2 and sys.argv[1] == "refresh":
