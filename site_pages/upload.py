@@ -104,7 +104,28 @@ def refresh_slug(slug):
     return 1
 
 
+def hide_pages(slugs):
+    """12-03 사용자 '빈 분야 페이지 비공개로': 페이지를 초안으로(지우지 않음 - 첫 글이 생기면 다시 publish). hide:society,energy"""
+    import requests
+    import blog_engine as be
+    h = {"Authorization": f"Bearer {be.WP_OAUTH_TOKEN}"}
+    base = f"https://public-api.wordpress.com/rest/v1.1/sites/{be.WP_SITE_ID}/posts/"
+    bad = 0
+    for slug in [x for x in slugs.split(",") if x]:
+        r = requests.get(base + "slug:" + slug, headers=h, params={"fields": "ID,status,type"}, timeout=20)
+        j = r.json() if r.status_code == 200 else {}
+        if j.get("type") != "page":
+            print(f"❌ {slug}: 페이지 아님/없음"); bad += 1; continue
+        r2 = requests.post(base + str(j["ID"]), headers=h, data={"status": "draft"}, timeout=60)
+        st = (r2.json() or {}).get("status") if r2.status_code == 200 else r2.status_code
+        print(("✅ " if st == "draft" else "❌ ") + f"{slug}: {j.get('status')} → {st}")
+        bad += st != "draft"
+    return 1 if bad else 0
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1].startswith("hide:"):
+        sys.exit(hide_pages(sys.argv[1][5:]))
     if len(sys.argv) > 2 and sys.argv[1] == "refresh":
         sys.exit(refresh_slug(sys.argv[2]))
     sys.exit(main(sys.argv[1] if len(sys.argv) > 1 else "draft"))
