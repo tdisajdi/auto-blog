@@ -610,12 +610,12 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
                 returns["1년"] = get_ret(250)
                 
                 df_5y = df.tail(250 * 5)
-                if not df_5y.empty:
+                if len(df_5y) > 20:   # 12-03 0273T0: 상장 이틀치로 낙폭 '0.00%'가 나감 → 한 달 미만이면 '정보 없음'
                     roll_max = df_5y['Close'].cummax()
                     mdd_val = f"{(df_5y['Close'] / roll_max - 1.0).min() * 100:.2f}%"
                     mdd_detail = _drawdown_detail(df_5y['Close'])
                     
-                    if len(df_5y) > 10:
+                    if len(df_5y) >= 250:   # 1년 미만을 연율로 늘리면 숫자가 부풀어 오름
                         start_price_5y = float(df_5y['Close'].iloc[0])
                         years_span = len(df_5y) / 250.0
                         total_return_5y = (current_price - start_price_5y) / start_price_5y
@@ -744,7 +744,7 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
                     px = px if px is not None and len(px) > 10 else h_mdd['Close']
                     mdd_val = f"{(px / px.cummax() - 1.0).min() * 100:.2f}%"
                     mdd_detail = _drawdown_detail(px)
-                    if len(h_mdd) > 10:
+                    if len(h_mdd) >= 250:
                         total_return_5y = (current_price - h_mdd['Close'].iloc[0]) / h_mdd['Close'].iloc[0]
                         years_span = len(h_mdd) / 250.0
                         final_amount = 10000000 * (1 + total_return_5y)
@@ -774,7 +774,7 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
             try:
                 recent_divs = ticker.dividends[ticker.dividends.index >= (pd.Timestamp.now(tz=ticker.dividends.index.tz) - pd.DateOffset(years=1))]
                 cnt = len(recent_divs)
-                div_cycle = "월 배당" if cnt >= 9 else "분기 배당" if cnt >= 3 else "연 배당" if cnt >= 1 else "정보 없음"
+                div_cycle = "월 배당" if cnt >= 9 else "분기 배당" if cnt >= 3 else "반기 배당" if cnt == 2 else "연 배당" if cnt == 1 else "정보 없음"   # 12-03 EFA 6·12월 연 2회를 '연 배당'으로 씀
                 if current_price > 0 and not recent_divs.empty: calculated_yield = f"{(recent_divs.sum() / current_price * 100):.2f}%"
                 
                 div_hist = ticker.dividends.sort_index(ascending=False).head(5) if not ticker.dividends.empty else pd.Series(dtype=float)
