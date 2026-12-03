@@ -369,6 +369,24 @@
     "ko": "John Frederick Kensett의 작품 「An October Day in the White Mountains」(1854). 클리블랜드 미술관 소장 자료.",
     "en": "“An October Day in the White Mountains” (1854) by John Frederick Kensett. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-109239.jpg",
+   "crop": [
+    0.203,
+    0.0,
+    0.931,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1927.388",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.115,
+   "credit": "George Inness, A Winter Sky (1866) · CC0",
+   "about": {
+    "ko": "George Inness의 작품 「A Winter Sky」(1866). 클리블랜드 미술관 소장 자료.",
+    "en": "“A Winter Sky” (1866) by George Inness. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
