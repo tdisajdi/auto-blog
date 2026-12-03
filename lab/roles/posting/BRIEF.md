@@ -21,7 +21,7 @@
 - 다시 쓰기 전에 자료가 의심되면(기간·숫자·빠진 항목) 글을 쓰지 말고 `{"topic": "dry:원래 주제"}`(예 dry:guide:market-japan, dry:company:NVDA)로 작가가 받을 자료만 먼저 본다 - Gemini를 쓰지 않음(12-02). 기업 자료만은 `{"site_pages": "company-facts:티커"}`도 됨.
 - 실행: `gh api -X POST repos/tdisajdi/auto-blog/actions/workflows/publish.yml/dispatches -f ref=main -f "inputs[키]=값"`(12-02: 깃허브 MCP 도구가 없어짐 - gh api REST만 됨, `gh pr`·GraphQL 안 됨). 로그는 `gh api .../actions/runs/<id>/jobs`로 manual-run 잡 id → `gh api .../actions/jobs/<잡id>/logs`. PR은 `gh api -X POST repos/tdisajdi/auto-blog/pulls`.
   - 공개 글 고침(patch:·fact-recheck:)은 고침 파일이 내 브랜치에만 있으므로 ref=내 브랜치(claude/posting-…)로 실행 - applied·recheck 기록이 브랜치에 커밋돼 PR에 함께 들어감(12-02 826).
-  - 새 글(아침 추천 주제 - pending_recommendation.json·pending_topic.json의 ticker, 12-01 사용자): inputs `{"topic": "<ticker 그대로, 예: ISSUE:fx>", "publish": "false"}` → 새 임시글 번호를 PR에 적음. 낮 분야 추천(pending_topic.json - energy:BZ=F 같은 topic_key)은 topic이 아니라 inputs `{"topic2_test": "<topic_key 그대로>"}`(임시글로 만듦). (맡길 때 회장이 그 추천 파일에 "taken"을 적어 다음 날 새 주제가 나오게 함) 그 뒤는 3번 순서(받기·읽기·고침·대조)와 같다.
+  - 새 글(아침 ETF 추천 주제 - pending_recommendation.json의 ticker, 12-01 사용자): inputs `{"topic": "<ticker 그대로, 예: ISSUE:fx>", "publish": "false"}` → 새 임시글 번호를 PR에 적음. (맡길 때 회장이 추천 파일에 "taken"을 적어 다음 날 새 주제가 나오게 함) 그 뒤는 3번 순서(받기·읽기·고침·대조)와 같다. 다른 분야(낮 추천·topic2_test)는 애드센스 신청 뒤 사용자와 시작할 때까지 쓰지 않는다(DECISIONS 11-26·12-03, 회장 훅이 막음).
   - 다시 쓰기(임시글): inputs `{"topic": "<주제 ID>", "replace_url": "https://ondo99.com/?p=<글번호>", "publish": "false"}`
   - 최신본 받기: `{"site_pages": "tr:export:<글번호>"}` → 끝나면 `git pull` 후 `lab/translate/<글번호>.ko.html`
 - 10분마다 도는 점검이 대기 중인 실행을 취소할 수 있다 → 실행 목록에서 cancelled면 다시 넣는다.
