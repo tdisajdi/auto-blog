@@ -149,6 +149,11 @@ def best_models(key):
 
 
 def run(mode="audit"):
+    try:                                   # 실행기에서 키는 .env로 들어옴(blog_engine과 같게)
+        from dotenv import load_dotenv
+        load_dotenv(os.path.join(ROOT, ".env"))
+    except ImportError:
+        pass
     from ondo import keys
     from ondo.writing import llm
     ks = keys.gemini_keys()
