@@ -29,7 +29,7 @@ def test_calc_local_combines_index_and_currency():
     r = rows[0]
     assert abs(r["krw"] - ((1 + r["index"] / 100) * (1 + r["ccy"] / 100) - 1) * 100) < 1e-9 and r["index"] > 0 > r["ccy"]
     txt = g.render_local(rows, g.COUNTRIES["india"])
-    assert "루피/원 환율" in txt and "첫 섹션 질문" in txt
+    assert "루피/원 환율" in txt and "제목 질문의 답" in txt
 
 
 def test_plan_lead_check():
