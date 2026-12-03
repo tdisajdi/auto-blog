@@ -448,11 +448,13 @@ jobs:
           done
       - name: 성과 데이터 동기화
         run: python etf_auto.py --sync-performance
+      - name: 대형주 비율표 주간 갱신   # 12-03 사용자 '공개하고 자동갱신' - 월요일 종가로 숫자만 바꿈
+        run: python site_pages/ratio_table.py publish || echo "❌ 비율표 갱신 실패" >> "$GITHUB_STEP_SUMMARY"
       - name: 성과 데이터 커밋
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add search_performance.json 2>/dev/null || true
+          git add search_performance.json lab/ratio_table.json lab/ratio_table.html 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "ℹ️ 변경 없음"
           else
