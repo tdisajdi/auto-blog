@@ -236,7 +236,9 @@ def _find_comparison_partner(ticker):
 
     # 같은 지수 국내 운용사 비교(예: TIGER vs ACE vs SOL S&P500)는 검색 수요가 커서 절반 확률로 우선한다.
     if is_kr and kr_siblings and random.random() < 0.5:
-        return random.sample(kr_siblings, min(2, len(kr_siblings)))
+        ok = [x for x in random.sample(kr_siblings, min(2, len(kr_siblings))) if _long_enough(x)]
+        if ok:
+            return ok
     options = []
     if is_kr and kr_siblings:
         options.append(random.sample(kr_siblings, min(2, len(kr_siblings))))
@@ -244,7 +246,22 @@ def _find_comparison_partner(ticker):
         options.append([random.choice(cross_listed)])
     if peers:
         options.append([random.choice(peers)])
-    return random.choice(options) if options else []
+    random.shuffle(options)
+    for opt in options:          # 12-03 EFA,0273T0: 짝이 상장 이틀(가격 1행)이라 비교 글이 성립 안 함 → 1년 안 된 상품은 빼고 다음 안
+        ok = [x for x in opt if _long_enough(x)]
+        if ok:
+            return ok
+    return []
+
+
+def _long_enough(t, rows=250):
+    """가격 기록이 약 1년(250거래일) 이상인가. 못 받으면 True(막지 않음 - 다른 검사가 거름)."""
+    try:
+        import guide_calcs as gc
+        h = gc._hist(t, period="2y")
+        return h is None or len(h) >= rows
+    except Exception:
+        return True
 
 
 def _article_type_of(article):

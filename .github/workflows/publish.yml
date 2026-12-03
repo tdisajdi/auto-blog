@@ -122,9 +122,7 @@ permissions:
 # 브랜치에 상태 파일을 커밋+푸시하므로, 그룹 이름을 레포 전체 공용으로
 # 맞춰서(blog-publish-state) 잡 사이의 푸시 경합까지 함께 막는다.
 # cancel-in-progress:false로 서로 취소시키지 않고 순서대로(큐잉) 실행되게 한다.
-concurrency:
-  group: blog-publish-state
-  cancel-in-progress: false
+# 12-03: 실행 단위 묶음이면 10분 틱이 대기 중인 수동 실행을 밀어내 취소시켰다(하루 2번) → 잡 단위 묶음 + 틱 문지기(다른 실행이 돌면 틱 건너뜀)
 
 env:
   # 모든 잡에서 공통으로 쓰는 시크릿/설정. (잡마다 반복 정의하는 대신 여기 한 번만)
@@ -144,6 +142,7 @@ jobs:
   discover-and-notify:
     if: github.event.schedule == '30 22 * * *'
     runs-on: ubuntu-latest
+    concurrency: {group: blog-publish-state, cancel-in-progress: false}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -211,6 +210,7 @@ jobs:
   discover-topic:
     if: github.event.schedule == '7 3 * * *'
     runs-on: ubuntu-latest
+    concurrency: {group: blog-publish-state, cancel-in-progress: false}
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
@@ -256,9 +256,24 @@ jobs:
           git diff --staged --quiet || (git commit -m "chore: 실패 알림 기록" && bash git_push_retry.sh) || true
 
 
-  check-approval-and-publish:
-    if: github.event.schedule == '*/10 * * * *' || github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && github.event.inputs.tick == 'true')
+  tick-gate:
+    if: github.event.schedule == '*/10 * * * *'
     runs-on: ubuntu-latest
+    outputs:
+      go: ${{ steps.g.outputs.go }}
+    steps:
+      - id: g
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          n=$(gh api "repos/${{ github.repository }}/actions/runs?per_page=30" --jq '[.workflow_runs[]|select(.name == "${{ github.workflow }}" and .status != "completed" and .id != ${{ github.run_id }})]|length' || echo 0)
+          echo "다른 실행 $n개"; [ "$n" = "0" ] && echo "go=true" >> "$GITHUB_OUTPUT" || echo "go=false" >> "$GITHUB_OUTPUT"
+
+  check-approval-and-publish:
+    needs: tick-gate
+    if: always() && (needs.tick-gate.outputs.go == 'true' || github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && github.event.inputs.tick == 'true'))
+    runs-on: ubuntu-latest
+    concurrency: {group: blog-publish-state, cancel-in-progress: false}
     timeout-minutes: 60
     steps:
       - uses: actions/checkout@v4
@@ -411,6 +426,7 @@ jobs:
   sync-performance:
     if: github.event.schedule == '0 20 * * 1'
     runs-on: ubuntu-latest
+    concurrency: {group: blog-publish-state, cancel-in-progress: false}
     timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
@@ -460,6 +476,7 @@ jobs:
   health-report:
     if: github.event.schedule == '0 21 * * 0'
     runs-on: ubuntu-latest
+    concurrency: {group: blog-publish-state, cancel-in-progress: false}
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v4
@@ -508,6 +525,7 @@ jobs:
   manual-run:
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.tick != 'true'
     runs-on: ubuntu-latest
+    concurrency: {group: blog-publish-state, cancel-in-progress: false}
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@v4
