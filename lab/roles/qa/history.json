@@ -1,0 +1,12 @@
+[
+ {
+  "date": "2026-12-03",
+  "mode": "audit",
+  "model": "gemini-3.6-flash",
+  "changes": 174,
+  "canary_caught": true,
+  "invented": 0,
+  "findings": 8,
+  "chair_right": null
+ }
+]
