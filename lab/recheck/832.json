@@ -1,0 +1,8 @@
+{
+ "post": "832",
+ "status": "draft",
+ "model": "gemini-3.6-flash",
+ "log": "03-company-nvda.json",
+ "issues": [],
+ "patch_applied": true
+}
