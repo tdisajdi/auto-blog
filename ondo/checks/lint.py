@@ -501,6 +501,26 @@ def table_rereads(h, visual_texts, min_same=3):
                 out.append(f"{SOFT}계산표 숫자를 문장마다 나눠 다시 읽음(R9 - 표가 이미 보여 줌, 전환점·뜻 하나만): '{txt[:80]}'")
     return out[:3]
 
+def drop_list_rereads(h, visual_texts, fixes=None):
+    """12-03 832 3차: 표 숫자를 <li>로 다시 읽은 목록이 [참고]라 통과본에 3개 남음(R9 재발 8) → 코드가 그 목록을 지움
+    (표가 이미 보여 줌 - Gemini 안 씀). 바로 앞의 '다음과 같습니다' 안내 문장도 같이 지움. 문장 되읽기는 지우지 않음(뜻이 섞임)."""
+    pool = set()
+    for t in visual_texts or []:
+        pool |= {n for n in _nums(t) if len(n.replace(",", "").replace(".", "")) >= 2 and not re.fullmatch(r"(19|20)\d\d", n)}
+    if not pool:
+        return h
+
+    def _drop(m):
+        txt = text_of(m.group("ul"))
+        same = {n for n in _nums(txt) if not re.fullmatch(r"(19|20)\d\d", n)} & pool
+        if len(same) >= 4:
+            if fixes is not None:
+                fixes.append(f"계산표 숫자를 다시 읽은 목록 삭제(R9): '{txt[:40]}'")
+            return ""
+        return m.group(0)
+    return re.sub(r"(?:[^.<>]*(?:다음과|아래와) 같습니다[.:]?\s*)?(?P<ul><([uo])l[^>]*>.*?</\2l>)", _drop, h or "", flags=re.S)
+
+
 ONE_LINE_LABEL = "한 줄 정리"
 ONE_LINE = re.compile(r"<p[^>]*>\s*(?:<(?:strong|b)>\s*)?(?:📌\s*)?한\s?줄\s?(?:정리|요약|평)\s*[:：]?\s*(?:</(?:strong|b)>)?"
                       r"\s*[:：]?\s*(.+?)</p>", re.S)

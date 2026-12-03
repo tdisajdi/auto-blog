@@ -68,6 +68,14 @@ def _facts_for(pid):
             return json.load(open(f, encoding="utf-8")).get("facts") or ""
     except Exception:
         pass
+    # 12-03 832: 다시 쓰기가 recheck 파일을 치운 뒤엔 위에서 못 찾음 → 그 글 주소(?p=번호)로 끝난 가장 최근 실행 기록
+    for f in sorted(glob.glob(os.path.join(ROOT, "logs", "*", "*.json")), key=os.path.getmtime, reverse=True):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+            if str((d.get("result") or {}).get("url", "")).endswith(f"?p={pid}") and d.get("facts"):
+                return d["facts"]
+        except Exception:
+            continue
     return ""
 
 
