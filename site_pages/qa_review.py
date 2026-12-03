@@ -164,12 +164,18 @@ def run(mode="audit"):
     week = today.isocalendar()[1]
     numbered, canary_n = with_canary(changes(today=today), week)
     p = prompt(goals_text(), numbers(), numbered, mode)
-    res = None
-    for m in best_models(ks[0][2]):
-        r = llm.call(p, step="주간 QA", models=[m], json_out=True, thinking=32768 if "pro" in m else 24576)
-        if r.text:
-            res = r
+    res, order = None, best_models(ks[0][2])
+    for rnd in range(3):                   # 12-03 첫 시험: Pro는 무료 한도 429, Flash는 503(과부하) → 6분 쉬고 다시(최대 3바퀴)
+        for m in order:
+            r = llm.call(p, step="주간 QA", models=[m], json_out=True, thinking=32768 if "pro" in m else 24576)
+            if r.text:
+                res = r
+                break
+        if res or rnd == 2:
             break
+        import time
+        print("⏳ 모든 모델이 막힘 - 6분 뒤 다시")
+        time.sleep(360)
     if not res:
         print("❌ 주간 QA: 모든 모델이 막힘")
         return 1
