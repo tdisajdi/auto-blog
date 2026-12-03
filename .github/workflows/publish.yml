@@ -256,8 +256,8 @@ jobs:
           git diff --staged --quiet || (git commit -m "chore: 실패 알림 기록" && bash git_push_retry.sh) || true
 
 
-  tick-gate:
-    if: github.event.schedule == '*/10 * * * *'
+  tick-gate:   # 10분 틱은 바깥 예약이 workflow_dispatch(tick=true)로 넣음
+    if: github.event.schedule == '*/10 * * * *' || (github.event_name == 'workflow_dispatch' && github.event.inputs.tick == 'true')
     runs-on: ubuntu-latest
     outputs:
       go: ${{ steps.g.outputs.go }}
@@ -271,7 +271,7 @@ jobs:
 
   check-approval-and-publish:
     needs: tick-gate
-    if: always() && (needs.tick-gate.outputs.go == 'true' || github.event_name == 'repository_dispatch' || (github.event_name == 'workflow_dispatch' && github.event.inputs.tick == 'true'))
+    if: always() && (needs.tick-gate.outputs.go == 'true' || github.event_name == 'repository_dispatch')
     runs-on: ubuntu-latest
     concurrency: {group: blog-publish-state, cancel-in-progress: false}
     timeout-minutes: 60
