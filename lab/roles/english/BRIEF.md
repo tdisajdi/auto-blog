@@ -74,7 +74,9 @@ def compare(ko_html, en_html):
     probs = []
     from ondo.media.art_note import BOX_RE           # 11-21 표지 그림 설명 상자는 올릴 때 영어로 다시 끼우므로 대조에서 뺌
     ko_html, en_html = BOX_RE.sub("", ko_html or ""), BOX_RE.sub("", en_html or "")
-    kv, ev = ko_values(ko_html), en_values(en_html)
+    # 12-03 846: 한국어 '닛케이225'는 붙어 있어 숫자로 안 세는데 영어 표준 'Nikkei 225'는 225를 셈 → 지수 이름 속 숫자는 빼고 셈
+    _names = lambda h: re.sub(r"Nikkei\s?225|닛케이\s?225", "Nikkei", h)
+    kv, ev = ko_values(_names(ko_html)), en_values(_names(en_html))
     m1, m2 = _missing(kv, ev), _missing(ev, kv)
     if m1:
         probs.append(f"원문 숫자가 번역에 없음: {m1[:10]}")
