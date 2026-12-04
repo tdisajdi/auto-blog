@@ -332,6 +332,13 @@ def fix_and_check(html):
     # 같은 숫자가 서로 다른 사실일 수 있다(2,000만 원 = ISA 납입 한도이자 금융소득종합과세 기준) → 참고만
     for raw, n in repeated_numbers(text):
         issues.append(f"{SOFT}같은 숫자 '{raw}'를 {n}번 씀 - 같은 사실을 되풀이한 것이면 줄일 것(다른 사실이면 그대로 둠)")
+    # 12-04 연도 나열(R20) 2번(846·857 3차 - 통과 글, 검토가 못 잡음): 한 문단에 '20NN년 … +N%/-N%'(부호 있는 수익률)가 서로 다른 해 3개 이상이면 고쳐쓰기로
+    for para in re.split(r"</?(?:p|h[1-6]|div|ul|ol|li|table|tr|td|th)\b[^>]*>", h):   # 857: 굵은 문장이 <p> 밖에 있었음 → 블록 경계로 나눔
+        yrs = set(re.findall(r"(20\d\d)년[^.%<]{0,25}?[+\-−]\d+(?:\.\d+)?%", para))
+        if len(yrs) >= 3:
+            issues.append(f"연도별 수익률 나열({len(yrs)}개 해, '{text_of(para)[:40]}…') - 연도별 숫자는 시스템 표에 있음: "
+                          "가장 좋았던 해·나빴던 해(또는 두 상품이 갈린 해)만 문장으로 남길 것")
+            break
     cells = [c for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", h, flags=re.S) if text_of(c) in EMPTY_CELLS]
     if cells:
         issues.append(f"표에 빈칸 표시('{text_of(cells[0])}') {len(cells)}곳 - 값이 없는 줄·칸은 표에서 빼거나 표 구성을 바꿀 것")
