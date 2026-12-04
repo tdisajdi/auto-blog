@@ -196,9 +196,12 @@ def _add_risk_scenarios(etf_data_cache, principal=100_000_000):
             html += '</td>'
         html += '</tr></table></div>'
 
-    html += """
+    _ys = [d.get("cagr_years") for d in etf_data_cache.values()]   # 12-04: 짧은 상품이면 '최근 5년'이 틀린 말
+    _short = [y for y in _ys if isinstance(y, (int, float)) and y < 4.9]
+    _ptxt = "최근 5년(상장 5년이 안 된 상품은 상장 이후)" if _short else "최근 5년"
+    html += f"""
 <p style="font-size:11px;color:#555;margin-top:10px;line-height:1.5;">
-※ 가정이 아니라 해당 ETF의 최근 5년 실제 최대 낙폭(MDD)을 1억 원에 적용한 값입니다. 과거 낙폭이 앞으로의 최대 손실을 뜻하지는 않습니다.
+※ 가정이 아니라 해당 ETF의 {_ptxt} 실제 최대 낙폭(MDD)을 1억 원에 적용한 값입니다. 과거 낙폭이 앞으로의 최대 손실을 뜻하지는 않습니다.
 </p>
 """
     if ticker_count < 3:
@@ -324,6 +327,8 @@ def _create_backtest_simulation_chart(ticker, data, wrapper_style, usd_krw_rate=
 
         dates_str = monthly_close.index.strftime('%Y-%m').tolist()
         prices = monthly_close.tolist()
+        _span = (hist.index[-1] - hist.index[0]).days / 365.25   # 12-04: 상장 1~5년이면 '최근 5년'이 틀린 말 → 실제 기간
+        period_txt = "최근 5년" if _span >= 4.9 else f"상장 이후 약 {_span:.1f}년"
 
         # --- 시나리오 1: 거치식 (첫 달에 investment_amount 전액 투자) ---
         shares_lump = investment_amount / prices[0]
@@ -435,7 +440,7 @@ def _create_backtest_simulation_chart(ticker, data, wrapper_style, usd_krw_rate=
 
             caption = (
                 f'<p style="font-size:12px;color:#888;margin-top:8px;text-align:center;">'
-                f'※ 최근 5년 실제 가격 데이터를 기반으로, {amount_str}{currency_symbol}을 처음에 한 번에 투자(거치식)했을 때와 '
+                f'※ {period_txt} 실제 가격 데이터를 기반으로, {amount_str}{currency_symbol}을 처음에 한 번에 투자(거치식)했을 때와 '
                 f'매달 나누어 투자(적립식)했을 때의 평가금액 변화를 비교한 시뮬레이션입니다. 배당 재투자, 세금, 환율 변동은 반영되지 않았습니다.'
                 f'</p>'
             )
@@ -468,7 +473,7 @@ def _create_backtest_simulation_chart(ticker, data, wrapper_style, usd_krw_rate=
         )
         caption = (
             f'<p style="font-size:12px;color:#888;margin-top:8px;text-align:center;">'
-            f'※ 최근 5년 실제 가격 데이터를 기반으로, {amount_str}{currency_symbol}을 처음에 한 번에 투자(거치식)했을 때와 '
+            f'※ {period_txt} 실제 가격 데이터를 기반으로, {amount_str}{currency_symbol}을 처음에 한 번에 투자(거치식)했을 때와 '
             f'매달 나누어 투자(적립식)했을 때의 평가금액 변화를 비교한 시뮬레이션입니다. 배당 재투자, 세금, 환율 변동은 반영되지 않았습니다.'
             f'</p>'
         )

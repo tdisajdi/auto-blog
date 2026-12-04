@@ -198,3 +198,17 @@ _fs_n = _an.fact_sheet(["VOO"], _c1, _ea, {}, [{"title": "VOO가 현명한 투�
 assert "TradingKey" not in _fs_n and "관련 뉴스" not in _fs_n, _fs_n
 assert "TradingKey" in _an.closing_html([{"title": "t", "source": "TradingKey", "url": "https://x"}])
 print("analysis no news in facts ok")
+
+# 12-04 비교 짝 지역 어긋남 2회(EFA↔0273T0, 0173Y0 미국AI광통신↔EEM 신흥국) → 지역이 다르면·테마 ETF면 짝 안 함
+from ondo.etf import selection as _sel
+_sel._DYNAMIC_UNIVERSE.update({"0173Y0.KS": {"theme": "해외 주식", "group": "TIGER 미국AI광통신", "name": "TIGER 미국AI광통신"}})
+_sel.load_dynamic_kr_etfs = lambda *a, **k: _sel._DYNAMIC_UNIVERSE
+_sel._long_enough = lambda t, rows=250: True
+_sel._last_written_dates_by_group = lambda: {}
+assert _sel._region("EEM") == "EM" and _sel._region("XLK") == "US" and _sel._region("GLD") is None
+assert _sel._region("0173Y0.KS") == "US" and _sel._unclassified("0173Y0.KS") and not _sel._unclassified("360750.KS")
+assert _sel._find_comparison_partner("0173Y0.KS") == []
+for _ in range(30):
+    for _p in _sel._find_comparison_partner("EEM"):
+        assert _sel._region(_p) in ("EM", None), _p
+print("comparison region ok")

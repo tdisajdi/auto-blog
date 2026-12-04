@@ -200,6 +200,8 @@ def run_discover_and_notify():
         ))
         return
 
+    # 12-04 0173Y0: 상장 8개월(168행) 종목이 뽑혀 '최근 5년'·비교가 성립 안 함 → 1년 안 된 후보는 뺀다(전부 짧으면 그대로)
+    candidates = [c for c in candidates if _long_enough(c["ticker"])] or candidates
     decision = debate_and_select(candidates)
     topic, article_type = decision["ticker"], "단일 분석"
     comparison_share = _recent_comparison_share()

@@ -225,12 +225,16 @@ def _find_comparison_partner(ticker):
 
     same_group = [x for x in universe if x != t and _etf_group(x) == group]
     kr_siblings = [x for x in same_group if x.endswith('.KS')]
-    cross_listed = [x for x in same_group if x.endswith('.KS') != is_kr]
+    region = _region(t)
+    # 12-04 0173Y0(미국 AI 광통신)↔EEM(신흥국), 12-03 EFA↔0273T0: 지역이 다른 짝이 두 번 → 아는 지역이 다르면 뺀다(L 재발 2)
+    cross_listed = [x for x in same_group if x.endswith('.KS') != is_kr and _same_region(region, _region(x))]
     peers, seen = [], set()
     for x in universe:
         g = _etf_group(x)
         if x == t or g == group or _etf_theme(x) != theme or g in seen or not group_is_fresh(x):
             continue
+        if _unclassified(t) or _unclassified(x) or not _same_region(region, _region(x)):
+            continue   # 이름으로 묶음을 못 정한 테마 ETF는 '같은 주제' 짝이 우연이라 단일 분석으로
         seen.add(g)
         peers.append(x)
 
@@ -252,6 +256,40 @@ def _find_comparison_partner(ticker):
         if ok:
             return ok
     return []
+
+
+_REGION_RULES = [   # (지역, 이름·묶음 낱말) - 위에서부터 먼저 맞는 것
+    ("EM", r"신흥|이머징|Emerging"),
+    ("JP", r"일본|닛케이|TOPIX|Japan"),
+    ("CN", r"중국|차이나|항셍|CSI|China"),
+    ("IN", r"인도|India|니프티"),
+    ("DEV", r"선진국|유럽|EAFE|유로|Europe"),
+    ("US", r"미국|S&P|나스닥|NASDAQ|다우|러셀|US\b"),
+    ("KR", r"코스피|코스닥|국고채|KOSPI|KRX|(^|\s)200(TR)?$|한국"),
+]
+_US_THEMES = {"미국 대표지수", "배당", "커버드콜", "채권", "섹터", "레버리지"}
+
+
+def _region(ticker):
+    """ETF가 담는 지역(US/EM/JP/CN/IN/DEV/KR). 모르면 None(막지 않음). 원자재는 지역 없음."""
+    m = _etf_meta(ticker)
+    text = f"{m.get('name') or ''} {m.get('group') or ''}"
+    for reg, pat in _REGION_RULES:
+        if re.search(pat, text, flags=re.IGNORECASE):
+            return reg
+    if not str(ticker).endswith(".KS") and m.get("theme") in _US_THEMES:
+        return "US"   # 미국 상장 섹터·채권·배당 ETF(XLK·TLT·SCHD 등)
+    return None
+
+
+def _same_region(a, b):
+    return a is None or b is None or a == b
+
+
+def _unclassified(ticker):
+    """국내 ETF인데 이름 규칙에 안 걸려 묶음이 이름 그대로인 것(테마 ETF)."""
+    m = _etf_meta(ticker)
+    return str(ticker).endswith(".KS") and m.get("group") == m.get("name")
 
 
 def _long_enough(t, rows=250):
