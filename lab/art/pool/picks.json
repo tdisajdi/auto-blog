@@ -387,6 +387,24 @@
     "ko": "George Inness의 작품 「A Winter Sky」(1866). 클리블랜드 미술관 소장 자료.",
     "en": "“A Winter Sky” (1866) by George Inness. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-117805.jpg",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    0.777
+   ],
+   "url": "https://clevelandart.org/art/1938.42",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.106,
+   "credit": "Childe Hassam, Sweeping Snow (1890s) · CC0",
+   "about": {
+    "ko": "Childe Hassam의 작품 「Sweeping Snow」(1890s). 클리블랜드 미술관 소장 자료.",
+    "en": "“Sweeping Snow” (1890s) by Childe Hassam. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
