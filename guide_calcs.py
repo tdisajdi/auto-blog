@@ -507,7 +507,8 @@ COUNTRIES = {
               "kr": "192090.KS", "kr_name": "TIGER 차이나CSI300", "kr_index": "CSI300 지수(중국 본토 상하이·선전 상장 300개)",
               "local": "ASHR*CNY=X", "local_name": "CSI300 지수(위안화 기준, CSI300을 따르는 ASHR을 위안으로 환산)", "ccy": "KRW=X/CNY=X", "ccy_name": "위안/원 환율(1위안당 원)",
               "lead": {"q": "중국 본토 주식(CSI300)과 홍콩·미국에 상장된 중국 기업(MSCI 중국)은 같은 기간 얼마나 다르게 움직였나",
-                       "words": ["본토", "CSI300", "CSI 300", "홍콩"]}},
+                       "words": ["본토", "CSI300", "CSI 300", "홍콩"]},
+              "lead_data": "table"},   # 12-04 884: 제목 답은 두 ETF 계산표(본토 vs MSCI 중국), 위안 칸은 갈린 까닭 중 통화 몫
     "taiwan": {"ko": "대만", "usd": "EWT", "usd_name": "EWT(iShares MSCI Taiwan)", "usd_index": "MSCI 대만 지수",
                "local": "^TWII", "local_name": "대만 가권지수(대만달러 기준)", "ccy": "TWDKRW=X", "ccy_name": "대만달러/원 환율"},
 }
@@ -566,7 +567,11 @@ def render_local(rows, cfg):
     """12-02 846: 1·3·5년 블록이 ETF 표와 겹쳐 작가가 목록으로 옮기고 또 말함 → 첫 섹션 질문의 답만: 가장 긴 기간 한 줄 + 통화 영향이 가장 컸던 기간 한 줄."""
     if not rows or not cfg.get("local"):
         return ""
-    out = [f"[{cfg['ko']} 증시 자체와 통화 - 코드 계산, 위 계산 예시 표와 같은 시작일. 제목 질문의 답 - 도입 첫 문단에 이 숫자로 먼저 한 문장으로 답하고, 첫 섹션은 그 숫자를 풀이(목록으로 옮기지 말 것)]"]
+    if cfg.get("lead_data") == "table":   # 12-04 884: 제목 질문이 '두 지수 차이'인 나라는 답이 계산표 - 이 칸을 답으로 적으면 도입이 어긋남
+        out = [f"[{cfg['ko']} 증시 자체와 통화 - 코드 계산, 위 계산 예시 표와 같은 시작일. 제목 질문의 답은 위 계산 예시 표(두 ETF 원화 수익률)이고, "
+               f"이 칸은 두 상품이 갈린 까닭 중 통화 몫을 풀이하는 자료 - 해당 섹션에서 한 번만 쓰고 도입·첫 섹션 답으로 쓰지 말 것(목록으로 옮기지 말 것)]"]
+    else:
+        out = [f"[{cfg['ko']} 증시 자체와 통화 - 코드 계산, 위 계산 예시 표와 같은 시작일. 제목 질문의 답 - 도입 첫 문단에 이 숫자로 먼저 한 문장으로 답하고, 첫 섹션은 그 숫자를 풀이(목록으로 옮기지 말 것)]"]
     line = lambda x: (f"최근 {x['label']}({x['start']}부터) {cfg['local_name']} {_pct(x['index'])}, {cfg['ccy_name']} {_pct(x['ccy'])} "
                       f"→ 둘을 합친 원화 기준 지수 변화 약 {_pct(x['krw'])}")
     longest = rows[-1]

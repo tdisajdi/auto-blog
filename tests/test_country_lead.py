@@ -29,7 +29,9 @@ def test_calc_local_combines_index_and_currency():
     r = rows[0]
     assert abs(r["krw"] - ((1 + r["index"] / 100) * (1 + r["ccy"] / 100) - 1) * 100) < 1e-9 and r["index"] > 0 > r["ccy"]
     txt = g.render_local(rows, g.COUNTRIES["india"])
-    assert "루피/원 환율" in txt and "제목 질문의 답" in txt
+    assert "루피/원 환율" in txt and "제목 질문의 답 - 도입" in txt
+    cn = g.render_local(rows, g.COUNTRIES["china"])   # 12-04 884: 중국은 제목 답이 계산표
+    assert "제목 질문의 답은 위 계산 예시 표" in cn and "도입 첫 문단에 이 숫자로" not in cn
 
 
 def test_plan_lead_check():

@@ -339,6 +339,13 @@ def fix_and_check(html):
             issues.append(f"연도별 수익률 나열({len(yrs)}개 해, '{text_of(para)[:40]}…') - 연도별 숫자는 시스템 표에 있음: "
                           "가장 좋았던 해·나빴던 해(또는 두 상품이 갈린 해)만 문장으로 남길 것")
             break
+    else:   # 12-04 884: 2021(굵은 문장)·2022+2023·2024+2025로 블록을 나눠 빠져나감 → 한 섹션 안 서로 다른 해 4개 이상도
+        for sec in re.split(r"<h3\b", h)[1:]:
+            yrs = set(re.findall(r"(20\d\d)년[^.%<]{0,25}?[+\-−]\d+(?:\.\d+)?%", re.sub(r"<table[\s\S]*?</table>", "", sec)))
+            if len(yrs) >= 4:
+                issues.append(f"연도별 수익률 나열(한 섹션에 {len(yrs)}개 해, '{text_of('<h3' + sec)[:30]}…') - 문단을 나눠도 나열임: "
+                              "가장 좋았던 해·나빴던 해(또는 두 상품이 갈린 해)만 문장으로 남길 것")
+                break
     cells = [c for c in re.findall(r"<t[dh][^>]*>(.*?)</t[dh]>", h, flags=re.S) if text_of(c) in EMPTY_CELLS]
     if cells:
         issues.append(f"표에 빈칸 표시('{text_of(cells[0])}') {len(cells)}곳 - 값이 없는 줄·칸은 표에서 빼거나 표 구성을 바꿀 것")
