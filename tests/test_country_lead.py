@@ -120,3 +120,11 @@ def test_why_drift():
     assert ns["_why_drift"]({"title": "t", "sections": [{"heading": "주가는 왜 -12.7%일까"}]}, seed)
     assert ns["_why_drift"]({"title": "주가 왜곡 없이 보기", "sections": [{"heading": "a"}]}, seed) is None
     assert ns["_why_drift"](plan, "왜 엔화는 약할까") is None
+
+
+def test_intro_answered_plan_note():
+    """12-08 884: 도입이 표 숫자로 답하는 나라 글은 첫 섹션에 '계산표 다시 늘어놓지 말 것'."""
+    import guide_calcs as g
+    ns = _pick("ondo/writing/desk.py", "_must_plan")
+    assert "다시 늘어놓지" in ns["_must_plan"]([], g.COUNTRIES["china"]["lead"])
+    assert "다시 늘어놓지" not in ns["_must_plan"]([], g.COUNTRIES["japan"]["lead"])

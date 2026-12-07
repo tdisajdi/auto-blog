@@ -507,7 +507,7 @@ COUNTRIES = {
               "kr": "192090.KS", "kr_name": "TIGER 차이나CSI300", "kr_index": "CSI300 지수(중국 본토 상하이·선전 상장 300개)",
               "local": "ASHR*CNY=X", "local_name": "CSI300 지수(위안화 기준, CSI300을 따르는 ASHR을 위안으로 환산)", "ccy": "KRW=X/CNY=X", "ccy_name": "위안/원 환율(1위안당 원)",
               "lead": {"q": "중국 본토 주식(CSI300)과 홍콩·미국에 상장된 중국 기업(MSCI 중국)은 같은 기간 얼마나 다르게 움직였나",
-                       "words": ["본토", "CSI300", "CSI 300", "홍콩"]},
+                       "words": ["본토", "CSI300", "CSI 300", "홍콩"], "intro_answered": True},
               "lead_data": "table"},   # 12-04 884: 제목 답은 두 ETF 계산표(본토 vs MSCI 중국), 위안 칸은 갈린 까닭 중 통화 몫
     "taiwan": {"ko": "대만", "usd": "EWT", "usd_name": "EWT(iShares MSCI Taiwan)", "usd_index": "MSCI 대만 지수",
                "local": "^TWII", "local_name": "대만 가권지수(대만달러 기준)", "ccy": "TWDKRW=X", "ccy_name": "대만달러/원 환율"},
