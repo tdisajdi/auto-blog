@@ -695,8 +695,9 @@ def render_country(r, cfg):
     table = charts.table_html(f"{nm} 주식, 달러로 볼 때와 원화로 볼 때", hdr, rows, note)
     lx = r["rows"][-1]      # 가장 긴 기간
     if kr and lx["kr"] is not None:      # 12-08 884 3판 연속 '판단 기준 빠짐' → 자료 숫자로 판단 기준 한 줄
-        lines.append(f"- [판단 기준 - 한 섹션에서 이 숫자로 한 번 말할 것] 최근 {lx['label']} 원화 기준 {un} {_pct(lx['krw'])} vs {kr} {_pct(lx['kr'])}. "
-                     f"{un}의 원화 수익률에는 원/달러 환율 몫({_pct(lx['fx'])})이 섞이고 {kr}는 원화로 바로 거래됨 → 고를 때 볼 것: "
+        # 12-08 884 4차: 제목 답과 같은 두 숫자를 다시 쓰라 해 '되풀이'↔'누락' 진동 → 도입에 안 쓰는 환율 몫 하나만
+        lines.append(f"- [판단 기준 - 한 섹션에서 한 번, 도입의 두 ETF 수익률 숫자는 다시 쓰지 말 것] "
+                     f"{un}의 원화 수익률에는 최근 {lx['label']} 원/달러 환율 몫({_pct(lx['fx'])})이 섞이고 {kr}는 원화로 바로 거래됨 → 고를 때 볼 것: "
                      f"① 따르는 지수(담은 종목)가 다름 ② 달러 환율 몫을 원하는가 ③ 계좌(국내 상장만 ISA·연금저축에서 살 수 있음)")
     facts = (HEAD + "\n" + "\n".join(lines) + f"\n- {note}\n"
              "[일반 원리 - 교과서 수준 설명]\n"
