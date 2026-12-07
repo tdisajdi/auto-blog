@@ -1,6 +1,6 @@
 {
  "ID": 206,
- "URL": "https://ondo99.com/society/",
+ "URL": "https://ondo99.com/?page_id=206",
  "categories": [],
  "content": "\n<div id=\"ondo-hub\" class=\"o-hub-intro\"><div><span class=\"o-px\">SOCIETY</span><p>통계청(KOSIS)·행정안전부 통계로 1인 가구, 외국인 주민처럼 우리 사회가 어떻게 바뀌는지 봅니다.</p></div><div class=\"o-scale\" aria-hidden=\"true\" style=\"width:120px\"></div></div>\n\n\n<div class=\"wp-block-query o-list is-layout-flow wp-block-query-is-layout-flow\">\n<div class=\"wp-block-query-no-results\">\n\n<div class=\"o-empty\"><span class=\"o-px\">COMING SOON</span>아직 공개된 글이 없습니다. 곧 이 분야의 첫 글이 올라옵니다.</div>\n\n</div></div>\n",
  "date": "2026-10-30T09:44:40+09:00",
@@ -8,10 +8,10 @@
  "featured_image": "",
  "menu_order": 0,
  "metadata": [],
- "modified": "2026-11-11T15:22:02+09:00",
+ "modified": "2026-12-03T10:48:37+09:00",
  "parent": false,
  "slug": "society",
- "status": "publish",
+ "status": "draft",
  "tags": [],
  "title": "인구·사회",
  "type": "page"

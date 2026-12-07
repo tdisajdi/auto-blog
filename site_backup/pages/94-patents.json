@@ -1,6 +1,6 @@
 {
  "ID": 94,
- "URL": "https://ondo99.com/patents/",
+ "URL": "https://ondo99.com/?page_id=94",
  "categories": [],
  "content": "\n<div id=\"ondo-hub\" class=\"o-hub-intro\"><div><span class=\"o-px\">TECH</span><p>새 기술과 특허 소식을 정리하는 분야입니다. 지금은 글을 준비하고 있습니다.</p></div><div class=\"o-scale\" aria-hidden=\"true\" style=\"width:120px\"></div></div>\n\n\n<div class=\"wp-block-query o-list is-layout-flow wp-block-query-is-layout-flow\">\n<div class=\"wp-block-query-no-results\">\n\n<div class=\"o-empty\"><span class=\"o-px\">COMING SOON</span>아직 공개된 글이 없습니다. 곧 이 분야의 첫 글이 올라옵니다.</div>\n\n</div></div>\n",
  "date": "2026-07-21T02:00:46+09:00",
@@ -8,10 +8,10 @@
  "featured_image": "",
  "menu_order": 0,
  "metadata": [],
- "modified": "2026-11-11T15:22:10+09:00",
+ "modified": "2026-12-03T10:48:43+09:00",
  "parent": false,
  "slug": "patents",
- "status": "publish",
+ "status": "draft",
  "tags": [],
  "title": "기술·특허",
  "type": "page"

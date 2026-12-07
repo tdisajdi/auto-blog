@@ -1,6 +1,6 @@
 {
  "ID": 197,
- "URL": "https://ondo99.com/energy/",
+ "URL": "https://ondo99.com/?page_id=197",
  "categories": [],
  "content": "\n<div id=\"ondo-hub\" class=\"o-hub-intro\"><div><span class=\"o-px\">ENERGY</span><p>유가·원유 재고처럼 생활비에 닿는 숫자를 미국 에너지정보청(EIA) 같은 공식 자료로 읽습니다. 가격 전망은 하지 않습니다.</p></div><div class=\"o-scale\" aria-hidden=\"true\" style=\"width:120px\"></div></div>\n\n\n<div class=\"wp-block-query o-list is-layout-flow wp-block-query-is-layout-flow\">\n<div class=\"wp-block-query-no-results\">\n\n<div class=\"o-empty\"><span class=\"o-px\">COMING SOON</span>아직 공개된 글이 없습니다. 곧 이 분야의 첫 글이 올라옵니다.</div>\n\n</div></div>\n",
  "date": "2026-10-30T09:34:44+09:00",
@@ -8,10 +8,10 @@
  "featured_image": "",
  "menu_order": 0,
  "metadata": [],
- "modified": "2026-11-11T15:21:59+09:00",
+ "modified": "2026-12-03T10:48:39+09:00",
  "parent": false,
  "slug": "energy",
- "status": "publish",
+ "status": "draft",
  "tags": [],
  "title": "에너지·원자재",
  "type": "page"
