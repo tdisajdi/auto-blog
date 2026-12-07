@@ -105,7 +105,8 @@ def test_calc_years():
     assert [r[0] for r in rows] == [2022, 2023]           # 2021은 전년 자료 없음, 2024는 덜 찬 해
     assert rows[0][2] is None and rows[1][2] is not None   # 국내 ETF는 2022 중간 상장 → 2022 비움
     txt = g.render_years(rows, {"usd_name": "INDA(iShares)", "kr_name": "TIGER 인도"})
-    assert "2023년: INDA(원화 환산) +" in txt and "가장 크게 갈린 해: 2023년" in txt
+    assert "가장 좋았던 해: 202" in txt and "가장 크게 갈린 해: 2023년" in txt
+    assert txt.count("년:") == 0       # 12-08: 해마다 줄을 다 주지 않음(나열 방지)
 
 
 def test_why_drift():
