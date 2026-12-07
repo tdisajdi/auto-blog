@@ -654,9 +654,12 @@ def render_years(rows, cfg):
     if not rows:
         return ""
     un, kn = cfg["usd_name"].split("(")[0], cfg.get("kr_name")
-    out = [f"[해마다 원화 수익률 - 달력 해(전년 마지막 거래일 → 그해 마지막 거래일), 배당 반영 종가, ondo 계산. 목록으로 옮기지 말고 가장 크게 갈린 해·가장 좋았던/나빴던 해만 문장으로]"]
-    for y, a, b in rows:
-        out.append(f"- {y}년: {un}(원화 환산) {_pct(a)}" + (f", {kn} {_pct(b)}" if b is not None else ""))
+    # 12-08 884 두 판 모두 해마다 줄을 그대로 옮겨 '연도별 나열'(지시만으론 2번 실패) → 자료에 해 3개만 줌
+    out = [f"[해마다 원화 수익률 중 고른 해 - 달력 해(전년 마지막 거래일 → 그해 마지막 거래일), 배당 반영 종가, ondo 계산. "
+           f"자료 기간 {rows[0][0]}~{rows[-1][0]}년({len(rows)}개 해) 중 아래 해만 있음 - 다른 해 숫자는 쓰지 말 것]"]
+    hi, lo = max(rows, key=lambda r: r[1]), min(rows, key=lambda r: r[1])
+    for tag, (y, a, b) in (("가장 좋았던 해", hi), ("가장 나빴던 해", lo)):
+        out.append(f"- {un}(원화 환산) {tag}: {y}년 {_pct(a)}" + (f" (같은 해 {kn} {_pct(b)})" if b is not None else ""))
     both = [(y, a, b) for y, a, b in rows if b is not None]
     if both:
         y, a, b = max(both, key=lambda r: abs(r[1] - r[2]))
@@ -682,7 +685,7 @@ def render_country(r, cfg):
     d = r.get("dd")
     if d and d["pct"] <= -1:
         lines.append(f"- {un} 최근 5년 최대 낙폭(배당 제외 가격): {_pct(d['pct'])} (고점 {d['peak']} → 바닥 {d['trough']}"
-                     + (f", {d['recover_days']}일 뒤 회복)" if d.get("recover_days") is not None else ", 아직 고점 회복 전)"))
+                     + (f", 바닥에서 {d['recover_days']}일 뒤 고점 가격 회복 - 하락이 이어진 기간이 아님)" if d.get("recover_days") is not None else ", 아직 고점 회복 전)"))
     hdr = ["기간", f"{cfg['usd']} 달러 기준", "원/달러 환율", f"{cfg['usd']} 원화 환산", "SPY 달러 기준"] + ([kr] if kr else [])
     rows = [[x["label"], _pct(x["usd"]), _pct(x["fx"]), _pct(x["krw"]), _pct(x["ref"]) if x["ref"] is not None else "-"]
             + ([_pct(x["kr"]) if x["kr"] is not None else "-"] if kr else []) for x in r["rows"]]
@@ -690,6 +693,11 @@ def render_country(r, cfg):
             f"따르는 지수 - {cfg['usd']}: {cfg['usd_index']}" + (f", {kr}: {cfg['kr_index']}(담은 종목이 다름)" if kr else "")
             + ". 세금·거래 비용 제외. " + PAST_NOTE)
     table = charts.table_html(f"{nm} 주식, 달러로 볼 때와 원화로 볼 때", hdr, rows, note)
+    lx = r["rows"][-1]      # 가장 긴 기간
+    if kr and lx["kr"] is not None:      # 12-08 884 3판 연속 '판단 기준 빠짐' → 자료 숫자로 판단 기준 한 줄
+        lines.append(f"- [판단 기준 - 한 섹션에서 이 숫자로 한 번 말할 것] 최근 {lx['label']} 원화 기준 {un} {_pct(lx['krw'])} vs {kr} {_pct(lx['kr'])}. "
+                     f"{un}의 원화 수익률에는 원/달러 환율 몫({_pct(lx['fx'])})이 섞이고 {kr}는 원화로 바로 거래됨 → 고를 때 볼 것: "
+                     f"① 따르는 지수(담은 종목)가 다름 ② 달러 환율 몫을 원하는가 ③ 계좌(국내 상장만 ISA·연금저축에서 살 수 있음)")
     facts = (HEAD + "\n" + "\n".join(lines) + f"\n- {note}\n"
              "[일반 원리 - 교과서 수준 설명]\n"
              f"- 한국 투자자가 {nm} 주식에 투자하는 길은 크게 두 가지다: 국내 상장 ETF(원화로 거래, ISA·연금저축 계좌에서도 살 수 있음)와 "
