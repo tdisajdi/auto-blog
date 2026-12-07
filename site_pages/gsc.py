@@ -67,8 +67,19 @@ def main():
         except Exception as e:
             status[str(p["id"])] = {"url": p["link"], "error": f"{type(e).__name__}: {str(e)[:120]}"}
     n_ok = sum(1 for v in status.values() if v.get("verdict") == "PASS")
+    sms = {}      # 12-08 구글이 사이트맵을 실제로 읽었는지(내려받은 날·글 수·오류) - 'URL을 모름'이 많을 때 원인 가리기
+    try:
+        for e in svc.sitemaps().list(siteUrl=SITE).execute().get("sitemap", []):
+            sms[e.get("path", "").replace(SITE, "")] = {
+                "downloaded": e.get("lastDownloaded"), "pending": e.get("isPending"),
+                "errors": e.get("errors"), "warnings": e.get("warnings"),
+                "urls": sum(int(c.get("submitted", 0)) for c in e.get("contents", []))}
+        for k, v in sms.items():
+            print(f"[gsc] 사이트맵 {k}: 내려받음 {v['downloaded']} 대기 {v['pending']} 주소 {v['urls']} 오류 {v['errors']}")
+    except Exception as e:
+        print(f"⚠️ 사이트맵 상태 읽기 실패: {type(e).__name__}: {str(e)[:150]}")
     out = {"checked": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%MZ"), "indexed": n_ok, "total": len(status),
-           "posts": status}
+           "sitemaps": sms, "posts": status}
     json.dump(out, open(os.path.join(ROOT, "lab", "gsc_status.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     print(f"[gsc] 공개 글 {len(status)}편 중 색인 {n_ok}편")
     blocked = {k: v for k, v in status.items() if v.get("fetch") not in (None, "SUCCESSFUL", "PAGE_FETCH_STATE_UNSPECIFIED")}
