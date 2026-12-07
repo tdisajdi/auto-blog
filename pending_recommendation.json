@@ -18,13 +18,14 @@
     }
   ],
   "created_at": "2026-12-04T22:33:06.603472",
-  "reminder_count": 2,
-  "message_id": 655,
+  "reminder_count": 3,
+  "message_id": 665,
   "message_ids": [
     651,
     653,
-    655
+    655,
+    665
   ],
-  "sent_at": "2026-12-06T22:31:11.626398",
-  "last_reminded_at": "2026-12-06T22:31:11.072795"
+  "sent_at": "2026-12-07T22:31:09.429105",
+  "last_reminded_at": "2026-12-07T22:31:08.874858"
 }
