@@ -674,6 +674,11 @@ jobs:
               python site_pages/market_map.py draft || { echo "시장 지도 실패"; echo "❌ 시장 지도 실패" >> "$GITHUB_STEP_SUMMARY"; }
             elif [ "${{ github.event.inputs.site_pages }}" = "sitekit-probe" ]; then
               python site_pages/sitekit_probe.py || { echo "Site Kit 확인 실패"; echo "❌ Site Kit 확인 실패" >> "$GITHUB_STEP_SUMMARY"; }
+            elif [ "${{ github.event.inputs.site_pages }}" = "weekly-sync" ]; then
+              # 12-08 월 20:00 UTC 예약이 깃허브에서 자주 안 돎(12-07 미실행) → 같은 일을 수동으로
+              python etf_auto.py --sync-performance || echo "❌ 성과 동기화 실패" >> "$GITHUB_STEP_SUMMARY"
+              python site_pages/gsc.py || echo "❌ 서치콘솔 자동 실패" >> "$GITHUB_STEP_SUMMARY"
+              python site_pages/ratio_table.py publish || echo "❌ 비율표 갱신 실패" >> "$GITHUB_STEP_SUMMARY"
             elif [ "${{ github.event.inputs.site_pages }}" = "weekly-report" ]; then
               # 11-21 주간 성적표(GA4 글별 조회·머문 시간, 앞 주 비교) → lab/weekly_report.md + 텔레그램
               python site_pages/weekly_report.py || { echo "주간 성적표 실패"; echo "❌ 주간 성적표 실패" >> "$GITHUB_STEP_SUMMARY"; }
@@ -795,7 +800,7 @@ jobs:
           git add lab/sitekit_probe.txt lab/weekly_report.md 2>/dev/null || true
           git add lab/art 2>/dev/null || true
           git add lab/market_map.json lab/market_map.html 2>/dev/null || true
-          git add lab/ratio_table.json lab/ratio_table.html lab/gsc_status.json lab/roles/qa 2>/dev/null || true
+          git add search_performance.json lab/ratio_table.json lab/ratio_table.html lab/gsc_status.json lab/roles/qa 2>/dev/null || true
           git add lab/fiscal_g20.json lab/fiscal_g20.html lab/fiscal_g20.wp.html 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "ℹ️ 변경 없음"
