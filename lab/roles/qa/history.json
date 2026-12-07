@@ -8,5 +8,15 @@
   "invented": 0,
   "findings": 8,
   "chair_right": "첫 시험: 함정 잡음·인용 0. 지적 8 중 새것 0(7개는 고친 실수 기록 재지적, #3은 사용자가 먼저 잡음). 숫자·거듭 고침 6 중 맞음 1(같은 글 7~9번 고침). '미국 표지 0/16 소진'은 틀림(12-01부터 글마다 자동 찾기) - 회장이 대조 없이 맞음으로 받았다가 사용자가 잡음"
+ },
+ {
+  "date": "2026-12-07",
+  "mode": "audit",
+  "model": "gemini-3.6-flash",
+  "changes": 206,
+  "canary_caught": true,
+  "invented": 0,
+  "findings": 6,
+  "chair_right": null
  }
 ]
