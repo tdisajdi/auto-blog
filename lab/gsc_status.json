@@ -1,7 +1,23 @@
 {
- "checked": "2026-12-07T20:57Z",
+ "checked": "2026-12-07T21:04Z",
  "indexed": 0,
  "total": 38,
+ "sitemaps": {
+  "post-sitemap.xml": {
+   "downloaded": "2026-12-07T21:00:43.008Z",
+   "pending": false,
+   "errors": "0",
+   "warnings": "0",
+   "urls": 40
+  },
+  "sitemap_index.xml": {
+   "downloaded": "2026-12-07T21:00:42.738Z",
+   "pending": false,
+   "errors": "0",
+   "warnings": "0",
+   "urls": 12
+  }
+ },
  "posts": {
   "857": {
    "url": "https://ondo99.com/2026/12/06/india-etf-usd-krw-returns/",
@@ -14,7 +30,7 @@
   "887": {
    "url": "https://ondo99.com/2026/12/05/palantir-revenue-mdd-etf/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -38,7 +54,7 @@
   "1184": {
    "url": "https://ondo99.com/en/2026/12/03/japan-etf-korea-listed-vs-us-listed-won-returns-yen/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -46,7 +62,7 @@
   "846": {
    "url": "https://ondo99.com/2026/12/03/japanese-etf-domestic-vs-us-listed-exchange-rate/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -102,7 +118,7 @@
   "854": {
    "url": "https://ondo99.com/2026/11/29/tesla-company-overview-revenue-mdd-etf/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
