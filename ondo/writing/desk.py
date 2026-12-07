@@ -333,6 +333,15 @@ def _section_units(plan):
     return units
 
 
+def _trim_overrun(html, name):
+    """섹션 나눠 쓰기에서 작가가 다음 섹션까지 써 버리면 자기 몫 뒤의 <h3>부터 잘라냄(12-08 884: 섹션 2가 3·4·정리까지 씀)."""
+    if name == "마무리":
+        return html
+    keep = 0 if name == "도입" else 1      # 도입은 <h3> 없음, 섹션은 자기 <h3> 하나
+    hs = [m.start() for m in re.finditer(r"<h3\b", html)]
+    return html[:hs[keep]].rstrip() if len(hs) > keep else html
+
+
 def _write_sections(ctx, log):
     pieces = []
     for i, (name, target, fmt) in enumerate(_section_units(ctx["plan"])):
@@ -345,7 +354,7 @@ def _write_sections(ctx, log):
         if not r.text:
             log.step("쓰기 실패", part=name, reason="좋은 모델이 모든 키에서 한도 초과" if r.limited else "답이 없음")
             return None
-        pieces.append(_clean_html(r.text))
+        pieces.append(_trim_overrun(_clean_html(r.text), name))
     draft = "\n".join(pieces)
     r = llm.call(prompt("unify", draft=draft), step="이음새 다듬기", log=log, tier=WRITE_TIER,
                  start_key=len(pieces))
