@@ -913,6 +913,24 @@
     "ko": "조선 화가 신윤복(1758~?)의 풍속화. 정원에 모여 거문고 소리를 듣는 사람들.",
     "en": "A genre painting by Joseon painter Shin Yun-bok (1758–?): people gathered in a garden around a geomungo player."
    }
+  },
+  {
+   "file": "korea/cma-374816.jpg",
+   "crop": [
+    0.0,
+    0.109,
+    1.0,
+    0.673
+   ],
+   "url": "https://clevelandart.org/art/2020.259",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.454,
+   "credit": "Chae Yongshin, Portrait of a Government Official (1921) · CC0",
+   "about": {
+    "ko": "Chae Yongshin의 작품 「Portrait of a Government Official」(1921). 클리블랜드 미술관 소장 자료.",
+    "en": "“Portrait of a Government Official” (1921) by Chae Yongshin. From the Cleveland Museum of Art."
+   }
   }
  ],
  "japan": [
