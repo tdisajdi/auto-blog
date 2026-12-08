@@ -208,6 +208,10 @@ def ticker_facts(ticker, d, ea, today_label):
     # 세금: 코드가 직접 계산(가정을 이름표에 붙인다)
     y = _num(d.get("yield"))
     _cc = not overseas and "커버드콜" in f"{d.get('name', '')} {d.get('index', '')}"
+    if "커버드콜" in f"{d.get('name', '')} {d.get('index', '')}":     # 12-08 1247: 지수 이름만으론 '무엇에 투자하나' [누락]
+        lines.append("- 커버드콜 뜻(일반 원리): 주식(또는 지수)을 담고 그 주식의 콜옵션을 팔아 옵션 프리미엄을 받는 방식. 주가가 크게 오르면 "
+                     "일정 수준 위의 상승분은 옵션을 산 쪽에 넘어가고, 내릴 때는 받은 프리미엄만큼만 덜 내림. 상품 이름의 '타겟 ○%'·'위클리' 같은 말의 "
+                     "구체 방식(옵션을 파는 비율·만기)은 이 자료에 없음 - 지어내지 말 것")
     if y and y > 0 and _cc:   # 12-08 498400: 국내 커버드콜 분배금은 옵션 프리미엄분 비과세·주식 배당분만 과세, 비중은 달마다 공지
         lines.append(f"- 분배금 세금: 커버드콜 분배금 중 옵션 프리미엄에서 나온 몫은 비과세, 주식 배당에서 나온 몫만 배당소득세 15.4%. "
                      "과세되는 비중은 달마다 운용사가 공지하고 이 자료에는 없음 - 세금 금액을 계산해 쓰지 말 것")
@@ -334,6 +338,18 @@ def same_period_block(etf_list, closes=None):
         if corr >= TWIN_CORR and gap < TWIN_GAP and 1 / TWIN_VOL <= vol_ratio <= TWIN_VOL:
             lines.append(f"- {TWIN_MARK}: 같은 기간 가격 변화 차이 {gap:.1f}%p, 상관계수 {corr:.2f} → 두 ETF는 거의 같이 움직였다. "
                          "이런 경우 수익률·낙폭의 작은 차이보다 보수·분배금 같은 비용 차이가 실제 차이가 될 수 있다(자료에 값이 있는 항목만 비교).")
+            return "\n".join(lines)
+    # 12-08 1247: 판단 기준 ↔ 정리 되풀이 진동 4번째(854·884·884·1247) - 나라 글(7a20a3f)처럼 머리 숫자와 판단 기준 줄을 코드가 준다.
+    # 판단 기준은 도입 숫자를 다시 쓰지 않고 두 숫자의 '차이'로만(884 4차: 같은 숫자면 lint 되풀이 ↔ 사실 검증 누락 진동)
+    ta, tb = (df[x].iloc[-1] / df[x].iloc[0] - 1 for x in (a, b))
+    ma, mb = ((df[x] / df[x].cummax() - 1).min() for x in (a, b))
+    lines.insert(1, f"[이 비교의 답 - 도입 첫 문단에 한 번] 같은 기간 가격 변화 {a} {ta * 100:+.1f}% vs {b} {tb * 100:+.1f}%, "
+                    f"최대 낙폭 {ma * 100:.1f}% vs {mb * 100:.1f}% - 기획 첫 섹션은 이 차이를 만든 구조(담은 것·전략·보수)를 풀이")
+    up, dn = (a, b) if ta >= tb else (b, a)
+    lines.append(f"- [판단 기준 - 본문 섹션 하나에 한 번, 정리에는 쓰지 말 것, 도입의 수익률·낙폭 숫자는 다시 쓰지 말 것] "
+                 f"같은 기간 {dn}는 {up}보다 {abs(ta - tb) * 100:.1f}%p 덜 올랐고 최대 낙폭은 {abs(ma - mb) * 100:.1f}%p "
+                 + ("작았음" if (ma if dn == a else mb) > (mb if dn == a else ma) else "컸음")
+                 + " → 고를 때 볼 것: 오른 장에서 덜 받은 몫과 내린 장에서 덜 내린 몫 중 어느 쪽을 중요하게 보는가(숫자는 이 줄의 두 차이만)")
     return "\n".join(lines)
 
 
