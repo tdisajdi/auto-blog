@@ -183,3 +183,76 @@ def check(ticker, fin):
     if rest:
         src += f", {'·'.join(map(str, rest))}년은 Yahoo Finance"
     return new, src, diffs
+
+
+_QCODES = (("11013", 3), ("11012", 6), ("11014", 9), ("11011", 12))   # 1분기·반기·3분기·사업보고서 → 누적 달 수
+
+
+def _cum(items):
+    """보고서 하나 → {'rev','op'} 누적 값(연결 먼저). 분기 보고서의 thstrm_add_amount가 누적, 없으면(1분기·사업보고서) thstrm_amount."""
+    for div in ("CFS", "OFS"):
+        rows = [x for x in items if x.get("fs_div") == div]
+        if not rows:
+            continue
+        out = {}
+        for key, names in (("rev", _REV), ("op", _OP)):
+            x = next((r for n in names for r in rows if (r.get("account_nm") or "").replace(" ", "") == n), None)
+            if x:
+                v = _amt(x.get("thstrm_add_amount")) if x.get("thstrm_add_amount") not in (None, "", "-") else None
+                out[key] = v if v is not None else _amt(x.get("thstrm_amount"))
+        if out.get("rev") is not None:
+            return out, div
+    return {}, None
+
+
+def quarters_of(stock_code, years):
+    """연도들 → {(연도, 분기 끝 달): {'rev','op'}} 3개월 값 = 이번 누적 - 직전 누적(12월 결산 회사 기준)."""
+    cc = corp_code(stock_code)
+    out = {}
+    if not cc:
+        return out
+    for y in sorted(set(years)):
+        prev, basis = {"rev": 0.0, "op": 0.0}, None
+        for code, m in _QCODES:
+            r = _get("fnlttSinglAcnt.json", {"corp_code": cc, "bsns_year": str(y), "reprt_code": code}).json()
+            if r.get("status") != "000":
+                break
+            cur, b = _cum(r.get("list") or [])
+            if not cur or (basis and b != basis):
+                break
+            basis = basis or b
+            q = {}
+            for k in ("rev", "op"):
+                if cur.get(k) is not None and prev.get(k) is not None:
+                    q[k] = cur[k] - prev[k]
+            out[(y, m)] = q
+            prev = {k: cur.get(k) for k in ("rev", "op")}
+    return out
+
+
+def check_quarters(ticker, quarters):
+    """Yahoo 분기 [(말일, 매출, 영업이익)] → DART 3개월 값으로(12월 결산 분기 끝 달과 맞춤). 반환 (분기, 출처 설명 또는 '')."""
+    if not quarters or not ticker.endswith((".KS", ".KQ")) or not _key():
+        return quarters, ""
+    code = ticker.split(".")[0]
+    try:
+        dq = quarters_of(code, [e.year for e, *_ in quarters])
+    except Exception as e:
+        print(f"⚠️ DART 분기 받기 실패({code}): {type(e).__name__}: {e} - Yahoo 그대로")
+        return quarters, ""
+    out, ok = [], 0
+    for end, r, op in quarters:
+        d = dq.get((end.year, end.month)) or {}
+        if d.get("rev") is None:
+            out.append((end, r, op))
+            continue
+        nr, nop = d["rev"], d.get("op", op)
+        for name, a, b in (("매출", r, nr), ("영업이익", op, nop)):
+            if a is not None and b is not None and abs(a - b) > TOL * max(abs(b), 1):
+                report("DART", code, f"{end.year}-{end.month:02d} 분기", name, a, b)
+        out.append((end, nr, nop))
+        ok += 1
+    if not ok:
+        return quarters, ""
+    print(f"✅ DART 분기 대조 {code}: {ok}/{len(quarters)}개 분기 공시 값 사용")
+    return out, "금융감독원 전자공시(DART) 분기·사업보고서(누적에서 직전 누적을 뺀 3개월 값)" + ("" if ok == len(quarters) else ", 일부 분기는 Yahoo Finance")

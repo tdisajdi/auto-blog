@@ -90,3 +90,12 @@ def test_sec_quarter_q4_from_annual_minus_9m():
         U("2025-01-01", "2025-12-31", 110, "10-K", "2026-02-01")]}}}}}
     q = sec.parse_quarter_facts(facts)
     assert q["2025-09-30"]["rev"] == 30 and q["2025-12-31"]["rev"] == 30
+
+
+def test_sec_ifrs_picks_matching_currency():
+    from ondo import sec
+    R = lambda v: [{"start": "2025-01-01", "end": "2025-12-31", "val": v, "form": "20-F", "filed": "2026-04-01"}]
+    facts = {"facts": {"ifrs-full": {"Revenue": {"units": {"USD": R(120), "TWD": R(3800)}},
+                                      "ProfitLossFromOperatingActivities": {"units": {"TWD": R(1700)}}}}}
+    out = sec.parse_facts(facts, ref=3700)
+    assert out.pop("_unit") == "TWD" and out == {2025: {"rev": 3800.0, "op": 1700.0}}

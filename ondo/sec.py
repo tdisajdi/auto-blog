@@ -59,9 +59,15 @@ def _year_rows(units):
     return {int(k[:4]): float(v["val"]) for k, v in best.items()}
 
 
-def parse_facts(facts):
-    """companyfacts JSON → {연도: {'rev','op','net'}} (US GAAP 달러만). 매출 계정은 해마다 앞 순서부터(2018 전후 계정 이름이 바뀜)."""
-    g = (facts or {}).get("facts", {}).get("us-gaap", {})
+_IFRS = {"rev": ("Revenue", "RevenueFromContractsWithCustomers"), "op": ("ProfitLossFromOperatingActivities",),
+         "net": ("ProfitLossAttributableToOwnersOfParent",)}
+
+
+def parse_facts(facts, ref=None):
+    """companyfacts JSON → {연도: {'rev','op','net'}}. US GAAP 달러 먼저, 없으면 IFRS(20-F 외국 회사: TSMC 등, 12-08).
+    IFRS는 통화가 회사마다 달라(TWD·JPY·DKK) Yahoo 최근 매출(ref)과 크기가 맞는(0.5~2배) 통화를 고름. 매출 계정은 해마다 앞 순서부터."""
+    tax = (facts or {}).get("facts", {})
+    g = tax.get("us-gaap", {})
     out = {}
     for key, names in (("rev", _REV), ("op", _OP), ("net", _NET)):
         for n in names:
@@ -70,6 +76,28 @@ def parse_facts(facts):
                 continue
             for y, v in _year_rows(usd).items():
                 out.setdefault(y, {}).setdefault(key, v)
+    if out.get(max(out), {}).get("rev") if out else False:
+        return out
+    fi = tax.get("ifrs-full", {})
+    unit = None
+    for n in _IFRS["rev"]:
+        for u, rows in (fi.get(n, {}).get("units") or {}).items():
+            yr = _year_rows(rows)
+            if yr and ref and 0.5 <= yr[max(yr)] / ref <= 2:
+                unit = u
+                break
+        if unit:
+            break
+    if not unit:
+        return out
+    out = {}
+    for key, names in _IFRS.items():
+        for n in names:
+            rows = (fi.get(n, {}).get("units") or {}).get(unit)
+            if rows:
+                for y, v in _year_rows(rows).items():
+                    out.setdefault(y, {}).setdefault(key, v)
+    out["_unit"] = unit
     return out
 
 
@@ -85,7 +113,8 @@ def check(ticker, fin):
         if not f:
             print(f"⚠️ SEC 회사 번호 없음({ticker}) - Yahoo 그대로")
             return fin, "", []
-        sec = parse_facts(f)
+        sec = parse_facts(f, ref=fin[-1][1])
+        unit = sec.pop("_unit", "USD")
     except Exception as e:
         print(f"⚠️ SEC 받기 실패({ticker}): {type(e).__name__}: {e} - Yahoo 그대로")
         return fin, "", []
@@ -104,7 +133,7 @@ def check(ticker, fin):
     if not no_rev:
         new = [row for row in new if row[0] in ok]
     rest = [y for y, *_ in new if y not in ok]
-    src = "미국 증권거래위원회(SEC) 연간 공시(10-K)"
+    src = "미국 증권거래위원회(SEC) 연간 공시(10-K)" if unit == "USD" else f"미국 증권거래위원회(SEC)에 낸 연간 보고서(20-F, 국제회계기준, {unit})"
     if no_rev:
         src += ", 매출·영업이익은 Yahoo Finance(공시에 같은 항목이 없음)"
     if rest:

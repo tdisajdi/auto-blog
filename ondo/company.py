@@ -441,7 +441,9 @@ def _collect(ticker, ea, macro_data):
     extra = {"quarters": [], "rets": {}, "bench_name": "", "own": {}, "peers": [], "fin_src": fin_src, "q_src": ""}     # 12-02 T15
     try:
         from ondo import sec            # 12-08: 미국 회사 분기도 SEC 공시 값으로(테슬라: Yahoo가 구조조정 비용을 빼 영업이익이 큼)
-        extra["quarters"], extra["q_src"] = sec.check_quarters(ticker, parse_quarters(t.quarterly_income_stmt))
+        from ondo import dart
+        _q = parse_quarters(t.quarterly_income_stmt)
+        extra["quarters"], extra["q_src"] = dart.check_quarters(ticker, _q) if is_kr(ticker) else sec.check_quarters(ticker, _q)
     except Exception as e:
         print(f"⚠️ 분기 실적 실패: {type(e).__name__}: {e}")
     try:
