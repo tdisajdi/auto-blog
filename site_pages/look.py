@@ -7,7 +7,7 @@ import sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
-TOOLS = {"price-check": "price_check", "company-facts": "company_facts", "div-dates": "div_dates"}
+TOOLS = {"price-check": "price_check", "company-facts": "company_facts", "div-dates": "div_dates", "kr-adjust": "kr_adjust"}
 
 
 def main(spec):
