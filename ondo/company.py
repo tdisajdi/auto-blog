@@ -265,7 +265,7 @@ def div_odd_lines(div, f2):
     return out
 
 
-def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, quarters=None, rets=None, bench_name="", own=None, peers=None):
+def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, quarters=None, rets=None, bench_name="", own=None, peers=None, fin_src=""):
     """모은 자료 → (사실 자료 글, 시스템이 넣는 표 HTML). weights: [(ETF, 이름, 비중%)]."""
     from ondo.media import charts
     import guide_calcs as gc
@@ -289,7 +289,8 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
                      + profile["summary"][:1500])
     rows_fin = []
     if fin:
-        lines.append("[연간 실적 - Yahoo Finance 손익계산서, 회계연도 기준]")
+        lines.append(f"[연간 실적 - {fin_src or 'Yahoo Finance 손익계산서'}, 회계연도 기준"
+                     + (". 순이익은 공시의 당기순이익(비지배지분 포함)" if fin_src else "") + "]")
         for y, r, op, net in fin:
             parts = [f"매출 {money(r, kr)}"]
             if op is not None:
@@ -386,7 +387,7 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
     html = ""
     if rows_fin:
         html += charts.table_html(f"{nm} 연간 실적", ["회계연도", "매출", "영업이익", "영업이익률", "순이익"], rows_fin,
-                                  "Yahoo Finance 손익계산서(회계연도 기준), ondo 정리." + ("" if kr else " 달러 기준."))
+                                  f"{fin_src or 'Yahoo Finance 손익계산서'}(회계연도 기준), ondo 정리." + ("" if kr else " 달러 기준."))
     if rows_p:
         html += charts.table_html(f"{nm} · 같은 업종 회사 비율 비교", ["회사", "매출 연평균 증가", "영업이익률", "PER"], rows_p,
                                   "Yahoo Finance(자료 받은 날 기준), ondo 계산. 매출 증가는 최근 회계연도까지의 연평균, PER은 지난 12개월 이익 기준. 회사마다 회계연도가 다를 수 있음.")
@@ -427,10 +428,12 @@ def _collect(ticker, ea, macro_data):
     except Exception as e:
         print(f"⚠️ 실적 자료 실패: {type(e).__name__}: {e}")
         fin = []
+    from ondo import dart                                  # 12-08: 한국 회사 연간 실적은 공시 원문(DART)과 대조해 공시 값으로
+    fin, fin_src, _ = dart.check(ticker, fin)
     h = gc._hist(ticker, period="10y")
     hp = gc._hist(ticker, period="10y", adjust=False)    # 12-08: 낙폭·최고가는 원래 주가로(자료 줄 '배당 제외 가격'과 맞춤, 뉴스의 '사상 최고가'와 같은 기준)
     dd = gc.calc_drawdown(hp["Close"]) if hp is not None else None
-    extra = {"quarters": [], "rets": {}, "bench_name": "", "own": {}, "peers": []}     # 12-02 T15
+    extra = {"quarters": [], "rets": {}, "bench_name": "", "own": {}, "peers": [], "fin_src": fin_src}     # 12-02 T15
     try:
         extra["quarters"] = parse_quarters(t.quarterly_income_stmt)
     except Exception as e:
@@ -450,7 +453,7 @@ def _collect(ticker, ea, macro_data):
     for pt, pk in COMPANIES.get(ticker, {}).get("peers", []):
         try:
             pt_ = yf.Ticker(pt)
-            r = ratios(pt_.info, parse_financials(pt_.income_stmt))
+            r = ratios(pt_.info, dart.check(pt, parse_financials(pt_.income_stmt))[0])
             if r:
                 extra["peers"].append((pt, pk, r))
         except Exception as e:
@@ -546,13 +549,13 @@ def _y1_read(dd, r1, quarters):
     return out
 
 
-def closing_html(ticker, weights, has_div=True):
+def closing_html(ticker, weights, has_div=True, fin_src=""):
     from ondo.media import sources
     links = [sources.ticker_link(ticker)] + [sources.ticker_link(e) for e, _, _ in weights]
     kr = is_kr(ticker)
     return ('<div style="margin-top:30px;padding:16px;background:#f8f9fa;border-radius:6px;font-size:13px;line-height:1.7;">'
             '<strong>📌 데이터 출처</strong><br/>회사 정보·실적·가격' + ("·배당" if has_div else "") + ("·ETF 보유 종목" if weights and not kr else "")
-            + ": Yahoo Finance" + (", 국내 ETF 보유 종목: 네이버 금융" if kr and weights else "")   # 11-21: 비중 못 받았으면 안 적음
+            + ": Yahoo Finance" + (f", 연간 실적: {fin_src}" if fin_src else "") + (", 국내 ETF 보유 종목: 네이버 금융" if kr and weights else "")   # 11-21: 비중 못 받았으면 안 적음
             + sources.check_line(links) + "</div>"
             '<p style="margin-top:20px;font-size:12px;color:#5c6575;line-height:1.7;">'
             "이 글은 공개 데이터를 정리한 정보 제공용 글이며, 특정 종목의 매수·매도를 권유하지 않습니다. 투자 판단과 책임은 본인에게 있습니다.</p>")
@@ -585,5 +588,5 @@ def run_company(ticker, ea):
                     rules=xe._SECTION_RULES + RULES + ("- [표 금지] 이 글에는 시스템이 계산표를 넣습니다. 본문에 <table>을 새로 만들지 말고, "
                                                        "표의 숫자를 문장에서 다시 늘어놓지 말고, 전환점 하나와 그 숫자가 뜻하는 것만 쓰세요(12-01 854·870).\n" if "<table" in visual else ""),
                     category_label="ETF/기업 소개", article_type="company", topic_id=ticker.replace(".KS", ""),
-                    closing_html=closing_html(ticker, weights, bool(div)), visual_html=visual,
+                    closing_html=closing_html(ticker, weights, bool(div), extra.get("fin_src", "")), visual_html=visual,
                     meta={"company": ticker, "company_ko": c["ko"], "tags": [c["ko"], country_tag(ticker)]}, search_seed=c.get("seed", ""))

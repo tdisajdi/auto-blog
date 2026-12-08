@@ -1,0 +1,141 @@
+"""금감원 전자공시(DART) 공식 API로 한국 기업 연간 실적을 원문 그대로 받아 Yahoo 숫자와 대조한다(12-08 사용자 '공시 숫자도 틀리던데').
+Yahoo는 2차 자료라 연결·별도 기준, 회계연도, 갱신 시점이 공시와 어긋날 수 있다 → 같은 해가 DART에 있으면 DART 숫자를 쓴다.
+키: 환경 변수 DART_API_KEY(깃허브 시크릿). 없거나 막히면 아무것도 바꾸지 않고 Yahoo 그대로(로그에 이유).
+이 작업 환경은 opendart가 막혀 있어 시험은 깃허브 실행(site_pages=company-facts:005930)으로."""
+import io
+import json
+import os
+import zipfile
+
+API = "https://opendart.fss.or.kr/api"
+CACHE = os.path.expanduser("~/.cache/ondo_dart_corp.json")
+TOL = 0.01          # 1% 넘게 다르면 '어긋남'으로 기록(바꾸는 것은 차이와 상관없이 DART 값)
+_REV = ("매출액", "수익(매출액)", "영업수익")
+_OP = ("영업이익", "영업이익(손실)")
+_NET = ("당기순이익", "당기순이익(손실)")
+
+
+def _key():
+    return (os.environ.get("DART_API_KEY") or "").strip()
+
+
+def _get(path, params, timeout=20):
+    import requests
+    r = requests.get(f"{API}/{path}", params={"crtfc_key": _key(), **params}, timeout=timeout)
+    r.raise_for_status()
+    return r
+
+
+def corp_code(stock_code):
+    """6자리 종목 코드 → DART 고유번호(8자리). 전체 목록은 한 번 받아 실행 동안 캐시."""
+    try:
+        with open(CACHE, encoding="utf-8") as f:
+            m = json.load(f)
+    except (OSError, ValueError):
+        import xml.etree.ElementTree as ET
+        z = zipfile.ZipFile(io.BytesIO(_get("corpCode.xml", {}, timeout=60).content))
+        root = ET.fromstring(z.read(z.namelist()[0]))
+        m = {}
+        for it in root.iter("list"):
+            sc = (it.findtext("stock_code") or "").strip()
+            if sc:
+                m[sc] = (it.findtext("corp_code") or "").strip()
+        os.makedirs(os.path.dirname(CACHE), exist_ok=True)
+        with open(CACHE, "w", encoding="utf-8") as f:
+            json.dump(m, f)
+    return m.get(stock_code)
+
+
+def _amt(s):
+    try:
+        return float(str(s).replace(",", "").strip())
+    except (TypeError, ValueError):
+        return None
+
+
+def parse_accounts(items):
+    """fnlttSinglAcnt 응답 list → {연도: {'rev','op','net'}} (연결 CFS 먼저, 없으면 별도 OFS). 반환 (값, 기준 'CFS'|'OFS')."""
+    for div in ("CFS", "OFS"):
+        rows = [x for x in items if x.get("fs_div") == div and x.get("sj_div") in ("IS", "CIS", None)]
+        if not rows:
+            continue
+        y = int(rows[0]["bsns_year"])
+        out = {}
+        for key, names in (("rev", _REV), ("op", _OP), ("net", _NET)):
+            x = next((r for n in names for r in rows if (r.get("account_nm") or "").replace(" ", "") == n), None)
+            if not x:
+                continue
+            for yy, col in ((y, "thstrm_amount"), (y - 1, "frmtrm_amount"), (y - 2, "bfefrmtrm_amount")):
+                v = _amt(x.get(col))
+                if v is not None:
+                    out.setdefault(yy, {})[key] = v
+        if out:
+            return out, div
+    return {}, None
+
+
+def annual(stock_code, years):
+    """원하는 회계연도들의 사업보고서 주요 계정. 한 번 부르면 3년치가 오므로 최신 해부터 3년 간격으로."""
+    cc = corp_code(stock_code)
+    if not cc:
+        return {}, None
+    got, basis = {}, None
+    want = sorted(set(years), reverse=True)
+    for y in want:
+        if y in got:
+            continue
+        r = _get("fnlttSinglAcnt.json", {"corp_code": cc, "bsns_year": str(y), "reprt_code": "11011"}).json()
+        if r.get("status") != "000":
+            continue            # 013 = 자료 없음(아직 사업보고서 전 등)
+        vals, b = parse_accounts(r.get("list") or [])
+        if b and basis and b != basis:
+            continue            # 연결·별도가 섞이지 않게
+        basis = basis or b
+        for yy, v in vals.items():
+            got.setdefault(yy, v)
+    return got, basis
+
+
+def reconcile(fin, dart):
+    """Yahoo fin [(연도, 매출, 영업이익, 순이익)] + DART {연도: {...}} → (새 fin, 어긋남 [(연도, 항목, yahoo, dart)], DART로 확인한 연도들).
+    DART에 있는 칸은 DART 값으로 바꾼다. 매출이 DART에 없으면(금융사 등) 그 해는 확인 안 된 것으로 둔다."""
+    out, diffs, ok = [], [], []
+    for y, r, op, net in fin:
+        d = dart.get(y) or {}
+        if d.get("rev") is None:
+            out.append((y, r, op, net))
+            continue
+        new = (y, d["rev"], d.get("op", op), d.get("net", net))
+        for name, a, b in (("매출", r, new[1]), ("영업이익", op, new[2]), ("순이익", net, new[3])):
+            if a is not None and b is not None and abs(a - b) > TOL * max(abs(b), 1):
+                diffs.append((y, name, a, b))
+        out.append(new)
+        ok.append(y)
+    return out, diffs, ok
+
+
+def check(ticker, fin):
+    """한국 종목이면 DART로 대조해 (fin, 출처 설명 또는 '', 어긋남) 반환. 실패하면 Yahoo 그대로."""
+    if not fin or not ticker.endswith((".KS", ".KQ")):
+        return fin, "", []
+    if not _key():
+        print("⚠️ DART_API_KEY 없음 - 연간 실적은 Yahoo 그대로(공시 대조 못 함)")
+        return fin, "", []
+    code = ticker.split(".")[0]
+    try:
+        dart, basis = annual(code, [y for y, *_ in fin])
+    except Exception as e:
+        print(f"⚠️ DART 받기 실패({code}): {type(e).__name__}: {e} - Yahoo 그대로")
+        return fin, "", []
+    new, diffs, ok = reconcile(fin, dart)
+    if not ok:
+        print(f"⚠️ DART에 맞는 연도 없음({code}) - Yahoo 그대로")
+        return fin, "", []
+    for y, name, a, b in diffs:
+        print(f"🔎 DART 대조 어긋남 {code} {y}년 {name}: Yahoo {a:,.0f} → 공시 {b:,.0f} (공시 값 사용)")
+    print(f"✅ DART 대조 {code}: {len(ok)}개 연도 공시 값 사용({'연결' if basis == 'CFS' else '별도'}), 어긋남 {len(diffs)}건")
+    rest = [y for y, *_ in new if y not in ok]
+    src = f"금융감독원 전자공시(DART) 사업보고서({'연결' if basis == 'CFS' else '별도'} 기준)"
+    if rest:
+        src += f", {'·'.join(map(str, rest))}년은 Yahoo Finance"
+    return new, src, diffs
