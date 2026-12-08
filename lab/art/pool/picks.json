@@ -459,6 +459,24 @@
     "ko": "George Inness의 작품 「Approaching Storm from the Alban Hills」(1871). 클리블랜드 미술관 소장 자료.",
     "en": "“Approaching Storm from the Alban Hills” (1871) by George Inness. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-173180.jpg",
+   "crop": [
+    0.134,
+    0.0,
+    0.777,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1915.684",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 0.959,
+   "credit": "Frederic Edwin Church, The Monastery of San Pedro (Our Lady of the Snows) (1879) · CC0",
+   "about": {
+    "ko": "Frederic Edwin Church의 작품 「The Monastery of San Pedro (Our Lady of the Snows)」(1879). 클리블랜드 미술관 소장 자료.",
+    "en": "“The Monastery of San Pedro (Our Lady of the Snows)” (1879) by Frederic Edwin Church. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
