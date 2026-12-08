@@ -118,3 +118,11 @@ def test_company_lead_answer_line():
     _t, lead = company_lead("MSFT", fin=[(2022, 100, 30, 20), (2025, 142.4, 40, 30)],
                             dd={"now_vs_peak": -28.5, "high_date": "2025-07-28"}, own={"margin": 28.1})
     assert "-28.5%" in lead["answer"] and "+42.4%" in lead["answer"]
+
+
+def test_company_judge_line():
+    import pandas as pd
+    from ondo.company import judge_line
+    s = judge_line([(2025, 100, 30, 20)], [(pd.Timestamp("2026-09-30"), 50, 20, )])
+    assert "10.0%p 높음" in s and "판단 기준" in s
+    assert judge_line([(2025, 100, None, 20)], [(pd.Timestamp("2026-09-30"), 50, 20)]) == ""
