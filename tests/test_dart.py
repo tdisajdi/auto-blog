@@ -59,3 +59,24 @@ def test_restated_older_report_not_mixed(monkeypatch):
     monkeypatch.setattr(dart, "_get", lambda path, p, timeout=20: R(int(p["bsns_year"])))
     got, basis, restated = dart.annual("207940", [2022, 2023, 2024, 2025])
     assert restated and sorted(got) == [2023, 2024, 2025] and got[2023]["rev"] == 2.9
+
+
+def test_sec_parse_annual_latest_filed():
+    from ondo import sec
+    facts = {"facts": {"us-gaap": {
+        "Revenues": {"units": {"USD": [
+            {"start": "2024-09-29", "end": "2025-09-27", "val": 416, "form": "10-K", "filed": "2025-10-31"},
+            {"start": "2025-06-29", "end": "2025-09-27", "val": 102, "form": "10-K", "filed": "2025-10-31"},   # 분기 - 뺌
+            {"start": "2023-10-01", "end": "2024-09-28", "val": 390, "form": "10-K", "filed": "2024-11-01"},
+            {"start": "2023-10-01", "end": "2024-09-28", "val": 391, "form": "10-K", "filed": "2025-10-31"}]}},   # 재작성 - 늦은 것
+        "NetIncomeLoss": {"units": {"USD": [
+            {"start": "2024-09-29", "end": "2025-09-27", "val": 112, "form": "10-Q", "filed": "2025-08-01"}]}}}}}
+    out = sec.parse_facts(facts)
+    assert out == {2025: {"rev": 416.0}, 2024: {"rev": 391.0}}
+
+
+def test_sec_without_contact_keeps_yahoo(monkeypatch):
+    from ondo import sec
+    monkeypatch.delenv("SEC_CONTACT_EMAIL", raising=False)
+    fin = [(2025, 1.0, 1.0, 1.0)]
+    assert sec.check("AAPL", fin) == (fin, "", []) and sec.check("005930.KS", fin) == (fin, "", [])
