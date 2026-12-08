@@ -405,6 +405,24 @@
     "ko": "Childe Hassam의 작품 「Sweeping Snow」(1890s). 클리블랜드 미술관 소장 자료.",
     "en": "“Sweeping Snow” (1890s) by Childe Hassam. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-110952.jpg",
+   "crop": [
+    0.044,
+    0.0,
+    0.867,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1929.464",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.088,
+   "credit": "George Inness, Landscape (1888) · CC0",
+   "about": {
+    "ko": "George Inness의 작품 「Landscape」(1888). 클리블랜드 미술관 소장 자료.",
+    "en": "“Landscape” (1888) by George Inness. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
