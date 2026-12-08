@@ -556,11 +556,11 @@ def judge_line(fin, quarters):
         return ""
     d = op / r * 100 - fin[-1][2] / fin[-1][1] * 100
     if abs(d) < 0.5:
-        word = "와 거의 같음(차이 0.5%p 안)"
+        word, look = "과 거의 같음(차이 0.5%p 안)", "연간 수준에서 벗어나는가"
     else:
-        word = f"보다 {abs(d):.1f}%p {'높음' if d > 0 else '낮음'}"
+        word, look = f"보다 {abs(d):.1f}%p {'높음' if d > 0 else '낮음'}", "이 차이가 이어지는가(숫자는 이 차이만)"
     return (f"[판단 기준 - 본문 섹션 하나에 한 번, 정리에는 쓰지 말 것, 도입·표 숫자는 다시 쓰지 말 것] 최근 분기({quarter_label(end)}) 영업이익률은 "
-            f"{fin[-1][0]}년 연간{word} → 새 분기 실적이 나오면 볼 것: 이 차이가 이어지는가(숫자는 이 차이만)")
+            f"{fin[-1][0]}년 연간{word} → 새 분기 실적이 나오면 볼 것: {look}")
 
 
 def _y1_read(dd, r1, quarters):
