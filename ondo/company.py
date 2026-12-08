@@ -352,7 +352,9 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
     rows_p = []
     if own and (own.get("pe") or own.get("margin") is not None):
         lines.append("[같은 업종 회사와 비율로 보기 - " + ("PER은 Yahoo Finance, 매출 증가·영업이익률은 공시 대조 값" if fin_src else "Yahoo Finance") + ", 자료 받은 날 기준. PER은 지난 12개월 이익 기준(앞으로의 예상 아님). "
-                     "비율만 비교하고 어느 회사가 낫다·싸다·비싸다고 판단하지 말 것]")
+                     "비율만 비교하고 어느 회사가 낫다·싸다·비싸다고 판단하지 말 것. "
+                     "이 섹션에서는 이 회사의 연간 매출·성장률·영업이익률 숫자를 다시 쓰지 말고(앞 섹션에서 이미 씀 - 12-08 881 2번), "
+                     "다른 회사와의 차이(%p·배)로만 말할 것]")
         def _pline(nm_, r):
             parts = []
             if r.get("growth") is not None:
