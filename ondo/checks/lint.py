@@ -265,6 +265,14 @@ def fix_and_check(html):
             issues.append(f"{'연도' if many is years else '날짜'}별 숫자 줄글 나열({len(many)}개, 예: '{many[0]}…') - 흐름은 그래프가 "
                           "보여주니 시작·전환점·최근 값만 쓰고 그 뜻을 설명할 것")
             break
+    # 12-08 870: 분기·기간 숫자를 <li>로 3줄 이상 나열(C7 - 854·870 2편 연속, 작가 지시만으로 안 됨) → 고쳐쓰기 대상
+    for ul in re.findall(r"<[uo]l[^>]*>(.*?)</[uo]l>", h, flags=re.S):
+        items = [text_of(li).strip() for li in re.findall(r"<li[^>]*>(.*?)</li>", ul, flags=re.S)]
+        per = [t for t in items if PERIOD_LI.match(t) and re.search(r"\d", t[6:])]
+        if len(per) >= 3:
+            issues.append(f"분기·기간 숫자 목록({len(per)}줄, 예: '{per[0][:40]}…') - 목록을 지우고 C7대로: 분기는 연간 흐름과 같은 방향인지 한 가지, "
+                          "기간 수익률은 비교 대상보다 앞섰는지와 차이가 가장 큰(또는 작은) 기간 하나만 문장으로")
+            break
     vague = vague_comparisons(h)
     if vague:
         # 참고만(막지 않음): 지난 기록에서 정책 지적 판 11개 중 8개를 잡았지만, 통과한 좋은 글 4편에서도 걸림
@@ -539,6 +547,7 @@ ONE_LINE_LABEL = "한 줄 정리"
 ONE_LINE = re.compile(r"<p[^>]*>\s*(?:<(?:strong|b)>\s*)?(?:📌\s*)?한\s?줄\s?(?:정리|요약|평)\s*[:：]?\s*(?:</(?:strong|b)>)?"
                       r"\s*[:：]?\s*(.+?)</p>", re.S)
 DIRECT_VS_ETF = re.compile(r"(직접|단일 종목|개별 종목)[^.!?]{0,30}(ETF|간접)[^.!?]{0,40}(맞는지|맞는 방식|고려해|선택하|적합)")
+PERIOD_LI = re.compile(r"(?:(?:19|20)\d{2}년\s*)?(?:\d{1,2}\s*[~-]\s*\d{1,2}월|[1-4]\s*분기|Q[1-4])|(?:최근\s*)?\d{1,2}\s*(?:개월|년)\s*[:：]")
 SOFT = "[참고] "     # 이 표시가 붙은 지적은 고쳐쓰기에 전달만 하고 발행을 막지는 않는다
 
 
