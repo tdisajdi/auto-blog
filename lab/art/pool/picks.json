@@ -423,6 +423,24 @@
     "ko": "George Inness의 작품 「Landscape」(1888). 클리블랜드 미술관 소장 자료.",
     "en": "“Landscape” (1888) by George Inness. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-135323.jpg",
+   "crop": [
+    0.0,
+    0.0,
+    0.606,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1958.33",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.046,
+   "credit": "Winslow Homer, White Mare (c. 1868) · CC0",
+   "about": {
+    "ko": "Winslow Homer의 작품 「White Mare」(c. 1868). 클리블랜드 미술관 소장 자료.",
+    "en": "“White Mare” (c. 1868) by Winslow Homer. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
