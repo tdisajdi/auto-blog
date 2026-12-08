@@ -547,6 +547,22 @@ def company_lead(ticker, fin=None, dd=None, rets=None, bench_name="", own=None, 
     return None, None
 
 
+def judge_line(fin, quarters):
+    """독자가 다음에 볼 기준 한 줄: 최근 분기 영업이익률과 최근 연간 영업이익률의 차이(도입·표 숫자 되풀이를 피해 차이만)."""
+    if not fin or not quarters or fin[-1][2] is None or not fin[-1][1]:
+        return ""
+    end, r, op = quarters[-1]
+    if not r or op is None:
+        return ""
+    d = op / r * 100 - fin[-1][2] / fin[-1][1] * 100
+    if abs(d) < 0.5:
+        word = "와 거의 같음(차이 0.5%p 안)"
+    else:
+        word = f"보다 {abs(d):.1f}%p {'높음' if d > 0 else '낮음'}"
+    return (f"[판단 기준 - 본문 섹션 하나에 한 번, 정리에는 쓰지 말 것, 도입·표 숫자는 다시 쓰지 말 것] 최근 분기({quarter_label(end)}) 영업이익률은 "
+            f"{fin[-1][0]}년 연간{word} → 새 분기 실적이 나오면 볼 것: 이 차이가 이어지는가(숫자는 이 차이만)")
+
+
 def _y1_read(dd, r1, quarters):
     """12-02 832 2차(같은 원인 2번째): '매출↑·1년 주가↓'에 답할 경로 한 줄 - 작가가 조각(최고가 날짜·낙폭)을 못 이어
     '시장 여건' 같은 원인을 지어냄. 최고가 뒤 기간의 분기 실적이 자료에 없으면 그 점도 적음."""
@@ -600,6 +616,9 @@ def run_company(ticker, ea):
                  "그렇게 된 과정(어느 해·어느 분기에 꺾였나)을 풀이\n") + facts
         lead["intro_answered"] = True
         lead["intro_note"] = "그렇게 된 과정(어느 해·어느 분기에 꺾이거나 늘었나)"
+    jl = judge_line(fin, extra.get("quarters"))
+    if jl:                              # 12-08 881: '판단 기준' 누락 2번(1·2차) - 비교 글처럼 코드가 차이 하나를 줌
+        facts += "\n" + jl + "\n"
     if lead and lead.get("read"):       # 12-02 832 2차: 첫 섹션 질문에 답할 경로(코드 계산)
         facts += "\n[첫 섹션 질문을 읽을 점 - 코드 계산, 이 순서로 이어 쓸 것]\n" + "\n".join(f"- {x}" for x in lead["read"]) + "\n"
     produce_article(kind_label="기업 소개", title_seed=t_lead or title_seed(ticker, bool(weights), bool(div)), facts_text=facts, lead=lead,
