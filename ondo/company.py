@@ -290,7 +290,7 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
     rows_fin = []
     if fin:
         lines.append(f"[연간 실적 - {fin_src or 'Yahoo Finance 손익계산서'}, 회계연도 기준"
-                     + (". 순이익은 공시의 당기순이익(비지배지분 포함)" if fin_src else "") + "]")
+                     + (". 순이익은 공시의 당기순이익(비지배지분 포함)" if "DART" in fin_src else ". 순이익은 주주 몫(지배주주)" if "SEC" in fin_src else "") + "]")
         for y, r, op, net in fin:
             parts = [f"매출 {money(r, kr)}"]
             if op is not None:
@@ -414,6 +414,12 @@ RULES = (
 # 자료 받기(네트워크) + 진입점
 # ------------------------------------------------------------
 
+def verify_fin(ticker, fin):
+    """12-08: 연간 실적을 공시 원문과 대조해 공시 값으로 - 한국은 DART, 미국은 SEC. 반환 (fin, 출처 설명, 어긋남)."""
+    from ondo import dart, sec
+    return dart.check(ticker, fin) if is_kr(ticker) else sec.check(ticker, fin)
+
+
 def _collect(ticker, ea, macro_data):
     import yfinance as yf
     import guide_calcs as gc
@@ -428,8 +434,7 @@ def _collect(ticker, ea, macro_data):
     except Exception as e:
         print(f"⚠️ 실적 자료 실패: {type(e).__name__}: {e}")
         fin = []
-    from ondo import dart                                  # 12-08: 한국 회사 연간 실적은 공시 원문(DART)과 대조해 공시 값으로
-    fin, fin_src, _ = dart.check(ticker, fin)
+    fin, fin_src, _ = verify_fin(ticker, fin)
     h = gc._hist(ticker, period="10y")
     hp = gc._hist(ticker, period="10y", adjust=False)    # 12-08: 낙폭·최고가는 원래 주가로(자료 줄 '배당 제외 가격'과 맞춤, 뉴스의 '사상 최고가'와 같은 기준)
     dd = gc.calc_drawdown(hp["Close"]) if hp is not None else None
@@ -453,7 +458,7 @@ def _collect(ticker, ea, macro_data):
     for pt, pk in COMPANIES.get(ticker, {}).get("peers", []):
         try:
             pt_ = yf.Ticker(pt)
-            r = ratios(pt_.info, dart.check(pt, parse_financials(pt_.income_stmt))[0])
+            r = ratios(pt_.info, verify_fin(pt, parse_financials(pt_.income_stmt))[0])
             if r:
                 extra["peers"].append((pt, pk, r))
         except Exception as e:
