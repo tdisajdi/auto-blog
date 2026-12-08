@@ -624,7 +624,7 @@ jobs:
             elif [ "${{ github.event.inputs.site_pages }}" = "tax-numbers" ]; then
               # 11-22 백로그 103 '세금·계좌 숫자와 날짜' 페이지 - 비공개 초안으로만(공개는 사용자 허락 뒤)
               python site_pages/tax_numbers.py draft || { echo "세금·계좌 페이지 실패"; echo "❌ 세금·계좌 페이지 실패" >> "$GITHUB_STEP_SUMMARY"; }
-            elif [[ "${{ github.event.inputs.site_pages }}" =~ ^(price-check|company-facts|div-dates|kr-adjust|krx-etf): ]]; then
+            elif [[ "${{ github.event.inputs.site_pages }}" =~ ^(price-check|company-facts|div-dates|kr-adjust): ]]; then
               # 자료 보기 도구(주가·기업 자료·배당 기록) - site_pages/look.py
               python site_pages/look.py "${{ github.event.inputs.site_pages }}" || echo "자료 보기 실패"
             elif [ "${{ github.event.inputs.site_pages }}" = "schedule-tick" ]; then
