@@ -1,0 +1,724 @@
+{
+ "article_type": "comparison",
+ "topic_id": "498400,069500",
+ "title_seed": "498400, 069500 비교: 수익·낙폭·보수·세금을 같은 기준으로 보기",
+ "category": "etf",
+ "started_at": "2026-12-08T12:25:51",
+ "mode": "single",
+ "calls": [
+  {
+   "step": "기획",
+   "model": "gemini-3.5-flash-lite",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.8,
+   "chars": 0
+  },
+  {
+   "step": "기획",
+   "model": "gemini-3.5-flash-lite",
+   "key": 3,
+   "status": "ok",
+   "reason": "",
+   "sec": 13.0,
+   "chars": 3005
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 1,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 3,
+   "status": "ok",
+   "reason": "",
+   "sec": 9.5,
+   "chars": 3288
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.7,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 3,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 1.4,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.7,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 6,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.6,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.4,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 10,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 1,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.4,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 4,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.4,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 6,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 7,
+   "status": "timeout",
+   "reason": "240초 안에 답이 없음",
+   "sec": 240.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 1.0,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 10,
+   "status": "ok",
+   "reason": "",
+   "sec": 1.7,
+   "chars": 813
+  },
+  {
+   "step": "검토 1(사실 검증) 다시",
+   "model": "gemini-3.6-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.7,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증) 다시",
+   "model": "gemini-3.6-flash",
+   "key": 5,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증) 다시",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 8.6,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증) 다시",
+   "model": "gemini-3.6-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 1.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증) 다시",
+   "model": "gemini-3.6-flash",
+   "key": 10,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증) 다시",
+   "model": "gemini-3.5-flash",
+   "key": 3,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증) 다시",
+   "model": "gemini-3.5-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.7,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증) 다시",
+   "model": "gemini-3.5-flash",
+   "key": 6,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증) 다시",
+   "model": "gemini-3.5-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.6,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(사실 검증) 다시",
+   "model": "gemini-3.5-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.6,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(독자 편집)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.8,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(독자 편집)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 8.8,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(독자 편집)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 4,
+   "status": "ok",
+   "reason": "",
+   "sec": 11.5,
+   "chars": 426
+  },
+  {
+   "step": "검토 1(정책·신뢰)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 3,
+   "status": "ok",
+   "reason": "",
+   "sec": 4.4,
+   "chars": 160
+  },
+  {
+   "step": "검토 1(독자 가치)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 2.0,
+   "chars": 0
+  },
+  {
+   "step": "검토 1(독자 가치)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 9,
+   "status": "ok",
+   "reason": "",
+   "sec": 15.8,
+   "chars": 891
+  },
+  {
+   "step": "검토 11(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.9,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 4.2,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 4,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 4.8,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.4,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 2.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(사실 검증)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 7,
+   "status": "ok",
+   "reason": "",
+   "sec": 1.8,
+   "chars": 878
+  },
+  {
+   "step": "검토 11(사실 검증) 다시",
+   "model": "gemini-3.6-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 1.5,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(사실 검증) 다시",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.4,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(사실 검증) 다시",
+   "model": "gemini-3.5-flash",
+   "key": 9,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(사실 검증) 다시",
+   "model": "gemini-3.5-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.6,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(사실 검증) 다시",
+   "model": "gemini-3.5-flash",
+   "key": 7,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(독자 편집)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 9,
+   "status": "ok",
+   "reason": "",
+   "sec": 11.8,
+   "chars": 385
+  },
+  {
+   "step": "검토 11(정책·신뢰)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.8,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(정책·신뢰)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 1.6,
+   "chars": 0
+  },
+  {
+   "step": "검토 11(정책·신뢰)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 3,
+   "status": "ok",
+   "reason": "",
+   "sec": 9.7,
+   "chars": 130
+  },
+  {
+   "step": "부분 고침 1",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 3.7,
+   "chars": 0
+  },
+  {
+   "step": "부분 고침 1",
+   "model": "gemini-3.6-flash",
+   "key": 9,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "부분 고침 1",
+   "model": "gemini-3.5-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.7,
+   "chars": 0
+  },
+  {
+   "step": "고쳐쓰기 1",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "ok",
+   "reason": "",
+   "sec": 7.5,
+   "chars": 3222
+  },
+  {
+   "step": "검토 2(사실 검증)",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 2(사실 검증)",
+   "model": "gemini-3.5-flash",
+   "key": 5,
+   "status": "429",
+   "reason": "{   \"error\": {     \"code\": 429,     \"message\": \"You exceeded your current quota, please check your plan and billing details. For more information on this error,",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "검토 2(사실 검증)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 4,
+   "status": "ok",
+   "reason": "",
+   "sec": 1.3,
+   "chars": 497
+  },
+  {
+   "step": "검토 2(독자 편집)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 5,
+   "status": "ok",
+   "reason": "",
+   "sec": 4.8,
+   "chars": 427
+  },
+  {
+   "step": "검토 2(정책·신뢰)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 6,
+   "status": "ok",
+   "reason": "",
+   "sec": 3.7,
+   "chars": 161
+  },
+  {
+   "step": "검토 2(독자 가치)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.6,
+   "chars": 0
+  },
+  {
+   "step": "검토 2(독자 가치)",
+   "model": "gemini-3.5-flash-lite",
+   "key": 3,
+   "status": "ok",
+   "reason": "",
+   "sec": 14.7,
+   "chars": 864
+  }
+ ],
+ "steps": [
+  {
+   "step": "기획",
+   "at": "12:26:09",
+   "title": "498400과 069500 비교: 수익·낙폭·보수·세금 기준 분석",
+   "sections": [
+    "지난 2년간 수익률과 낙폭은 어떻게 달랐을까?",
+    "기초지수와 운용보수, 순자산 규모 차이",
+    "배당수익률과 세금, 계좌 활용 시 유의할 점"
+   ],
+   "visuals": [
+    "risk→섹션1",
+    "basic→섹션2"
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "angle": "독자가 가장 먼저 궁금해할 질문 하나에서 출발해, 자료"
+  },
+  {
+   "step": "쓰기 방식",
+   "at": "12:26:22",
+   "mode": "single",
+   "reason": "모델 gemini-3.6-flash"
+  },
+  {
+   "step": "모델 전환",
+   "at": "12:30:30",
+   "from_model": "gemini-3.6-flash",
+   "to_model": "gemini-3.5-flash-lite",
+   "reason": "앞 모델이 막힘(위 호출 기록 참고)",
+   "for_step": "검토 1(사실 검증)"
+  },
+  {
+   "step": "검토 1 정리",
+   "at": "12:31:37",
+   "dropped": 2,
+   "reason": "본문에 없는 문장을 인용한 지적은 버림"
+  },
+  {
+   "step": "모델 전환",
+   "at": "12:32:12",
+   "from_model": "gemini-3.6-flash",
+   "to_model": "gemini-3.5-flash-lite",
+   "reason": "앞 모델이 막힘(위 호출 기록 참고)",
+   "for_step": "검토 11(사실 검증)"
+  },
+  {
+   "step": "통과 확인 검토",
+   "at": "12:33:08",
+   "score": 0.73,
+   "new_serious": [
+    "[중요·사실 검증] '자산의 성장성을 원할지 현금 흐름과 약간의 방어력을 원할지에 따라 선택의 기준이 달라집니다.' → '적합·추천' 같은 말 없이 조건과 숫자로 답해야 하는 규칙에 따라, '○○을 중시한다면 A의 ~(숫자)가, △△을 감수할 수 있다면 B의 ~(숫자)가 해당한다' 형태로 쓰이지 않음 / 고칠 방법: 주가 상승 장에서 더 높은 수익률(+155.0% vs +109.5%)을 중시한다면 069500이, 높은 배당수익률(22.38% vs 1.03%)과 낙폭의 차이(0.9%p)를 감수할 수 있다면 498400이 해당한다로 수정",
+    "[중요·사실 검증] '정리 약 2년 간의 실제 가격 데이터에서 확인되듯 상승장에서는 기초지수를 그대로 추종하는 069500의 수익' → 정리 섹션에 독자가 무엇을 보면 되는지 판단 기준을 '첫째·둘째' 목록 없이 자료의 숫자로 설명하라는 지침과, 도입의 수익률·낙폭 숫자를 다시 쓰지 말라는 지침을 위반함 / 고칠 방법: 정리 섹션에서 수익률 숫자를 반복하지 않고, 판단 기준(같은 기간 498400은 069500보다 45.5%p 덜 올랐고 최대 낙폭은 0.9%p 작았음)을 활용하여 서술로만 정리"
+   ]
+  },
+  {
+   "step": "편집장 검토 1",
+   "at": "12:33:08",
+   "score": 0.73,
+   "passed": false,
+   "value": 1.0,
+   "value_tip": "본문에 제공된 거치식 vs 적립식 투자 시뮬레이션 결과를 추가하여 투자 방식별 차이를 구체적으로 보여주기",
+   "issues": [
+    "[사소·독자 편집] '지수 상승에 따른 수익을 얻는 원본 ETF와 커버드콜 구조를 얹은 상품이 주가 상승기와 하락기에서 실제로 얼' → 필자의 직접적인 행동을 설명하는 메타 문장이 글의 객관성을 흐립니다. / 고칠 방법: 해당 문장을 삭제하거나 객관적인 서술로 수정하세요.",
+    "[중요·사실 검증] '자산의 성장성을 원할지 현금 흐름과 약간의 방어력을 원할지에 따라 선택의 기준이 달라집니다.' → '적합·추천' 같은 말 없이 조건과 숫자로 답해야 하는 규칙에 따라, '○○을 중시한다면 A의 ~(숫자)가, △△을 감수할 수 있다면 B의 ~(숫자)가 해당한다' 형태로 쓰이지 않음 / 고칠 방법: 주가 상승 장에서 더 높은 수익률(+155.0% vs +109.5%)을 중시한다면 069500이, 높은 배당수익률(22.38% vs 1.03%)과 낙폭의 차이(0.9%p)를 감수할 수 있다면 498400이 해당한다로 수정",
+    "[중요·사실 검증] '정리 약 2년 간의 실제 가격 데이터에서 확인되듯 상승장에서는 기초지수를 그대로 추종하는 069500의 수익' → 정리 섹션에 독자가 무엇을 보면 되는지 판단 기준을 '첫째·둘째' 목록 없이 자료의 숫자로 설명하라는 지침과, 도입의 수익률·낙폭 숫자를 다시 쓰지 말라는 지침을 위반함 / 고칠 방법: 정리 섹션에서 수익률 숫자를 반복하지 않고, 판단 기준(같은 기간 498400은 069500보다 45.5%p 덜 올랐고 최대 낙폭은 0.9%p 작았음)을 활용하여 서술로만 정리"
+   ],
+   "lint": [
+    "[참고] 한 줄 정리에 숫자가 많음 - 숫자는 많아야 1개, 기억할 핵심 하나만 남길 것",
+    "[참고] 같은 섹션 숫자 되풀이: '상승장에서는 원본 지수를 그대로 따르는 069500이 더 큰 성과를 냈고, 하락장에서는 498400이 하락 …'(지난 2년간 수익률과 낙폭은 어떻게 ) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것",
+    "[참고] 같은 섹션 숫자 되풀이: '비교했을 때 498400이 더 오른 해는 0번이었고, 069500이 더 오른 해는 2번이었습니다.…'(지난 2년간 수익률과 낙폭은 어떻게 ) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것",
+    "[참고] 같은 섹션 숫자 되풀이: '069500은 국내 주식형 ETF이므로 매매차익에 대해서는 세금이 붙지 않고 분배금(배당)에 대해서만 15.…'(배당수익률과 세금, 계좌 활용 시 유) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것",
+    "[참고] 계산표 숫자를 문장으로 다시 읽음(R9 - 표가 이미 보여 줌, 전환점·뜻 하나만): '이 하락장에서 498400은 -49.61%를 기록했고 069500은 -50.53%의 낙폭을 기록했습니다.'"
+   ],
+   "fixes": [
+    "맨 글자 줄을 문단(<p>)으로 감쌈"
+   ],
+   "chars": 2936
+  },
+  {
+   "step": "부분 고침",
+   "at": "12:33:12",
+   "applied": 0
+  },
+  {
+   "step": "고쳐쓰기 1",
+   "at": "12:33:23",
+   "model": "gemini-3.6-flash",
+   "todo": 5
+  },
+  {
+   "step": "모델 전환",
+   "at": "12:33:24",
+   "from_model": "gemini-3.6-flash",
+   "to_model": "gemini-3.5-flash-lite",
+   "reason": "앞 모델이 막힘(위 호출 기록 참고)",
+   "for_step": "검토 2(사실 검증)"
+  },
+  {
+   "step": "편집장 검토 2",
+   "at": "12:34:20",
+   "score": 0.76,
+   "passed": false,
+   "value": 1.0,
+   "value_tip": "결론 섹션에 배당수익률과 세금 차이가 실제 투자금에 미치는 영향을 한 줄 더 요약하여 독자의 선택을 도우면 좋겠습니다.",
+   "issues": [
+    "[중요·사실 검증] '정리 지수가 오르는 시장에서 더 높은 상승폭을 중시한다면 069500이, 22.38%의 높은 배당수익률과 비' → '~하는 경우라면 해당합니다'와 같은 표현은 조건문 형태로 쓰였으나 사실상 선택을 유도하는 표현이며, 지시사항에 어긋남 (적합·추천 등의 표현 대신 조건과 숫자로만 서술해야 함). / 고칠 방법: 상승장에서 덜 받은 몫(45.5%p)과 배당수익률(22.38%) 등의 조건을 숫자 그대로 대비하여 서술하도록 수정",
+    "[중요·독자 편집] '상승 장에서는 498400이 069500보다 45.5%p 덜 올랐으나 최대 낙폭은 0.9%p 작았던 구조적 ' → 정리 섹션에서 본문에 이미 나온 수익률 차이와 낙폭 숫자를 다시 나열하여 분량을 채우고 있습니다. / 고칠 방법: 구체적인 숫자를 반복하는 대신 앞서 언급한 선택 기준을 한 문장으로 압축하여 적으세요."
+   ],
+   "lint": [
+    "[참고] 같은 섹션 숫자 되풀이: '비교했을 때 498400이 더 오른 해는 0번이었고, 069500이 더 오른 해는 2번이었습니다.…'(지난 2년간 수익률과 낙폭은 어떻게 ) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것",
+    "[참고] 같은 섹션 숫자 되풀이: '069500은 국내 주식형 ETF이므로 매매차익에 대해서는 세금이 붙지 않고 분배금(배당)에 대해서만 15.…'(배당수익률과 세금, 계좌 활용 시 유) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것",
+    "[참고] 같은 섹션 숫자 되풀이: '반면 498400과 같은 커버드콜 상품은 분배금 중 옵션 프리미엄에서 나온 몫은 비과세 처리되고, 주식 배당…'(배당수익률과 세금, 계좌 활용 시 유) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것",
+    "[참고] 계산표 숫자를 문장으로 다시 읽음(R9 - 표가 이미 보여 줌, 전환점·뜻 하나만): '이 하락장에서 498400은 -49.61%를 기록했고 069500은 -50.53%의 낙폭을 기록했습니다.'"
+   ],
+   "chars": 2776
+  },
+  {
+   "step": "부분 고침",
+   "at": "12:34:20",
+   "applied": 0
+  },
+  {
+   "step": "고쳐쓰기 2 실패",
+   "at": "12:34:20",
+   "reason": "답이 없음"
+  }
+ ],
+ "result": {
+  "status": "failed",
+  "reason": "다시 쓴 판이 기준 미달 - 원래 글 유지",
+  "title": "498400과 069500 비교: 수익·낙폭·보수·세금 기준 분석",
+  "score": 0.76,
+  "issues": [
+   "[중요·사실 검증] '정리 지수가 오르는 시장에서 더 높은 상승폭을 중시한다면 069500이, 22.38%의 높은 배당수익률과 비' → '~하는 경우라면 해당합니다'와 같은 표현은 조건문 형태로 쓰였으나 사실상 선택을 유도하는 표현이며, 지시사항에 어긋남 (적합·추천 등의 표현 대신 조건과 숫자로만 서술해야 함). / 고칠 방법: 상승장에서 덜 받은 몫(45.5%p)과 배당수익률(22.38%) 등의 조건을 숫자 그대로 대비하여 서술하도록 수정",
+   "[중요·독자 편집] '상승 장에서는 498400이 069500보다 45.5%p 덜 올랐으나 최대 낙폭은 0.9%p 작았던 구조적 ' → 정리 섹션에서 본문에 이미 나온 수익률 차이와 낙폭 숫자를 다시 나열하여 분량을 채우고 있습니다. / 고칠 방법: 구체적인 숫자를 반복하는 대신 앞서 언급한 선택 기준을 한 문장으로 압축하여 적으세요.",
+   "[참고] 같은 섹션 숫자 되풀이: '비교했을 때 498400이 더 오른 해는 0번이었고, 069500이 더 오른 해는 2번이었습니다.…'(지난 2년간 수익률과 낙폭은 어떻게 ) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것",
+   "[참고] 같은 섹션 숫자 되풀이: '069500은 국내 주식형 ETF이므로 매매차익에 대해서는 세금이 붙지 않고 분배금(배당)에 대해서만 15.…'(배당수익률과 세금, 계좌 활용 시 유) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것",
+   "[참고] 같은 섹션 숫자 되풀이: '반면 498400과 같은 커버드콜 상품은 분배금 중 옵션 프리미엄에서 나온 몫은 비과세 처리되고, 주식 배당…'(배당수익률과 세금, 계좌 활용 시 유) - 새 정보 없이 앞의 숫자만 다시 씀: 지우거나 숫자 없이 뜻만 남길 것",
+   "[참고] 계산표 숫자를 문장으로 다시 읽음(R9 - 표가 이미 보여 줌, 전환점·뜻 하나만): '이 하락장에서 498400은 -49.61%를 기록했고 069500은 -50.53%의 낙폭을 기록했습니다.'"
+  ]
+ },
+ "facts": "[사실 자료 - 종목 데이터. 항목 이름표의 기간·단위·기준을 그대로 지켜서 쓰세요]\n\n[498400 - KODEX 200타겟위클리커버드콜]\n- 상장: 국내 상장\n- 기초지수(운용사 공시 이름 그대로 - 지수의 운용 방식은 이 자료에 없음): 코스피 200 타겟 15% 위클리 커버드콜 지수\n- 운용보수(연): 0.39%\n- 순자산(규모): 약 5조 663억 원\n- 기간별 수익률(2026년 12월 08일 기준, 배당(분배금) 재투자 기준): 1개월 -0.78%, 3개월 -26.70%, 6개월 -39.28%, 1년 +36.05%\n- 최대 낙폭(상장 이후 약 2.0년, 고점 대비 가장 크게 떨어진 정도): -49.61%\n- 최대 낙폭의 경과(코드 계산 - 장기 보유 판단 기준): 2026-06-22 고점에서 2026-11-25 바닥까지 -49.61%(약 156일 동안 하락), 아직 그 고점 가격을 되찾지 못함(지금 고점 대비 -44.09%). 배당(분배금) 재투자 기준(수정주가)\n- 최근 배당수익률(최근 1년 배당 ÷ 현재 가격): 22.38%\n- 환율 영향: 없음 (국내 상장, 국내 자산)\n- 계좌(이 글의 주제가 아니면 빠져도 누락 아님): 국내 상장 ETF라 ISA·연금저축·IRP 계좌로도 살 수 있음\n- 커버드콜 뜻(일반 원리): 주식(또는 지수)을 담고 그 주식의 콜옵션을 팔아 옵션 프리미엄을 받는 방식. 주가가 크게 오르면 일정 수준 위의 상승분은 옵션을 산 쪽에 넘어가고, 내릴 때는 받은 프리미엄만큼만 덜 내림. 상품 이름의 '타겟 ○%'·'위클리' 같은 말의 구체 방식(옵션을 파는 비율·만기)은 이 자료에 없음 - 지어내지 말 것\n- 분배금 세금: 커버드콜 분배금 중 옵션 프리미엄에서 나온 몫은 비과세, 주식 배당에서 나온 몫만 배당소득세 15.4%. 과세되는 비중은 달마다 운용사가 공지하고 이 자료에는 없음 - 세금 금액을 계산해 쓰지 말 것\n- 금융소득종합과세: 이자·배당 등 금융소득이 한 해 2,000만 원을 넘으면 넘는 부분은 다른 소득과 합쳐 과세\n\n[069500 - KODEX 200]\n- 상장: 국내 상장\n- 기초지수(운용사 공시 이름 그대로 - 지수의 운용 방식은 이 자료에 없음): 코스피 200\n- 운용보수(연): 0.15%\n- 순자산(규모): 약 20조 9,361억 원\n- 기간별 수익률(2026년 12월 08일 기준, 배당(분배금) 재투자 기준): 1개월 -0.01%, 3개월 -26.76%, 6개월 -39.64%, 1년 +48.65%\n- 최대 낙폭(최근 5년, 고점 대비 가장 크게 떨어진 정도): -50.53%\n- 최대 낙폭의 경과(코드 계산 - 장기 보유 판단 기준): 2026-06-22 고점에서 2026-11-25 바닥까지 -50.53%(약 156일 동안 하락), 아직 그 고점 가격을 되찾지 못함(지금 고점 대비 -44.54%). 배당(분배금) 재투자 기준(수정주가)\n- 최근 배당수익률(최근 1년 배당 ÷ 현재 가격): 1.03%\n- 환율 영향: 없음 (국내 상장, 국내 자산)\n- 계좌(이 글의 주제가 아니면 빠져도 누락 아님): 국내 상장 ETF라 ISA·연금저축·IRP 계좌로도 살 수 있음\n- 배당 세금 예시(코드 계산): 투자금 1억 원 × 배당수익률 1.03% = 연 배당 약 103만 원 → 세금 약 16만 원(배당소득세 15.4%)\n- 매매차익 세금: 국내 주식형 ETF라 매매차익은 비과세, 분배금(배당)만 배당소득세 15.4%\n- 금융소득종합과세: 이자·배당 등 금융소득이 한 해 2,000만 원을 넘으면 넘는 부분은 다른 소득과 합쳐 과세\n\n[같은 기간 비교 - 코드 계산, 두 ETF 모두 자료가 있는 2024-12-03~2026-12-08(약 2.0년), 배당(분배금) 재투자 기준. 연평균(CAGR) 대신 이 숫자로 비교하세요]\n[이 비교의 답 - 도입 첫 문단에 한 번] 같은 기간 가격 변화 498400.KS +109.5% vs 069500.KS +155.0%, 최대 낙폭 -49.6% vs -50.5% - 기획 첫 섹션은 이 차이를 만든 구조(담은 것·전략·보수)를 풀이\n- 498400.KS: 이 기간 가격 변화 +109.5%, 연평균 +44.4%, 이 기간 최대 낙폭 -49.6%\n- 069500.KS: 이 기간 가격 변화 +155.0%, 연평균 +59.2%, 이 기간 최대 낙폭 -50.5%\n- 해마다 비교(그 해 안의 가격 변화): 2025년 498400.KS +70.3% / 069500.KS +94.7%; 2026년 498400.KS +23.9% / 069500.KS +32.0% → 498400.KS가 더 오른 해 0번, 069500.KS가 더 오른 해 2번\n- 주간 수익률 상관계수 0.99(-1~+1, 1에 가까우면 거의 같이 움직임 - 둘 다 가지고 있어도 흔들림을 나누는 효과가 작다는 뜻)\n- [판단 기준 - 본문 섹션 하나에 한 번, 정리에는 쓰지 말 것, 도입의 수익률·낙폭 숫자는 다시 쓰지 말 것] 같은 기간 498400.KS는 069500.KS보다 45.5%p 덜 올랐고 최대 낙폭은 0.9%p 작았음 → 고를 때 볼 것: 오른 장에서 덜 받은 몫과 내린 장에서 덜 내린 몫 중 어느 쪽을 중요하게 보는가(숫자는 이 줄의 두 차이만)\n\n[두 ETF의 기본 차이 - 코드 계산]\n- 운용보수의 실제 차이(코드 계산): 1,000만 원을 1년 두면 보수 498400 약 39,000원, 069500 약 15,000원 → 차이 약 24,000원(10년이면 약 240,000원, 수익 재투자 효과 제외)\n- 기초지수가 다름: 498400는 '코스피 200 타겟 15% 위클리 커버드콜 지수', 069500는 '코스피 200' - 두 ETF가 '같은 지수'를 따른다고 쓰지 말 것\n\n[시각 자료에 담긴 숫자 - 기획이 고른 자료는 본문에 그대로 들어가니, 그 자료를 해석할 때 이 숫자를 쓰세요]\n- basic: 월봉 주봉 월봉 주봉\n- backtest: 📊 KODEX 200타겟위클리커버드콜 투자 시뮬레이션: 거치식 vs 적립식 거치식 적립식(DCA) ※ 상장 이후 약 1.9년 실제 가격 데이터를 기반으로, 10,000,000₩을 처음에 한 번에 투자(거치식)했을 때와 매달 나누어 투자(적립식)했을 때의 평가금액 변화를 비교한 시뮬레이션입니다. 배당(분배금)은 재투자한 것으로 계산했고(수정주가), 세금·환율 변동은 반영되지 않았습니다. 📊 KODEX 200 투자 시뮬레이션: 거치식 vs 적립식 거치식 적립식(DCA) ※ 최근 5년 실제 가격 데이터를 기반으로, 10,000,000₩을 처음에 한 번에 투자(거치식)했을 때와 매달 나누어 투자(적립식)했을 때의 평가금액 변화를 비교한 시뮬레이션입니다. 배당(분배금)은 재투자한 것으로 계산했고(수정주가), 세금·환율 변동은 반영되지 않았습니다.\n- risk: ⚠️ 위기 시나리오: 최악의 경우 내 계좌는? 각 ETF의 과거 실제 최대 낙폭(MDD)을 기준으로, 1억 원에 적용한 손실 규모입니다. 498400 실제 최대낙폭(MDD) -49.61% 최대 손실 금액 -4,961만원 잔여 자산 5,039만원 069500 실제 최대낙폭(MDD) -50.53% 최대 손실 금액 -5,053만원 잔여 자산 4,947만원 ※ 가정이 아니라 해당 ETF의 최근 5년(상장 5년이 안 된 상품은 상장 이후) 실제 최대 낙폭(MDD)을 1억 원에 적용한 값입니다. 과거 낙폭이 앞으로의 최대 손실을 뜻하지는 않습니다.\n- tax: 이익 규모별로 해외 상장·국내 상장·ISA·연금저축의 세금이 어떻게 달라지는지는 해외 상장 vs 국내 상장 ETF 세금 비교 에 계산해 두었습니다.\n- calendar: 📅 KODEX 200타겟위클리커버드콜 최근 3개월 손익 캘린더 보기 (클릭) ※ 실제 과거 종가 기준 일별 등락률입니다(예측 아님). 빨강=상승, 파랑=하락 (국내 증시 표기 관행). 📅 KODEX 200 최근 3개월 손익 캘린더 보기 (클릭) ※ 실제 과거 종가 기준 일별 등락률입니다(예측 아님). 빨강=상승, 파랑=하락 (국내 증시 표기 관행).\n- sector: 🔍 섹터 분석 및 거시경제 전망 498400 ETF의 투자 영역: 정보 없음 / 정보 없음 🌍 환율 노출 현재 원/달러 환율 1,318원 . 달러로 거래되는 해외 상장 ETF(환노출)는 환율 변화가 원화로 본 수익률에 그대로 반영됩니다. 📎 참고 자료 💼 총 순자산(AUM) 현재 498400.KS의 총 순자산(AUM)은 약 5조 663억 원 입니다.\n- scenario: 💡 투자 시나리오별 수익/손실 분석 498400 - 실제 데이터 기반 연평균성장률(CAGR 45.8%) 기준: 1,000만원 5년 보유 시뮬레이션 ※ 이 CAGR은 상장 이후 약 2.0년치 자료 (배당(분배금) 재투자 기준)으로 계산한 값으로, 앞서 본 최근 1년 수익률과는 기준 기간이 다릅니다 . 과거 수익률을 5년 동안 똑같이 이어 간다고 가정한 계산일 뿐, 앞으로의 수익을 뜻하지 않습니다. 항목 예상 금액 초기 투자 1,000만원 5년 후 평가액(배당 재투자 포함) 약 6,594만원 그중 배당(지금 배당률로 5년, 세전·참고) 약 1,119만원 분배금 세금(옵션 프리미엄분 비과세·과세 비중은 달마다 운용사 공지 - 금액 계산 안 함) - 5년 후 총 순수익 약 5,594만원 ※ 위 시나리오는 이 ETF의 실제 과거 가격 데이터로 계산한 연평균성장률(CAGR)을 그대로 5년간 유지된다고 가정한 예시이며, 미래 수익을 보장하지 않습니다. 실제 데이터 확보 기간이 5년 미만인 경우, 확보된 기간의 CAGR을 사용했습니다. 세금은 배당에 대한 것만 반영했고, 매도 차익 세금(일반계좌 15.4%, 국내 주식형 ETF는 비과세)은 빠져 있습니다. 069500 - 실제 데이터 기반 연평균성장률(CAGR 18.3%) 기준: 1,000만원 5년 보유 시뮬레이션 ※ 이 CAGR은 최근 5년 자료 (배당(분배금) 재투자 기준)으로 계산한 값으로, \n- macro: ※ 변동성·환율은 최근 실제 데이터 대비 백분위, 인플레이션은 최신 CPI 전년동월대비, 밸류에이션은 참고 밴드 기반 근사치입니다. 종합 온도는 변동성 30%+밸류에이션 30%+환율 20%+인플레이션 20% 가중 평균이며, 자체 산출 방식으로 투자 판단의 근거가 아닌 참고용입니다.\n[용어 풀이 - 이 말이 본문에 처음 나올 때 괄호나 한 문장으로 쉽게 풀어 주세요. 뜻은 아래 그대로(다르게 설명하지 말 것). 본문에 안 쓰는 말은 풀지 않아도 됩니다]\n- 운용보수: ETF 운용사가 매년 자산에서 떼어 가는 비용(자산 대비 %)\n- 분배금: ETF가 투자자에게 나눠 주는 돈. 주식의 배당과 비슷하다\n- 최대 낙폭(MDD): 가장 높았던 값에서 가장 낮았던 값까지 떨어진 비율. 그 기간 중 가장 크게 잃었을 때의 크기\n- 연평균 수익률(CAGR): 여러 해의 수익을 '매년 같은 비율로 불어났다'고 보고 1년치로 환산한 값\n- 상관계수: 두 숫자가 같이 움직인 정도(-1~+1). +1에 가까우면 같은 방향, -1에 가까우면 반대 방향, 0 근처면 거의 무관\n- %p(퍼센트포인트): 비율끼리 뺀 차이. 비율이 몇 % 늘었는지(증가율)와는 다른 값\n- 환노출: 환율 변화가 수익률에 그대로 반영되는 것. 달러로 거래되는 해외 상장 ETF가 이 경우\n",
+ "drafts": {
+  "1": "<h1>498400과 069500 비교: 수익·낙폭·보수·세금 기준 분석</h1>\n<!-- 2024년 12월부터 2026년 12월까지 약 2년 동안 498400과 069500의 가격 변화, 최대 낙폭, 운용보수, 분배금 세금 차이를 숫자로 비교 정리합니다. -->\n\n<p>2024년 12월 3일부터 2026년 12월 8일까지 약 2.0년 동안 배당(분배금)을 재투자한 기준으로 KODEX 200타겟위클리커버드콜(498400)의 가격 변화는 +109.5%였고 KODEX 200(069500)은 +155.0%를 기록했습니다. 같은 기간 고점에서 가장 크게 떨어진 정도를 뜻하는 최대 낙폭(MDD)은 498400이 -49.6%, 069500이 -50.5%였습니다.</p>\n\n<p>지수 상승에 따른 수익을 얻는 원본 ETF와 커버드콜 구조를 얹은 상품이 주가 상승기와 하락기에서 실제로 얼마나 다른 성과를 냈는지 알아보기 위해 이 숫자를 계산해 봤습니다. 두 상품이 따르는 기초지수의 차이부터 매년 떼어가는 운용보수, 그리고 분배금(ETF가 투자자에게 나눠 주는 돈)에 붙는 세금 구조까지 핵심 수치를 바탕으로 차이점을 살펴봅니다.</p>\n\n<h3>지난 2년간 수익률과 낙폭은 어떻게 달랐을까?</h3>\n\n<strong>약 2년의 비교 기간 동안 498400은 069500보다 수익률이 45.5%p 낮았던 반면 최대 낙폭은 0.9%p 작았습니다.</strong> 여기서 %p(퍼센트포인트)는 비율끼리 뺀 차이를 말합니다. 상승장에서는 원본 지수를 그대로 따르는 069500이 더 큰 성과를 냈고, 하락장에서는 498400이 하락 폭을 미세하게 줄인 구조가 확인됩니다.\n\n<p>연도별로 가격 변화를 나누어 보면 상승폭의 격차가 명확히 드러납니다. 그 해 안의 가격 변화를 집계했을 때 다음과 같은 수치를 나타냈습니다.</p>\n\n<ul>\n<li>2025년 가격 변화: 498400 +70.3% / 069500 +94.7%</li>\n<li>2026년 가격 변화: 498400 +23.9% / 069500 +32.0%</li>\n</ul>\n\n<p>해마다 비교했을 때 498400이 더 오른 해는 0번이었고, 069500이 더 오른 해는 2번이었습니다. 약 2.0년의 전체 기간을 연평균 수익률(CAGR, 여러 해의 수익을 매년 같은 비율로 불어났다고 보고 1년치로 환산한 값)로 환산하면 498400이 연 +44.4%, 069500이 연 +59.2%였습니다.</p>\n\n<p>두 종목의 주간 수익률 상관계수(두 숫자가 같이 움직인 정도)는 0.99로 나타났습니다. +1에 가까울수록 같은 방향으로 움직인다는 뜻이므로, 두 상품을 함께 담더라도 증시 흔들림을 분산하는 효과는 작다고 해석할 수 있습니다.</p>\n\n<p>장기 보유 시 위험을 나타내는 최대 낙폭 경과를 보면 두 ETF 모두 2026년 6월 22일 고점에서 시작해 2026년 11월 25일 바닥을 찍을 때까지 약 156일 동안 하락했습니다. 이 하락장에서 498400은 -49.61%를 기록했고 069500은 -50.53%의 낙폭을 기록했습니다. 2026년 12월 8일 현재 두 종목 모두 전 고점 가격을 회복하지 못했습니다. 주가가 올라갈 때는 덜 올라가고 내릴 때는 프리미엄으로 인해 덜 내려가는 구조적 특징이 하락장과 상승장에서 어떻게 나타났는지 숫자로 파악해야 합니다.</p>\n\n<h3>기초지수와 운용보수, 순자산 규모 차이</h3>\n\n<p>두 종목은 담고 있는 기초지수가 다릅니다. <strong>498400은 '코스피 200 타겟 15% 위클리 커버드콜 지수'를 따르고 069500은 '코스피 200' 지수를 그대로 따릅니다.</strong> 커버드콜은 주식이나 지수를 담으면서 그 주식의 콜옵션을 팔아 옵션 프리미엄을 얻는 투자 방식입니다. 주가가 크게 오를 때는 일정 수준 이상의 상승 이익을 포기하는 대신, 주가가 떨어질 때는 받은 프리미엄만큼 손실을 줄이게 설계됩니다.</p>\n\n<p>운용보수(ETF 운용사가 매년 자산에서 떼어 가는 비용)는 구조가 복잡한 498400이 연 0.39%이며, 069500은 연 0.15%입니다. 1,000만 원을 1년 동안 투자한다고 가정했을 때 떼이는 보수는 498400이 약 39,000원, 069500이 약 15,000원으로 매년 약 24,000원의 비용 차이가 발생합니다.</p>\n\n<p>순자산 규모는 코스피 200 지수를 대표하는 069500이 약 20조 9,361억 원 수준이며, 498400은 약 5조 663억 원입니다. 기초지수 차이에 따른 옵션 매도 전략 유무와 운용사 수수료 격차는 장기 보유 시 자산 축적 속도에 영향을 미치는 요소입니다.</p>\n\n<h3>배당수익률과 세금, 계좌 활용 시 유의할 점</h3>\n\n<strong>최근 1년 배당금을 현재 가격으로 나눈 최근 배당수익률은 498400이 22.38%, 069500이 1.03%로 차이가 큽니다.</strong> 069500의 경우 1억 원을 투자하면 연 배당금으로 약 103만 원이 나오며 배당소득세 15.4%를 적용받아 약 16만 원의 세금이 발생합니다. 이자나 배당 같은 금융소득이 한 해 2,000만 원을 넘으면 넘는 금액이 다른 소득과 합산 과세되는 금융소득종합과세 기준을 점검할 필요가 있습니다.\n\n<p>세금 부과 방식에서도 차이가 존재합니다. 069500은 국내 주식형 ETF이므로 매매차익에 대해서는 세금이 붙지 않고 분배금(배당)에 대해서만 15.4%의 배당소득세를 냅니다. 반면 498400과 같은 커버드콜 상품은 분배금 중 옵션 프리미엄에서 나온 몫은 비과세 처리되고, 주식 배당에서 나온 몫에 대해서만 배당소득세 15.4%가 적용됩니다.</p>\n\n<p>두 상품 모두 국내 자산을 기반으로 한 국내 상장 ETF이므로 환율 변동에 따른 영향이 없으며 ISA(개인종합자산관리계좌), 연금저축, IRP 계좌를 활용해 매수할 수 있습니다. 분배금 수령 시 발생하는 과세 표준 차이와 계좌별 세제 혜택 조건에 따라 실제 받게 되는 세후 금액이 정해집니다.</p>\n\n<h3>정리</h3>\n\n<p>약 2년 간의 실제 가격 데이터에서 확인되듯 상승장에서는 기초지수를 그대로 추종하는 069500의 수익률 성과가 높았고, 498400은 높은 배당수익률과 미세하게 낮은 하락 폭을 나타냈습니다. 자산의 성장성을 원할지 현금 흐름과 약간의 방어력을 원할지에 따라 선택의 기준이 달라집니다.</p>\n\n<p><strong>한 줄 정리:</strong> 상승장 수익률은 069500이 우수했고, 498400은 22.38%의 높은 배당수익률을 기록했습니다.</p>\n\n<p>👉 함께 보면 좋은 글: <a href=\"https://ondo99.com/2026/11/28/isa-pension-etf-tax-diff/\">ISA·연금저축·IRP로 ETF 살 때 꼭 알아야 할 차이</a></p>\n\n태그: 498400 069500 KODEX200 커버드콜 ETF비교",
+  "2": "<h1>498400과 069500 비교: 수익·낙폭·보수·세금 기준 분석</h1>\n<!-- 2024년 12월부터 2026년 12월까지 약 2년 동안 498400과 069500의 가격 변화, 최대 낙폭, 운용보수, 분배금 세금 차이를 숫자로 비교 정리합니다. -->\n\n<p>2024년 12월 3일부터 2026년 12월 8일까지 약 2.0년 동안 배당(분배금)을 재투자한 기준으로 KODEX 200타겟위클리커버드콜(498400)의 가격 변화는 +109.5%였고 KODEX 200(069500)은 +155.0%를 기록했습니다. 같은 기간 고점에서 가장 크게 떨어진 정도를 뜻하는 최대 낙폭(MDD)은 498400이 -49.6%, 069500이 -50.5%였습니다.</p>\n\n<p>원본 지수를 따라가는 ETF와 커버드콜 구조를 얹은 상품이 주가 상승기와 하락기에서 실제 가격 흐름 차이를 만드는 이유를 확인하기 위해 이 숫자를 계산해 봤습니다. 두 상품이 따르는 기초지수의 차이부터 매년 떼어가는 운용보수, 그리고 분배금(ETF가 투자자에게 나눠 주는 돈)에 붙는 세금 구조까지 핵심 수치를 바탕으로 차이점을 살펴봅니다.</p>\n\n<h3>지난 2년간 수익률과 낙폭은 어떻게 달랐을까?</h3>\n\n<strong>약 2년의 비교 기간 동안 498400은 069500보다 수익률이 45.5%p 낮았던 반면 최대 낙폭은 0.9%p 작았습니다.</strong> 여기서 %p(퍼센트포인트)는 비율끼리 뺀 차이를 말합니다.\n\n<p>연도별로 가격 변화를 나누어 보면 상승폭의 격차가 명확히 드러납니다. 그 해 안의 가격 변화를 집계했을 때 다음과 같은 수치를 나타냈습니다.</p>\n\n<ul>\n<li>2025년 가격 변화: 498400 +70.3% / 069500 +94.7%</li>\n<li>2026년 가격 변화: 498400 +23.9% / 069500 +32.0%</li>\n</ul>\n\n<p>해마다 비교했을 때 498400이 더 오른 해는 0번이었고, 069500이 더 오른 해는 2번이었습니다. 약 2.0년의 전체 기간을 연평균 수익률(CAGR, 여러 해의 수익을 매년 같은 비율로 불어났다고 보고 1년치로 환산한 값)로 환산하면 498400이 연 +44.4%, 069500이 연 +59.2%였습니다.</p>\n\n<p>두 종목의 주간 수익률 상관계수(두 숫자가 같이 움직인 정도)는 0.99로 나타났습니다. +1에 가까울수록 같은 방향으로 움직인다는 뜻이므로, 두 상품을 함께 담더라도 증시 흔들림을 분산하는 효과는 작다고 해석할 수 있습니다.</p>\n\n<p>장기 보유 시 위험을 나타내는 최대 낙폭 경과를 보면 두 ETF 모두 2026년 6월 22일 고점에서 시작해 2026년 11월 25일 바닥을 찍을 때까지 약 156일 동안 하락했습니다. 이 하락장에서 498400은 -49.61%를 기록했고 069500은 -50.53%의 낙폭을 기록했습니다. 2026년 12월 8일 현재 두 종목 모두 전 고점 가격을 회복하지 못했습니다.</p>\n\n<h3>기초지수와 운용보수, 순자산 규모 차이</h3>\n\n<p>두 종목은 담고 있는 기초지수가 다릅니다. <strong>498400은 '코스피 200 타겟 15% 위클리 커버드콜 지수'를 따르고 069500은 '코스피 200' 지수를 그대로 따릅니다.</strong> 커버드콜은 주식이나 지수를 담으면서 그 주식의 콜옵션을 팔아 옵션 프리미엄을 얻는 투자 방식입니다. 주가가 크게 오를 때는 일정 수준 이상의 상승 이익을 포기하는 대신, 주가가 떨어질 때는 받은 프리미엄만큼 손실을 줄이게 설계됩니다.</p>\n\n<p>운용보수(ETF 운용사가 매년 자산에서 떼어 가는 비용)는 구조가 복잡한 498400이 연 0.39%이며, 069500은 연 0.15%입니다. 1,000만 원을 1년 동안 투자한다고 가정했을 때 떼이는 보수는 498400이 약 39,000원, 069500이 약 15,000원으로 매년 약 24,000원의 비용 차이가 발생합니다.</p>\n\n<p>순자산 규모는 코스피 200 지수를 대표하는 069500이 약 20조 9,361억 원 수준이며, 498400은 약 5조 663억 원입니다. 기초지수 차이에 따른 옵션 매도 전략 유무와 운용사 수수료 격차는 장기 보유 시 자산 축적 속도에 영향을 미치는 요소입니다.</p>\n\n<h3>배당수익률과 세금, 계좌 활용 시 유의할 점</h3>\n\n<strong>최근 1년 배당금을 현재 가격으로 나눈 최근 배당수익률은 498400이 22.38%, 069500이 1.03%로 차이가 큽니다.</strong> 069500의 경우 1억 원을 투자하면 연 배당금으로 약 103만 원이 나오며 배당소득세 15.4%를 적용받아 약 16만 원의 세금이 발생합니다. 이자나 배당 같은 금융소득이 한 해 2,000만 원을 넘으면 넘는 금액이 다른 소득과 합산 과세되는 금융소득종합과세 기준을 점검할 필요가 있습니다.\n\n<p>세금 부과 방식에서도 차이가 존재합니다. 069500은 국내 주식형 ETF이므로 매매차익에 대해서는 세금이 붙지 않고 분배금(배당)에 대해서만 15.4%의 배당소득세를 냅니다. 반면 498400과 같은 커버드콜 상품은 분배금 중 옵션 프리미엄에서 나온 몫은 비과세 처리되고, 주식 배당에서 나온 몫에 대해서만 배당소득세 15.4%가 적용됩니다.</p>\n\n<p>두 상품 모두 국내 자산을 기반으로 한 국내 상장 ETF이므로 환율 변동에 따른 영향이 없으며 개인종합자산관리계좌(ISA), 연금저축, IRP 계좌로 살 수 있습니다. 분배금 수령 시 발생하는 과세 표준 차이와 계좌별 세제 혜택 조건에 따라 실제 받게 되는 세후 금액이 정해집니다.</p>\n\n<h3>정리</h3>\n\n<p>지수가 오르는 시장에서 더 높은 상승폭을 중시한다면 069500이, 22.38%의 높은 배당수익률과 비교적 작은 낙폭 차이를 활용하려는 경우라면 498400이 해당합니다. 상승 장에서는 498400이 069500보다 45.5%p 덜 올랐으나 최대 낙폭은 0.9%p 작았던 구조적 특징을 고려해 투자 조건을 확인해야 합니다.</p>\n\n<p><strong>한 줄 정리:</strong> 주가 상승률과 높은 배당수익률 중 중요하게 보는 조건에 따라 두 ETF의 선택 기준이 갈립니다.</p>\n\n<p>👉 함께 보면 좋은 글: <a href=\"https://ondo99.com/2026/11/28/isa-pension-etf-tax-diff/\">ISA·연금저축·IRP로 ETF 살 때 꼭 알아야 할 차이</a></p>\n\n태그: 498400 069500 KODEX200 커버드콜 ETF비교"
+ },
+ "minutes": 8.5
+}
