@@ -111,6 +111,23 @@ def annual(stock_code, years):
     return got, basis, restated
 
 
+BIG = 0.20         # 20% 넘게 다르면 우리 쪽 계정 선택 실수일 수도 있어 실행 요약에 띄워 회장이 직접 봄(12-08 사용자 확인)
+
+
+def report(src, code, when, name, a, b):
+    print(f"🔎 {src} 대조 어긋남 {code} {when} {name}: Yahoo {a:,.0f} → 공시 {b:,.0f} (공시 값 사용)")
+    if abs(a - b) > BIG * max(abs(b), 1):
+        line = f"⚠️ 공시와 크게 다름(직접 확인): {src} {code} {when} {name} Yahoo {a:,.0f} → 공시 {b:,.0f}"
+        print(line)
+        p = os.environ.get("GITHUB_STEP_SUMMARY")
+        if p:
+            try:
+                with open(p, "a", encoding="utf-8") as f:
+                    f.write(line + "\n")
+            except OSError:
+                pass
+
+
 def reconcile(fin, dart):
     """Yahoo fin [(연도, 매출, 영업이익, 순이익)] + DART {연도: {...}} → (새 fin, 어긋남 [(연도, 항목, yahoo, dart)], DART로 확인한 연도들, 매출 없는 연도들).
     DART에 있는 칸은 DART 값으로 바꾼다. 금융사는 공시에 '매출' 항목이 없어(순이자손익 등) 매출·영업이익은 Yahoo, 순이익만 공시 값.
@@ -153,7 +170,7 @@ def check(ticker, fin):
         print(f"⚠️ DART에 맞는 연도 없음({code}) - Yahoo 그대로")
         return fin, "", []
     for y, name, a, b in diffs:
-        print(f"🔎 DART 대조 어긋남 {code} {y}년 {name}: Yahoo {a:,.0f} → 공시 {b:,.0f} (공시 값 사용)")
+        report("DART", code, f"{y}년", name, a, b)
     print(f"✅ DART 대조 {code}: {len(ok)}개 연도 공시 값 사용({'연결' if basis == 'CFS' else '별도'}), 어긋남 {len(diffs)}건")
     if not no_rev:                       # 공시로 확인 못 한 해는 다른 기준일 수 있어 빼고 확인된 해만(표의 연도 비교가 한 기준이 되게)
         new = [row for row in new if row[0] in ok]

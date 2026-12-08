@@ -26,6 +26,15 @@ def _get(url):
 
 
 _CIK = {}
+_FACTS = {}
+
+
+def facts_for(ticker):
+    """companyfacts는 한 실행에서 회사당 한 번만 받음(연간·분기 대조가 같이 씀)."""
+    if ticker not in _FACTS:
+        c = cik(ticker)
+        _FACTS[ticker] = _get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json") if c else None
+    return _FACTS[ticker]
 
 
 def cik(ticker):
@@ -72,11 +81,11 @@ def check(ticker, fin):
         print("⚠️ SEC_CONTACT_EMAIL 없음 - 연간 실적은 Yahoo 그대로(SEC 대조 못 함)")
         return fin, "", []
     try:
-        c = cik(ticker)
-        if not c:
+        f = facts_for(ticker)
+        if not f:
             print(f"⚠️ SEC 회사 번호 없음({ticker}) - Yahoo 그대로")
             return fin, "", []
-        sec = parse_facts(_get(f"https://data.sec.gov/api/xbrl/companyfacts/CIK{c:010d}.json"))
+        sec = parse_facts(f)
     except Exception as e:
         print(f"⚠️ SEC 받기 실패({ticker}): {type(e).__name__}: {e} - Yahoo 그대로")
         return fin, "", []
@@ -90,7 +99,7 @@ def check(ticker, fin):
         print(f"⚠️ SEC에 맞는 연도 없음({ticker}, 외국 회사 IFRS 등) - Yahoo 그대로")
         return fin, "", []
     for y, name, a, b in diffs:
-        print(f"🔎 SEC 대조 어긋남 {ticker} {y}년 {name}: Yahoo {a:,.0f} → 공시 {b:,.0f} (공시 값 사용)")
+        dart.report("SEC", ticker, f"{y}년", name, a, b)
     print(f"✅ SEC 대조 {ticker}: {len(ok)}개 연도 공시 값 사용, 어긋남 {len(diffs)}건")
     if not no_rev:
         new = [row for row in new if row[0] in ok]
@@ -101,3 +110,66 @@ def check(ticker, fin):
     if rest:
         src += f", {'·'.join(map(str, rest))}년은 Yahoo Finance"
     return new, src, diffs
+
+
+def parse_quarter_facts(facts):
+    """companyfacts → {분기 말일 'YYYY-MM-DD': {'rev','op'}}. 3개월 값(10-Q·10-K, 같은 기간은 가장 늦게 낸 것)이 없으면
+    4분기 = 1년 값 - 같은 해 시작 9개월 누적(10-K에는 4분기만 따로 안 실리는 회사가 많음)."""
+    g = (facts or {}).get("facts", {}).get("us-gaap", {})
+    out = {}
+    for key, names in (("rev", _REV), ("op", _OP)):
+        for n in names:
+            usd = g.get(n, {}).get("units", {}).get("USD")
+            if not usd:
+                continue
+            q, yr, ytd9 = {}, {}, {}
+            for x in usd:
+                if x.get("form") not in ("10-Q", "10-Q/A", "10-K", "10-K/A") or not x.get("start") or not x.get("end"):
+                    continue
+                d = (date.fromisoformat(x["end"]) - date.fromisoformat(x["start"])).days
+                bucket = q if 80 <= d <= 100 else yr if 350 <= d <= 380 else ytd9 if 260 <= d <= 285 else None
+                if bucket is None:
+                    continue
+                k = (x["start"], x["end"])
+                if k not in bucket or x.get("filed", "") > bucket[k].get("filed", ""):
+                    bucket[k] = x
+            vals = {e: float(v["val"]) for (st, e), v in q.items()}
+            for (st, e), v in yr.items():
+                if e in vals:
+                    continue
+                nine = next((w for (s9, e9), w in ytd9.items() if s9 == st), None)
+                if nine:
+                    vals[e] = float(v["val"]) - float(nine["val"])
+            for e, v in vals.items():
+                out.setdefault(e, {}).setdefault(key, v)
+    return out
+
+
+def check_quarters(ticker, quarters):
+    """Yahoo 분기 [(말일 Timestamp, 매출, 영업이익)] → SEC 값으로(말일 ±7일 맞춤). 반환 (분기, 출처 설명 또는 '')."""
+    if not quarters or ticker.endswith((".KS", ".KQ")) or "." in ticker.replace("-", "") or not _ua():
+        return quarters, ""
+    try:
+        f = facts_for(ticker)
+        sq = parse_quarter_facts(f) if f else {}
+    except Exception as e:
+        print(f"⚠️ SEC 분기 받기 실패({ticker}): {type(e).__name__}: {e} - Yahoo 그대로")
+        return quarters, ""
+    ends = {date.fromisoformat(k): v for k, v in sq.items()}
+    out, ok = [], 0
+    for end, r, op in quarters:
+        e = end.date() if hasattr(end, "date") else end
+        m = next((v for k, v in ends.items() if abs((k - e).days) <= 7 and v.get("rev") is not None), None)
+        if not m:
+            out.append((end, r, op))
+            continue
+        nr, nop = m["rev"], m.get("op", op)
+        for name, a, b in (("매출", r, nr), ("영업이익", op, nop)):
+            if a is not None and b is not None and abs(a - b) > dart.TOL * max(abs(b), 1):
+                dart.report("SEC", ticker, f"{e:%Y-%m} 분기", name, a, b)
+        out.append((end, nr, nop))
+        ok += 1
+    if not ok:
+        return quarters, ""
+    print(f"✅ SEC 분기 대조 {ticker}: {ok}/{len(quarters)}개 분기 공시 값 사용")
+    return out, "미국 증권거래위원회(SEC) 분기·연간 공시(10-Q·10-K, 4분기는 연간에서 1~3분기 누적을 뺀 값)" + ("" if ok == len(quarters) else ", 일부 분기는 Yahoo Finance")
