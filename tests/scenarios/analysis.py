@@ -162,6 +162,12 @@ assert "[두 ETF를 고를 때 남는 차이" not in fs2 and "연평균 수익�
 # 11-10: CAGR은 최근 5년 창으로 재므로 이름표도 그 기간대로('상장 이후 2010-09-07부터'로 잘못 붙어 VOO 글이 틀리게 씀)
 assert _an.cagr_label({"cagr_years": 5.0, "inception_date": "2010-09-07"}).startswith("최근 5년 연평균"), _an.cagr_label({"cagr_years": 5.0})
 assert "약 2.3년치" in _an.cagr_label({"cagr_years": 2.3}) and "직접 비교 금지" in _an.cagr_label({"cagr_years": 2.3})
+_c2 = {"498400.KS": {"name": "커버드콜", "expense_ratio": "0.39%", "index": "코스피 200 타겟 15% 위클리 커버드콜 지수", "listing": "국내 상장",
+                    "cagr": 0.45, "fee_impact_100m_10y": "961,093원"},
+       "069500.KS": {"name": "KODEX 200", "expense_ratio": "0.15%", "index": "코스피 200", "listing": "국내 상장", "cagr": 0.18}}
+fs3 = _an.fact_sheet(["498400.KS", "069500.KS"], _c2, _ea, {}, [], {}, "12월 08일")
+# 12-08 1247 3차: 쌍둥이 아닌 비교 - 0.1%p 가정 예시 빼고 실제 보수 차이·'기초지수가 다름' 줄
+assert "0.1%p 더 높은" not in fs3 and "차이 약 24,000원" in fs3 and "기초지수가 다름" in fs3 and "연평균 수익률" not in fs3, fs3
 _an.same_period_block = _orig
 print("twin choice block ok")
 # 11-10: 시뮬레이션 상자가 서랍에 있으면 '1,000만 원을 한 번에 넣었다면' 줄은 뺌(같은 뜻 숫자 두 개)
