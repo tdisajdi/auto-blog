@@ -2,3 +2,8 @@
 lab/roles/*/LESSONS.txt merge=union
 lab/roles/*/IMPROVE.txt merge=union
 CHANGELOG.txt merge=union
+# 12-08 870: JSON 기록 파일은 양쪽이 바꾼 키·항목을 다 남기며 합침(실행 상태 저장이 충돌로 5번 실패 - 표지 배정·실행 기록이 사라짐)
+lab/art/pool/assigned.json merge=json3
+etf_api_usage_log.json merge=json3
+key_alerts.json merge=json3
+lab/publish_schedule.json merge=json3
