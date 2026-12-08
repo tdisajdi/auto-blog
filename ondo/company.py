@@ -265,7 +265,7 @@ def div_odd_lines(div, f2):
     return out
 
 
-def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, quarters=None, rets=None, bench_name="", own=None, peers=None, fin_src=""):
+def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, quarters=None, rets=None, bench_name="", own=None, peers=None, fin_src="", q_src=""):
     """모은 자료 → (사실 자료 글, 시스템이 넣는 표 HTML). weights: [(ETF, 이름, 비중%)]."""
     from ondo.media import charts
     import guide_calcs as gc
@@ -306,7 +306,7 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
                 lines.append(f"- 매출 변화: {fin[0][0]}년 → {fin[-1][0]}년 {(fin[-1][1] / fin[0][1] - 1) * 100:+.1f}% "
                              f"(연평균 {((fin[-1][1] / fin[0][1]) ** (1 / n) - 1) * 100:+.1f}%)")
     if quarters:      # 12-02 T15
-        lines.append("[최근 분기 실적 - Yahoo Finance 분기 손익계산서, 달력 달 기준(회사의 회계 분기 이름과 다를 수 있음)]")
+        lines.append(f"[최근 분기 실적 - {q_src or 'Yahoo Finance 분기 손익계산서'}, 달력 달 기준(회사의 회계 분기 이름과 다를 수 있음)]")
         for end, r, op in quarters:
             lines.append(f"- {quarter_label(end)}: 매출 {money(r, kr)}" + (f", 영업이익 {money(op, kr)}(영업이익률 {op / r * 100:.1f}%)" if op is not None else ""))
         last = quarters[-1]
@@ -438,9 +438,10 @@ def _collect(ticker, ea, macro_data):
     h = gc._hist(ticker, period="10y")
     hp = gc._hist(ticker, period="10y", adjust=False)    # 12-08: 낙폭·최고가는 원래 주가로(자료 줄 '배당 제외 가격'과 맞춤, 뉴스의 '사상 최고가'와 같은 기준)
     dd = gc.calc_drawdown(hp["Close"]) if hp is not None else None
-    extra = {"quarters": [], "rets": {}, "bench_name": "", "own": {}, "peers": [], "fin_src": fin_src}     # 12-02 T15
+    extra = {"quarters": [], "rets": {}, "bench_name": "", "own": {}, "peers": [], "fin_src": fin_src, "q_src": ""}     # 12-02 T15
     try:
-        extra["quarters"] = parse_quarters(t.quarterly_income_stmt)
+        from ondo import sec            # 12-08: 미국 회사 분기도 SEC 공시 값으로(테슬라: Yahoo가 구조조정 비용을 빼 영업이익이 큼)
+        extra["quarters"], extra["q_src"] = sec.check_quarters(ticker, parse_quarters(t.quarterly_income_stmt))
     except Exception as e:
         print(f"⚠️ 분기 실적 실패: {type(e).__name__}: {e}")
     try:

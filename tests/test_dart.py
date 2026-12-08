@@ -80,3 +80,13 @@ def test_sec_without_contact_keeps_yahoo(monkeypatch):
     monkeypatch.delenv("SEC_CONTACT_EMAIL", raising=False)
     fin = [(2025, 1.0, 1.0, 1.0)]
     assert sec.check("AAPL", fin) == (fin, "", []) and sec.check("005930.KS", fin) == (fin, "", [])
+
+
+def test_sec_quarter_q4_from_annual_minus_9m():
+    from ondo import sec
+    U = lambda st, en, v, form="10-Q", filed="2025-01-01": {"start": st, "end": en, "val": v, "form": form, "filed": filed}
+    facts = {"facts": {"us-gaap": {"Revenues": {"units": {"USD": [
+        U("2025-07-01", "2025-09-30", 30), U("2025-01-01", "2025-09-30", 80),
+        U("2025-01-01", "2025-12-31", 110, "10-K", "2026-02-01")]}}}}}
+    q = sec.parse_quarter_facts(facts)
+    assert q["2025-09-30"]["rev"] == 30 and q["2025-12-31"]["rev"] == 30
