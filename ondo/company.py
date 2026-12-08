@@ -428,7 +428,8 @@ def _collect(ticker, ea, macro_data):
         print(f"⚠️ 실적 자료 실패: {type(e).__name__}: {e}")
         fin = []
     h = gc._hist(ticker, period="10y")
-    dd = gc.calc_drawdown(h["Close"]) if h is not None else None
+    hp = gc._hist(ticker, period="10y", adjust=False)    # 12-08: 낙폭·최고가는 원래 주가로(자료 줄 '배당 제외 가격'과 맞춤, 뉴스의 '사상 최고가'와 같은 기준)
+    dd = gc.calc_drawdown(hp["Close"]) if hp is not None else None
     extra = {"quarters": [], "rets": {}, "bench_name": "", "own": {}, "peers": []}     # 12-02 T15
     try:
         extra["quarters"] = parse_quarters(t.quarterly_income_stmt)

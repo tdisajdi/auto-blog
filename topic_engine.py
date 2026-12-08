@@ -244,11 +244,15 @@ def _link_candidates(title_seed):
     from ondo.checks.lint import _grams
     replace_url = os.environ.get("REPLACE_URL", "").strip().rstrip("/")
     seed = _grams(title_seed)
+    _m = re.search(r"[?&]p=(\d+)", replace_url)
+    _rid = _m.group(1) if _m else ""
     out = []
     # 7월 QQQ 시험 글(품질 문제로 사용자가 지울 예정)은 추천하지 않는다 - 지우면 끊긴 링크가 됨(2026-11-05)
     min_date = os.environ.get("LINK_MIN_DATE", "2026-10-01")
     for p in get_wordpress_recent_posts() or []:
         if replace_url and str(p.get("link", "")).rstrip("/") == replace_url:
+            continue
+        if _rid and str(p.get("id")) == _rid:      # 12-08 854: ?p=번호로 주면 예쁜 주소와 글자가 달라 자기 글을 추천(2번째)
             continue
         if p.get("date") and p["date"] < min_date:
             continue
