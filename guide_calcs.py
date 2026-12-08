@@ -473,7 +473,7 @@ def render_fx_hedge(r, asset, hedged_name, more=()):
         rows += [[f"{a} (달러 기준)", _pct(x["usd"])], [f"{a} 원화 환산(환노출)", _pct(x["krw_unhedged"])],
                  [f"{hn} (환헤지)", _pct(x["hedged"])]]
     rows.insert(0, ["원/달러 환율 변화", _pct(r["fx"])])
-    note = ("Yahoo Finance 종가(배당 제외 가격), 최근 약 1년, ondo 계산. 원화 환산 = 달러 가격 × 원/달러 환율. "
+    note = ("Yahoo Finance 종가(배당·분배금 재투자 기준), 최근 약 1년, ondo 계산. 원화 환산 = 달러 가격 × 원/달러 환율. "
             "환헤지 ETF는 운용 방식·비용·추적 대상이 달라 차이가 환율 효과만은 아님. " + PAST_NOTE)
     table = charts.table_html("같은 자산, 환율을 막았을 때와 그대로 뒀을 때(최근 1년)", ["구분", "수익률"], rows, note)
     facts = (HEAD + "\n" + "\n".join(lines) + f"\n- {note}\n"

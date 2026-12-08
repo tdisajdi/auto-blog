@@ -43,8 +43,12 @@ def _add_scenario_analysis(etf_data_cache, title_tickers):
         div_tax_label = "배당세(미국 원천징수 15%)" if overseas else "배당소득세(15.4%)"
         sale_tax_note = ("매도 차익 세금(연 250만 원 공제 후 22%)은 빠져 있습니다." if overseas
                          else "매도 차익 세금(일반계좌 15.4%, 국내 주식형 ETF는 비과세)은 빠져 있습니다.")
-        tax_on_dividend = total_5y_dividend * div_tax_rate
-        net_after_tax = (final_value_5y - principal) + (total_5y_dividend - tax_on_dividend)
+        # 12-08 498400: CAGR이 배당 재투자 기준(수정주가)이라 평가액에 배당이 이미 들어 있음 → 배당을 또 더하지 않고 세금만 뺌
+        _cc = "커버드콜" in f"{d.get('name', '')} {d.get('short_name', '')} {d.get('index', '')}"
+        tax_on_dividend = 0 if _cc else total_5y_dividend * div_tax_rate
+        net_after_tax = (final_value_5y - principal) - tax_on_dividend
+        if _cc:   # 국내 커버드콜 분배금은 옵션 프리미엄분 비과세·주식 배당분만 과세, 비중은 달마다 운용사 공지(자료에 없음)
+            div_tax_label = "분배금 세금(옵션 프리미엄분 비과세·과세 비중은 달마다 운용사 공지 - 금액 계산 안 함)"
 
         # [수정] "5년 후 평가액"이 원금보다 늘었는지 줄었는지와 무관하게 항상
         # 빨강으로 고정되어 있었음. CAGR이 음수(예: IBIT처럼 -18%)면 실제로는
@@ -57,7 +61,7 @@ def _add_scenario_analysis(etf_data_cache, title_tickers):
         html += f"""
 <div style="margin-top:20px;padding:15px;background:#fafafa;border:1px solid #e0e0e0;border-radius:6px;">
 <p style="margin:0 0 10px 0;font-weight:bold;color:#333;">{ticker_clean} - 실제 데이터 기반 연평균성장률(CAGR {annual_return_estimate*100:.1f}%) 기준: 1,000만원 5년 보유 시뮬레이션</p>
-<p style="margin:0 0 10px 0;font-size:12px;color:#888;">※ 이 CAGR은 <strong>{period_txt}</strong>(배당 제외 가격 기준)으로 계산한 값으로, 앞서 본 최근 1년 수익률과는 <strong>기준 기간이 다릅니다</strong>. 과거 수익률을 5년 동안 똑같이 이어 간다고 가정한 계산일 뿐, 앞으로의 수익을 뜻하지 않습니다.</p>
+<p style="margin:0 0 10px 0;font-size:12px;color:#888;">※ 이 CAGR은 <strong>{period_txt}</strong>(배당(분배금) 재투자 기준)으로 계산한 값으로, 앞서 본 최근 1년 수익률과는 <strong>기준 기간이 다릅니다</strong>. 과거 수익률을 5년 동안 똑같이 이어 간다고 가정한 계산일 뿐, 앞으로의 수익을 뜻하지 않습니다.</p>
 <table style="width:100%;border-collapse:collapse;font-size:13px;margin-top:10px;">
 <tr style="background:#f5f5f5;">
 <th style="border:1px solid #ddd;padding:10px;text-align:left;">항목</th>
@@ -68,16 +72,16 @@ def _add_scenario_analysis(etf_data_cache, title_tickers):
 <td style="border:1px solid #ddd;padding:10px;text-align:right;">1,000만원</td>
 </tr>
 <tr>
-<td style="border:1px solid #ddd;padding:10px;">5년 후 유가증권 평가액</td>
+<td style="border:1px solid #ddd;padding:10px;">5년 후 평가액(배당 재투자 포함)</td>
 <td style="border:1px solid #ddd;padding:10px;text-align:right;"><span style="color:{value_color};">약 {int(final_value_5y/10000):,}만원</span></td>
 </tr>
 <tr>
-<td style="border:1px solid #ddd;padding:10px;">배당금 합계(세전)</td>
-<td style="border:1px solid #ddd;padding:10px;text-align:right;">{int(total_5y_dividend/10000):,}만원</td>
+<td style="border:1px solid #ddd;padding:10px;">그중 배당(지금 배당률로 5년, 세전·참고)</td>
+<td style="border:1px solid #ddd;padding:10px;text-align:right;">약 {int(total_5y_dividend/10000):,}만원</td>
 </tr>
 <tr>
 <td style="border:1px solid #ddd;padding:10px;">{div_tax_label}</td>
-<td style="border:1px solid #ddd;padding:10px;text-align:right;"><span style="color:#2166ac;">-{int(tax_on_dividend/10000):,}만원</span></td>
+<td style="border:1px solid #ddd;padding:10px;text-align:right;"><span style="color:#2166ac;">{('-' + format(int(tax_on_dividend/10000), ',') + '만원') if tax_on_dividend else '-'}</span></td>
 </tr>
 <tr style="background:#f0f0f0;font-weight:bold;">
 <td style="border:1px solid #ddd;padding:10px;">5년 후 총 순수익</td>
@@ -441,7 +445,7 @@ def _create_backtest_simulation_chart(ticker, data, wrapper_style, usd_krw_rate=
             caption = (
                 f'<p style="font-size:12px;color:#888;margin-top:8px;text-align:center;">'
                 f'※ {period_txt} 실제 가격 데이터를 기반으로, {amount_str}{currency_symbol}을 처음에 한 번에 투자(거치식)했을 때와 '
-                f'매달 나누어 투자(적립식)했을 때의 평가금액 변화를 비교한 시뮬레이션입니다. 배당 재투자, 세금, 환율 변동은 반영되지 않았습니다.'
+                f'매달 나누어 투자(적립식)했을 때의 평가금액 변화를 비교한 시뮬레이션입니다. 배당(분배금)은 재투자한 것으로 계산했고(수정주가), 세금·환율 변동은 반영되지 않았습니다.'
                 f'</p>'
             )
 
@@ -474,7 +478,7 @@ def _create_backtest_simulation_chart(ticker, data, wrapper_style, usd_krw_rate=
         caption = (
             f'<p style="font-size:12px;color:#888;margin-top:8px;text-align:center;">'
             f'※ {period_txt} 실제 가격 데이터를 기반으로, {amount_str}{currency_symbol}을 처음에 한 번에 투자(거치식)했을 때와 '
-            f'매달 나누어 투자(적립식)했을 때의 평가금액 변화를 비교한 시뮬레이션입니다. 배당 재투자, 세금, 환율 변동은 반영되지 않았습니다.'
+            f'매달 나누어 투자(적립식)했을 때의 평가금액 변화를 비교한 시뮬레이션입니다. 배당(분배금)은 재투자한 것으로 계산했고(수정주가), 세금·환율 변동은 반영되지 않았습니다.'
             f'</p>'
         )
 

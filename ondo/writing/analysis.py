@@ -152,7 +152,7 @@ def _mdd_story(m):
         t += f", 그 뒤 {m['recovered']}에 고점 가격을 되찾음(바닥에서 약 {m['recover_days']}일 걸림)"
     else:
         t += f", 아직 그 고점 가격을 되찾지 못함(지금 고점 대비 {m['now_vs_peak']:+.2f}%)"
-    return t + ". 배당 제외 가격 기준"
+    return t + ". 배당(분배금) 재투자 기준(수정주가)"
 
 
 _KR_NON_EQUITY_WORDS = ("채", "금리", "CD", "KOFR", "머니마켓", "MMF", "단기자금", "통안", "레버리지", "인버스", "선물", "커버드콜")
@@ -183,7 +183,7 @@ def ticker_facts(ticker, d, ea, today_label):
              _line("투자 대상 설명(운용사 원문 요약, 영어면 뜻만 옮길 것)", (d.get("description") or "")[:220] or None),
              _line("운용보수(연)", d.get("expense_ratio")),
              _line("순자산(규모)", d.get("aum_str")),
-             _line(f"기간별 가격 수익률({today_label} 기준, 배당 제외)", rets or None),
+             _line(f"기간별 수익률({today_label} 기준, 배당(분배금) 재투자 기준)", rets or None),
              _line(cagr_label(d), f"{cagr * 100:.1f}%" if isinstance(cagr, (int, float)) else None),
              _line(f"최대 낙폭({_mdd_window(d)}, 고점 대비 가장 크게 떨어진 정도)", d.get("mdd")),
              _line("최대 낙폭의 경과(코드 계산 - 장기 보유 판단 기준)", _mdd_story(d.get("mdd_detail"))),
@@ -198,14 +198,18 @@ def ticker_facts(ticker, d, ea, today_label):
                    "'줄어든 적 N회'는 직전 회차보다 줄어든 회차 수. 배당이 늘거나 준 이유는 이 자료에 없음)", d.get("dividend_yoy") or None),
              # 11-10 점검: 코드는 '최근 1년 합계 ÷ 그 전 1년 합계'(1년 변화)인데 '연평균 배당 증가율'로 쓰라고 해서 VOO 글이 '장기 연평균'으로 씀
              _line("최근 1년 배당 합계 증가율(그 전 1년 합계 대비, 코드 계산 - 여러 해 평균이 아니라 한 해 변화)", d.get("dividend_growth_rate")),
-             _line("1,000만 원을 한 번에 넣었다면(가격 기준 계산, 배당 제외)", d.get("simulated_result")),
+             _line("1,000만 원을 한 번에 넣었다면(배당(분배금) 재투자 기준)", d.get("simulated_result")),
              _line("환율 영향", d.get("fx_exposure")),
              # 11-25: 계좌 사실을 '꼭 넣을 내용'으로 줘서 모든 글에 같은 문단 + 검토가 빼면 '누락' 지적(823) → 선택으로 밝힘(원칙 L1·L13)
              _line("계좌(이 글의 주제가 아니면 빠져도 누락 아님)", ea.OVERSEAS_ACCOUNT_NOTE if overseas else "국내 상장 ETF라 ISA·연금저축·IRP 계좌로도 살 수 있음"),
              ]
     # 세금: 코드가 직접 계산(가정을 이름표에 붙인다)
     y = _num(d.get("yield"))
-    if y and y > 0:
+    _cc = not overseas and "커버드콜" in f"{d.get('name', '')} {d.get('index', '')}"
+    if y and y > 0 and _cc:   # 12-08 498400: 국내 커버드콜 분배금은 옵션 프리미엄분 비과세·주식 배당분만 과세, 비중은 달마다 공지
+        lines.append(f"- 분배금 세금: 커버드콜 분배금 중 옵션 프리미엄에서 나온 몫은 비과세, 주식 배당에서 나온 몫만 배당소득세 15.4%. "
+                     "과세되는 비중은 달마다 운용사가 공지하고 이 자료에는 없음 - 세금 금액을 계산해 쓰지 말 것")
+    elif y and y > 0:
         div = 100_000_000 * y / 100
         rate = ea.TAX_US_DIVIDEND_WITHHOLDING if overseas else ea.TAX_DOMESTIC_DIVIDEND
         lines.append(f"- 배당 세금 예시(코드 계산): 투자금 1억 원 × 배당수익률 {y:.2f}% = 연 배당 {_won(div)} → "
@@ -216,7 +220,7 @@ def ticker_facts(ticker, d, ea, today_label):
         lines.append(f"- 매매차익 세금 예시(코드 계산): 한 해 이익 1,000만 원이면 연 250만 원 공제 후 22% → 양도소득세 {_won(cg)}"
                      "(다음 해 5월 직접 신고, 해외 주식 이익·손실은 합산해서 계산)")
     elif kr_equity_tax_free(d):     # 12-02: 국내 주식형에 해외지수 세금을 쓰던 것(1136 반도체 ETF)
-        lines.append("- 매매차익 세금: 국내 주식형 ETF라 매매차익은 비과세, 분배금(배당)만 배당소득세 15.4%")
+        lines.append("- 매매차익 세금: 국내 주식형 ETF라 매매차익은 비과세" + (", 분배금 세금은 위 줄" if _cc else ", 분배금(배당)만 배당소득세 15.4%"))
     elif str(d.get("fx_exposure", "")).startswith("있음 (국내 상장이지만 해외 자산"):
         lines.append(f"- 매매차익 세금 예시(코드 계산): 국내 상장 해외지수 ETF는 한 해 이익 1,000만 원이면 15.4% → {_won(gain * ea.TAX_DOMESTIC_DIVIDEND)}"
                      f", ISA(일반형)라면 200만 원 공제 후 9.9% → {_won(max(0, gain - ea.ISA_TAX_FREE_LIMIT) * ea.ISA_SEPARATE_TAX)}")
@@ -288,7 +292,7 @@ def same_period_block(etf_list, closes=None):
     start, end = df.index[0], df.index[-1]
     years = max((end - start).days / 365.25, 0.1)
     n_word = "두" if len(tickers) == 2 else f"{len(tickers)}개"
-    lines = [f"[같은 기간 비교 - 코드 계산, {n_word} ETF 모두 자료가 있는 {start:%Y-%m-%d}~{end:%Y-%m-%d}(약 {years:.1f}년), 배당 제외 가격 기준. "
+    lines = [f"[같은 기간 비교 - 코드 계산, {n_word} ETF 모두 자료가 있는 {start:%Y-%m-%d}~{end:%Y-%m-%d}(약 {years:.1f}년), 배당(분배금) 재투자 기준. "
              "연평균(CAGR) 대신 이 숫자로 비교하세요]"]
     for t in tickers:
         c = df[t]
@@ -399,11 +403,11 @@ def cagr_label(d):
     VOO 글이 '상장 이후 연평균 11.7%'라고 잘못 씀(실제는 최근 5년). 잰 기간을 그대로 이름표에 쓴다."""
     y = d.get("cagr_years")
     if isinstance(y, (int, float)) and y >= 4.9:
-        return "최근 5년 연평균 수익률(CAGR, 배당 제외 가격 기준 - 최근 5년 최대 낙폭·5년 시뮬레이션과 같은 기간)"
+        return "최근 5년 연평균 수익률(CAGR, 배당(분배금) 재투자 기준 - 최근 5년 최대 낙폭·5년 시뮬레이션과 같은 기간)"
     if isinstance(y, (int, float)) and y > 0:
         return (f"상장 이후 연평균 수익률(CAGR, 약 {y:.1f}년치 자료" + (f" - {d['inception_date']} 상장" if d.get("inception_date") not in _EMPTY else "")
-                + ", 배당 제외 가격 기준. 기간이 다른 ETF와 직접 비교 금지)")
-    return "연평균 수익률(CAGR, 배당 제외 가격 기준. 기간이 다른 ETF와 직접 비교 금지)"
+                + ", 배당(분배금) 재투자 기준. 기간이 다른 ETF와 직접 비교 금지)")
+    return "연평균 수익률(CAGR, 배당(분배금) 재투자 기준. 기간이 다른 ETF와 직접 비교 금지)"
 
 
 def fact_sheet(etf_list, cache, ea, macro, news, drawer_html, today_label, previous_analyses=None):

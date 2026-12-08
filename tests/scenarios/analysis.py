@@ -100,7 +100,7 @@ m = _ea._drawdown_detail(_long)
 assert m["peak"] == "2022-08-01" and m["recovered"] and m["recover_days"] > 0 and m["pct"] < 0, m
 from ondo.writing import analysis as _an
 st = _an._mdd_story(m)
-assert "고점 가격을 되찾음" in st and "배당 제외" in st, st
+assert "고점 가격을 되찾음" in st and "재투자 기준" in st, st
 m2 = _ea._drawdown_detail(_pd.Series(list(range(100, 140)) + list(range(140, 110, -1)), index=_pd.date_range("2022-01-03", periods=70, freq="7D"), dtype=float))
 assert m2["recovered"] is None and "되찾지 못함" in _an._mdd_story(m2), m2
 print("mdd recovery ok")
@@ -212,3 +212,14 @@ for _ in range(30):
     for _p in _sel._find_comparison_partner("EEM"):
         assert _sel._region(_p) in ("EM", None), _p
 print("comparison region ok")
+
+# 12-08 498400: 시나리오 CAGR은 배당 재투자 기준 → 배당을 또 더하지 않음, 국내 커버드콜은 세금 금액 계산 안 함
+import re as _re
+from ondo.etf.visuals import _add_scenario_analysis
+def _net(h):
+    return int(_re.search(r"5년 후 총 순수익.*?약 (-?[\d,]+)만원", h, _re.S).group(1).replace(",", ""))
+_g = round((10_000_000 * 1.1 ** 5 - 10_000_000) / 10000)
+_h = _add_scenario_analysis({"360750.KS": {"yield": "10.00%", "cagr": 0.10, "cagr_years": 5.0, "name": "TIGER 미국S&P500"}}, ["360750.KS"])
+assert _net(_h) <= _g, _h
+_h = _add_scenario_analysis({"498400.KS": {"yield": "20.00%", "cagr": 0.10, "cagr_years": 5.0, "name": "KODEX 200타겟위클리커버드콜"}}, ["498400.KS"])
+assert "과세 비중은 달마다 운용사 공지" in _h and abs(_net(_h) - _g) <= 1, _h
