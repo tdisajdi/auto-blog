@@ -135,6 +135,7 @@ env:
   BLOG_CATEGORY: etf
   GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}   # 12-03 서치콘솔 자동(site_pages/gsc.py), 없으면 건너뜀
   GSC_SITE_URL: https://ondo99.com/
+  DART_API_KEY: ${{ secrets.DART_API_KEY }}   # 12-08 한국 기업 연간 실적 공시 대조(ondo/dart.py), 없으면 Yahoo 그대로
 
 jobs:
   # ============================================================

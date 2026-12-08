@@ -1,0 +1,43 @@
+"""12-08 DART 공시 대조(ondo/dart.py) - 네트워크 없이 응답 해석·대조만."""
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+from ondo import dart
+
+
+def _it(div, nm, a, b, c):
+    return {"bsns_year": "2025", "fs_div": div, "sj_div": "IS", "account_nm": nm,
+            "thstrm_amount": a, "frmtrm_amount": b, "bfefrmtrm_amount": c}
+
+
+def test_parse_prefers_consolidated():
+    items = [_it("OFS", "매출액", "1", "1", "1"),
+             _it("CFS", "매출액", "300,870,903,000,000", "258,935,494,000,000", "302,231,360,000,000"),
+             _it("CFS", "영업이익", "32,725,961,000,000", "6,566,976,000,000", "43,376,630,000,000"),
+             _it("CFS", "당기순이익(손실)", "34,451,351,000,000", "15,487,100,000,000", "55,654,077,000,000")]
+    vals, basis = dart.parse_accounts(items)
+    assert basis == "CFS"
+    assert vals[2025]["rev"] == 300870903000000 and vals[2023]["op"] == 43376630000000
+    assert vals[2024]["net"] == 15487100000000
+
+
+def test_reconcile_replaces_and_reports():
+    fin = [(2023, 100.0, 10.0, 8.0), (2024, 200.0, 20.0, 15.0), (2025, 300.0, 30.0, 25.0)]
+    d = {2024: {"rev": 210.0, "op": 20.0, "net": 15.0}, 2025: {"rev": 300.0, "op": 30.0, "net": 25.0}}
+    new, diffs, ok, no_rev = dart.reconcile(fin, d)
+    assert new[1] == (2024, 210.0, 20.0, 15.0) and new[0] == fin[0]
+    assert ok == [2024, 2025] and diffs == [(2024, "매출", 200.0, 210.0)] and no_rev == []
+
+
+def test_financial_company_keeps_yahoo_revenue():
+    fin = [(2025, 21.0, None, 5.8)]
+    new, diffs, ok, no_rev = dart.reconcile(fin, {2025: {"op": 7.5, "net": 5.9}})
+    assert new == [(2025, 21.0, None, 5.9)] and no_rev == [2025] and diffs == []
+
+
+def test_check_without_key_keeps_yahoo(monkeypatch):
+    monkeypatch.delenv("DART_API_KEY", raising=False)
+    fin = [(2025, 1.0, 1.0, 1.0)]
+    assert dart.check("005930.KS", fin) == (fin, "", [])
+    assert dart.check("AAPL", fin) == (fin, "", [])
