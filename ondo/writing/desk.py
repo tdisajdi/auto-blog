@@ -668,8 +668,10 @@ def write_article(*, kind_label, title_seed, facts_text, rules, category_label, 
     if kind_label == "기업 소개":   # 12-01: 기업 글의 '판단 기준' = 이 회사 숫자를 다시 볼 때 볼 것 - 직접 vs ETF 중 고르는 기준이 아님(832)
         common = [COMMON_MUST[0], COMPANY_MUST]
     must_answer = list(must_answer or []) + [q for q in common if q not in (must_answer or [])]
-    if lead and lead["q"] not in must_answer:
+    if lead and lead["q"] not in must_answer and not lead.get("intro_answered"):
         must_answer = [lead["q"]] + must_answer       # 검토도 이 질문에 답했는지 봄
+    # 12-09 884 5차: 도입 첫 문단이 답하는 질문(intro_answered)을 꼭 답할 목록에 넣으면 검토가 도입을 안 세고 '[누락]'을 냄
+    # → 본문에 또 쓰면 되풀이(R8·R9)로 진동. 도입 답은 독자 가치 '제목 질문에 답함'이 봄
     plan = make_plan(kind_label, title_seed, facts_text, memo, log, drawer=drawer, avoid=avoid_visuals, must=must_answer, lead=lead)
     plan["_drawer"] = drawer or []
     posts = recent_posts or []
