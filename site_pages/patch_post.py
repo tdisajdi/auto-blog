@@ -107,6 +107,9 @@ def main(slug):
     ex_p = [p for p in patches if p.get("field") == "excerpt"]
     ti_p = [p for p in patches if p.get("field") == "title"]          # 11-21: 제목도 고칠 수 있게(새 숫자 금지 같음)
     facts = _facts_for(str(j["ID"]))
+    _fx = os.path.join(ROOT, "lab", "patches", f"{slug}.facts.txt")   # 12-08: 공시 대조로 바뀐 숫자(코드 실행 결과)를 고칠 때 넣을 수 있게
+    if os.path.exists(_fx):
+        facts = (facts or "") + "\n" + open(_fx, encoding="utf-8").read()
     new, probs = apply(j["content"], body_p, facts) if body_p else (j["content"], [])
     # 12-02 1136: 제목·요약문 숫자는 본문·계산 자료에 있으면 지어낸 게 아님(상품 이름 'TOP2'·'1Q'·'3종'에서 멈춤)
     _base = j["content"] + " " + (facts or "")

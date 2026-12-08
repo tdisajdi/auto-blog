@@ -1,0 +1,12 @@
+[
+ {
+  "old": "$5.58 billion</td>\n<td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">20.7%</td>",
+  "new": "$4.22 billion</td>\n<td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">15.7%</td>",
+  "why": "12-08 SEC 공시 대조: 2023 회계연도 영업이익 Yahoo 55.8억 달러는 틀림 → 공시(10-K) 42.2억 달러, 영업이익률 15.7%"
+ },
+ {
+  "old": "The operating margin jumped from 20.7% in 2023",
+  "new": "The operating margin jumped from 15.7% in 2023",
+  "why": "12-08 SEC 공시 대조: 2023 회계연도 영업이익 Yahoo 55.8억 달러는 틀림 → 공시(10-K) 42.2억 달러, 영업이익률 15.7%"
+ }
+]
