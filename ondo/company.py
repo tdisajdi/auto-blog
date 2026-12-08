@@ -351,7 +351,7 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
         lines.append("- 비중은 매일 조금씩 바뀜(가격 변동·리밸런싱). 직접 사면 산 돈 전부가 이 회사(내 자산 전부가 아님), ETF로 사면 나머지는 다른 종목에 나뉨 - 어느 쪽이 낫다고 판단하지 말 것")
     rows_p = []
     if own and (own.get("pe") or own.get("margin") is not None):
-        lines.append("[같은 업종 회사와 비율로 보기 - Yahoo Finance, 자료 받은 날 기준. PER은 지난 12개월 이익 기준(앞으로의 예상 아님). "
+        lines.append("[같은 업종 회사와 비율로 보기 - " + ("PER은 Yahoo Finance, 매출 증가·영업이익률은 공시 대조 값" if fin_src else "Yahoo Finance") + ", 자료 받은 날 기준. PER은 지난 12개월 이익 기준(앞으로의 예상 아님). "
                      "비율만 비교하고 어느 회사가 낫다·싸다·비싸다고 판단하지 말 것]")
         def _pline(nm_, r):
             parts = []
@@ -390,7 +390,7 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
                                   f"{fin_src or 'Yahoo Finance 손익계산서'}(회계연도 기준), ondo 정리." + ("" if kr else " 달러 기준."))
     if rows_p:
         html += charts.table_html(f"{nm} · 같은 업종 회사 비율 비교", ["회사", "매출 연평균 증가", "영업이익률", "PER"], rows_p,
-                                  "Yahoo Finance(자료 받은 날 기준), ondo 계산. 매출 증가는 최근 회계연도까지의 연평균, PER은 지난 12개월 이익 기준. 회사마다 회계연도가 다를 수 있음.")
+                                  ("PER: Yahoo Finance(자료 받은 날 기준), 매출 증가·영업이익률: 공시(SEC·DART) 대조 값" if fin_src else "Yahoo Finance(자료 받은 날 기준)") + ", ondo 계산. 매출 증가는 최근 회계연도까지의 연평균, PER은 지난 12개월 이익 기준. 회사마다 회계연도가 다를 수 있음.")
     if rows_w:
         html += charts.table_html(f"ETF로 사면 {eun(nm)} 얼마나 들어갈까", ["ETF", f"{nm} 비중", "100만 원 중 몫"], rows_w,
                                   "각 ETF 상위 보유 종목 자료(제공처 갱신 시점 기준), ondo 계산. 비중은 매일 바뀜. " + PAST_NOTE.replace("과거 자료로 계산한 값일 뿐 ", ""))
