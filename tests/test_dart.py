@@ -99,3 +99,14 @@ def test_sec_ifrs_picks_matching_currency():
                                       "ProfitLossFromOperatingActivities": {"units": {"TWD": R(1700)}}}}}
     out = sec.parse_facts(facts, ref=3700)
     assert out.pop("_unit") == "TWD" and out == {2025: {"rev": 3800.0, "op": 1700.0}}
+
+
+def test_stale_record_after_rewrite(tmp_path, monkeypatch):
+    """12-08 870: 다시 쓰기 뒤 실행 기록이 없으면 옛 기록을 쓰지 않음."""
+    from site_pages import publish_passed as pp
+    (tmp_path / "lab" / "patches").mkdir(parents=True)
+    (tmp_path / "lab" / "patches" / "9.before-rewrite-202612080218.json").write_text("[]")
+    monkeypatch.setattr(pp, "ROOT", str(tmp_path))
+    assert pp.stale_after_rewrite(9, {"started_at": "2026-11-22T03:00:00"})
+    assert not pp.stale_after_rewrite(9, {"started_at": "2026-12-08T03:00:00"})
+    assert not pp.stale_after_rewrite(8, {"started_at": "2026-11-22T03:00:00"})
