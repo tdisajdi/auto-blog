@@ -75,25 +75,40 @@ def parse_accounts(items):
 
 
 def annual(stock_code, years):
-    """원하는 회계연도들의 사업보고서 주요 계정. 한 번 부르면 3년치가 오므로 최신 해부터 3년 간격으로."""
+    """원하는 회계연도들의 사업보고서 주요 계정. 한 번 부르면 3년치가 오므로 최신 해부터.
+    12-08 삼성바이오로직스: 최근 보고서는 분할 때문에 지난 해 숫자를 다시 써서(2023 매출 3.69조 → 2.94조) 옛 보고서와 기준이 다름 →
+    옛 보고서의 겹치는 해가 최신 보고서와 1% 넘게 다르면 거기서 멈춤(기준이 섞인 연도 비교를 막음). 반환 (값, 기준, 재작성 여부)."""
     cc = corp_code(stock_code)
     if not cc:
-        return {}, None
-    got, basis = {}, None
-    want = sorted(set(years), reverse=True)
-    for y in want:
-        if y in got:
-            continue
+        return {}, None, False
+    got, basis, restated = {}, None, False
+    lo, y = min(years), max(years)
+    for _ in range(4):                  # 최신 보고서 → 그 보고서의 가장 옛 해를 사업연도로 다시 불러 한 해를 겹치게(재작성 확인)
         r = _get("fnlttSinglAcnt.json", {"corp_code": cc, "bsns_year": str(y), "reprt_code": "11011"}).json()
         if r.get("status") != "000":
-            continue            # 013 = 자료 없음(아직 사업보고서 전 등)
+            if got:
+                break           # 중간이 비면 더 옛 해를 이어 붙이지 않음
+            y -= 1              # 013 = 자료 없음(아직 사업보고서 전 등)
+            if y < lo:
+                break
+            continue
         vals, b = parse_accounts(r.get("list") or [])
-        if b and basis and b != basis:
-            continue            # 연결·별도가 섞이지 않게
+        if not vals or (b and basis and b != basis):
+            break               # 연결·별도가 섞이지 않게
+        for yy in set(vals) & set(got):
+            for k in ("rev", "op"):
+                a, c = vals[yy].get(k), got[yy].get(k)
+                if a is not None and c is not None and abs(a - c) > TOL * max(abs(c), 1):
+                    restated = True
+        if restated:
+            break
         basis = basis or b
         for yy, v in vals.items():
             got.setdefault(yy, v)
-    return got, basis
+        if min(got) <= lo:
+            break
+        y = min(got)
+    return got, basis, restated
 
 
 def reconcile(fin, dart):
@@ -129,7 +144,7 @@ def check(ticker, fin):
         return fin, "", []
     code = ticker.split(".")[0]
     try:
-        dart, basis = annual(code, [y for y, *_ in fin])
+        dart, basis, restated = annual(code, [y for y, *_ in fin])
     except Exception as e:
         print(f"⚠️ DART 받기 실패({code}): {type(e).__name__}: {e} - Yahoo 그대로")
         return fin, "", []
@@ -140,8 +155,12 @@ def check(ticker, fin):
     for y, name, a, b in diffs:
         print(f"🔎 DART 대조 어긋남 {code} {y}년 {name}: Yahoo {a:,.0f} → 공시 {b:,.0f} (공시 값 사용)")
     print(f"✅ DART 대조 {code}: {len(ok)}개 연도 공시 값 사용({'연결' if basis == 'CFS' else '별도'}), 어긋남 {len(diffs)}건")
+    if not no_rev:                       # 공시로 확인 못 한 해는 다른 기준일 수 있어 빼고 확인된 해만(표의 연도 비교가 한 기준이 되게)
+        new = [row for row in new if row[0] in ok]
     rest = [y for y, *_ in new if y not in ok]
     src = f"금융감독원 전자공시(DART) 사업보고서({'연결' if basis == 'CFS' else '별도'} 기준)"
+    if restated:
+        src += f", {max(ok)}년 보고서가 다시 쓴 지난 해 숫자 기준"
     if no_rev:
         src += ", 매출·영업이익은 Yahoo Finance(금융사는 공시에 매출 항목이 없음)"
     if rest:

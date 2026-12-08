@@ -41,3 +41,21 @@ def test_check_without_key_keeps_yahoo(monkeypatch):
     fin = [(2025, 1.0, 1.0, 1.0)]
     assert dart.check("005930.KS", fin) == (fin, "", [])
     assert dart.check("AAPL", fin) == (fin, "", [])
+
+
+def test_restated_older_report_not_mixed(monkeypatch):
+    # 최신(2025) 보고서는 2023을 2.9로 다시 씀, 2023 보고서는 2023을 3.7로 → 2022는 붙이지 않음
+    reps = {2025: ("2.9", "3.1", "3.3"), 2023: ("3.7", "3.0", "2.5")}
+
+    class R:
+        def __init__(self, y): self.y = y
+        def json(self):
+            a = reps.get(self.y)
+            if not a:
+                return {"status": "013"}
+            cur, prev, pp = (a[2], a[1], a[0]) if self.y == 2025 else (a[0], a[1], a[2])
+            return {"status": "000", "list": [_it("CFS", "매출액", cur, prev, pp) | {"bsns_year": str(self.y)}]}
+    monkeypatch.setattr(dart, "corp_code", lambda c: "1")
+    monkeypatch.setattr(dart, "_get", lambda path, p, timeout=20: R(int(p["bsns_year"])))
+    got, basis, restated = dart.annual("207940", [2022, 2023, 2024, 2025])
+    assert restated and sorted(got) == [2023, 2024, 2025] and got[2023]["rev"] == 2.9
