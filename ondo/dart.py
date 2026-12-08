@@ -88,6 +88,8 @@ def annual(stock_code, years):
         if r.get("status") != "000":
             continue            # 013 = 자료 없음(아직 사업보고서 전 등)
         vals, b = parse_accounts(r.get("list") or [])
+        if not any("rev" in v for v in vals.values()):
+            print(f"🔎 DART {stock_code} {y} 계정 이름: {sorted({(x.get('fs_div'), x.get('account_nm')) for x in r.get('list') or []})}")
         if b and basis and b != basis:
             continue            # 연결·별도가 섞이지 않게
         basis = basis or b
