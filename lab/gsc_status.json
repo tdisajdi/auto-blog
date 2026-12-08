@@ -1,17 +1,17 @@
 {
- "checked": "2026-12-07T21:04Z",
+ "checked": "2026-12-08T06:47Z",
  "indexed": 0,
- "total": 38,
+ "total": 39,
  "sitemaps": {
   "post-sitemap.xml": {
-   "downloaded": "2026-12-07T21:00:43.008Z",
+   "downloaded": "2026-12-08T06:43:33.402Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
-   "urls": 40
+   "urls": 41
   },
   "sitemap_index.xml": {
-   "downloaded": "2026-12-07T21:00:42.738Z",
+   "downloaded": "2026-12-08T06:43:33.146Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
@@ -19,6 +19,14 @@
   }
  },
  "posts": {
+  "1264": {
+   "url": "https://ondo99.com/en/2026/12/08/korean-semiconductor-etfs-395160-0182r0-475300-compared/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
   "857": {
    "url": "https://ondo99.com/2026/12/06/india-etf-usd-krw-returns/",
    "verdict": "NEUTRAL",
@@ -30,7 +38,7 @@
   "887": {
    "url": "https://ondo99.com/2026/12/05/palantir-revenue-mdd-etf/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -70,7 +78,7 @@
   "1136": {
    "url": "https://ondo99.com/2026/12/02/etf-comparison-395160-0182r0-475300/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -94,7 +102,7 @@
   "1115": {
    "url": "https://ondo99.com/en/2026/12/01/tesla-company-overview-revenue-drawdown-etf-weights/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -126,7 +134,7 @@
   "852": {
    "url": "https://ondo99.com/2026/11/28/isa-pension-etf-tax-diff/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -158,7 +166,7 @@
   "873": {
    "url": "https://ondo99.com/2026/11/27/voo-qqq-comparison-2026/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -166,7 +174,7 @@
   "865": {
    "url": "https://ondo99.com/2026/11/26/cd-rate-money-market-parking-etf/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -190,7 +198,7 @@
   "826": {
    "url": "https://ondo99.com/2026/11/25/hedged-vs-unhedged-etf-return-difference/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -214,7 +222,7 @@
   "965": {
    "url": "https://ondo99.com/en/2026/11/24/bond-etf-interest-rates-duration-primer/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -222,7 +230,7 @@
   "776": {
    "url": "https://ondo99.com/2026/11/24/bond-etf-interest-rate-duration-guide/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
