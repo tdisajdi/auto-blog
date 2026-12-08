@@ -110,3 +110,11 @@ def test_stale_record_after_rewrite(tmp_path, monkeypatch):
     assert pp.stale_after_rewrite(9, {"started_at": "2026-11-22T03:00:00"})
     assert not pp.stale_after_rewrite(9, {"started_at": "2026-12-08T03:00:00"})
     assert not pp.stale_after_rewrite(8, {"started_at": "2026-11-22T03:00:00"})
+
+
+def test_company_lead_answer_line():
+    """12-08 881: 기업 글 lead에 도입 첫 문단용 답(낙폭 + 연간 매출 변화)."""
+    from ondo.company import company_lead
+    _t, lead = company_lead("MSFT", fin=[(2022, 100, 30, 20), (2025, 142.4, 40, 30)],
+                            dd={"now_vs_peak": -28.5, "high_date": "2025-07-28"}, own={"margin": 28.1})
+    assert "-28.5%" in lead["answer"] and "+42.4%" in lead["answer"]

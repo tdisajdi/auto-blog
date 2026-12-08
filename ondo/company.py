@@ -522,19 +522,24 @@ def company_lead(ticker, fin=None, dd=None, rets=None, bench_name="", own=None, 
     r1 = rets.get(1)
     m0 = fin[0][2] / fin[0][1] * 100 if fin and fin[0][1] and fin[0][2] is not None else None
     m1 = own.get("margin")
+    rv = (f"연간 매출 {fin[0][0]}년→{fin[-1][0]}년 {(fin[-1][1] / fin[0][1] - 1) * 100:+.1f}%"
+          if len(fin) >= 2 and fin[0][1] and fin[-1][1] else "")
     if g is not None and g >= 15 and r1 and r1[1] is not None and r1[0] < r1[1]:
         return (f"{nm}, 매출이 연평균 {g:+.1f}% 늘 때 주가는 얼마나 따라왔나",
                 {"q": f"{nm}의 매출은 연평균 {g:+.1f}%({span}) 늘었는데, 주가는 최근 1년 {r1[0]:+.1f}%로 같은 기간 {bench_name or '시장'} {r1[1]:+.1f}%보다 낮았다 - 실적과 주가는 어떻게 따로 움직였나",
-                 "words": ["매출", "주가"], "read": _y1_read(dd, r1, quarters)})
+                 "words": ["매출", "주가"], "read": _y1_read(dd, r1, quarters),
+                 "answer": f"매출 연평균 {g:+.1f}%({span}) vs 주가 최근 1년 {r1[0]:+.1f}%({bench_name or '시장'} {r1[1]:+.1f}%)"})
     if m0 is not None and m1 is not None and m0 - m1 >= 5:
         return (f"{nm}, 영업이익률이 {m0:.1f}%에서 {m1:.1f}%로 줄어드는 동안 주가는 어떻게 움직였나",
                 {"q": f"{nm}의 영업이익률은 {fin[0][0]}년 {m0:.1f}%에서 {fin[-1][0]}년 {m1:.1f}%로 줄었다 - 그동안 매출과 주가는 어떻게 움직였나",
-                 "words": ["영업이익률", "이익률"]})
+                 "words": ["영업이익률", "이익률"],
+                 "answer": f"영업이익률 {fin[0][0]}년 {m0:.1f}% → {fin[-1][0]}년 {m1:.1f}%" + (f", 같은 기간 {rv}" if rv else "")})
     if dd and dd.get("now_vs_peak") is not None and dd["now_vs_peak"] <= -25:
         hd = f"({dd['high_date']})" if dd.get("high_date") else ""
         return (f"{nm} 주가는 최고가에서 얼마나 내려와 있고, 그동안 실적은 어떻게 변했나",
                 {"q": f"{nm} 주가는 10년 최고가{hd}보다 {dd['now_vs_peak']:.1f}% 낮다 - 그동안 매출·이익은 어떻게 변했나",
-                 "words": ["최고가"]})
+                 "words": ["최고가"],
+                 "answer": f"주가는 10년 최고가{hd}보다 {dd['now_vs_peak']:.1f}% 낮음" + (f", 그동안 {rv}" if rv else "")})
     if g is not None and m1 is not None:
         return (f"{nm}, 매출 연평균 {g:+.1f}%·영업이익률 {m1:.1f}%는 같은 업종과 비교하면 어떤가",
                 {"q": f"{nm}의 매출 연평균 {g:+.1f}%({span})·영업이익률 {m1:.1f}%는 같은 업종 회사와 비교하면 어느 정도인가(비율만, 낫다·싸다 판단 없이)",
@@ -590,6 +595,11 @@ def run_company(ticker, ea):
     # 11-21 알파벳: 배당이 5년치가 안 되면(div=False) 제목·출처에 '배당'을 넣지 않음 - bool(div)
     t_lead, lead = company_lead(ticker, fin=fin, dd=dd, rets=extra.get("rets"), bench_name=extra.get("bench_name", ""), own=extra.get("own"),
                                  quarters=extra.get("quarters"))
+    if lead and lead.get("answer"):     # 12-08 881: 도입 첫 문단에 제목 질문의 답이 없다는 지적 2번 - 나라·비교 글처럼 코드가 답 한 쌍을 줌
+        facts = (f"[이 글의 답 - 도입 첫 문단에 한 번, 이 숫자 그대로] {lead['answer']} - 첫 섹션은 이 숫자를 다시 늘어놓지 말고 "
+                 "그렇게 된 과정(어느 해·어느 분기에 꺾였나)을 풀이\n") + facts
+        lead["intro_answered"] = True
+        lead["intro_note"] = "그렇게 된 과정(어느 해·어느 분기에 꺾이거나 늘었나)"
     if lead and lead.get("read"):       # 12-02 832 2차: 첫 섹션 질문에 답할 경로(코드 계산)
         facts += "\n[첫 섹션 질문을 읽을 점 - 코드 계산, 이 순서로 이어 쓸 것]\n" + "\n".join(f"- {x}" for x in lead["read"]) + "\n"
     produce_article(kind_label="기업 소개", title_seed=t_lead or title_seed(ticker, bool(weights), bool(div)), facts_text=facts, lead=lead,
