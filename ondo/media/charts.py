@@ -95,12 +95,16 @@ def reader_note(note):
     return " ".join(kept).strip()
 
 
+class Raw(str):
+    """12-08 852: 표 칸에 코드가 만든 링크를 그대로 넣을 때(만드는 쪽이 글자를 이미 escape함). 다른 칸은 전처럼 escape."""
+
+
 def table_html(title, header, rows, note=""):
     """코드가 계산한 숫자 표(AI가 만든 표와 구분되게 출처·조건 문구를 붙인다)."""
-    esc = html.escape
+    esc = lambda x: x if isinstance(x, Raw) else html.escape(x)
     note = reader_note(note)
     th = "".join(f'<th style="border:1px solid #ddd;padding:8px;background:#f3f5f9;">{esc(str(h))}</th>' for h in header)
-    body = "".join("<tr>" + "".join(f'<td style="border:1px solid #ddd;padding:8px;text-align:center;">{esc(str(c))}</td>'
+    body = "".join("<tr>" + "".join(f'<td style="border:1px solid #ddd;padding:8px;text-align:center;">{esc(c if isinstance(c, Raw) else str(c))}</td>'
                                     for c in r) + "</tr>" for r in rows)
     return (f'<div class="ondo-calc" style="margin:24px 0;overflow-x:auto;">'
             f'<p style="font-weight:700;margin:0 0 8px;">{esc(title)}</p>'
