@@ -604,7 +604,7 @@ def _create_widget_html(ticker, data, wrapper_style, usd_krw_rate=1300.0):
             f'</script>'
         )
 
-        chart_aria_label = f"{full_title} 월봉 및 주봉 캔들스틱 차트, 5년치 가격 추이"
+        chart_aria_label = f"{full_title} 월봉 및 주봉 캔들스틱 차트, 가격 추이"
 
         if CHART_MODE == "image":
             # [신규] <script> 태그가 실행되지 않는 환경(무료 워드프레스 등)을
