@@ -2,11 +2,13 @@
  {
   "old": "Based on weekly closing prices, price change excluding dividends.",
   "new": "Based on weekly closing prices, with distributions reinvested.",
-  "why": "12-08 가격 기준 점검: 이 표는 배당·분배금이 재투자된 수정주가로 계산했는데 '배당 제외'라고 적혀 있었음(kr-adjust로 확인)"
+  "why": "12-08 가격 기준 점검: 이 표는 배당·분배금이 재투자된 수정주가로 계산했는데 '배당 제외'라고 적혀 있었음(kr-adjust로 확인)",
+  "applied": true
  },
  {
   "old": "recalculated from weekly closes excluding dividends, so",
   "new": "recalculated from weekly closes, so",
-  "why": "12-08 가격 기준 점검: 이 표는 배당·분배금이 재투자된 수정주가로 계산했는데 '배당 제외'라고 적혀 있었음(kr-adjust로 확인)"
+  "why": "12-08 가격 기준 점검: 이 표는 배당·분배금이 재투자된 수정주가로 계산했는데 '배당 제외'라고 적혀 있었음(kr-adjust로 확인)",
+  "applied": true
  }
 ]
