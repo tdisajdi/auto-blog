@@ -381,6 +381,9 @@ _TWIN_DROP = re.compile(r"^- ((?:상장 이후|최근 5년) 연평균 수익률|
                         r"금융소득종합과세|계좌:)")
 
 
+_CAGR_LINE = re.compile(r"^- ((?:상장 이후|최근 5년) 연평균 수익률|연평균 수익률\(CAGR)")
+
+
 def twin_choice_block(etf_list, cache, ea):
     """거의 같이 움직이는 두 ETF에서 실제로 남는 차이를 코드가 계산(2026-11-08 운용사 비교 재시험: 자료에 없던 '추적오차·호가·
     총보수 비율'을 작가가 확인 기준으로 지어내 '중요' 3개). 보수의 실제 원화 차이·하루 거래대금·세금 조건이 같은지."""
@@ -438,6 +441,10 @@ def fact_sheet(etf_list, cache, ea, macro, news, drawer_html, today_label, previ
     if len(etf_list) >= 2:
         pair = [t for t in etf_list if t in cache][:3]       # 12-02: 3종 비교도 셋 다(1136)
         parts.append(same_period_block(pair))
+        # 12-08 1247: 쌍둥이가 아닌 비교에도 종목별 CAGR(2.0년 vs 5년)이 남아 작가가 한 문장에 나란히 씀(사실 검증 '중요' 2판 연속, R13)
+        # → 같은 기간 비교가 있으면 종목별 연평균 줄은 뺀다(같은 기간 숫자만)
+        if "[같은 기간 비교" in (parts[-1] or ""):
+            parts[1:-1] = ["\n".join(l for l in p.split("\n") if not _CAGR_LINE.match(l)) for p in parts[1:-1]]
         if is_twin(parts[-1]):
             parts[1:-1] = ["\n".join(l for l in p.split("\n") if not _TWIN_DROP.match(l)) for p in parts[1:-1]]
             parts.append(twin_choice_block(pair, cache, ea))
