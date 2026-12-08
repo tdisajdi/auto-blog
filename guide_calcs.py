@@ -8,6 +8,7 @@
 글 자료·표는 render_* 가, 인터넷에서 가격을 받는 건 guide_facts() 한 곳에서만 한다.
 자료가 모자라면 빈 결과("", "")를 돌려준다 - 틀린 숫자보다 없는 게 낫다.
 """
+import html
 import math
 
 HEAD = "[계산 예시 - 코드가 계산한 값. 이 표와 그래프는 시스템이 본문에 넣으므로 표로 다시 만들지 말고 문장으로 해석하세요]"
@@ -781,7 +782,8 @@ def render_accounts():
     rows, lines = [], []
     for acc, item, val, law, art in ar.RULES:
         name, url = ar.source_line(law, art)
-        rows.append([acc, item, val, f'<a href="{url}" target="_blank" rel="noopener nofollow">{law} {art}</a>'])
+        rows.append([acc, item, val, charts.Raw(f'<a href="{html.escape(url)}" target="_blank" rel="noopener nofollow">'
+                                               f'{html.escape(f"{law} {art}")}</a>')])   # 12-08: 전엔 table_html이 escape해 공개 852에 코드 글자로 보임
         lines.append(f"- [{acc}] {item}: {val} (근거: {name})")
     ex = ar.credit_examples()
     note = (f"국가법령정보센터 현행 법령 원문에서 확인({ar.AS_OF}). 세액공제율은 법조문의 소득세 기준이며 지방소득세는 따로. "
