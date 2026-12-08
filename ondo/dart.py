@@ -88,8 +88,6 @@ def annual(stock_code, years):
         if r.get("status") != "000":
             continue            # 013 = 자료 없음(아직 사업보고서 전 등)
         vals, b = parse_accounts(r.get("list") or [])
-        if not any("rev" in v for v in vals.values()):
-            print(f"🔎 DART {stock_code} {y} 계정 이름: {sorted({(x.get('fs_div'), x.get('account_nm')) for x in r.get('list') or []})}")
         if b and basis and b != basis:
             continue            # 연결·별도가 섞이지 않게
         basis = basis or b
@@ -99,21 +97,27 @@ def annual(stock_code, years):
 
 
 def reconcile(fin, dart):
-    """Yahoo fin [(연도, 매출, 영업이익, 순이익)] + DART {연도: {...}} → (새 fin, 어긋남 [(연도, 항목, yahoo, dart)], DART로 확인한 연도들).
-    DART에 있는 칸은 DART 값으로 바꾼다. 매출이 DART에 없으면(금융사 등) 그 해는 확인 안 된 것으로 둔다."""
-    out, diffs, ok = [], [], []
+    """Yahoo fin [(연도, 매출, 영업이익, 순이익)] + DART {연도: {...}} → (새 fin, 어긋남 [(연도, 항목, yahoo, dart)], DART로 확인한 연도들, 매출 없는 연도들).
+    DART에 있는 칸은 DART 값으로 바꾼다. 금융사는 공시에 '매출' 항목이 없어(순이자손익 등) 매출·영업이익은 Yahoo, 순이익만 공시 값.
+    순이익 차이는 대개 기준 차이(Yahoo 지배주주 몫 vs 공시 당기순이익 전체)라 어긋남에 넣지 않는다(12-08 삼성전자 확인)."""
+    out, diffs, ok, no_rev = [], [], [], []
     for y, r, op, net in fin:
         d = dart.get(y) or {}
-        if d.get("rev") is None:
+        if d.get("op") is None and d.get("net") is None and d.get("rev") is None:
             out.append((y, r, op, net))
             continue
-        new = (y, d["rev"], d.get("op", op), d.get("net", net))
-        for name, a, b in (("매출", r, new[1]), ("영업이익", op, new[2]), ("순이익", net, new[3])):
+        if d.get("rev") is None:        # 금융사: 매출이 Yahoo면 영업이익률이 두 출처를 섞게 되므로 영업이익도 Yahoo 그대로, 순이익만 공시
+            new = (y, r, op, d.get("net", net))
+        else:
+            new = (y, d["rev"], d.get("op", op), d.get("net", net))
+        for name, a, b in (("매출", r, new[1]), ("영업이익", op, new[2])):
             if a is not None and b is not None and abs(a - b) > TOL * max(abs(b), 1):
                 diffs.append((y, name, a, b))
         out.append(new)
         ok.append(y)
-    return out, diffs, ok
+        if d.get("rev") is None:
+            no_rev.append(y)
+    return out, diffs, ok, no_rev
 
 
 def check(ticker, fin):
@@ -129,7 +133,7 @@ def check(ticker, fin):
     except Exception as e:
         print(f"⚠️ DART 받기 실패({code}): {type(e).__name__}: {e} - Yahoo 그대로")
         return fin, "", []
-    new, diffs, ok = reconcile(fin, dart)
+    new, diffs, ok, no_rev = reconcile(fin, dart)
     if not ok:
         print(f"⚠️ DART에 맞는 연도 없음({code}) - Yahoo 그대로")
         return fin, "", []
@@ -138,6 +142,8 @@ def check(ticker, fin):
     print(f"✅ DART 대조 {code}: {len(ok)}개 연도 공시 값 사용({'연결' if basis == 'CFS' else '별도'}), 어긋남 {len(diffs)}건")
     rest = [y for y, *_ in new if y not in ok]
     src = f"금융감독원 전자공시(DART) 사업보고서({'연결' if basis == 'CFS' else '별도'} 기준)"
+    if no_rev:
+        src += ", 매출·영업이익은 Yahoo Finance(금융사는 공시에 매출 항목이 없음)"
     if rest:
         src += f", {'·'.join(map(str, rest))}년은 Yahoo Finance"
     return new, src, diffs

@@ -25,9 +25,15 @@ def test_parse_prefers_consolidated():
 def test_reconcile_replaces_and_reports():
     fin = [(2023, 100.0, 10.0, 8.0), (2024, 200.0, 20.0, 15.0), (2025, 300.0, 30.0, 25.0)]
     d = {2024: {"rev": 210.0, "op": 20.0, "net": 15.0}, 2025: {"rev": 300.0, "op": 30.0, "net": 25.0}}
-    new, diffs, ok = dart.reconcile(fin, d)
+    new, diffs, ok, no_rev = dart.reconcile(fin, d)
     assert new[1] == (2024, 210.0, 20.0, 15.0) and new[0] == fin[0]
-    assert ok == [2024, 2025] and diffs == [(2024, "매출", 200.0, 210.0)]
+    assert ok == [2024, 2025] and diffs == [(2024, "매출", 200.0, 210.0)] and no_rev == []
+
+
+def test_financial_company_keeps_yahoo_revenue():
+    fin = [(2025, 21.0, None, 5.8)]
+    new, diffs, ok, no_rev = dart.reconcile(fin, {2025: {"op": 7.5, "net": 5.9}})
+    assert new == [(2025, 21.0, None, 5.9)] and no_rev == [2025] and diffs == []
 
 
 def test_check_without_key_keeps_yahoo(monkeypatch):
