@@ -136,6 +136,7 @@ env:
   GSC_SERVICE_ACCOUNT_JSON: ${{ secrets.GSC_SERVICE_ACCOUNT_JSON }}   # 12-03 서치콘솔 자동(site_pages/gsc.py), 없으면 건너뜀
   GSC_SITE_URL: https://ondo99.com/
   DART_API_KEY: ${{ secrets.DART_API_KEY }}   # 12-08 한국 기업 연간 실적 공시 대조(ondo/dart.py), 없으면 Yahoo 그대로
+  SEC_CONTACT_EMAIL: ${{ secrets.SEC_CONTACT_EMAIL }}   # 12-08 SEC 자료 받을 때 연락처 + 문의 양식 받는 주소(upload.py), 저장소가 공개라 시크릿
 
 jobs:
   # ============================================================
