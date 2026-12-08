@@ -381,7 +381,24 @@ _TWIN_DROP = re.compile(r"^- ((?:상장 이후|최근 5년) 연평균 수익률|
                         r"금융소득종합과세|계좌:)")
 
 
-_CAGR_LINE = re.compile(r"^- ((?:상장 이후|최근 5년) 연평균 수익률|연평균 수익률\(CAGR)")
+_CAGR_LINE = re.compile(r"^- ((?:상장 이후|최근 5년) 연평균 수익률|연평균 수익률\(CAGR|보수 차이 예시\(코드 계산[^)]*\): 운용보수가 0\.1%p)")
+
+
+def compare_basics_block(pair, cache):
+    """12-08 1247 3차: 쌍둥이가 아닌 비교에서 ① 종목별 '0.1%p 더 높은 ETF' 가정 예시 두 개를 작가가 서로 견줘 '10년간 약 2만 원 차이'를 지어냄
+    ② 기초지수가 다른데 기획·작가가 '같은 지수인데'로 씀(사실 검증 치명) → 실제 보수 차이와 '지수가 다름'을 코드가 한 줄씩 준다."""
+    lines = ["[두 ETF의 기본 차이 - 코드 계산]"]
+    ds = [(t.replace(".KS", ""), cache.get(t) or {}) for t in pair[:2]]
+    (na, da), (nb, db) = ds
+    fa, fb = _num(da.get("expense_ratio")), _num(db.get("expense_ratio"))
+    if fa is not None and fb is not None and fa != fb:
+        ca, cb = 10_000_000 * fa / 100, 10_000_000 * fb / 100
+        lines.append(f"- 운용보수의 실제 차이(코드 계산): 1,000만 원을 1년 두면 보수 {na} 약 {ca:,.0f}원, {nb} 약 {cb:,.0f}원 → 차이 약 {abs(ca - cb):,.0f}원"
+                     f"(10년이면 약 {abs(ca - cb) * 10:,.0f}원, 수익 재투자 효과 제외)")
+    ia, ib = da.get("index"), db.get("index")
+    if ia not in _EMPTY and ib not in _EMPTY and ia != ib:
+        lines.append(f"- 기초지수가 다름: {na}는 '{ia}', {nb}는 '{ib}' - 두 ETF가 '같은 지수'를 따른다고 쓰지 말 것")
+    return "\n".join(lines) if len(lines) > 1 else ""
 
 
 def twin_choice_block(etf_list, cache, ea):
@@ -445,7 +462,9 @@ def fact_sheet(etf_list, cache, ea, macro, news, drawer_html, today_label, previ
         # → 같은 기간 비교가 있으면 종목별 연평균 줄은 뺀다(같은 기간 숫자만)
         if "[같은 기간 비교" in (parts[-1] or ""):
             parts[1:-1] = ["\n".join(l for l in p.split("\n") if not _CAGR_LINE.match(l)) for p in parts[1:-1]]
-        if is_twin(parts[-1]):
+            if not is_twin(parts[-1]):
+                parts.append(compare_basics_block(pair, cache))
+        if is_twin(parts[-1]):    # 쌍둥이면 위 기본 차이 줄은 안 붙어 parts[-1]이 같은 기간 비교 그대로
             parts[1:-1] = ["\n".join(l for l in p.split("\n") if not _TWIN_DROP.match(l)) for p in parts[1:-1]]
             parts.append(twin_choice_block(pair, cache, ea))
     parts.append(previous_facts(previous_analyses))
