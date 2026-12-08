@@ -290,7 +290,7 @@ def build(ticker, *, profile, fin, dd, div, weights, usd_krw=None, years_dd=10, 
     rows_fin = []
     if fin:
         lines.append(f"[연간 실적 - {fin_src or 'Yahoo Finance 손익계산서'}, 회계연도 기준"
-                     + (". 순이익은 공시의 당기순이익(비지배지분 포함)" if fin_src else "") + "]")
+                     + (". 순이익은 공시의 당기순이익(비지배지분 포함)" if "DART" in fin_src else ". 순이익은 주주 몫(지배주주)" if "SEC" in fin_src else "") + "]")
         for y, r, op, net in fin:
             parts = [f"매출 {money(r, kr)}"]
             if op is not None:
