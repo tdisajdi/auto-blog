@@ -181,6 +181,8 @@ def ticker_facts(ticker, d, ea, today_label):
                           + (f", 상장일 {d['inception_date']}" if d.get("inception_date") not in _EMPTY else "")),
              _line("운용사", d.get("issuer")),
              _line("투자 대상 설명(운용사 원문 요약, 영어면 뜻만 옮길 것)", (d.get("description") or "")[:220] or None),
+             # 12-08 498400: #743이 기초지수를 받아도 이 줄이 없어 작가에게 안 감(국내 ETF 설명은 '정보 없음') → 국내만 지수 이름 그대로
+             _line("기초지수(운용사 공시 이름 그대로 - 지수의 운용 방식은 이 자료에 없음)", d.get("index") if not overseas else None),
              _line("운용보수(연)", d.get("expense_ratio")),
              _line("순자산(규모)", d.get("aum_str")),
              _line(f"기간별 수익률({today_label} 기준, 배당(분배금) 재투자 기준)", rets or None),
