@@ -24,6 +24,9 @@ def load_pages(include_en=False):
         if not m:
             continue
         body = re.sub(r"<!--.*?-->\s*", "", s[m.end():], flags=re.S).strip()
+        # 12-08 사용자: 문의 양식 받는 주소를 운영용 메일로 - 저장소가 공개라 주소는 시크릿(SEC_CONTACT_EMAIL)에서, 없으면 사이트 기본(관리자 메일)
+        mail = (os.environ.get("SEC_CONTACT_EMAIL") or "").strip()
+        body = body.replace(' to="{{CONTACT_EMAIL}}"', f' to="{mail}"' if mail else "")
         out.append({"slug": m.group(1), "title": m.group(2), "html": body})
     return out
 
