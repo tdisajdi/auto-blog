@@ -95,6 +95,10 @@ def _retire_old_fixes(post_id):
         if os.path.exists(f):
             os.replace(f, os.path.join(root, "lab", sub, f"{post_id}.before-rewrite-{tag}.json"))
             print(f"ℹ️ 다시 쓰기: 옛 {sub}/{post_id}.json → before-rewrite-{tag}")
+    mark = os.path.join(root, "lab", "patches", f"{post_id}.before-rewrite-{tag}.json")
+    if not os.path.exists(mark):     # 12-08: 옛 고침이 없어도 다시 쓴 시각을 남김(옛 실행 기록으로 검증 막기 - publish_passed)
+        os.makedirs(os.path.dirname(mark), exist_ok=True)
+        open(mark, "w", encoding="utf-8").write("[]")
 
 def google_news(query, max_results=5):
     """구글 뉴스 RSS 검색(한국어). 링크는 구글 뉴스 주소라 본문 수집은 안 되고 제목·매체만 쓴다."""

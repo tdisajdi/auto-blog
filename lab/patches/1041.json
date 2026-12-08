@@ -1,0 +1,12 @@
+[
+ {
+  "old": "has a market value of 1,233.4 trillion won.",
+  "new": "had a market value of 1,233.4 trillion won as of November 25, 2026.",
+  "why": "12-01 data-date rule"
+ },
+ {
+  "old": "The dividend yield at the current price is 0.94%.",
+  "new": "The dividend yield at the November 25, 2026 price was 0.94%.",
+  "why": "12-01 data-date rule"
+ }
+]

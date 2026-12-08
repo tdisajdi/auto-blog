@@ -46,10 +46,16 @@ def main(pid):
         return 1
     j = r.json()
     f, _ok, _score = passed_log(pid, j.get("slug"))
-    if not f:
-        print("기록(logs) 없음 - 사실 자료를 몰라 검증 못 함")
+    alt = os.path.join(ROOT, "lab", "patches", f"{pid}.facts.txt")
+    if f:
+        d = json.load(open(f, encoding="utf-8"))
+    elif os.path.exists(alt):    # 12-08: 실행 기록이 없을 때(870) 회장이 company-facts 결과로 만든 자료로 검증
+        d = {"facts": open(alt, encoding="utf-8").read(), "article_type": "company", "category": ""}
+        f = alt
+        print(f"ℹ️ 실행 기록 없음 - {os.path.basename(alt)} 자료로 검증")
+    else:
+        print("기록(logs) 없음 - 사실 자료를 몰라 검증 못 함(lab/patches/<번호>.facts.txt를 만들면 그걸로 검증)")
         return 1
-    d = json.load(open(f, encoding="utf-8"))
     facts = with_data_date(d.get("facts") or "", d.get("started_at"))
     html = f"<h1>{j['title']}</h1>" + strip_system(j["content"])
     text = desk.review_text(html)

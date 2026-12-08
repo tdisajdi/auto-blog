@@ -36,12 +36,26 @@ def passed_log(pid, slug=None):
             best = (f, d)
     if not best:
         return None, False, None
+    if stale_after_rewrite(pid, best[1]):
+        return None, False, None
     reviews = [s for s in best[1].get("steps", []) if str(s.get("step", "")).startswith("편집장 검토")]
     ok = bool(reviews and reviews[-1].get("passed"))
     if ok and not strong_fact(best[1], reviews[-1]["step"].split()[-1]):
         print("주의: 통과 기록이지만 사실 검증(본·확인)을 좋은 모델이 하지 않음 - 통과로 치지 않음(11-19 규칙)")
         ok = False
     return best[0], ok, reviews[-1].get("score") if reviews else None
+
+
+def stale_after_rewrite(pid, d):
+    """12-08: 다시 쓰기 실행 기록이 저장 안 되면(870 - 상태 저장 충돌) 같은 글의 옛 기록이 골라져 옛 자료로 검증됨 →
+    다시 쓰기 표시(lab/patches|recheck/<번호>.before-rewrite-YYYYMMDDHHMM, UTC)가 기록 시작보다 늦으면 '기록 없음'."""
+    tags = [m.group(1) for f in glob.glob(os.path.join(ROOT, "lab", "*", f"{pid}.before-rewrite-*.json"))
+            if (m := re.search(r"before-rewrite-(\d{12})", f))]
+    started = re.sub(r"\D", "", str(d.get("started_at", "")))[:12]
+    if tags and started and max(tags) > started:
+        print(f"⚠️ 기록({started[:8]})이 다시 쓰기({max(tags)[:8]})보다 옛것 - 새 글의 실행 기록이 없음(옛 자료로 검증하지 않음)")
+        return True
+    return False
 
 
 def strong_fact(d, round_no):
