@@ -477,6 +477,24 @@
     "ko": "Frederic Edwin Church의 작품 「The Monastery of San Pedro (Our Lady of the Snows)」(1879). 클리블랜드 미술관 소장 자료.",
     "en": "“The Monastery of San Pedro (Our Lady of the Snows)” (1879) by Frederic Edwin Church. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-156615.jpg",
+   "crop": [
+    0.295,
+    0.0,
+    0.823,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1992.315",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 0.907,
+   "credit": "Winslow Homer, Women Working in a Field (1867) · CC0",
+   "about": {
+    "ko": "Winslow Homer의 작품 「Women Working in a Field」(1867). 클리블랜드 미술관 소장 자료.",
+    "en": "“Women Working in a Field” (1867) by Winslow Homer. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
