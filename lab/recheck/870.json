@@ -1,0 +1,8 @@
+{
+ "post": "870",
+ "status": "publish",
+ "model": "gemini-3.6-flash",
+ "log": "870.facts.txt",
+ "issues": [],
+ "patch_applied": true
+}
