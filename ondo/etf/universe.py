@@ -91,6 +91,9 @@ def _naver_kr_info(code):
             return {}
         data = r.json()
         out = _naver_kr_pairs(data)
+        bi = _find_key(data, "etfBaseIdx")      # 12-08 498400: 기초지수가 짝 목록에 없어 '정보 없음'(0173Y0에 이어 2번째)
+        if not out.get("기초지수") and isinstance(bi, str) and bi.strip():
+            out["기초지수"] = bi.strip()
         ki = _find_key(data, "etfKeyIndicator")     # 12-02: 배당(TTM)·시가총액(1136 - 화면 긁기 실패·0.00%)
         if isinstance(ki, dict):
             if isinstance(ki.get("dividendYieldTtm"), (int, float)):

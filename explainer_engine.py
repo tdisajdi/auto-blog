@@ -509,9 +509,9 @@ def rates_effect(data_cache):
         print("ℹ️ 금리 반응 계산: 쓸 수 있는 종목 없음")
         return "", ""
     n_up = int((dy > 0).sum()); n_down = int((dy < 0).sum())
-    note = (f"미국 10년물 금리 {y0:.2f}% → {y1:.2f}%({y1 - y0:+.2f}%p, 최근 1년, Yahoo Finance ^TNX). 주간 종가 기준, 배당 제외 가격 변화. "
+    note = (f"미국 10년물 금리 {y0:.2f}% → {y1:.2f}%({y1 - y0:+.2f}%p, 최근 1년, Yahoo Finance ^TNX). 주간 종가 기준, 배당(이자) 재투자 기준 가격 변화. "
             f"'0.1%p당 평균 반응'은 금리 변화와 가격 변화의 회귀 기울기 × 0.1, ondo 계산. 금리가 오른 주 {n_up}번, 내린 주 {n_down}번. "
-            "지난 1년의 평균일 뿐 앞으로도 같다는 보장은 없음. 여기 '1년 가격 변화'는 주간 종가로 다시 계산한 배당 제외 값이라 "
+            "지난 1년의 평균일 뿐 앞으로도 같다는 보장은 없음. 여기 '1년 가격 변화'는 주간 종가로 다시 계산한 값이라 "
             "위 종목 자료의 '1년 수익률'과 조금 다를 수 있음.")
     note_writer = note + " 두 숫자는 계산 방식이 달라 같은 숫자로 볼 수 없음."   # 11-21: 지시문은 독자에게 보이는 표 설명에서 빼고 사실로만
     table = charts.table_html("최근 1년, 금리가 움직인 주에 ETF 가격은 어떻게 움직였나",
@@ -572,7 +572,7 @@ def sentiment_effect():
     if len(rows) < 2:
         return "", ""
     start = df.index[0]
-    note = (f"{start:%Y년 %m월}~최근 거래일 자료(Yahoo Finance ^VIX, SPY 종가, 배당 제외). 오늘 VIX {cur:.1f}. 각 구간의 '그날'에 샀다고 "
+    note = (f"{start:%Y년 %m월}~최근 거래일 자료(Yahoo Finance ^VIX, SPY 종가, 배당 재투자 기준). 오늘 VIX {cur:.1f}. 각 구간의 '그날'에 샀다고 "
             "가정했을 때 약 1개월(21거래일)·3개월(63거래일) 뒤 가격 변화의 평균과 오른 비율, 3개월 뒤 가장 나빴던 경우. ondo 계산. "
             "과거 통계일 뿐 앞으로도 같다는 보장은 없고, 매수·매도 시점 신호가 아님.")
     table = charts.table_html("VIX 구간별, 그 뒤 S&P 500(SPY)은 어떻게 움직였나",

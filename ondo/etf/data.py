@@ -526,7 +526,7 @@ def _build_advanced_sections(etf_data_cache):
 def _drawdown_detail(close):
     """최대 낙폭이 언제 시작(고점)해서 언제 바닥이었고, 고점 가격을 언제 되찾았는지(못 되찾았으면 None) 코드가 계산한다.
     2026-11-06: '최대 낙폭 -24.52%'만으로는 독자가 판단하기 어렵다 - "떨어지면 회복까지 얼마나 걸렸나"가 장기 보유의 실제 판단 기준.
-    가격 기준(배당 제외). 실패하면 None."""
+    배당(분배금) 재투자 기준 종가(12-08: 한국 FDR·미국 야후 기본값 모두 수정주가). 실패하면 None."""
     try:
         c = close.dropna()
         if len(c) < 30:
@@ -735,13 +735,9 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
             try:
                 h_mdd = ticker.history(period="5y")
                 if not h_mdd.empty:
-                    # 11-21(백로그 86): 최대 낙폭은 배당 제외 가격으로 - 한국 ETF(FDR)·낙폭 가이드·기업 소개 표와 같은 기준.
-                    # 기본 history는 배당 반영 가격이라 QQQ -35.12%(여기) vs -35.5%(가이드)처럼 글끼리 엇갈렸다.
-                    try:
-                        px = ticker.history(period="5y", auto_adjust=False)['Close']
-                    except Exception:
-                        px = None
-                    px = px if px is not None and len(px) > 10 else h_mdd['Close']
+                    # 12-08: 11-21에 '한국 FDR이 배당 제외'라 믿고 낙폭만 원주가로 바꿨으나 FDR도 수정주가(kr-adjust 확인) →
+                    # 수익률·CAGR·낙폭 모두 배당(분배금) 재투자 기준으로 통일(한 글 안에서 기준이 갈리지 않게)
+                    px = h_mdd['Close']
                     mdd_val = f"{(px / px.cummax() - 1.0).min() * 100:.2f}%"
                     mdd_detail = _drawdown_detail(px)
                     if len(h_mdd) >= 250:
