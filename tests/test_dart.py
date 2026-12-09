@@ -163,3 +163,11 @@ def test_link_account_page():
     assert lint.link_account_page(out) == out                     # 두 번 붙지 않음
     assert lint.link_account_page("<p>The ISA rule applies.</p>") == "<p>The ISA rule applies.</p>"
     assert lint.link_account_page("<p>계좌 이야기 없음입니다.</p>") == "<p>계좌 이야기 없음입니다.</p>"
+
+
+def test_twin_title_no_tax():
+    # 12-09 쌍둥이 비교 제목이 '세금'을 약속하던 과장(1247·1303) 재발 방지
+    src = open("etf_auto.py", encoding="utf-8").read()
+    i = src.index('must_key == "comparison_twin"')
+    seed = src[i:src.index("\n", i)]
+    assert "세금" not in seed
