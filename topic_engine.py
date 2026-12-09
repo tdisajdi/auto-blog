@@ -84,6 +84,31 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 # ============================================================
 
 
+def _keep_best_draft(post_id, title, body, tags, log):
+    """12-09 사용자 '지적이 나면 통으로 고치지 말고 네가 고치면 되잖아': 미달 판도 버리지 않고 가장 높은 판을 임시글로 남김
+    → 회장·지부가 남은 지적만 문장 단위로 고침(patch) → 좋은 모델 사실 검증 → 공개. 다시 쓰기 반복(884 6번·881 4번)이
+    판마다 새 오류를 만들어 점수가 오르내리던 문제. 원래 글이 임시글이면 그 자리에, 공개 글이면 새 임시글로(공개 글은 안 건드림)."""
+    import requests
+    import blog_engine as be
+    h = {"Authorization": f"Bearer {be.WP_OAUTH_TOKEN}"}
+    base = f"https://public-api.wordpress.com/rest/v1.1/sites/{be.WP_SITE_ID}/posts"
+    try:
+        st = requests.get(f"{base}/{post_id}", headers=h, params={"fields": "status"}, timeout=20).json().get("status")
+        if st == "draft":
+            ok = wp_update_post(post_id, title=title, content=body, tags=tags, status="draft")
+            keep = post_id if ok else None
+        else:
+            r = requests.post(f"{base}/new/", headers=h, timeout=60,
+                              data={"title": title, "content": body, "status": "draft", "tags": ",".join(tags or [])})
+            keep = r.json().get("ID") if r.ok else None
+        log.step("최고 판 임시글", post_id=keep, of=post_id, original_status=st)
+        print(f"📝 최고 판 임시글: {keep} (원래 글 {post_id}, {st}) - 남은 지적은 patch로 고친 뒤 사실 검증")
+        return keep
+    except Exception as e:
+        print(f"⚠️ 최고 판 임시글 저장 실패: {type(e).__name__}: {e}")
+        return None
+
+
 def _retire_old_fixes(post_id):
     """11-24: 같은 자리에 다시 쓰면 옛 본문용 고침(lab/patches)·다시 검증(lab/recheck)은 맞지 않음 →
     이름을 바꿔 치움(지우지 않음). 안 치우면 새 글 공개 판정이 옛 고침을 찾다가 막힘(809 등 보류 9편 다시 쓰기)."""
@@ -340,8 +365,9 @@ def produce_article(*, kind_label, title_seed, facts_text, rules, category_label
     kicker = {"guide": "GUIDE", "comparison": "COMPARE", "analysis": "ANALYSIS", "issue": "ISSUE", "company": "COMPANY"}.get(str(article_type).split("-")[0], "DATA")
     featured = media_engine.featured_card_id(title, os.environ.get("BLOG_CATEGORY", "etf"), kicker)
     if target and not passed:     # 다시 쓴 판이 기준 미달이면 원래 글은 건드리지 않는다
+        keep = _keep_best_draft(target[0], title, body, tags, log)
         log.finish(status="failed", reason="다시 쓴 판이 기준 미달 - 원래 글 유지", title=title, score=score,
-                   issues=issues[:8])
+                   issues=issues[:8], post_id=keep, url=f"https://ondo99.com/?p={keep}" if keep else None)
         issues_text = "\n".join(f"- {i}" for i in issues[:6]) or "- (지적 내용 없음)"
         _telegram_send_message(f"📝 다시 쓰기 결과가 기준에 못 미쳐서 원래 글은 그대로 뒀어요\n{replace_url}\n"
                                f"품질 점수: {score_text} (기준 {min_q})\n남은 지적:\n{issues_text}\n{log.summary_line()}")
