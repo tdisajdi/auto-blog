@@ -967,6 +967,24 @@
     "ko": "작자 미상의 작품 「The Assembly of Tejaprabha Buddha」(1878). 클리블랜드 미술관 소장 자료.",
     "en": "“The Assembly of Tejaprabha Buddha” (1878) by 작자 미상. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "korea/cma-160860.jpg",
+   "crop": [
+    0.0,
+    0.198,
+    1.0,
+    0.972
+   ],
+   "url": "https://clevelandart.org/art/1999.15.2",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.293,
+   "credit": "작자 미상, Cho Jae-ho from Punhyang Cho Family (1800s) · CC0",
+   "about": {
+    "ko": "작자 미상의 작품 「Cho Jae-ho from Punhyang Cho Family」(1800s). 클리블랜드 미술관 소장 자료.",
+    "en": "“Cho Jae-ho from Punhyang Cho Family” (1800s) by 작자 미상. From the Cleveland Museum of Art."
+   }
   }
  ],
  "japan": [
