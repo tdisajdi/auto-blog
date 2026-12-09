@@ -126,3 +126,29 @@ def test_company_judge_line():
     s = judge_line([(2025, 100, 30, 20)], [(pd.Timestamp("2026-09-30"), 50, 20, )])
     assert "10.0%p 높음" in s and "판단 기준" in s
     assert judge_line([(2025, 100, None, 20)], [(pd.Timestamp("2026-09-30"), 50, 20)]) == ""
+
+
+def test_blocks_only_fact_and_policy():
+    from ondo.writing.desk import blocks
+    assert blocks({"severity": "치명", "by": "독자 편집", "problem": "x"})
+    assert blocks({"severity": "중요", "by": "사실 검증", "problem": "자료에 없는 원인"})
+    assert blocks({"severity": "중요", "by": "정책·신뢰", "problem": "권유"})
+    assert not blocks({"severity": "중요", "by": "독자 편집", "problem": "중복"})
+    assert not blocks({"severity": "중요", "by": "사실 검증", "problem": "[누락] 질문: ..."})
+    assert not blocks({"severity": "사소", "by": "사실 검증", "problem": "x"})
+
+
+def test_recent_rewrite_cap(tmp_path):
+    import datetime, json, topic_engine
+    d = tmp_path / "logs" / "2026-12"; d.mkdir(parents=True)
+    today = datetime.datetime.utcnow().strftime("%Y-%m-%dT%H:%M:%S")
+    (d / "a.json").write_text(json.dumps({"topic_id": "VOO", "started_at": today,
+                                          "result": {"reason": "다시 쓴 판이 기준 미달 - 원래 글 유지"}}), encoding="utf-8")
+    (d / "b.json").write_text(json.dumps({"topic_id": "fx", "started_at": today, "result": {"status": "passed_draft"}}),
+                              encoding="utf-8")
+    assert topic_engine._recent_rewrite("VOO", root=str(tmp_path)) == today[:10]
+    assert topic_engine._recent_rewrite("fx", root=str(tmp_path)) is None
+    old = (datetime.datetime.utcnow() - datetime.timedelta(days=20)).strftime("%Y-%m-%dT00:00:00")
+    (d / "c.json").write_text(json.dumps({"topic_id": "GOOGL", "started_at": old,
+                                          "steps": [{"step": "최고 판 임시글"}]}), encoding="utf-8")
+    assert topic_engine._recent_rewrite("GOOGL", root=str(tmp_path)) is None

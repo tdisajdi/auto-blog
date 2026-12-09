@@ -108,10 +108,10 @@ def post_desk(url, payload, key):
     if "심각도 기준" in p:
         assert "글의 사실 검증 담당입니다" not in p or "제목이 던진 질문" in p, "사실 검증 담당이 공통 필수 질문 누락을 확인"
         calls["review"] += 1
-        if calls["review"] <= 3 and "독자 편집 담당" in p:
-            return R(200, json.dumps({"issues": [{"severity": "중요", "quote": "", "problem": "섹션1이 얇음", "fix": "자료로 보탤 것"}]}))
-        if calls["review"] <= 3 and "사실 검증 담당" in p:   # 본문에 없는 문장을 인용 → 버려져야 함
-            return R(200, json.dumps({"issues": [{"severity": "치명", "quote": "이런 문장은 본문 어디에도 없습니다 정말로", "problem": "틀림"}]}))
+        # 12-09: 독자 편집 '중요'는 더 이상 막지 않음(blocks) → 막는 '중요'는 사실 검증이 냄
+        if calls["review"] <= 3 and "글의 사실 검증 담당입니다" in p:   # 본문에 없는 문장을 인용한 치명 → 버려져야 함
+            return R(200, json.dumps({"issues": [{"severity": "중요", "quote": "", "problem": "섹션1이 얇음", "fix": "자료로 보탤 것"},
+                                                 {"severity": "치명", "quote": "이런 문장은 본문 어디에도 없습니다 정말로", "problem": "틀림"}]}))
         return R(200, json.dumps({"issues": []}))
     if "지적된 문제만 고치고" in p:
         calls["rewrite"] += 1
