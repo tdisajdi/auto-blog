@@ -949,6 +949,24 @@
     "ko": "Chae Yongshin의 작품 「Portrait of a Government Official」(1921). 클리블랜드 미술관 소장 자료.",
     "en": "“Portrait of a Government Official” (1921) by Chae Yongshin. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "korea/cma-160208.jpg",
+   "crop": [
+    0.097,
+    0.0,
+    0.709,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1998.120",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.313,
+   "credit": "작자 미상, The Assembly of Tejaprabha Buddha (1878) · CC0",
+   "about": {
+    "ko": "작자 미상의 작품 「The Assembly of Tejaprabha Buddha」(1878). 클리블랜드 미술관 소장 자료.",
+    "en": "“The Assembly of Tejaprabha Buddha” (1878) by 작자 미상. From the Cleveland Museum of Art."
+   }
   }
  ],
  "japan": [
