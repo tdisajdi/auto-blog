@@ -1,7 +1,7 @@
 {
  "post": "1129",
- "status": "draft",
- "model": "gemini-3.5-flash",
+ "status": "publish",
+ "model": "gemini-3.6-flash",
  "log": "01-issue-fx-2.json",
  "issues": [],
  "patch_applied": true
