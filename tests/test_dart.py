@@ -152,3 +152,14 @@ def test_recent_rewrite_cap(tmp_path):
     (d / "c.json").write_text(json.dumps({"topic_id": "GOOGL", "started_at": old,
                                           "steps": [{"step": "최고 판 임시글"}]}), encoding="utf-8")
     assert topic_engine._recent_rewrite("GOOGL", root=str(tmp_path)) is None
+
+
+def test_link_account_page():
+    from ondo.checks import lint
+    h = "<h3>계좌</h3><p>해외 상장 ETF는 ISA·연금저축으로 직접 살 수 없습니다. 다음 문장입니다.</p><p>ISA 또 나옵니다.</p>"
+    fx = []
+    out = lint.link_account_page(h, fx)
+    assert out.count("tax-account-numbers") == 1 and "살 수 없습니다(계좌별 한도와 날짜: <a" in out and fx
+    assert lint.link_account_page(out) == out                     # 두 번 붙지 않음
+    assert lint.link_account_page("<p>The ISA rule applies.</p>") == "<p>The ISA rule applies.</p>"
+    assert lint.link_account_page("<p>계좌 이야기 없음입니다.</p>") == "<p>계좌 이야기 없음입니다.</p>"

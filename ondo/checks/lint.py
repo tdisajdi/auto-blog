@@ -430,6 +430,39 @@ def link_sources(h, facts_text, fixes=None):
     return h
 
 
+TAX_PAGE = "https://ondo99.com/tax-account-numbers/"
+
+
+def link_account_page(h, fixes=None):
+    """12-09 회의(IDEAS 14): 계좌(ISA·연금저축·IRP) 문장 끝에 세금·계좌 숫자 페이지 링크를 한 번 붙인다.
+    독자 가치 검토의 개선 제안 12개 중 5개가 '계좌별 가능 여부·기준' - 글마다 설명을 늘리지 않고 법령 원문으로 확인한 한 곳으로.
+    이미 그 페이지 링크가 있거나, 한국어 글이 아니거나, 계좌 문장이 없으면 그대로."""
+    if TAX_PAGE.rstrip("/") in h or not re.search(r"[가-힣]", h):
+        return h
+    parts = re.split(r"(<a\b.*?</a>|<[^>]+>)", h, flags=re.S)
+    in_p = False
+    for i, part in enumerate(parts):
+        if part.startswith("<"):
+            tag = part[1:3].lower()
+            if re.match(r"<p[\s>]", part, re.I):
+                in_p = True
+            elif part.lower().startswith("</p"):
+                in_p = False
+            continue
+        if not in_p:
+            continue
+        m = re.search(r"(ISA|연금저축|IRP)[^.!?]*?(니다)\.", part)
+        if not m:
+            continue
+        end = m.end() - 1                      # 마침표 앞
+        link = f'(계좌별 한도와 날짜: <a href="{TAX_PAGE}">세금·계좌 숫자와 날짜</a>)'
+        parts[i] = part[:end] + link + part[end:]
+        if fixes is not None:
+            fixes.append("계좌 문장에 세금·계좌 페이지 링크")
+        return "".join(parts)
+    return h
+
+
 def _drop_repeated_sentences(h, fixes):
     """글자까지 똑같은 문장이 여러 문단에 있으면 하나만 남긴다(2026-10-31: 도입 문장이 FAQ에 그대로 반복돼
     고쳐쓰기 2번으로도 안 없어짐). 지우면 문단이 거의 빈칸이 되는 자리(예: FAQ 답)는 남기고 다른 쪽을 지운다."""
