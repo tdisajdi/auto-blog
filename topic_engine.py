@@ -392,7 +392,8 @@ def produce_article(*, kind_label, title_seed, facts_text, rules, category_label
     slug = re.sub(r"-{2,}", "-", re.sub(r"[^a-z0-9-]", "", str(plan.get("slug", "")).lower().replace(" ", "-"))).strip("-") or None
     score_text = "검수 실패" if score is None else f"{score:.2f}"
     kicker = {"guide": "GUIDE", "comparison": "COMPARE", "analysis": "ANALYSIS", "issue": "ISSUE", "company": "COMPANY"}.get(str(article_type).split("-")[0], "DATA")
-    featured = media_engine.featured_card_id(title, os.environ.get("BLOG_CATEGORY", "etf"), kicker)
+    # 12-09: 다시 쓰기는 늘 임시글로 남기고 표지는 그대로 - 판마다 표지를 만들면 제목이 바뀔 때마다 그림을 하나씩 차지함(884 한 편이 7장)
+    featured = None if target else media_engine.featured_card_id(title, os.environ.get("BLOG_CATEGORY", "etf"), kicker)
     if target and passed:         # 12-09: 통과해도 원래 글을 덮지 않는다 - 최고 판 임시글 → 회장 확인 뒤 공개(공개 글이 임시글로 바뀌던 위험도 막음)
         keep = _keep_best_draft(target[0], title, body, tags, log)
         if keep == target[0]:
