@@ -21,7 +21,7 @@ from ondo.config import kst_now
 from ondo.writing import llm
 
 PROMPTS = Path(__file__).resolve().parent / "prompts"
-MAX_REWRITES = 2
+MAX_REWRITES = 1      # 12-09: 통째 고쳐쓰기는 한 번만 - 남은 지적은 Claude가 문장 단위로(고쳐쓰기 1/3이 점수를 낮춤)
 MAX_TODO = 5          # 고쳐쓰기 한 번에 주는 지적 수
 # 글을 쓰고 고치는 단계는 좋은 모델만(2026-11-02). 예전엔 좋은 모델이 한도에 걸리면 섹션 쓰기·고쳐쓰기가 조용히
 # 약한 모델로 내려갔다. 비공개로 다듬는 지금은 약한 글보다 "오늘은 건너뛰기"가 낫다. ALLOW_WEAK_WRITER=1이면 예전처럼.
@@ -568,6 +568,16 @@ def apply_typo_fixes(html, found, log=None, severities=("사소",)):
 MAX_PATCH = 6
 
 
+def blocks(f):
+    """12-09 실패 74번 원인 세기: 문체·중복(독자 편집, 가벼운 모델) '중요'만으로 떨어진 게 39번(53%), 구조 '[누락]'만 8번,
+    진짜 사실 문제는 23번. 문체 지적은 판마다 바뀌고(같은 글 13번 다시 쓰기) 서로 반대도 냄('답을 도입에' vs '도입에서 지워라')
+    → 막는 것은 치명 + 사실·정책의 '중요'(누락 제외)만. 나머지는 지적 목록에 남아 지부장이 문장 단위로 고치고 회장이 읽는다."""
+    if f.get("severity") == "치명":
+        return True
+    return (f.get("severity") == "중요" and f.get("by") != "독자 편집"
+            and not str(f.get("problem", "")).lstrip().startswith("[누락]"))
+
+
 def patchable(found, hard_lint, nums, html):
     serious = [f for f in found if f["severity"] in ("치명", "중요")]
     if not serious or hard_lint or nums:
@@ -733,7 +743,7 @@ def write_article(*, kind_label, title_seed, facts_text, rules, category_label, 
                 score = round(max(0.0, 1.0 - sum(SEVERITY_WEIGHT[f["severity"]] for f in found)), 2)
         serious = [f for f in found if f["severity"] in ("치명", "중요")]
         hard_lint = lint.blocking(lint_issues)
-        passed = score is not None and score >= min_q and not serious and not hard_lint
+        passed = score is not None and score >= min_q and not [f for f in serious if blocks(f)] and not hard_lint
         fact_main = getattr(review, "fact", "strong")
         if os.environ.get("VALUE_BLOCKING") == "1" and value is not None and value < VALUE_MIN:
             passed = False
@@ -744,7 +754,7 @@ def write_article(*, kind_label, title_seed, facts_text, rules, category_label, 
             score2, found2 = review(html, facts_text, category_label, log, round_no + 10, must=must_answer)
             if score2 is not None:
                 known = {_norm(f.get("quote") or f.get("problem", ""))[:15] for f in found}
-                extra = [f for f in found2 if f["severity"] in ("치명", "중요")
+                extra = [f for f in found2 if f["severity"] in ("치명", "중요") and blocks(f)
                          and _norm(f.get("quote") or f.get("problem", ""))[:15] not in known]
                 log.step("통과 확인 검토", score=score2, new_serious=[_issue_text(f) for f in extra])
                 if extra:

@@ -84,6 +84,26 @@ UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.3
 # ============================================================
 
 
+def _recent_rewrite(topic_id, days=14, root=None):
+    """12-09: 같은 글을 통째로 다시 쓰는 실행이 14일 안에 이미 있었는지(logs/ 기록). VOO 13번·환율 11번·중국 8번을 다시 써도
+    점수는 0.85~0.88에서 맴돌았다 → 두 번째부터는 막고, 남은 지적은 최고 판 임시글을 문장 단위로 고친다(FORCE_REWRITE=1이면 통과)."""
+    import datetime, glob, json
+    root = root or os.path.dirname(os.path.abspath(__file__))
+    since = (datetime.datetime.utcnow() - datetime.timedelta(days=days)).strftime("%Y-%m-%d")
+    for f in sorted(glob.glob(os.path.join(root, "logs", "*", "*.json")), reverse=True):
+        try:
+            d = json.load(open(f, encoding="utf-8"))
+        except Exception:
+            continue
+        if str(d.get("started_at", ""))[:10] < since or d.get("topic_id") != topic_id:
+            continue
+        r = d.get("result") or {}
+        if str(r.get("reason", "")).startswith("다시 쓴") or any(
+                st.get("step") in ("다시 쓰기", "최고 판 임시글") for st in d.get("steps") or []):
+            return str(d.get("started_at", ""))[:10]
+    return None
+
+
 def _keep_best_draft(post_id, title, body, tags, log):
     """12-09 사용자 '지적이 나면 통으로 고치지 말고 네가 고치면 되잖아': 미달 판도 버리지 않고 가장 높은 판을 임시글로 남김
     → 회장·지부가 남은 지적만 문장 단위로 고침(patch) → 좋은 모델 사실 검증 → 공개. 다시 쓰기 반복(884 6번·881 4번)이
@@ -295,7 +315,16 @@ def _link_candidates(title_seed):
 def produce_article(*, kind_label, title_seed, facts_text, rules, category_label, article_type, topic_id,
                     memo="", closing_html="", meta=None, chart=None, visual_html="",
                     drawer=None, drawer_html=None, top_html="", extra_data=None, must_answer=None, search_seed="", lead=None):
-    """편집국(ondo/writing/desk.py)에서 글 쓰기 → 조립 → 중복 검사 → 발행/임시글 → 기록 → 텔레그램.
+    """
+    if os.environ.get("REPLACE_URL", "").strip() and os.environ.get("FORCE_REWRITE") != "1":
+        prev = _recent_rewrite(topic_id)
+        if prev:
+            msg = (f"⛔ 다시 쓰기 멈춤: '{topic_id}'는 {prev}에 이미 통째로 다시 썼어요(14일 안). "
+                   "남은 지적은 최고 판 임시글을 문장 단위로 고치세요(patch → fact-recheck). 꼭 필요하면 FORCE_REWRITE=1")
+            print(msg)
+            _telegram_send_message(msg)
+            return "failed", title_seed, ""
+편집국(ondo/writing/desk.py)에서 글 쓰기 → 조립 → 중복 검사 → 발행/임시글 → 기록 → 텔레그램.
     단계마다 무슨 일이 있었는지는 편집 기록부(logs/)에 남는다.
     drawer/drawer_html: 시각 자료 서랍(ETF 종목 분석) - 기획이 고른 것만 정해진 섹션 뒤에 넣는다.
     top_html: 글 맨 위 띠(온도 서명). extra_data: 기록부에 같이 남길 자료(종목 분석의 시리즈 추적용 숫자).
@@ -364,6 +393,14 @@ def produce_article(*, kind_label, title_seed, facts_text, rules, category_label
     score_text = "검수 실패" if score is None else f"{score:.2f}"
     kicker = {"guide": "GUIDE", "comparison": "COMPARE", "analysis": "ANALYSIS", "issue": "ISSUE", "company": "COMPANY"}.get(str(article_type).split("-")[0], "DATA")
     featured = media_engine.featured_card_id(title, os.environ.get("BLOG_CATEGORY", "etf"), kicker)
+    if target and passed:         # 12-09: 통과해도 원래 글을 덮지 않는다 - 최고 판 임시글 → 회장 확인 뒤 공개(공개 글이 임시글로 바뀌던 위험도 막음)
+        keep = _keep_best_draft(target[0], title, body, tags, log)
+        if keep == target[0]:
+            _retire_old_fixes(target[0])
+        log.finish(status="passed_draft", reason="다시 쓴 판 통과 - 임시글로(회장 확인 뒤 공개)", title=title, score=score,
+                   issues=issues[:8], post_id=keep, url=f"https://ondo99.com/?p={keep}" if keep else None)
+        _telegram_send_message(f"📝 다시 쓴 판 통과 → 임시글 {keep} (원래 {replace_url})\n품질 점수: {score_text}\n{log.summary_line()}")
+        return "draft", title, f"https://ondo99.com/?p={keep}" if keep else ""
     if target and not passed:     # 다시 쓴 판이 기준 미달이면 원래 글은 건드리지 않는다
         keep = _keep_best_draft(target[0], title, body, tags, log)
         log.finish(status="failed", reason="다시 쓴 판이 기준 미달 - 원래 글 유지", title=title, score=score,
