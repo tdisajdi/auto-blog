@@ -171,3 +171,13 @@ def test_twin_title_no_tax():
     i = src.index('must_key == "comparison_twin"')
     seed = src[i:src.index("\n", i)]
     assert "세금" not in seed
+
+
+def test_publish_route_same_gate_as_desk():
+    # 12-10 884: 공개 두 번째 길이 옛 기준(중요 전부)으로 [누락]만 남은 글을 막음
+    from site_pages.publish_passed import blocking
+    assert not blocking("[중요·사실 검증] → [누락] 질문: 판단 기준이 빠짐")
+    assert not blocking("[중요·독자 편집] '문장' → 반복")
+    assert blocking("[중요·사실 검증] '숫자' → 자료와 다름")
+    assert blocking("[치명·정책] 단정")
+    assert not blocking("[사소·독자 편집] 반복")
