@@ -1,4 +1,472 @@
 {
+ "1310": {
+  "url": "https://ondo99.com/en/2026/12/09/korean-isa-pension-savings-irp-etf-tax/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "issues": []
+ },
+ "1283": {
+  "url": "https://ondo99.com/en/2026/12/08/korea-cd-rate-money-market-parking-etf-vs-deposit/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "issues": []
+ },
+ "1264": {
+  "url": "https://ondo99.com/en/2026/12/08/korean-semiconductor-etfs-395160-0182r0-475300-compared/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "issues": []
+ },
+ "857": {
+  "url": "https://ondo99.com/2026/12/06/india-etf-usd-krw-returns/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "887": {
+  "url": "https://ondo99.com/2026/12/05/palantir-revenue-mdd-etf/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "1213": {
+  "url": "https://ondo99.com/en/2026/12/04/nvidia-revenue-growth-stock-drawdown-etf/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "issues": []
+ },
+ "832": {
+  "url": "https://ondo99.com/2026/12/03/nvidia-financials-mdd-dividend-etf/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "1184": {
+  "url": "https://ondo99.com/en/2026/12/03/japan-etf-korea-listed-vs-us-listed-won-returns-yen/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "issues": []
+ },
+ "846": {
+  "url": "https://ondo99.com/2026/12/03/japanese-etf-domestic-vs-us-listed-exchange-rate/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "1136": {
+  "url": "https://ondo99.com/2026/12/02/etf-comparison-395160-0182r0-475300/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "1145": {
+  "url": "https://ondo99.com/en/2026/12/02/alphabet-google-company-overview-revenue-drawdown-etf-weights/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "issues": []
+ },
+ "1129": {
+  "url": "https://ondo99.com/2026/12/02/recent-1yr-exchange-rate-overseas-etf-returns/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "1115": {
+  "url": "https://ondo99.com/en/2026/12/01/tesla-company-overview-revenue-drawdown-etf-weights/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "issues": []
+ },
+ "881": {
+  "url": "https://ondo99.com/2026/12/01/alphabet-company-overview-revenue-mdd-etf/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "870": {
+  "url": "https://ondo99.com/2026/11/30/sk-hynix-overview-revenue-mdd-dividend/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "854": {
+  "url": "https://ondo99.com/2026/11/29/tesla-company-overview-revenue-mdd-etf/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "852": {
+  "url": "https://ondo99.com/2026/11/28/isa-pension-etf-tax-diff/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "1041": {
+  "url": "https://ondo99.com/en/2026/11/27/samsung-electronics-company-overview-revenue-drawdown-dividends/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "issues": []
+ },
+ "809": {
+  "url": "https://ondo99.com/2026/11/27/samsung-electronics-performance-drawdown-dividend/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "1036": {
+  "url": "https://ondo99.com/en/2026/11/27/voo-vs-qqq-returns-drawdowns-fees-taxes/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "issues": []
+ },
+ "873": {
+  "url": "https://ondo99.com/2026/11/27/voo-qqq-comparison-2026/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "865": {
+  "url": "https://ondo99.com/2026/11/26/cd-rate-money-market-parking-etf/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "1029": {
+  "url": "https://ondo99.com/en/2026/11/26/covered-call-etf-distributions-trade-off/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "issues": []
+ },
+ "849": {
+  "url": "https://ondo99.com/2026/11/26/covered-call-etf-distribution-and-tradeoff/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "826": {
+  "url": "https://ondo99.com/2026/11/25/hedged-vs-unhedged-etf-return-difference/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 1
+   }
+  },
+  "issues": []
+ },
+ "1013": {
+  "url": "https://ondo99.com/en/2026/11/25/3x-leveraged-etf-long-term-holding/",
+  "desk": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "mobile": {
+   "issues": [],
+   "counts": {
+    "sources": 1,
+    "related": 0
+   }
+  },
+  "issues": []
+ },
  "823": {
   "url": "https://ondo99.com/2026/11/25/3x-leverage-etf-long-term-holding/",
   "desk": {
