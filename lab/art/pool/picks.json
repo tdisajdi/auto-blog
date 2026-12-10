@@ -495,6 +495,24 @@
     "ko": "Winslow Homer의 작품 「Women Working in a Field」(1867). 클리블랜드 미술관 소장 자료.",
     "en": "“Women Working in a Field” (1867) by Winslow Homer. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-172806.jpg",
+   "crop": [
+    0.0,
+    0.0,
+    1.0,
+    0.834
+   ],
+   "url": "https://clevelandart.org/art/1922.220",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 0.904,
+   "credit": "Sanford Robinson Gifford, Autumn, a Wood Path (1876) · CC0",
+   "about": {
+    "ko": "Sanford Robinson Gifford의 작품 「Autumn, a Wood Path」(1876). 클리블랜드 미술관 소장 자료.",
+    "en": "“Autumn, a Wood Path” (1876) by Sanford Robinson Gifford. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
