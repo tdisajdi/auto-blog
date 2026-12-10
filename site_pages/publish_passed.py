@@ -73,6 +73,18 @@ def strong_fact(d, round_no):
 SERIOUS = ("[치명", "[중요")
 
 
+def blocking(issue):
+    """12-10: 편집국 문(desk.blocks, 12-09)과 같은 기준 - 치명, 또는 독자 편집·[누락]이 아닌 '중요'만 공개를 막는다.
+    옛 기준(중요 전부)을 여기만 남겨 884(남은 것 = [누락] 1개, 회장 고침으로 채움·재검증 0)가 공개 안 됨."""
+    t = str(issue)
+    if t.startswith("[치명"):
+        return True
+    if not t.startswith("[중요"):
+        return False
+    head, _, rest = t.partition("→")
+    return "독자 편집" not in head and not rest.lstrip().startswith("[누락]")
+
+
 def _norm(t):
     import re
     return re.sub(r"\s+", " ", t or "").strip()
@@ -117,7 +129,7 @@ def claude_route(pid, logf, d, text):
     reviews = [s for s in d.get("steps", []) if str(s.get("step", "")).startswith("편집장 검토")]
     if not reviews:
         return False, "편집장 검토 기록 없음"
-    if any(str(i).startswith(SERIOUS) for i in reviews[-1].get("issues") or []):
+    if any(blocking(i) for i in reviews[-1].get("issues") or []):
         return False, "마지막 자동 검토에 치명·중요 지적이 남음"
     if not patches_in(pid, text):
         return False, "Claude 고침(lab/patches)이 없거나 글에 다 들어가지 않음"
