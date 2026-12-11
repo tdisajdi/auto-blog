@@ -62,6 +62,11 @@ EVENTS = [
     dict(d="2025-04", end=None, up=False, ko=("미국 상호관세 충격", "미국이 거의 모든 나라 수입품에 관세를 매기겠다고 발표", "4월 초 세계 주가가 크게 떨어졌다가 관세 유예 발표 뒤 반등"),
          src=[("White House", "https://www.whitehouse.gov/presidential-actions/2025/04/regulating-imports-with-a-reciprocal-tariff-to-rectify-trade-practices-that-contribute-to-large-and-persistent-annual-united-states-goods-trade-deficits/"),
               ("BIS", "https://www.bis.org/publ/qtrpdf/r_qt2506a.htm"), ("BIS", "https://www.bis.org/publ/arpdf/ar2025e1.htm")]),
+    # 12-11: 코스피 지금 −44%·하루 ±10%대가 2026에 몰렸는데 줄이 없었음. 원인은 여러 매체가 같은 날 같은 말을 한 것만(기사 주소는 gnews_url로 풀어 열림·제목 확인)
+    dict(d="2026-06", end=None, up=False, ko=("2026 코스피 급락", "반도체주 중심으로 사상 최고까지 오른 뒤 반도체 걱정이 커짐", "6~7월 하루 10% 안팎 폭락과 서킷브레이커가 여러 번 나왔고, 7월 31일엔 하루 상승률 역대 최대"),
+         src=[("연합뉴스", "https://www.yna.co.kr/view/AKR20260713080352008"),
+              ("조선일보", "https://www.chosun.com/economy/money/2026/07/28/KEVYTCO7S5FI5AX4QOQMWSPXK4/"),
+              ("한국경제", "https://www.hankyung.com/article/2026073172426")]),
 ]
 OVERLAY = ["1987-10", "2000-03", "2008-09", "2020-02", "2022-01"]   # 위기 겹쳐 보기(S&P 500) - 시안과 같은 다섯
 
