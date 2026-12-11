@@ -69,6 +69,38 @@ def sentences(name, s):
     return out
 
 
+def others(s):
+    """함께 보는 지표: (이름, 지금 값, 흔히 쓰는 기준으로 본 지금 위치). 기준은 관례를 옮긴 것이지 신호가 아님."""
+    rows, c = [], s["close"]
+    if s.get("rsi") is not None:
+        r = s["rsi"]
+        pos = ("70 이상('과열'이라 부르는 구간)" if r >= 70 else "30 이하('침체'라 부르는 구간)" if r <= 30 else
+               "30~70 사이(보통 구간), 50보다 아래" if r < 50 else "30~70 사이(보통 구간), 50보다 위")
+        rows.append(("RSI(14일)", f"{r:.0f}", pos))
+    if s.get("ma50"):
+        for k, lab in (("ma50", "50일 이동평균"), ("ma200", "200일 이동평균")):
+            g = (c / s[k] - 1) * 100
+            trend = "4주 전보다 올라감" if s[k] > s[k + "_prev"] else "4주 전보다 내려감"
+            rows.append((lab, _n(s[k]), f"종가가 {abs(g):.1f}% {'위' if g >= 0 else '아래'} · 평균선은 {trend}"))
+        rows.append(("50일선과 200일선", "", "50일선이 200일선보다 " + ("위('정배열'이라 부름)" if s["ma50"] > s["ma200"] else "아래('역배열'이라 부름)")))
+    if s.get("vol_ratio"):
+        v = s["vol_ratio"]
+        rows.append(("거래량", f"20일 평균의 {v:.1f}배", "평소보다 많음" if v >= 1.3 else "평소보다 적음" if v <= 0.7 else "평소와 비슷"))
+    return rows
+
+
+def together(s):
+    """기간별로 숫자 상태만 묶어 말함 - 방향 예측 없음."""
+    if not s.get("ma50"):
+        return ""
+    short = [s["pb"] < 0.5, (s.get("rsi") or 50) < 50, s["close"] < s["ma50"]]
+    n = sum(short)
+    sh = ("짧은 기간 지표 3개(%B는 20일 평균, RSI는 50, 50일선) 모두 기준선 아래쪽" if n == 3 else "짧은 기간 지표 3개(%B·RSI·50일선) 모두 기준선 위쪽" if n == 0
+          else f"짧은 기간 지표 3개(%B·RSI·50일선) 중 {n}개가 기준선 아래쪽")
+    lg = "긴 기간 지표인 200일선과 비교하면 종가가 " + ("위" if s["close"] >= s["ma200"] else "아래")
+    return f"{sh}이고, {lg}에 있습니다. 기간이 짧은 지표와 긴 지표가 다른 쪽을 가리키는 일은 흔하며, 어느 쪽이 맞을지는 이 숫자들로 알 수 없습니다."
+
+
 def _ticks(lo, hi):
     """보기 좋은 둥근 눈금 3~4개."""
     raw = (hi - lo) / 4
@@ -132,6 +164,11 @@ CSS = """<style>
 .obb-tbl td:last-child{text-align:right;font-weight:700}
 .obb-now{font-size:14.5px;line-height:1.75;margin:0;padding-left:18px}
 .obb-now li{margin:0 0 4px}
+.obb-h3{font-size:15px;font-weight:800;margin:16px 0 6px}
+.obb-oth td{vertical-align:top}
+.obb-oth td:nth-child(2){text-align:right;white-space:nowrap;padding-right:10px}
+.obb-oth td:last-child{text-align:left;font-weight:400;color:var(--o-ink-2)}
+.obb-tog{font-size:14px;line-height:1.7;margin:8px 0 0;padding:8px 10px;background:var(--o-paper);border-left:3px solid var(--o-navy-3)}
 .obb-how{font-size:13.5px;line-height:1.75;color:var(--o-ink-2);margin:16px 0 0}
 </style>"""
 
@@ -150,22 +187,61 @@ def section(data):
             + '<p class="obb-key"><i style="background:#18202c;height:3px"></i>종가<i style="border-top:2px dashed #4a5568;height:0"></i>20일 평균'
               '<i style="background:#3d6dff;opacity:.25"></i>밴드(±2σ)</p>'
             + '<table class="obb-tbl">' + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in rows) + "</table>"
-            + '<ul class="obb-now">' + "".join(f"<li>{x}</li>" for x in sentences(name, s)) + "</ul></div></div>")
+            + '<ul class="obb-now">' + "".join(f"<li>{x}</li>" for x in sentences(name, s)) + "</ul>"
+            + ('<h3 class="obb-h3">함께 보는 지표</h3><table class="obb-tbl obb-oth">'
+               + "".join(f"<tr><td>{a}</td><td>{b}</td><td>{c}</td></tr>" for a, b, c in others(s)) + "</table>"
+               + (f'<p class="obb-tog">{together(s)}</p>' if together(s) else "") if others(s) else "")
+            + "</div></div>")
     how = ('<p class="obb-how"><b>읽는 법·한계</b> 볼린저밴드는 최근 20거래일 종가의 평균을 가운데 선으로, 그 위아래 2표준편차를 띠로 그린 것입니다. '
            '%B는 종가가 띠의 어디에 있는지를 0(하단)~1(상단)로 나타내며, 0보다 작거나 1보다 크면 띠 밖입니다. '
            '띠 밖에서 마감했다는 것은 최근 20일에 비해 움직임이 컸다는 사실일 뿐, 다음 움직임의 방향을 알려 주지 않습니다. '
-           '밴드 폭 백분위는 최근 약 5년 동안 매일 잰 폭 가운데 오늘 폭보다 좁거나 같은 날의 비율입니다. 지수는 배당을 뺀 가격(Yahoo Finance 종가)입니다.</p>')
+           '밴드 폭 백분위는 최근 약 5년 동안 매일 잰 폭 가운데 오늘 폭보다 좁거나 같은 날의 비율입니다. 지수는 배당을 뺀 가격(Yahoo Finance 종가)입니다.</p>'
+           '<p class="obb-how"><b>함께 보는 지표</b> RSI(14일)는 최근 14거래일 동안 오른 폭이 오르내린 폭 전체에서 차지하는 비율을 0~100으로 나타낸 값(와일더 방식)으로, '
+           '70 이상을 과열, 30 이하를 침체라 부르는 관례가 있지만 그 구간에 오래 머무는 경우도 많습니다. '
+           '이동평균은 최근 50일·200일 종가의 단순 평균이고, 50일선이 200일선 위에 있으면 정배열, 아래면 역배열이라 부릅니다. '
+           '거래량은 전 거래일 거래량을 그 앞 20거래일 평균과 견준 배수입니다. 볼린저밴드를 만든 존 볼린저도 밴드만 보지 말고 성격이 다른 지표(거래량·모멘텀 등)와 함께 보라고 권했습니다. '
+           '어느 지표도 다음 움직임을 알려 주지 않으며, 이 칸은 매수·매도 권유가 아닙니다.</p>')
     return (CSS + '<section class="obb"><h2 class="obb-h">볼린저밴드로 본 지금: S&amp;P 500·코스피</h2>'
             '<p class="obb-lead">최근 20거래일 평균과 변동 폭으로 그린 띠 안에서 오늘 종가가 어디쯤인지 봅니다. 매일 아침 전날 종가로 다시 계산합니다.</p>'
             '<div class="obb-grid2">' + "".join(cards) + "</div>" + how + "</section>")
+
+
+def rsi(vals, n=14):
+    """와일더 방식 RSI(14일). 상승폭 평균 / (상승+하락폭 평균) × 100."""
+    if len(vals) < n + 1:
+        return None
+    ch = [b - a for a, b in zip(vals, vals[1:])]
+    up = sum(max(c, 0) for c in ch[:n]) / n
+    dn = sum(max(-c, 0) for c in ch[:n]) / n
+    for c in ch[n:]:
+        up = (up * (n - 1) + max(c, 0)) / n
+        dn = (dn * (n - 1) + max(-c, 0)) / n
+    return 100.0 if dn == 0 else round(100 - 100 / (1 + up / dn), 1)
+
+
+def extras(closes, vols):
+    """RSI·50/200일 이동평균·거래량(전날 거래량 ÷ 20일 평균). 거래량이 0이거나 없으면 뺌."""
+    v = [x for _, x in closes]
+    ma50, ma200 = sum(v[-50:]) / 50, sum(v[-200:]) / 200
+    out = {"rsi": rsi(v), "ma50": round(ma50, 2), "ma200": round(ma200, 2),
+           "ma50_prev": round(sum(v[-70:-20]) / 50, 2), "ma200_prev": round(sum(v[-220:-20]) / 200, 2)}
+    vv = [x for x in vols[-21:] if x and x > 0]
+    if len(vv) == 21:
+        out["vol_ratio"] = round(vv[-1] / (sum(vv[:-1]) / 20), 2)
+    return out
 
 
 def collect():
     import yfinance as yf
     data = {}
     for t, name, key in TICKERS:
-        h = yf.Ticker(t).history(period="6y")["Close"].dropna()
-        data[key] = stats([(f"{i:%Y-%m-%d}", float(v)) for i, v in h.items()])
+        h = yf.Ticker(t).history(period="6y")
+        h = h[h["Close"].notna()]
+        closes = [(f"{i:%Y-%m-%d}", float(v)) for i, v in h["Close"].items()]
+        data[key] = stats(closes)
+        if data[key]:
+            data[key].update(extras(closes, [float(x) for x in h["Volume"].fillna(0)]))
+            print(f"[boll] {key} 거래량 최근 5일", [int(x) for x in h["Volume"].fillna(0)[-5:]])
     return data
 
 
