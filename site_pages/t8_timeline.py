@@ -486,7 +486,32 @@ def find_src():
                 print(f"[src] {q[:10]} | 열기 실패 {type(e).__name__} | {u}")
 
 
+def verify():
+    """12-11 공개 화면에서 그래프 칸이 비어 보임 - 올린 본문·실제 화면에서 스크립트·자료가 살아 있는지 셈."""
+    import re, requests
+    import blog_engine as be
+    j = requests.get(f"https://public-api.wordpress.com/rest/v1.1/sites/{be.WP_SITE_ID}/posts/slug:{SLUG}",
+                     headers={"Authorization": f"Bearer {be.WP_OAUTH_TOKEN}"}, params={"context": "edit", "fields": "content"}, timeout=30).json()
+    pub = requests.get(f"https://ondo99.com/{SLUG}/", headers={"User-Agent": "Mozilla/5.0"}, timeout=30).text
+    mine = open(os.path.join(ROOT, "lab", "t8_timeline.html"), encoding="utf-8").read()
+    for name, h in (("내 파일", mine), ("올린 본문", j.get("content") or ""), ("공개 화면", pub)):
+        m = re.search(r'<script[^>]*id="t8-data"[^>]*>(.*?)</script>', h, re.S)
+        ok = "없음"
+        if m:
+            try:
+                json.loads(html.unescape(m.group(1)) if "&quot;" in m.group(1) else m.group(1)); ok = "JSON 읽힘" + (" (이스케이프됨)" if "&quot;" in m.group(1) else "")
+            except Exception as e:
+                ok = f"JSON 깨짐 {type(e).__name__}: {m.group(1)[:120]!r}"
+        nplot = h.count('id="t8-plot"')
+        print(f"[verify] {name}: script {h.count('<script')} | t8-plot {nplot} | plotly {h.count('plot.ly')} | 자료 {ok}")
+    i = pub.find("t8-data"); print("[verify] 공개 화면 자료 앞:", repr(pub[max(0, i - 200):i + 200]))
+    k = pub.find("plotly_click"); print("[verify] 공개 화면 스크립트:", repr(pub[max(0, k - 300):k + 100]))
+
+
 def main(mode="preview"):
+    if mode == "verify":
+        verify()
+        return 0
     if mode == "news":
         news()
         return 0
