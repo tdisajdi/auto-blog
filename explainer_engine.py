@@ -654,7 +654,8 @@ def _collect_facts(tickers, macro_data, news_query=None, include_tax=False):
     if news_query and not re.search(r"낙폭|폭락|하락장|위험|변동성|손실", str(news_query)):
         facts_lines = [re.sub(r", 최대 낙폭\(5년\) -?[\d.]+%", "", ln) for ln in facts_lines]
     text = ("[사실 자료 - 예시 ETF 실제 데이터]\n" + ("\n".join(facts_lines) or "- (데이터 수집 실패)") + "\n\n"
-            f"{market}[최근 뉴스]\n{news_block}\n\n"
+            # 12-11 1325: 작가가 기사 링크를 '~의 시장 보도 내용처럼' 꼴로 코드 계산 숫자에 붙임(제목만 있는 기사가 그 숫자를 말한 것처럼 읽힘)
+            f"{market}[최근 뉴스 - 기사 제목뿐. 제목에 쓰인 사실의 출처로만 붙이고, 위 사실 자료·시장 수치(코드 계산 숫자)에는 기사 이름·링크를 붙이지 않음]\n{news_block}\n\n"
             + (_tax_fact_block() if include_tax else ""))
     return text, data_cache, news
 

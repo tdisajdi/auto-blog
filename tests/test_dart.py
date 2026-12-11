@@ -205,3 +205,16 @@ def test_code_josa_and_nested_gloss():
     assert "479080이 " in h and "481050과 " in h and "459580은 " in h and "102105가 " in h
     assert "%p(퍼센트포인트: 비율 차이)" in h
     assert "2026년" not in h
+
+
+def test_parking_class_line_and_issue_news_rule():
+    """12-10 1316 파킹형 성격 지어냄 → 분류 줄(자료에 없음 포함), 12-11 1325 기사 링크를 계산 숫자에 붙임 → 뉴스 머리말 규칙."""
+    from ondo.writing import analysis as a
+
+    class E:
+        _is_overseas_listed = staticmethod(lambda d: False)
+    park = str(a.ticker_facts("459580.KS", {"name": "KODEX CD금리액티브(합성)", "index": "KAP CD 91일"}, E(), "12-11"))
+    assert "초단기 금리 연동(파킹형)" in park and "이 자료에 없음" in park
+    assert "파킹형" not in str(a.ticker_facts("360750.KS", {"name": "TIGER 미국S&P500", "index": "S&P 500"}, E(), "12-11"))
+    src = open(os.path.join(os.path.dirname(__file__), "..", "explainer_engine.py"), encoding="utf-8").read()
+    assert "코드 계산 숫자)에는 기사 이름·링크를 붙이지 않음" in src
