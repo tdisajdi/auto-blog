@@ -786,7 +786,11 @@ def run_explainer(topic, etf_module):
                  # 11-21: 이 규칙의 '세금 비교 가이드에서 다룬다' 문장이 링크 없는 언급(771·776·823·846)의 원인 → 실제 링크를 줌
                  "필요하면 '해외 상장 ETF는 ISA·연금저축·IRP로 직접 살 수 없다'는 문장 하나와, 세금 차이는 "
                  f"<a href=\"{TAX_GUIDE_URL}\">해외 상장 vs 국내 상장 ETF 세금 비교</a>에 정리돼 있다는 문장 하나까지만 쓰세요(이 링크 그대로). "
-                 "이 내용은 글 전체에서 한 번만 - 세금·계좌 소제목이나 FAQ로 다시 다루지 마세요.\n" if not include_tax else ""),
+                 "이 내용은 글 전체에서 한 번만 - 세금·계좌 소제목이나 FAQ로 다시 다루지 마세요.\n" if not include_tax else "")
+              # 12-11 1325: 이슈 글 소제목 '환율 변동'이 자료에 1년 숫자가 없는 주제를 약속(검토 '소제목 약속 불일치')
+              + ("- [소제목은 자료가 있는 주제만] 소제목은 위 사실 자료·계산표에 숫자 줄이 있는 주제로만 만드세요. "
+                 "자료에 숫자가 없는 주제(예: 1년 환율 숫자가 없으면 '환율 변동')는 소제목으로 약속하지 말고, 필요하면 다른 섹션 안에서 한 문장으로만.\n"
+                 if kind == "ISSUE" else ""),
         category_label=f"ETF/{kind_label}", article_type=article_type, topic_id=topic_id, memo=memo,
         closing_html=_map_link(topic_id) + _closing_block(news, include_tax, list(data_cache.keys())), visual_html=visual,
         # 예시 종목은 그 종목의 재사용 금지·주제 분포에 넣지 않는다(종목 분석 글이 아님).
