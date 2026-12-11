@@ -56,6 +56,12 @@ EVENTS = [
          src=[("Federal Reserve", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm")]),
     dict(d="2022-11", end="", up=True, ko=("ChatGPT와 AI 상승", "생성형 AI 공개 뒤 반도체·빅테크에 돈이 몰림", "엔비디아 등 AI 관련주 중심으로 오름"),
          src=[("OpenAI", "https://openai.com/index/chatgpt/")]),
+    # 12-11 회장 점검: TOP 10에 2024-08-05(닛케이 −12.4%)·2025-04-10(닛케이 +9.1%)이 있는데 사건 줄이 없어 더함
+    dict(d="2024-08", end=None, up=False, ko=("엔 캐리 청산 급락", "일본 금리 인상과 미국 경기 걱정이 겹쳐 엔화로 빌린 투자금이 한꺼번에 빠짐", "8월 5일 닛케이·코스피가 하루에 크게 떨어진 뒤 곧 반등"),
+         src=[("BIS", "https://www.bis.org/publ/bisbull90.htm"), ("BIS", "https://www.bis.org/publ/qtrpdf/r_qt2409.htm")]),
+    dict(d="2025-04", end=None, up=False, ko=("미국 상호관세 충격", "미국이 거의 모든 나라 수입품에 관세를 매기겠다고 발표", "4월 초 세계 주가가 크게 떨어졌다가 관세 유예 발표 뒤 반등"),
+         src=[("White House", "https://www.whitehouse.gov/presidential-actions/2025/04/regulating-imports-with-a-reciprocal-tariff-to-rectify-trade-practices-that-contribute-to-large-and-persistent-annual-united-states-goods-trade-deficits/"),
+              ("BIS", "https://www.bis.org/publ/qtrpdf/r_qt2506a.htm"), ("BIS", "https://www.bis.org/publ/arpdf/ar2025e1.htm")]),
 ]
 OVERLAY = ["1987-10", "2000-03", "2008-09", "2020-02", "2022-01"]   # 위기 겹쳐 보기(S&P 500) - 시안과 같은 다섯
 
@@ -408,7 +414,24 @@ if(window.Plotly)go();else{var s=document.getElementById('ondo-plotly');if(!s){s
 })();</script>"""
 
 
+NEWS_Q = ["코스피 폭락 after:2026-06-22 before:2026-06-25", "코스피 급락 after:2026-07-12 before:2026-07-15",
+          "코스피 폭락 after:2026-07-27 before:2026-07-30", "코스피 급등 after:2026-07-30 before:2026-08-02",
+          "코스피 급락 after:2026-03-03 before:2026-03-06", "코스피 사상 최고 after:2026-06-19 before:2026-06-24",
+          "닛케이 급락 after:2026-06-24 before:2026-07-31", "코스피 하락 원인 after:2026-11-01"]
+
+
+def news():
+    """12-11 2026 큰 움직임(코스피 −44%·하루 ±10%대)에 사건 줄이 없음 - 원인을 뉴스 제목으로 먼저 확인(추측으로 안 씀)."""
+    from topic_engine import google_news
+    for q in NEWS_Q:
+        for it in google_news(q, 8):
+            print(f"[뉴스] {q.split(' after')[0]} | {it['date'][:16]} | {it['source']} | {it['title']}")
+
+
 def main(mode="preview"):
+    if mode == "news":
+        news()
+        return 0
     if mode == "local":      # 받은 자료(lab/t8_timeline.json)로 페이지만 다시 만듦 - 인터넷 없이
         c = json.load(open(os.path.join(ROOT, "lab", "t8_timeline.json"), encoding="utf-8"))
     else:
