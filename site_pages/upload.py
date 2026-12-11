@@ -34,6 +34,8 @@ def load_pages(include_en=False):
 def refresh_page(page, session=None):
     """이미 있는 페이지의 본문만 새로 바꾼다(공개 여부·제목·주소는 그대로). 없으면 아무것도 안 함.
     온도판(ondo-board) 매일 숫자 갱신 전용(11-12) - 공개 페이지라도 본문 숫자만 바뀜."""
+    if _amp_in_script(page.get("html")):
+        return False, f"{page['slug']}: 스크립트에 & 글자 - 워드프레스가 &#038;로 바꿔 깨짐(12-11 연표)"
     import requests
     import blog_engine as be
     s = session or requests
@@ -50,7 +52,18 @@ def refresh_page(page, session=None):
     return after == j.get("status"), f"{page['slug']}: 숫자 갱신 - {after} (번호 {j['ID']})"
 
 
+def _amp_in_script(h):
+    """12-11 워드프레스가 본문 <script>의 &를 &#038;로 바꿔 연표 그래프가 깨짐 → 실행되는 스크립트에 & 글자가 있으면 올리지 않음
+    (text/plain·application/json은 실행기가 되돌리므로 뺌)."""
+    import re
+    return [m.group(2)[:60] for m in re.finditer(r'<script(\s[^>]*)?>(.*?)</script>', h or "", re.S)
+            if "&" in m.group(2) and not re.search(r'type="(text/plain|application/json)"', m.group(1) or "")]
+
+
 def upsert_page(page, status, session=None):
+    bad = _amp_in_script(page.get("html"))
+    if bad:
+        return False, f"{page['slug']}: 스크립트에 & 글자 - 워드프레스가 &#038;로 바꿔 깨짐(12-11 연표). text/plain + 실행기로: {bad[0]!r}"
     import requests
     import blog_engine as be
     s = session or requests

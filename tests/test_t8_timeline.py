@@ -98,3 +98,14 @@ def test_t8_runner_has_no_ampersand():
     # 12-11: 워드프레스가 본문 스크립트의 &를 &#038;로 바꿈 → 실제로 실행되는 스크립트(실행기)엔 & 글자가 없어야 함
     from site_pages.t8_timeline import RUNNER, SCRIPT
     assert "&" not in RUNNER and SCRIPT.startswith("<script>")
+
+
+def test_upload_refuses_amp_in_script():
+    from site_pages.upload import _amp_in_script, upsert_page
+    assert _amp_in_script("<script>if(a&&b)x()</script>") and not _amp_in_script('<script type="text/plain" id="x">a&&b</script><script>y()</script>')
+    ok, msg = upsert_page({"slug": "s", "title": "t", "html": "<script>a&&b</script>"}, "draft")
+    assert not ok and "&#038;" in msg
+    from site_pages.t8_timeline import build_html  # 연표 실제 본문은 통과해야 함
+    import json, os
+    c = json.load(open(os.path.join(os.path.dirname(__file__), "..", "lab", "t8_timeline.json"), encoding="utf-8"))
+    assert not _amp_in_script(build_html(c))
