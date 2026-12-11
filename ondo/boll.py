@@ -94,11 +94,14 @@ def together(s):
     if not s.get("ma50"):
         return ""
     short = [s["pb"] < 0.5, (s.get("rsi") or 50) < 50, s["close"] < s["ma50"]]
-    n = sum(short)
-    sh = ("짧은 기간 지표 3개(%B는 20일 평균, RSI는 50, 50일선) 모두 기준선 아래쪽" if n == 3 else "짧은 기간 지표 3개(%B·RSI·50일선) 모두 기준선 위쪽" if n == 0
-          else f"짧은 기간 지표 3개(%B·RSI·50일선) 중 {n}개가 기준선 아래쪽")
-    lg = "긴 기간 지표인 200일선과 비교하면 종가가 " + ("위" if s["close"] >= s["ma200"] else "아래")
-    return f"{sh}이고, {lg}에 있습니다. 기간이 짧은 지표와 긴 지표가 다른 쪽을 가리키는 일은 흔하며, 어느 쪽이 맞을지는 이 숫자들로 알 수 없습니다."
+    n, below_long = sum(short), s["close"] < s["ma200"]
+    sh = ("3개 모두 기준선 아래쪽" if n == 3 else "3개 모두 기준선 위쪽" if n == 0 else f"3개 중 {n}개가 기준선 아래쪽")
+    lg = "아래" if below_long else "위"
+    same = (n == 3 and below_long) or (n == 0 and not below_long)
+    tail = ("짧은 지표와 긴 지표가 같은 쪽에 있어도 다음 움직임은 이 숫자들로 알 수 없습니다." if same else
+            "기간이 짧은 지표와 긴 지표가 다른 쪽에 있는 일은 흔하며, 어느 쪽으로 움직일지는 이 숫자들로 알 수 없습니다.")
+    return (f"짧은 기간 지표(%B·RSI·50일선)는 {sh}(기준선: 20일 평균·50·50일 평균)이고, "
+            f"긴 기간 기준인 200일선보다 종가가 {lg}에 있습니다. {tail}")
 
 
 def _ticks(lo, hi):
