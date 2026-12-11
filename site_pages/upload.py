@@ -139,6 +139,10 @@ if __name__ == "__main__":
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         from site_pages import t8_timeline
         sys.exit(t8_timeline.main(sys.argv[1][12:] or "preview"))
+    if len(sys.argv) > 1 and sys.argv[1].startswith("twin-table"):     # 12-11 같은 지수 ETF 비교표(twin-table / -draft / -publish)
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from site_pages import twin_table
+        sys.exit(twin_table.main(sys.argv[1][11:] or "preview"))
     if len(sys.argv) > 1 and sys.argv[1].startswith("hide:"):
         sys.exit(hide_pages(sys.argv[1][5:]))
     if len(sys.argv) > 2 and sys.argv[1] == "refresh":
