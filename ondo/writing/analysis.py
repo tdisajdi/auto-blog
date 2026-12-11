@@ -184,6 +184,9 @@ def ticker_facts(ticker, d, ea, today_label):
              # 12-08 498400: #743이 기초지수를 받아도 이 줄이 없어 작가에게 안 감(국내 ETF 설명은 '정보 없음') → 국내만 지수 이름 그대로
              _line("기초지수(운용사 공시 이름 그대로 - 지수의 운용 방식은 이 자료에 없음)", d.get("index") if not overseas else None),
              _line("운용보수(연)", d.get("expense_ratio")),
+             # 12-10 1316: 파킹형은 성격 줄이 없어 작가가 이름에서 '단기채에 투자' 등을 지어냄 → 이름으로 본 분류와 '자료에 없음'을 같이 줌
+             _line("상품 분류(기초지수·이름으로 본 것)", "초단기 금리 연동(파킹형). 담는 자산(채권·예금 종류, 만기)과 금리 반영 방식은 이 자료에 없음"
+                   if re.search(r"CD.{0,3}금리|KOFR|SOFR|머니마켓|MMF|단기금리|초단기", f"{d.get('name') or ''} {d.get('index') or ''}", re.I) else None),
              _line("순자산(규모)", d.get("aum_str")),
              _line(f"기간별 수익률({today_label} 기준, 배당(분배금) 재투자 기준)", rets or None),
              _line(cagr_label(d), f"{cagr * 100:.1f}%" if isinstance(cagr, (int, float)) else None),
