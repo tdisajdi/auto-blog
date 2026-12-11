@@ -1,17 +1,17 @@
 {
- "checked": "2026-12-09T08:38Z",
+ "checked": "2026-12-11T01:22Z",
  "indexed": 0,
  "total": 38,
  "sitemaps": {
   "post-sitemap.xml": {
-   "downloaded": "2026-12-09T08:34:17.594Z",
+   "downloaded": "2026-12-11T01:18:32.948Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
-   "urls": 43
+   "urls": 44
   },
   "sitemap_index.xml": {
-   "downloaded": "2026-12-09T08:34:17.526Z",
+   "downloaded": "2026-12-11T01:18:32.449Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
@@ -22,7 +22,7 @@
   "857": {
    "url": "https://ondo99.com/2026/12/06/india-etf-usd-krw-returns/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -30,7 +30,7 @@
   "887": {
    "url": "https://ondo99.com/2026/12/05/palantir-revenue-mdd-etf/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -38,7 +38,7 @@
   "1213": {
    "url": "https://ondo99.com/en/2026/12/04/nvidia-revenue-growth-stock-drawdown-etf/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -46,7 +46,7 @@
   "832": {
    "url": "https://ondo99.com/2026/12/03/nvidia-financials-mdd-dividend-etf/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -54,7 +54,7 @@
   "1184": {
    "url": "https://ondo99.com/en/2026/12/03/japan-etf-korea-listed-vs-us-listed-won-returns-yen/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -62,7 +62,7 @@
   "846": {
    "url": "https://ondo99.com/2026/12/03/japanese-etf-domestic-vs-us-listed-exchange-rate/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -70,7 +70,7 @@
   "1136": {
    "url": "https://ondo99.com/2026/12/02/etf-comparison-395160-0182r0-475300/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -86,7 +86,7 @@
   "1129": {
    "url": "https://ondo99.com/2026/12/02/recent-1yr-exchange-rate-overseas-etf-returns/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -126,7 +126,7 @@
   "852": {
    "url": "https://ondo99.com/2026/11/28/isa-pension-etf-tax-diff/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -134,7 +134,7 @@
   "1041": {
    "url": "https://ondo99.com/en/2026/11/27/samsung-electronics-company-overview-revenue-drawdown-dividends/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -190,7 +190,7 @@
   "826": {
    "url": "https://ondo99.com/2026/11/25/hedged-vs-unhedged-etf-return-difference/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -214,7 +214,7 @@
   "965": {
    "url": "https://ondo99.com/en/2026/11/24/bond-etf-interest-rates-duration-primer/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -222,7 +222,7 @@
   "776": {
    "url": "https://ondo99.com/2026/11/24/bond-etf-interest-rate-duration-guide/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
