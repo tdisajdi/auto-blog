@@ -7,7 +7,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_82234277.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -17,20 +17,20 @@
    ],
    [
     "H3.wp-block-post-title",
-    26,
+    52,
     "6px",
     ""
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    120,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "50.0156px",
+    "0px",
     ""
    ],
    [
@@ -58,7 +58,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_82234277.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_14612929.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -68,20 +68,20 @@
    ],
    [
     "H3.wp-block-post-title",
-    26,
+    52,
     "6px",
     ""
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    72,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     34,
-    "50.0156px",
+    "47.8438px",
     ""
    ],
    [
@@ -109,7 +109,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_82234277.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -119,20 +119,20 @@
    ],
    [
     "H3.wp-block-post-title",
-    26,
+    52,
     "6px",
     ""
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    120,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     34,
-    "50.0156px",
+    "0px",
     ""
    ],
    [
@@ -168,7 +168,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_82234277.png?w=1200&ssl=1 | true | 1200 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?w=1200&ssl=1 | true | 1200 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -178,20 +178,20 @@
    ],
    [
     "H3.wp-block-post-title",
-    26,
+    52,
     "6px",
     ""
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    120,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "50.0156px",
+    "0px",
     ""
    ],
    [
@@ -231,7 +231,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_90668209.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_52126208.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -241,7 +241,7 @@
    ],
    [
     "H3.wp-block-post-title",
-    78,
+    52,
     "6px",
     ""
    ],
@@ -254,7 +254,7 @@
    [
     "DIV.wp-block-post-date",
     31,
-    "26.0938px",
+    "54.3594px",
     ""
    ],
    [
@@ -291,7 +291,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_90668209.png?w=1200&ssl=1 | true | 1200 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_52126208.png?w=1200&ssl=1 | true | 1200 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -301,7 +301,7 @@
    ],
    [
     "H3.wp-block-post-title",
-    78,
+    52,
     "6px",
     ""
    ],
@@ -314,7 +314,7 @@
    [
     "DIV.wp-block-post-date",
     31,
-    "26.0938px",
+    "54.3594px",
     ""
    ],
    [
@@ -394,32 +394,7 @@
  },
  "post-mock-desk": {
   "overflow": 0,
-  "lowContrast": [
-   [
-    "회계연도",
-    1.1
-   ],
-   [
-    "매출",
-    1.1
-   ],
-   [
-    "영업이익",
-    1.1
-   ],
-   [
-    "영업이익률",
-    1.1
-   ],
-   [
-    "순이익",
-    1.1
-   ],
-   [
-    "Yahoo Finance 손익계산서(회계연도 기준), ",
-    2.8
-   ]
-  ]
+  "lowContrast": []
  },
  "home-mobile": {
   "overflow": 0,
@@ -429,7 +404,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_82234277.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -467,7 +442,7 @@
    ],
    [
     "li-top",
-    2687,
+    2663,
     "0px"
    ]
   ]
@@ -480,7 +455,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_82234277.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -518,7 +493,7 @@
    ],
    [
     "li-top",
-    1643,
+    1619,
     "0px"
    ]
   ]
@@ -531,7 +506,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_82234277.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -569,7 +544,7 @@
    ],
    [
     "li-top",
-    1671,
+    1647,
     "0px"
    ]
   ]
@@ -590,7 +565,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_82234277.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -628,7 +603,7 @@
    ],
    [
     "li-top",
-    1503,
+    1479,
     "0px"
    ]
   ]
@@ -653,7 +628,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_90668209.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_52126208.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -669,7 +644,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    120,
+    144,
     "0px",
     ""
    ],
@@ -686,12 +661,12 @@
    ],
    [
     "li-top",
-    2144,
+    2168,
     "0px"
    ],
    [
     "li-top",
-    2764,
+    2762,
     "0px"
    ]
   ]
@@ -713,7 +688,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_90668209.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_52126208.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -729,7 +704,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    120,
+    144,
     "0px",
     ""
    ],
@@ -746,12 +721,12 @@
    ],
    [
     "li-top",
-    935,
+    958,
     "0px"
    ],
    [
     "li-top",
-    1554,
+    1552,
     "0px"
    ]
   ]
@@ -816,28 +791,7 @@
  },
  "post-mock-mobile": {
   "overflow": 0,
-  "lowContrast": [
-   [
-    "매출",
-    1.1
-   ],
-   [
-    "영업이익",
-    1.1
-   ],
-   [
-    "영업이익률",
-    1.1
-   ],
-   [
-    "순이익",
-    1.1
-   ],
-   [
-    "Yahoo Finance 손익계산서(회계연도 기준), ",
-    2.8
-   ]
-  ]
+  "lowContrast": []
  },
  "_broken_links": [
   [
@@ -845,8 +799,40 @@
    403
   ],
   [
+   "https://ondo99.com/2026/12/11/interest-rate-change-bond-growth-etf/",
+   429
+  ],
+  [
+   "https://ondo99.com/category/etf/",
+   429
+  ],
+  [
+   "https://ondo99.com/category/etf/page/2/",
+   429
+  ],
+  [
+   "https://ondo99.com/category/etf/page/3/",
+   429
+  ],
+  [
    "https://ondo99.com/en/2026/11/19/overseas-vs-korea-listed-etf-tax/?share=twitter&nb=1",
    403
+  ],
+  [
+   "https://ondo99.com/etf/",
+   429
+  ],
+  [
+   "https://ondo99.com/insights/",
+   429
+  ],
+  [
+   "https://ondo99.com/tag/%ec%97%b0%ea%b8%88%ec%a0%80%ec%b6%95/",
+   429
+  ],
+  [
+   "https://ondo99.com/tag/%ec%b5%9c%eb%8c%80%eb%82%99%ed%8f%ad/",
+   429
   ]
  ]
 }
