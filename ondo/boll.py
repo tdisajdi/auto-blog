@@ -58,10 +58,10 @@ def sentences(name, s):
     gap = (s["close"] / s["mid"] - 1) * 100
     where = ("밴드 아래쪽 바깥(하단보다 낮음)" if s["pb"] < 0 else "밴드 위쪽 바깥(상단보다 높음)" if s["pb"] > 1 else
              "밴드 안 아래쪽" if s["pb"] < 0.35 else "밴드 안 위쪽" if s["pb"] > 0.65 else "밴드 안 가운데쯤")
-    out = [f"{name} 종가 {_n(s['close'])}은 20거래일 평균 {_n(s['mid'])}보다 {abs(gap):.1f}% {'아래' if gap < 0 else '위'}이고, "
-           f"%B는 {s['pb']:.2f}로 {where}에 있습니다."]
+    out = [f"{name} 종가({_n(s['close'])})는 20거래일 평균({_n(s['mid'])})보다 {abs(gap):.1f}% {'아래' if gap < 0 else '위'}입니다. "
+           f"%B {s['pb']:.2f}, {where}입니다."]
     wide = ("넓은 편" if s["width_rank"] >= 70 else "좁은 편" if s["width_rank"] <= 30 else "중간쯤")
-    out.append(f"밴드 폭은 평균의 {s['width']:.1f}%로, 최근 {s['years']:g}년 중 {s['width_rank']}번째 백분위({wide})입니다. "
+    out.append(f"밴드 폭은 평균의 {s['width']:.1f}%이고, 최근 {s['years']:g}년 중 {s['width_rank']}번째 백분위({wide})입니다. "
                "폭이 넓을수록 최근 20거래일 등락이 컸다는 뜻입니다.")
     if s["side"] != "in":
         out.append(f"{s['streak']}거래일 연속 밴드 {'아래' if s['side'] == 'below' else '위'} 바깥에서 마감했습니다.")
@@ -69,20 +69,33 @@ def sentences(name, s):
     return out
 
 
-def svg(chart, w=640, h=230):
+def _ticks(lo, hi):
+    """보기 좋은 둥근 눈금 3~4개."""
+    raw = (hi - lo) / 4
+    m = 10 ** len(str(int(raw))) / 10
+    step = next(k * m for k in (1, 2, 2.5, 5, 10) if k * m >= raw)
+    v = (int(lo / step) + 1) * step
+    out = []
+    while v < hi:
+        out.append(v)
+        v += step
+    return out
+
+
+def svg(chart, w=460, h=210):
     """밴드(면)·평균(점선)·종가(굵은 선). 세로 눈금 3개, 가로는 달 머리."""
     ys = [v for r in chart for v in (r[1], r[3], r[4])]
     lo, hi = min(ys), max(ys)
     pad = (hi - lo) * 0.06
     lo, hi = lo - pad, hi + pad
-    L, R, T, B = 48, 8, 8, 22
+    L, R, T, B = 44, 6, 8, 22
     X = lambda i: L + (w - L - R) * i / (len(chart) - 1)
     Y = lambda v: T + (h - T - B) * (1 - (v - lo) / (hi - lo))
     pts = lambda k: " ".join(f"{X(i):.1f},{Y(r[k]):.1f}" for i, r in enumerate(chart))
     band = pts(3) + " " + " ".join(f"{X(i):.1f},{Y(r[4]):.1f}" for i, r in reversed(list(enumerate(chart))))
     ticks = "".join(f'<line x1="{L}" x2="{w - R}" y1="{Y(v):.1f}" y2="{Y(v):.1f}" class="obb-grid"/>'
                     f'<text x="{L - 6}" y="{Y(v) + 4:.1f}" text-anchor="end" class="obb-ax">{_n(v)}</text>'
-                    for v in (lo + (hi - lo) * f for f in (0.15, 0.5, 0.85)))
+                    for v in _ticks(lo, hi))
     months, seen = [], set()
     for i, r in enumerate(chart):
         ym = r[0][:7]
@@ -99,27 +112,27 @@ def svg(chart, w=640, h=230):
 CSS = """<style>
 .obb{margin:34px 0 0}
 .obb-h{font-family:var(--o-sub,inherit);font-size:20px;font-weight:800;margin:0 0 6px}
-.obb-lead{font-size:14.5px;line-height:1.75;color:#4a5568;margin:0 0 16px}
+.obb-lead{font-size:14.5px;line-height:1.75;color:var(--o-ink-2);margin:0 0 16px}
 .obb-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.obb-card{background:#fffdf7;border:2px solid #18202c;box-shadow:6px 6px 0 #18202c}
-.obb-head{display:flex;justify-content:space-between;align-items:center;background:#10203b;color:#fff;padding:8px 12px;font-weight:700}
+.obb-card{background:var(--o-card);border:2px solid var(--o-ink);box-shadow:6px 6px 0 var(--o-ink)}
+.obb-head{display:flex;justify-content:space-between;align-items:center;background:var(--o-navy);color:var(--o-card);padding:8px 12px;font-weight:700}
 .obb-head span{font-family:var(--o-px,monospace);font-size:11px;letter-spacing:.12em;font-weight:400}
 .obb-body{padding:12px 14px 14px}
 .obb-svg{width:100%;height:auto;display:block}
-.obb-band{fill:#3d6dff;opacity:.13}
-.obb-mid{fill:none;stroke:#4a5568;stroke-width:1.2;stroke-dasharray:4 3}
-.obb-close{fill:none;stroke:#18202c;stroke-width:2}
-.obb-dot{fill:#ec4a37;stroke:#18202c;stroke-width:1.5}
-.obb-grid{stroke:#e2ddd0;stroke-width:1}
-.obb-ax{font-size:11px;fill:#6b7280}
-.obb-key{font-size:12px;color:#4a5568;margin:4px 0 10px}
+.obb-band{fill:var(--o-cold);opacity:.13}
+.obb-mid{fill:none;stroke:var(--o-ink-2);stroke-width:1.2;stroke-dasharray:4 3}
+.obb-close{fill:none;stroke:var(--o-ink);stroke-width:2}
+.obb-dot{fill:var(--o-hot);stroke:var(--o-ink);stroke-width:1.5}
+.obb-grid{stroke:var(--o-line);stroke-width:1}
+.obb-ax{font-size:11px;fill:var(--o-ink-3)}
+.obb-key{font-size:12px;color:var(--o-ink-2);margin:4px 0 10px}
 .obb-key i{display:inline-block;width:14px;height:9px;margin:0 4px 0 10px;vertical-align:0}
 .obb-tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin:0 0 10px}
-.obb-tbl td{padding:5px 2px;border-bottom:1px dashed #e2ddd0}
+.obb-tbl td{padding:5px 2px;border-bottom:1px dashed var(--o-line)}
 .obb-tbl td:last-child{text-align:right;font-weight:700}
 .obb-now{font-size:14.5px;line-height:1.75;margin:0;padding-left:18px}
 .obb-now li{margin:0 0 4px}
-.obb-how{font-size:13.5px;line-height:1.75;color:#4a5568;margin:16px 0 0}
+.obb-how{font-size:13.5px;line-height:1.75;color:var(--o-ink-2);margin:16px 0 0}
 </style>"""
 
 
