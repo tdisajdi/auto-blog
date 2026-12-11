@@ -456,11 +456,15 @@ jobs:
         run: python site_pages/gsc.py || echo "❌ 서치콘솔 자동 실패" >> "$GITHUB_STEP_SUMMARY"
       - name: 대형주 비율표 주간 갱신   # 12-03 사용자 '공개하고 자동갱신' - 월요일 종가로 숫자만 바꿈
         run: python site_pages/ratio_table.py publish || echo "❌ 비율표 갱신 실패" >> "$GITHUB_STEP_SUMMARY"
+      - name: 연표·쌍둥이 비교표 주간 갱신   # 12-11 '지금 낙폭'·보수·거래대금이 낡지 않게(draft = 공개 페이지는 숫자만, 초안은 초안대로)
+        run: |
+          python site_pages/upload.py t8-timeline-draft || echo "❌ 연표 갱신 실패" >> "$GITHUB_STEP_SUMMARY"
+          python site_pages/upload.py twin-table-draft || echo "❌ 쌍둥이 갱신 실패" >> "$GITHUB_STEP_SUMMARY"
       - name: 성과 데이터 커밋
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add search_performance.json lab/ratio_table.json lab/ratio_table.html lab/gsc_status.json 2>/dev/null || true
+          git add search_performance.json lab/ratio_table.json lab/ratio_table.html lab/gsc_status.json lab/t8_timeline.json lab/t8_timeline.html lab/twin_table.json lab/twin_table.html 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "ℹ️ 변경 없음"
           else
