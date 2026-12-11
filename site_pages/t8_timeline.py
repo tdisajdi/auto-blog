@@ -428,9 +428,53 @@ def news():
             print(f"[뉴스] {q.split(' after')[0]} | {it['date'][:16]} | {it['source']} | {it['title']}")
 
 
+SRC_Q = ["코스피 검은 화요일 910포인트 폭락 2026년 6월 23일", "코스피 8.95% 급락 서킷브레이커 2026년 7월 13일",
+         "코스피 10.8% 폭락 서킷브레이커 2026년 7월 28일", "코스피 18% 급등 역대 최대 2026년 7월 31일",
+         "금융위원회 보도자료 증시 변동성 2026", "한국은행 금융안정보고서 2026 12월 주가 급락"]
+
+
+def find_src():
+    """12-11 2026 사건 출처: 구글 뉴스 링크는 돌림 주소라 못 씀 → 검색 결과의 실제 기사 주소를 받아 제목 확인."""
+    import re, requests, html as H
+    ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
+    for q in SRC_Q:
+        links = []
+        try:
+            r = requests.get("https://html.duckduckgo.com/html/", params={"q": q}, headers=ua, timeout=15)
+            links += [H.unescape(u) for u in re.findall(r'class="result__a" href="([^"]+)"', r.text)]
+            print(f"[src] ddg {r.status_code} {len(links)}")
+        except Exception as e:
+            print("[src] ddg 실패", type(e).__name__)
+        try:
+            r = requests.get("https://www.bing.com/search", params={"q": q, "setlang": "ko"}, headers=ua, timeout=15)
+            b = re.findall(r'<h2[^>]*><a[^>]+href="(https?://[^"]+)"', r.text)
+            print(f"[src] bing {r.status_code} {len(b)}"); links += [H.unescape(u) for u in b]
+        except Exception as e:
+            print("[src] bing 실패", type(e).__name__)
+        seen = set()
+        for u in links:
+            m = re.search(r"uddg=([^&]+)", u)
+            if m:
+                import urllib.parse as up; u = up.unquote(m.group(1))
+            if u in seen or "duckduckgo" in u or "bing.com" in u:
+                continue
+            seen.add(u)
+            if len(seen) > 6:
+                break
+            try:
+                t = requests.get(u, headers=ua, timeout=12)
+                tt = re.search(r"<title[^>]*>(.*?)</title>", t.text, re.S | re.I)
+                print(f"[src] {q[:22]} | {t.status_code} | {u} | {H.unescape(tt.group(1)).strip()[:90] if tt else ''}")
+            except Exception as e:
+                print(f"[src] {q[:22]} | 실패 {type(e).__name__} | {u}")
+
+
 def main(mode="preview"):
     if mode == "news":
         news()
+        return 0
+    if mode == "src":
+        find_src()
         return 0
     if mode == "local":      # 받은 자료(lab/t8_timeline.json)로 페이지만 다시 만듦 - 인터넷 없이
         c = json.load(open(os.path.join(ROOT, "lab", "t8_timeline.json"), encoding="utf-8"))
