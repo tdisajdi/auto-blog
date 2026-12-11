@@ -428,45 +428,55 @@ def news():
             print(f"[뉴스] {q.split(' after')[0]} | {it['date'][:16]} | {it['source']} | {it['title']}")
 
 
-SRC_Q = ["코스피 검은 화요일 910포인트 폭락 2026년 6월 23일", "코스피 8.95% 급락 서킷브레이커 2026년 7월 13일",
-         "코스피 10.8% 폭락 서킷브레이커 2026년 7월 28일", "코스피 18% 급등 역대 최대 2026년 7월 31일",
-         "금융위원회 보도자료 증시 변동성 2026", "한국은행 금융안정보고서 2026 12월 주가 급락"]
+def gnews_url(link, session=None):
+    """구글 뉴스 돌림 주소 → 실제 기사 주소(12-11 직접 만듦 - 외부 패키지 설치 안 함, requests만).
+    ① 기사 화면에서 서명(data-n-a-sg)·시각(data-n-a-ts)을 읽고 ② 구글 뉴스 batchexecute에 물어 원래 주소를 받음."""
+    import re, requests, urllib.parse as up
+    s = session or requests
+    m = re.search(r"/articles/([^?/]+)", link or "")
+    if not m:
+        return None
+    aid = m.group(1)
+    ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
+    for base in ("https://news.google.com/articles/", "https://news.google.com/rss/articles/"):
+        r = s.get(base + aid, headers=ua, timeout=15)
+        sg, ts = re.search(r'data-n-a-sg="([^"]+)"', r.text), re.search(r'data-n-a-ts="([^"]+)"', r.text)
+        if sg and ts:
+            break
+    else:
+        return None
+    req = [[["Fbv4je", '["garturlreq",[["X","X",["X","X"],null,null,1,1,"US:en",null,1,null,null,null,null,null,0,1],'
+             '"X","X",1,[1,1,1],1,1,null,0,0,null,0],"%s",%s,"%s"]' % (aid, ts.group(1), sg.group(1))]]]
+    r = s.post("https://news.google.com/_/DotsSplashUi/data/batchexecute", headers=dict(ua, **{"content-type": "application/x-www-form-urlencoded;charset=UTF-8"}),
+               data="f.req=" + up.quote(json.dumps(req)), timeout=15)
+    try:
+        body = json.loads(r.text.split("\n\n")[1])
+        return json.loads(body[0][2])[1]
+    except Exception:
+        return None
 
 
 def find_src():
-    """12-11 2026 사건 출처: 구글 뉴스 링크는 돌림 주소라 못 씀 → 검색 결과의 실제 기사 주소를 받아 제목 확인."""
+    """12-11 2026 사건 출처: 구글 뉴스 제목 → gnews_url로 실제 기사 주소 → 열어서 제목 확인(검색 엔진 ddg·bing은 실행 환경에서 0건)."""
     import re, requests, html as H
+    from topic_engine import google_news
     ua = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
-    for q in SRC_Q:
-        links = []
-        try:
-            r = requests.get("https://html.duckduckgo.com/html/", params={"q": q}, headers=ua, timeout=15)
-            links += [H.unescape(u) for u in re.findall(r'class="result__a" href="([^"]+)"', r.text)]
-            print(f"[src] ddg {r.status_code} {len(links)}")
-        except Exception as e:
-            print("[src] ddg 실패", type(e).__name__)
-        try:
-            r = requests.get("https://www.bing.com/search", params={"q": q, "setlang": "ko"}, headers=ua, timeout=15)
-            b = re.findall(r'<h2[^>]*><a[^>]+href="(https?://[^"]+)"', r.text)
-            print(f"[src] bing {r.status_code} {len(b)}"); links += [H.unescape(u) for u in b]
-        except Exception as e:
-            print("[src] bing 실패", type(e).__name__)
-        seen = set()
-        for u in links:
-            m = re.search(r"uddg=([^&]+)", u)
-            if m:
-                import urllib.parse as up; u = up.unquote(m.group(1))
-            if u in seen or "duckduckgo" in u or "bing.com" in u:
+    for q in NEWS_Q[:5]:
+        for it in google_news(q, 6):
+            try:
+                u = gnews_url(it["url"])
+            except Exception as e:
+                u = None
+                print("[src] 풀기 오류", type(e).__name__)
+            if not u:
+                print(f"[src] {q[:10]} | 풀기 실패 | {it['source']} | {it['title'][:60]}")
                 continue
-            seen.add(u)
-            if len(seen) > 6:
-                break
             try:
                 t = requests.get(u, headers=ua, timeout=12)
                 tt = re.search(r"<title[^>]*>(.*?)</title>", t.text, re.S | re.I)
-                print(f"[src] {q[:22]} | {t.status_code} | {u} | {H.unescape(tt.group(1)).strip()[:90] if tt else ''}")
+                print(f"[src] {q[:10]} | {t.status_code} | {u} | {H.unescape(tt.group(1)).strip()[:90] if tt else ''}")
             except Exception as e:
-                print(f"[src] {q[:22]} | 실패 {type(e).__name__} | {u}")
+                print(f"[src] {q[:10]} | 열기 실패 {type(e).__name__} | {u}")
 
 
 def main(mode="preview"):
