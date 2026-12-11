@@ -505,7 +505,12 @@ def verify():
         nplot = h.count('id="t8-plot"')
         print(f"[verify] {name}: script {h.count('<script')} | t8-plot {nplot} | plotly {h.count('plot.ly')} | 자료 {ok}")
     i = pub.find("t8-data"); print("[verify] 공개 화면 자료 앞:", repr(pub[max(0, i - 200):i + 200]))
-    k = pub.find("plotly_click"); print("[verify] 공개 화면 스크립트:", repr(pub[max(0, k - 300):k + 100]))
+    def code(h):
+        m = re.search(r'<script>(\s*\(function\(\)\{.*?|[^<]*?t8-plot.*?)</script>', h, re.S)
+        return m.group(1) if m else ""
+    a, b = code(mine), code(pub)
+    i = next((n for n, (x, y) in enumerate(zip(a, b)) if x != y), min(len(a), len(b)))
+    print(f"[verify] 스크립트 길이 내 {len(a)} / 공개 {len(b)} | 처음 다른 곳 {i}: 내 {a[max(0,i-80):i+80]!r} | 공개 {b[max(0,i-80):i+80]!r}")
 
 
 def main(mode="preview"):
