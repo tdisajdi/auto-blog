@@ -7,7 +7,7 @@ function iso(t){return new Date(t*864e5).toISOString().slice(0,10);}
 var SER={};Object.keys(D.weeks).forEach(function(k){var w=D.weeks[k];if(!w||!w[0])return;var t0=day(w[0]),m={};w[1].forEach(function(v,i){if(v!=null)m[t0+7*i]=v;});SER[k]=m;});
 var all=[];Object.keys(SER).forEach(function(k){Object.keys(SER[k]).forEach(function(t){all.push(+t);});});all=Array.from(new Set(all)).sort(function(a,b){return a-b;});
 var LAST=all[all.length-1],COMMON=Math.max.apply(null,K.map(function(k){return day(D.starts[k]);}));
-function grid(){var keep=[1e9,365.25*20,365.25*10,365.25*5][S.per],t=all.filter(function(x){return LAST-x<keep;});
+var FROM=day('1985-01-01');function grid(){var keep=[1e9,365.25*20,365.25*10,365.25*5][S.per],t=all.filter(function(x){return LAST-x<keep&&x>=FROM;});
  var u=S.hi?0:S.unit;if(u===0)return t;var out=[],last=null;t.forEach(function(x,i){var d=iso(x),key=u===1?d.slice(0,7):d.slice(0,4);if(key!==last&&i){out.push(t[i-1]);}last=key;});out.push(t[t.length-1]);return out;}
 function val(k,t){var m=SER[k];if(!m)return null;for(var j=0;j<14;j+=7){if(m[t-j]!=null)return m[t-j];}return null;}
 function draw(){var x=grid(),allIdx=S.idx===4,one=allIdx?null:S.idx,krw=S.krw&&S.idx===0,norm=allIdx||krw;
@@ -28,7 +28,7 @@ function draw(){var x=grid(),allIdx=S.idx===4,one=allIdx?null:S.idx,krw=S.krw&&S
   textfont:{color:'#fff',size:mob?10:11},customdata:M.map(function(e){return e.n;}),hovertext:M.map(function(e){return e.t;}),hoverinfo:'text',marker:{size:mob?16:20,color:up?RED:BLUE,symbol:'square',line:{color:INK,width:2}},showlegend:false});});
  var shapes=L.filter(function(e){return e.end!==null;}).map(function(e){return {type:'rect',xref:'x',yref:'paper',x0:e.d+'-01',x1:(e.end||iso(LAST).slice(0,7))+'-01',y0:0,y1:1,fillcolor:e.up?RED:BLUE,opacity:S.hi===e.n?.18:.07,line:{width:0},layer:'below'};});
  var lay={height:mob?(norm?330:290):420,margin:{l:mob?40:52,r:12,t:norm&&!mob?44:36,b:norm&&mob?62:36},paper_bgcolor:'#fffdf7',plot_bgcolor:'#fffdf7',shapes:shapes,showlegend:norm,legend:{orientation:'h',x:mob?0:0.08,y:mob?-0.14:1.11,font:{size:mob?10.5:11.5}},
-  xaxis:{showgrid:false,linecolor:INK,linewidth:2,tickformat:'%Y'},yaxis:{type:S.scale?'linear':'log',title:norm?{text:allIdx?'네 지수가 다 있는 첫날 = 100':'보이는 구간 시작 = 100',font:{size:11}}:null,gridcolor:'#e3dccb',griddash:'dot',tickformat:',.2~f',zeroline:false},
+  xaxis:{showgrid:false,linecolor:INK,linewidth:2,tickformat:'%Y'},yaxis:{type:S.scale?'linear':'log',tickvals:(S.scale||S.hi)?null:[10,20,50,100,200,500,1000,2000,5000,10000,20000,50000,100000],title:norm?{text:allIdx?'네 지수가 다 있는 첫날 = 100':'보이는 구간 시작 = 100',font:{size:11}}:null,gridcolor:'#e3dccb',griddash:'dot',tickformat:',.2~f',zeroline:false},
   font:{family:'Pretendard, sans-serif',color:INK3,size:mob?11:12},hoverlabel:{bgcolor:INK,font:{color:'#fff'}}};
  if(S.hi){var s=span(E.find(function(e){return e.n===S.hi;}));lay.xaxis.range=[iso(s[0]),iso(s[1])];lay.xaxis.tickformat='%Y.%m';}
  Plotly.react('t8-plot',tr,lay,{displayModeBar:false,responsive:true});
