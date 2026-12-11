@@ -181,3 +181,27 @@ def test_publish_route_same_gate_as_desk():
     assert blocking("[중요·사실 검증] '숫자' → 자료와 다름")
     assert blocking("[치명·정책] 단정")
     assert not blocking("[사소·독자 편집] 반복")
+
+
+def test_zero_mdd_not_missing():
+    # 12-10 1316: 진짜 0.00% MDD를 '데이터 없음'으로 보이던 모순
+    import ast
+    src = open("ondo/etf/visuals.py", encoding="utf-8").read()
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "_mdd_value")
+    ns = {}
+    exec(ast.get_source_segment(src, fn), ns)   # 무거운 import(.env) 없이 함수만
+    _mdd_value = ns["_mdd_value"]
+    assert "_ZERO_MDD if mdd_ok" in src
+    assert _mdd_value({"mdd": "0.00%"}) == (0.0, True)
+    assert _mdd_value({}) == (0.0, False)
+    assert _mdd_value({"mdd": "N/A"})[1] is False
+    assert _mdd_value({"mdd": "-12.3%"})[0] < 0
+
+
+def test_code_josa_and_nested_gloss():
+    # 12-10 1316 '479080가', 12-11 1325 '0.1%p(%p(퍼센트포인트): …)'
+    from ondo.checks.lint import fix_and_check
+    h, _, fixes = fix_and_check("<p>479080가 높았고 481050와 459580는 비슷했으며 102105이 낮았습니다. 0.1%p(%p(퍼센트포인트): 비율 차이)</p>")
+    assert "479080이 " in h and "481050과 " in h and "459580은 " in h and "102105가 " in h
+    assert "%p(퍼센트포인트: 비율 차이)" in h
+    assert "2026년" not in h

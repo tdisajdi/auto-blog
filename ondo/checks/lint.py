@@ -157,6 +157,25 @@ def fix_and_check(html):
     if new != h:
         fixes.append("종목 코드의 .KS 표기 제거")
         h = new
+    # 12-11 1325: 용어 풀이가 같은 말 뒤에 또 붙어 '0.1%p(%p(퍼센트포인트): …)' → '0.1%p(퍼센트포인트: …)'
+    new = re.sub(r"%p\(%p\(퍼센트포인트\)\s*:?\s*", "%p(퍼센트포인트: ", h)
+    if new != h:
+        fixes.append("겹친 용어 풀이 괄호 정리")
+        h = new
+    # 12-10 1316: 종목 코드(숫자 6자리) 뒤 조사를 받침 없는 글자로 씀('479080가·는·와') → 끝 숫자 읽기로 맞춤
+    # 받침 있음: 0(영)·1(일)·3(삼)·6(육)·7(칠)·8(팔) / 없음: 2(이)·4(사)·5(오)·9(구)
+    pairs = {"이": "가", "은": "는", "을": "를", "과": "와"}
+    def _josa(m):
+        code, j = m.group(1), m.group(2)
+        hard = code[-1] in "013678"
+        for a, b in pairs.items():
+            if j in (a, b):
+                return code + (a if hard else b)
+        return m.group(0)
+    new = re.sub(r"(?<![\d.,])(\d{6})(이|가|은|는|을|를|과|와)(?=[\s,.·)])", _josa, h)
+    if new != h:
+        fixes.append("종목 코드 뒤 조사 맞춤")
+        h = new
     new = re.sub(r"(<h[1-4][^>]*>\s*(?:🔸\s*)?)part\s*\d+\s*[:.\-)]?\s*", r"\1", h, flags=re.I)
     if new != h:
         fixes.append("제목의 Part 번호 제거")
