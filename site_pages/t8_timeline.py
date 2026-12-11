@@ -365,11 +365,18 @@ def build_html(c):
             "keys": [k for k, _, _ in IDX], "fx": FX[0], "overlay": c["overlay"]}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     return ('<div class="t8">' + lede + now + ctrl + chart + key + stick + "".join(lists) + top + over + method + src + disc + "</div>"
-            + f'<script type="application/json" id="t8-data">{blob}</script>' + SCRIPT)
+            + f'<script type="application/json" id="t8-data">{blob}</script>'
+            + SCRIPT.replace("<script>", '<script type="text/plain" id="t8-js">', 1) + RUNNER)
+
+
+# 12-11 공개 화면 그래프가 빔: 워드프레스가 본문 스크립트의 &&를 &#038;&#038;로 바꿔 코드가 깨짐(올린 본문·공개 화면 대조로 확인).
+# 사이트 머리글(o-head-js)과 같은 방식 - 코드는 실행 안 되는 text/plain에 두고, & 글자가 없는 작은 실행기가 되돌려 실행.
+RUNNER = ("<script>(function(){var s=document.getElementById('t8-js');if(!s)return;var A=String.fromCharCode(38);"
+          "(new Function(s.textContent.split(A+'#038;').join(A).split(A+'amp;').join(A)))();})();</script>")
 
 
 SCRIPT = r"""<script>(function(){var R=document.querySelector('.t8');if(!R)return;
-var D=JSON.parse(document.getElementById('t8-data').textContent),K=D.keys,E=D.events,mob=innerWidth<620;
+var A=String.fromCharCode(38),D=JSON.parse(document.getElementById('t8-data').textContent.split(A+'#038;').join(A).split(A+'amp;').join(A)),K=D.keys,E=D.events,mob=innerWidth<620;
 var COL=['#18202c','#2bb3c0','#ff8a3d','#5c6575'],DASH=['solid','solid','solid','dash'],RED='#ec4a37',BLUE='#3d6dff',INK='#18202c',INK3='#5c6575';
 var S={idx:4,unit:1,per:0,scale:0,ev:0,krw:false,hi:null};
 function day(s){return Date.parse(s+'T00:00:00Z')/864e5;}
