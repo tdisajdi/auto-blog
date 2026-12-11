@@ -1,6 +1,20 @@
 """ETF 시각 자료: 기본 카드·백테스트·손익 캘린더·경쟁/위험/시나리오/섹터 표·거시 온도계.
 (2026-11-09 etf_auto.py에서 나눔 - 동작은 그대로)"""
 from ondo.etf.data import *  # noqa: F401,F403 - 아래 층의 이름을 그대로 씀
+
+# 12-10 1316: MDD가 진짜 0.00%(파킹형)인데 '데이터 없음'으로 보여 본문(0.00%)과 모순 → 값이 있으면 0이라도 그대로 말함
+_ZERO_MDD = "최대 낙폭 0.00% (자료 기간 중 고점 아래로 내린 적 없음)"
+
+
+def _mdd_value(d):
+    """(음수 MDD 비율, 값이 실제로 있었나)."""
+    raw = d.get("mdd")
+    try:
+        v = float(str(raw).replace("%", "").strip()) / 100.0
+    except (TypeError, ValueError):
+        return 0.0, False
+    return (-abs(v)), raw not in (None, "")
+
 def _add_scenario_analysis(etf_data_cache, title_tickers):
     """실제 연평균성장률(CAGR) 반영 투자 시나리오 분석.
     [중요] 이전에는 d.get('cagr', 0.08)로 기본값 8%를 썼는데, 애초에
@@ -125,11 +139,7 @@ def _add_risk_scenarios(etf_data_cache, principal=100_000_000):
         cards_html = ""
         for ticker, d in etf_data_cache.items():
             ticker_clean = ticker.replace(".KS", "").replace(".US", "")
-            mdd_str = str(d.get('mdd', '0')).replace('%', '').strip()
-            try:
-                mdd_val = float(mdd_str) / 100.0
-            except ValueError:
-                mdd_val = 0.0
+            mdd_val, mdd_ok = _mdd_value(d)
             if mdd_val > 0:
                 mdd_val = -mdd_val
             loss_amount = principal * mdd_val
@@ -146,7 +156,7 @@ def _add_risk_scenarios(etf_data_cache, principal=100_000_000):
                 cards_html += (
                     f'<div style="padding:16px;border:1px solid #ddd;border-radius:8px;margin-bottom:12px;background:#fafafa;">'
                     f'<p style="margin:0;font-weight:bold;color:#333;">{ticker_clean}</p>'
-                    f'<p style="margin:8px 0 0;color:#666;">MDD 데이터 없음</p></div>'
+                    f'<p style="margin:8px 0 0;color:#666;">{_ZERO_MDD if mdd_ok else "MDD 데이터 없음"}</p></div>'
                 )
             else:
                 cards_html += f"""
@@ -173,11 +183,7 @@ def _add_risk_scenarios(etf_data_cache, principal=100_000_000):
         html += '</tr><tr>'
 
         for ticker, d in etf_data_cache.items():
-            mdd_str = str(d.get('mdd', '0')).replace('%', '').strip()
-            try:
-                mdd_val = float(mdd_str) / 100.0
-            except ValueError:
-                mdd_val = 0.0
+            mdd_val, mdd_ok = _mdd_value(d)
             if mdd_val > 0:
                 mdd_val = -mdd_val
             loss_amount = principal * mdd_val
@@ -192,7 +198,7 @@ def _add_risk_scenarios(etf_data_cache, principal=100_000_000):
 
             html += '<td style="border:1px solid #ddd;padding:10px;text-align:center;min-width:130px;">'
             if mdd_val == 0:
-                html += '<span style="color:#666;">MDD 데이터 없음</span>'
+                html += f'<span style="color:#666;">{_ZERO_MDD if mdd_ok else "MDD 데이터 없음"}</span>'
             else:
                 html += f'<span style="color:#2166ac;font-weight:bold;">실제 MDD: {mdd_val*100:.2f}%</span><br/>'
                 html += f'<span style="color:#2166ac;font-weight:bold;">최대 손실: {int(loss_amount/10000):,}만원</span><br/>'

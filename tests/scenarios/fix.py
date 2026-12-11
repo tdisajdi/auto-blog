@@ -230,7 +230,7 @@ print("empty faq ok")
 
 # 2026-11-08: 국내 종목 코드의 .KS 표기 지움(주소 안은 그대로)
 _h, _i, _f = _lt.fix_and_check("<p>360750.KS는 올랐고 <a href='https://finance.yahoo.com/quote/360750.KS'>야후</a></p>")
-assert "360750는" in _h and "quote/360750.KS" in _h and "종목 코드의 .KS 표기 제거" in _f, _h
+assert "360750은" in _h and "quote/360750.KS" in _h and "종목 코드의 .KS 표기 제거" in _f, _h
 print("ks suffix ok")
 
 # 2026-11-09: 한글 주소 글 찾기 - 워드프레스는 '%eb%82…'를 그대로 저장 → 푼 이름이 404면 저장된 그대로 다시 시도
