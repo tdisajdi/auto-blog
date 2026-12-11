@@ -1,0 +1,853 @@
+<!doctype html><meta charset=utf-8><meta name=viewport content="width=device-width"><style>/* ondo 사이트 공통 CSS (2026-11-11 전체 개편: 픽셀 + 온도계)
+   원칙(사용자 10-31): 겉(로고·라벨·구분선)은 도트로 가볍게, 속(본문·표·그래프)은 깔끔하고 정확하게.
+   - 브랜드 층: Silkscreen(영어 전용 도트 글꼴), 남색 + 온도 색
+   - 읽기 층: Pretendard, 밝은 종이색 바탕 (글 본문 인라인 스타일이 밝은 바탕 기준이라 그대로 살아남)
+   theme_push.py 가 이 파일을 header 부품 맨 앞 <style>로 넣는다. */
+
+:root {
+  --o-ink: #18202c;
+  --o-ink-2: #4a5568;
+  --o-ink-3: #5c6575;
+  --o-paper: #f7f4ec;
+  --o-card: #fffdf7;
+  --o-line: #e3dccb;
+  --o-navy: #10203b;
+  --o-navy-2: #1a2e52;
+  --o-navy-3: #2a4373;
+  --o-cold: #3d6dff;
+  --o-cool: #2bb3c0;
+  --o-mild: #f4c44e;
+  --o-warm: #ff8a3d;
+  --o-hot: #ec4a37;
+  --o-px: 'Silkscreen', 'Courier New', monospace;
+  --o-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --o-wrap: 1200px;
+  --o-read: 720px;
+  --o-grad: linear-gradient(90deg, var(--o-cold), var(--o-cool), var(--o-mild), var(--o-warm), var(--o-hot));
+}
+
+/* ── 바탕 ───────────────────────────────────────── */
+html body { background: var(--o-paper) !important; color: var(--o-ink); font-family: var(--o-sans); word-break: keep-all; overflow-wrap: break-word; -webkit-font-smoothing: antialiased; }
+html body .wp-site-blocks { background: var(--o-paper); padding-top: 0 !important; }
+html body a { color: var(--o-navy-3); }
+.o-wrap { max-width: var(--o-wrap); margin: 0 auto; padding: 0 24px; box-sizing: border-box; }
+.o-px { font-family: var(--o-px); letter-spacing: .04em; text-transform: uppercase; }
+
+/* 도트 구분선: 온도 색 칸이 이어진 줄 */
+.o-pxline { height: 8px; background:
+  linear-gradient(90deg, var(--o-cold) 0 20%, var(--o-cool) 20% 40%, var(--o-mild) 40% 60%, var(--o-warm) 60% 80%, var(--o-hot) 80% 100%);
+  -webkit-mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 12px); mask: repeating-linear-gradient(90deg, #000 0 8px, transparent 8px 12px); }
+
+/* 도트 모서리 상자(계단식 테두리) */
+.o-pxbox { position: relative; background: var(--o-card); border: 0; margin: 4px;
+  box-shadow: 0 -4px 0 0 var(--o-ink), 0 4px 0 0 var(--o-ink), -4px 0 0 0 var(--o-ink), 4px 0 0 0 var(--o-ink), 0 0 0 4px var(--o-card) inset; }
+
+/* 테마 기본 블록 간격(머리말 아래 빈 띠) 없애기 - 간격은 각 구역 안쪽 여백으로만 */
+html body .wp-site-blocks > *, html body .wp-site-blocks > * + * { margin-block-start: 0 !important; margin-top: 0 !important; }
+html body header.wp-block-template-part, html body footer.wp-block-template-part { margin: 0 !important; padding: 0 !important; }
+
+/* ── 머리말 ─────────────────────────────────────── */
+.o-head { background: var(--o-navy); color: #fff; position: sticky; top: 0; z-index: 50; }
+body.admin-bar .o-head { top: 32px; }
+.o-head .o-wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; height: 64px; }
+.o-logo { display: flex; align-items: center; gap: 10px; color: #fff !important; text-decoration: none !important; }
+.o-logo svg { width: 18px; height: 36px; image-rendering: pixelated; shape-rendering: crispEdges; }
+.o-logo b { font-family: var(--o-px); font-weight: 700; font-size: 22px; letter-spacing: .08em; }
+.o-logo small { font-family: var(--o-px); font-size: 10px; color: var(--o-mild); letter-spacing: .1em; display: block; margin-top: -2px; }
+.o-nav { display: flex; gap: 4px; align-items: center; }
+.o-nav a { color: #d9e1f2 !important; text-decoration: none !important; font-size: 15px; font-weight: 600; padding: 8px 12px; border-radius: 2px; }
+.o-nav a:hover, .o-nav a.is-on { color: #fff !important; background: var(--o-navy-2); box-shadow: inset 0 -3px 0 var(--o-mild); }
+.o-nav .o-nav-board { color: var(--o-navy) !important; background: var(--o-mild); font-family: var(--o-px); font-size: 13px; letter-spacing: .06em; }
+.o-nav .o-nav-board:hover { background: var(--o-warm); color: var(--o-navy) !important; box-shadow: none; }
+.o-menu-btn { display: none; background: none; border: 0; color: #fff; font-family: var(--o-px); font-size: 14px; cursor: pointer; padding: 8px; }
+.o-head .o-pxline { height: 4px; }
+@media (max-width: 860px) {
+  .o-menu-btn { display: block; }
+  .o-nav { display: none; position: absolute; top: 64px; left: 0; right: 0; background: var(--o-navy); flex-direction: column; align-items: stretch; padding: 8px 16px 16px; }
+  .o-nav.is-open { display: flex; }
+  .o-nav a { padding: 12px; font-size: 16px; }
+}
+
+/* ── 바닥글 ─────────────────────────────────────── */
+.o-foot { background: var(--o-navy); color: #b9c4da; margin-top: 0; font-size: 14px; }
+.o-foot .o-wrap { padding-top: 40px; padding-bottom: 40px; display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 32px; }
+.o-foot h4 { font-family: var(--o-px); color: var(--o-mild); font-size: 13px; letter-spacing: .1em; margin: 0 0 12px; font-weight: 400; }
+.o-foot a { color: #e3e9f5 !important; text-decoration: none !important; display: block; padding: 3px 0; }
+.o-foot a:hover { color: var(--o-mild) !important; }
+.o-foot .o-soon { display: block; padding: 3px 0; color: #b9c4da; }
+.o-soon { cursor: default; }
+.o-nav .o-soon.o-nav-board { display: inline-flex; align-items: center; padding: 6px 10px; border-radius: 2px; }
+.o-foot p { margin: 0 0 8px; line-height: 1.7; }
+.o-foot .o-copy { border-top: 1px solid var(--o-navy-3); padding: 16px 24px; text-align: center; font-size: 12px; color: #8391ad; }
+@media (max-width: 760px) { .o-foot .o-wrap { grid-template-columns: 1fr; gap: 20px; } }
+
+/* ── 첫 화면 ────────────────────────────────────── */
+.o-hero { background: var(--o-navy); color: #fff; overflow: hidden; position: relative; }
+.o-hero::before { content: ''; position: absolute; inset: 0; opacity: .14;
+  background-image: linear-gradient(rgba(255,255,255,.5) 1px, transparent 1px), linear-gradient(90deg, rgba(255,255,255,.5) 1px, transparent 1px); background-size: 24px 24px; }
+.o-hero .o-wrap { position: relative; display: grid; grid-template-columns: 1.3fr 1fr; gap: 40px; align-items: center; padding-top: 72px; padding-bottom: 72px; }
+.o-hero-kick { font-family: var(--o-px); color: var(--o-mild); font-size: 14px; letter-spacing: .14em; margin: 0 0 14px; }
+.o-hero h1 { font-family: var(--o-px) !important; font-weight: 700 !important; font-size: clamp(28px, 6vw, 68px) !important; line-height: 1.05 !important; letter-spacing: .02em; margin: 0 0 18px !important; color: #fff !important; text-transform: uppercase; }
+.o-hero h1 span { color: var(--o-warm); }
+.o-hero p.o-hero-sub { font-size: 18px; line-height: 1.7; color: #d4dcec; max-width: 34em; margin: 0 0 28px; }
+.o-btn, .o-more a { display: inline-block; font-family: var(--o-px); font-size: 14px; letter-spacing: .08em; text-decoration: none !important; padding: 12px 18px; color: var(--o-navy) !important; background: var(--o-mild);
+  box-shadow: 0 -4px 0 0 var(--o-mild), 0 4px 0 0 var(--o-mild), -4px 0 0 0 var(--o-mild), 4px 0 0 0 var(--o-mild), 4px 8px 0 0 #000; margin: 4px 12px 4px 4px; }
+.o-btn:hover, .o-more a:hover { background: var(--o-warm); box-shadow: 0 -4px 0 0 var(--o-warm), 0 4px 0 0 var(--o-warm), -4px 0 0 0 var(--o-warm), 4px 0 0 0 var(--o-warm), 2px 4px 0 0 #000; transform: translate(2px, 2px); }
+.o-btn.is-ghost, .o-more a.wp-block-query-pagination-previous { background: transparent; color: #fff !important; box-shadow: inset 0 0 0 2px #fff; }
+.o-hero-thermo { display: flex; justify-content: center; }
+.o-hero-thermo svg { width: min(220px, 60%); height: auto; shape-rendering: crispEdges; image-rendering: pixelated; }
+.o-mercury { animation: o-rise 2.4s steps(10) infinite alternate; transform-origin: bottom; transform-box: fill-box; }
+@keyframes o-rise { from { transform: scaleY(.35); } to { transform: scaleY(1); } }
+@media (prefers-reduced-motion: reduce) { .o-mercury { animation: none; } }
+@media (max-width: 860px) { .o-hero .o-wrap { grid-template-columns: 1fr; padding-top: 48px; padding-bottom: 48px; } .o-hero-thermo { order: -1; } .o-hero-thermo svg { width: 64px; } }
+
+.o-sec { padding: 64px 0 0; }
+.o-sec-head { display: flex; align-items: baseline; justify-content: space-between; gap: 16px; margin-bottom: 22px; }
+.o-sec-head h2 { font-size: 26px !important; font-weight: 800 !important; margin: 0 !important; color: var(--o-ink) !important; }
+.o-sec-head .o-px { font-size: 12px; color: var(--o-ink-3); }
+
+/* 분야 입구 카드 */
+.o-cats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+.o-cat { display: block; text-decoration: none !important; color: var(--o-ink) !important; background: var(--o-card); border: 2px solid var(--o-ink); padding: 22px 22px 20px; position: relative; transition: transform .12s steps(2); box-shadow: 6px 6px 0 var(--o-ink); }
+.o-cat:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--o-ink); }
+.o-cat .o-px { font-size: 13px; color: var(--o-navy-3); }
+.o-cat h3 { font-size: 21px !important; font-weight: 800 !important; margin: 8px 0 8px !important; color: var(--o-ink) !important; }
+.o-cat p { margin: 0; font-size: 15px; line-height: 1.65; color: var(--o-ink-2); }
+.o-cat svg { position: absolute; right: 18px; top: 18px; width: 32px; height: 32px; shape-rendering: crispEdges; }
+.o-cat.t-etf { border-top: 8px solid var(--o-cold); }
+.o-cat.t-energy { border-top: 8px solid var(--o-warm); }
+.o-cat.t-society { border-top: 8px solid var(--o-cool); }
+@media (max-width: 860px) { .o-cats { grid-template-columns: 1fr; } }
+
+/* 온도판 맛보기 띠 */
+.o-boardband { margin-top: 64px; background: var(--o-navy-2); color: #fff; }
+.o-boardband .o-wrap { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding-top: 28px; padding-bottom: 28px; flex-wrap: wrap; }
+.o-boardband p { margin: 0; color: #d4dcec; font-size: 16px; line-height: 1.6; max-width: 40em; }
+/* 11-21 사용자: 첫 화면 문장이 어중간하게 끊겨 마지막 줄에 '씁니다.'·'비교합니다.'만 남음 → 짧은 소개 글은 줄 길이를 고르게(balance), 본문은 끝줄 한 단어 남김 방지(pretty). 지원 안 하는 브라우저는 그대로. */
+.o-hero p.o-hero-sub, .o-cat p, .o-boardband p, .o-sec-head h2, .o-cat h3 { text-wrap: balance; }
+html body p, html body li { text-wrap: pretty; }
+/* 11-21 휴대폰에서 글 제목이 '국내 상 / 장'처럼 낱자 사이에서 끊김 - 워드프레스 기본 .wp-block-post-title{word-break:break-word}가 keep-all을 덮어씀 → 제목도 단어 단위로 */
+html body .wp-block-post-title, html body h1, html body h2, html body h3, html body h4 { word-break: keep-all !important; overflow-wrap: break-word; }
+html body .wp-block-post-title { text-wrap: balance; }
+.o-boardband .o-px { color: var(--o-mild); font-size: 13px; display: block; margin-bottom: 6px; }
+.o-scale { height: 12px; width: 220px; background: var(--o-grad); -webkit-mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 12px); mask: repeating-linear-gradient(90deg, #000 0 10px, transparent 10px 12px); }
+
+/* ── 글 목록 카드(첫 화면·분야·검색) ─────────────── */
+.o-list .wp-block-post-template, ul.o-list { display: grid !important; grid-template-columns: repeat(3, 1fr); gap: 24px; list-style: none; padding: 0; margin: 0; }
+.o-list .wp-block-post { background: var(--o-card); border: 1px solid var(--o-line); padding: 0 0 18px; display: flex; flex-direction: column; transition: box-shadow .15s; }
+.o-list .wp-block-post:hover { box-shadow: 6px 6px 0 var(--o-line); }
+.o-list .wp-block-post-featured-image { margin: 0 0 14px !important; }
+.o-list .wp-block-post-featured-image img { aspect-ratio: 1200/630; object-fit: cover; width: 100%; display: block; }
+.o-list .wp-block-post-terms { padding: 0 18px; font-family: var(--o-px); font-size: 11px; letter-spacing: .08em; text-transform: uppercase; }
+.o-list .wp-block-post-terms a { color: var(--o-navy-3) !important; text-decoration: none !important; }
+.o-list .wp-block-post-title { padding: 0 18px; margin: 6px 0 8px !important; font-size: 18px !important; line-height: 1.45 !important; font-weight: 800 !important; }
+.o-list .wp-block-post-title a { color: var(--o-ink) !important; text-decoration: none !important; }
+.o-list .wp-block-post-title a:hover { color: var(--o-navy-3) !important; }
+.o-list .wp-block-post-excerpt { padding: 0 18px; font-size: 14.5px; line-height: 1.65; color: var(--o-ink-2); margin: 0 !important; }
+.o-list .wp-block-post-excerpt__more-text { display: none; }
+.o-list .wp-block-post-date { padding: 0 18px; margin-top: auto !important; padding-top: 10px; font-size: 13px; color: var(--o-ink-3); }
+.o-empty { border: 2px dashed var(--o-line); padding: 32px; text-align: center; color: var(--o-ink-2); background: var(--o-card); }
+.o-empty .o-px { color: #b4471a; font-size: 14px; display: block; margin-bottom: 8px; }
+.wp-block-query-pagination { margin-top: 32px !important; font-family: var(--o-px); }
+@media (max-width: 960px) { .o-list .wp-block-post-template, ul.o-list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 620px) { .o-list .wp-block-post-template, ul.o-list { grid-template-columns: 1fr; } }
+
+/* 목록 머리(분야·검색) */
+.o-arch-head { background: var(--o-navy); color: #fff; padding: 48px 0 40px; }
+.o-arch-head .o-px { color: var(--o-mild); font-size: 13px; }
+.o-arch-head h1, .o-arch-head .wp-block-query-title { color: #fff !important; font-size: clamp(28px, 4vw, 40px) !important; font-weight: 800 !important; margin: 8px 0 8px !important; }
+.o-arch-head .wp-block-term-description, .o-arch-head p { color: #d4dcec; font-size: 16px; line-height: 1.7; margin: 0; max-width: 46em; }
+
+/* ── 글 화면 ────────────────────────────────────── */
+.o-post-head { background: var(--o-navy); color: #fff; padding: 48px 0 44px; }
+.o-post-head .o-wrap { max-width: calc(var(--o-read) + 48px); }
+.o-post-head .wp-block-post-terms { font-family: var(--o-px); font-size: 12px; letter-spacing: .1em; text-transform: uppercase; }
+.o-post-head .wp-block-post-terms a { color: var(--o-mild) !important; text-decoration: none !important; }
+.o-post-head .wp-block-post-title { color: #fff !important; font-size: clamp(26px, 3.6vw, 38px) !important; line-height: 1.35 !important; font-weight: 800 !important; margin: 10px 0 14px !important; letter-spacing: -.01em; }
+.o-post-head .o-meta { display: flex; gap: 14px; flex-wrap: wrap; color: #aebbd4; font-size: 14px; }
+.o-post-head .o-meta > * { margin: 0 !important; }
+.o-post-head .wp-block-post-date, .o-post-head .wp-block-post-date time { color: #aebbd4 !important; }
+
+.o-post { display: grid; grid-template-columns: 220px minmax(0, var(--o-read)) 300px; gap: 40px; justify-content: center; max-width: 1400px; margin: 0 auto; padding: 40px 24px 0; box-sizing: border-box; }
+.o-post > .o-toc-col { position: relative; }
+.o-post > .o-side { position: relative; }
+.o-post > .o-side > div { position: sticky; top: 96px; display: flex; flex-direction: column; gap: 12px; }
+@media (max-width: 1360px) { .o-post { grid-template-columns: 200px minmax(0, var(--o-read)); } .o-post > .o-side { grid-column: 2; } .o-post > .o-side > div { position: static; } }
+@media (max-width: 1100px) { .o-post { grid-template-columns: minmax(0, var(--o-read)); } .o-post > .o-toc-col { display: none; } .o-post > .o-side { grid-column: 1; } }
+
+/* 왼쪽 따라오는 목차(넓은 화면) + 글 위 접는 목차(좁은 화면) - 사용자가 좋아한 '왼쪽 따라오기' 유지 */
+.o-toc { position: sticky; top: 96px; max-height: calc(100vh - 120px); overflow: auto; font-size: 14px; border-left: 4px solid var(--o-line); padding: 2px 0 2px 14px; }
+.o-toc .o-px { font-size: 12px; color: var(--o-ink-3); display: block; margin-bottom: 10px; }
+.o-toc ol { list-style: none; margin: 0; padding: 0; }
+.o-toc li { margin: 0; }
+.o-toc a { display: block; padding: 5px 0; color: var(--o-ink-2) !important; text-decoration: none !important; line-height: 1.45; }
+.o-toc li.lv4 a { padding-left: 12px; font-size: 13px; color: var(--o-ink-3) !important; }
+.o-toc a:hover { color: var(--o-ink) !important; }
+.o-toc a.is-on { color: var(--o-ink) !important; font-weight: 700; box-shadow: -18px 0 0 -14px var(--o-warm); }
+.o-toc-mob { display: none; margin: 0 0 28px; border: 2px solid var(--o-ink); background: var(--o-card); }
+.o-toc-mob summary { cursor: pointer; padding: 12px 14px; font-family: var(--o-px); font-size: 13px; list-style: none; }
+.o-toc-mob summary::-webkit-details-marker { display: none; }
+.o-toc-mob summary::after { content: ' +'; }
+.o-toc-mob[open] summary::after { content: ' -'; }
+.o-toc-mob ol { margin: 0; padding: 0 14px 12px 32px; font-size: 15px; line-height: 1.8; }
+.o-toc-mob a { color: var(--o-ink-2) !important; text-decoration: none !important; }
+@media (max-width: 1100px) { .o-toc-mob.has-items { display: block; } }
+/* 글 안에 원래 있는 '핵심 목차' 상자: 넓은 화면에선 왼쪽 목차가 대신하므로 숨기고, 좁은 화면에선 그대로 씀 */
+@media (min-width: 1101px) { .o-read .o-intoc { display: none !important; } }
+
+/* 본문 읽기 층 */
+.o-read { min-width: 0; }
+.o-read .wp-block-post-content { font-size: 17.5px; line-height: 1.85; color: var(--o-ink); max-width: none !important; }
+.o-read .wp-block-post-content > * { max-width: none !important; margin-left: 0 !important; margin-right: 0 !important; }
+.o-read .wp-block-post-content p { margin: 0 0 1.25em; }
+.o-read .wp-block-post-content h2 { font-size: 26px; font-weight: 800; line-height: 1.4; margin: 2.2em 0 .8em; color: var(--o-ink); }
+.o-read .wp-block-post-content h3 { font-size: 23px; font-weight: 800; line-height: 1.45; margin: 2em 0 .7em; color: var(--o-ink); padding-left: 14px; border-left: 6px solid var(--o-warm); scroll-margin-top: 96px; }
+.o-read .wp-block-post-content h4 { font-size: 19px; font-weight: 700; line-height: 1.5; margin: 1.6em 0 .6em; color: var(--o-ink); scroll-margin-top: 96px; }
+.o-read .wp-block-post-content h2 { scroll-margin-top: 96px; }
+.o-read .wp-block-post-content ul, .o-read .wp-block-post-content ol { padding-left: 1.3em; margin: 0 0 1.3em; }
+.o-read .wp-block-post-content li { margin: .35em 0; }
+.o-read .wp-block-post-content strong { font-weight: 700; color: var(--o-ink); }
+.o-read .wp-block-post-content a { color: var(--o-navy-3); text-decoration: underline; text-underline-offset: 3px; text-decoration-thickness: 1px; }
+.o-read .wp-block-post-content table { width: 100%; border-collapse: collapse; font-size: 15px; margin: 1.4em 0; background: var(--o-card); display: block; overflow-x: auto; }
+.o-read .wp-block-post-content th { background: var(--o-navy); color: #fff; font-weight: 700; padding: 10px 12px; text-align: left; white-space: nowrap; }
+.o-read .wp-block-post-content td { padding: 10px 12px; border-bottom: 1px solid var(--o-line); font-variant-numeric: tabular-nums; }
+.o-read .wp-block-post-content blockquote { margin: 1.4em 0; padding: 14px 18px; border-left: 6px solid var(--o-mild); background: var(--o-card); color: var(--o-ink-2); }
+.o-read .wp-block-post-content img { max-width: 100%; height: auto; }
+.o-read .wp-block-post-content figure { margin: 1.6em 0; }
+.o-read .wp-block-post-content figcaption { font-size: 13px; color: var(--o-ink-3); text-align: center; margin-top: 6px; }
+.o-read .finq-tip { border: 2px solid var(--o-ink) !important; background: var(--o-card) !important; box-shadow: 4px 4px 0 var(--o-mild); }
+.o-read .ondo-chart, .o-read .ondo-visual { background: var(--o-card); border: 1px solid var(--o-line); padding: 8px; }
+.o-read .wp-block-post-content > div[style*="height:1px"] { background: none !important; height: 8px !important; margin: 44px 0 !important;
+  background-image: repeating-linear-gradient(90deg, var(--o-line) 0 8px, transparent 8px 12px) !important; }
+
+.o-byline { margin-top: 48px; display: flex; gap: 16px; align-items: flex-start; border-top: 2px solid var(--o-ink); padding-top: 20px; }
+.o-byline svg { flex: none; width: 28px; height: 56px; shape-rendering: crispEdges; }
+.o-byline b { font-family: var(--o-px); font-size: 15px; letter-spacing: .06em; }
+.o-byline p { margin: 4px 0 0; font-size: 14.5px; line-height: 1.7; color: var(--o-ink-2); }
+.o-byline a { color: var(--o-navy-3) !important; }
+
+/* 옆 위젯(환율·최근 글·용어사전·계산기) - 기존 기능 유지, 겉모양만 */
+.o-side #ondo-fx-center, .o-side #ondo-recent-posts, .o-side #ondo-glossary, .o-side .ondo-calc-details { max-width: none !important; border-radius: 0 !important; border: 2px solid var(--o-ink) !important; background: var(--o-card) !important; box-shadow: 4px 4px 0 var(--o-line); }
+
+/* ── 일반 페이지 ────────────────────────────────── */
+.o-page-head { background: var(--o-navy); padding: 48px 0 40px; }
+.o-page-head .wp-block-post-title { color: #fff !important; font-size: clamp(28px, 4vw, 40px) !important; font-weight: 800 !important; margin: 0 !important; }
+.o-page { max-width: calc(var(--o-read) + 48px); margin: 0 auto; padding: 40px 24px 0; box-sizing: border-box; }
+.o-page .wp-block-post-content { font-size: 17px; line-height: 1.85; }
+.o-page.is-wide { max-width: none; padding: 0; margin-top: 0; }
+/* 허브·분야·온도판처럼 자체 디자인을 가진 페이지(#ondo-* 뿌리)는 넓게, 나머지는 읽기 폭 */
+.o-page:has(.wp-block-post-content > [id^="ondo-"]), .o-page:has(.wp-block-post-content > .ob), .o-page:has(.wp-block-post-content .obp) { max-width: var(--o-wrap); }
+
+/* ── 404 ────────────────────────────────────────── */
+.o-404 { text-align: center; padding: 96px 24px 40px; }
+.o-404 .o-px.big { font-size: clamp(64px, 14vw, 140px); color: var(--o-ink); line-height: 1; display: block; }
+.o-404 svg { width: 60px; height: 120px; shape-rendering: crispEdges; margin: 24px auto; display: block; }
+.o-404 p { font-size: 18px; color: var(--o-ink-2); }
+
+/* 옛 테마 흔적 정리 */
+html body .wp-block-site-title, html body header.wp-block-template-part > .wp-block-group:not(.o-head) { }
+
+/* 옛 '추가 CSS'(다크 글 화면, design/post-dark-theme.css)가 남아 있을 때를 위한 방어 - 사용자가 추가 CSS를 비우면 필요 없음 */
+html body.single-post main.o-post, html body.single-post .o-read { background: transparent !important; color: var(--o-ink) !important; }
+html body.single-post .o-read .wp-block-post-content h2, html body.single-post .o-read .wp-block-post-content h3,
+html body.single-post .o-read .wp-block-post-content h4, html body.single-post .o-read .wp-block-post-content li,
+html body.single-post .o-read .wp-block-post-content p { color: var(--o-ink) !important; }
+html body.single-post .o-read .wp-block-post-content a { color: var(--o-navy-3) !important; }
+html body.single-post .o-read .wp-block-post-content td { color: var(--o-ink) !important; background: transparent !important; border-color: var(--o-line) !important; }
+html body.single-post .o-read .wp-block-post-content th { color: #fff !important; background: var(--o-navy) !important; }
+html body.single-post .o-post-head .wp-block-post-title { color: var(--o-ink) !important; }   /* 11-12 컨셉 D: 글 머리 밝은 바탕 */
+html body.single-post .o-read .wp-block-post-content blockquote { background: var(--o-card) !important; color: var(--o-ink-2) !important; }
+html body.single-post .o-read .wp-block-post-content hr { border-color: var(--o-line) !important; }
+
+/* 바닥글 위 여백(마지막 구역과 바닥글 사이) */
+html body .wp-site-blocks > main, html body .wp-site-blocks > .o-post, html body .wp-site-blocks > .o-page, html body .wp-site-blocks > .o-sec { padding-bottom: 80px !important; }
+
+/* 분야 허브 페이지(페이지 안 목록) */
+.o-hub-intro { display: grid; grid-template-columns: 1fr auto; gap: 24px; align-items: center; margin: 0 0 32px; padding: 22px 24px; background: var(--o-card); border: 2px solid var(--o-ink); box-shadow: 6px 6px 0 var(--o-line); }
+.o-hub-intro p { margin: 0; font-size: 16px; line-height: 1.75; color: var(--o-ink-2); }
+.o-hub-intro .o-px { font-size: 12px; color: var(--o-navy-3); display: block; margin-bottom: 6px; }
+.o-hub-intro svg { width: 48px; height: 48px; shape-rendering: crispEdges; }
+.o-hub-more { margin-top: 28px; text-align: center; }
+
+/* 글 읽기 온도계(넓은 화면: 목차 위 / 좁은 화면: 머리말 아래 막대) - 읽은 만큼 수은이 10% 단위 계단으로 차오름 */
+.o-readtemp { position: sticky; top: 96px; display: flex; align-items: flex-end; gap: 10px; margin-bottom: 18px; }
+.o-readtemp svg { width: 18px; height: 40px; shape-rendering: crispEdges; }
+.o-readtemp .o-mercury { animation: none !important; transform: scaleY(var(--p, .08)); transition: transform .2s steps(3); }
+.o-readtemp .o-px { font-size: 11px; color: var(--o-ink-3); }
+.o-readtemp b { color: var(--o-hot); font-weight: 700; }
+.o-toc-col .o-toc { top: 160px; max-height: calc(100vh - 190px); }
+.o-readbar { display: none; position: fixed; left: 0; right: 0; top: 0; height: 4px; z-index: 49; background: transparent; }
+/* 11-20: 위치는 JS가 머리글 아래쪽(머리글이 화면 밖이면 맨 위 0)에 맞춤 - 모바일에서 머리글이 사라졌는데 68px에 떠서 글자를 가리던 문제 */
+.o-readbar i { display: block; height: 100%; width: 0; background: var(--o-grad); background-size: 100vw 100%; }
+@media (max-width: 1100px) { .o-readbar { display: block; } }
+
+/* 404: 온도계가 녹아내려 0도가 됨(한 번만, 12프레임 계단) */
+.o-melt { position: relative; width: 60px; height: 170px; margin: 24px auto 8px; }
+.o-melt::after { content: ''; position: absolute; left: 12px; top: 160px; height: 6px; width: 36px; background: var(--o-hot); opacity: 0; animation: o-pool .3s steps(2) 3.2s forwards; }
+@keyframes o-pool { to { opacity: 1; } }
+.o-melt svg { width: 60px; height: 120px; margin: 0; }
+.o-melt .o-mercury { animation: o-melt 1.6s steps(8) .4s forwards !important; transform-origin: bottom; transform-box: fill-box; }
+@keyframes o-melt { from { transform: scaleY(1); } to { transform: scaleY(.04); } }
+.o-melt i { position: absolute; width: 6px; height: 6px; background: var(--o-hot); left: 27px; top: 112px; opacity: 0; animation: o-drip 1.2s steps(6) 1.8s forwards; }
+.o-melt i:nth-of-type(2) { left: 21px; animation-delay: 2.2s; background: var(--o-warm); }
+.o-melt i:nth-of-type(3) { left: 33px; animation-delay: 2.5s; background: #a8263a; }
+@keyframes o-drip { 0% { opacity: 1; transform: translateY(0); } 100% { opacity: 1; transform: translateY(36px); } }
+@media (prefers-reduced-motion: reduce) { .o-melt::after { animation: none; opacity: 1; } .o-melt .o-mercury { animation: none !important; transform: scaleY(.04); } .o-melt i { animation: none; opacity: 1; transform: translateY(36px); } .o-readtemp .o-mercury { transition: none; } }
+
+/* ══ 11-12 컨셉 D '온도가 색이 되는' + 한국어 제목 도트(Galmuri) - 사용자 선택 ══════════
+   바탕은 밝게, 분야·지표가 자기 온도색을 입는다(ETF 파랑·에너지 주황·인구사회 청록).
+   어두운 덩어리는 바닥글만. 온도계도 밝은 유리(THERMO_INK)로 - 사용자 '남색 온도계가 혼자 튀어 어수선'. */
+:root { --o-paper: #f6f7f9; --o-card: #ffffff; --o-line: #e2e6ee; --o-head: Galmuri11, var(--o-sans);
+  --t-etf: #3d6dff; --t-etf-bg: #eaf0ff; --t-energy: #ff8a3d; --t-energy-bg: #fff0e5; --t-society: #2bb3c0; --t-society-bg: #e5f6f7; }
+.o-sec-head h2, .o-cat h3, .o-list .wp-block-post-title, .o-post-head .wp-block-post-title, .o-page-head .wp-block-post-title, .o-arch-head .wp-block-query-title,
+.o-arch-head h1, .o-read h2, .o-read h3, .obp-sec h3, .obp-name { font-family: var(--o-head) !important; font-weight: 700 !important; letter-spacing: 0 !important; }
+.o-read h2 { font-size: 24px !important; }
+/* 머리말: 흰 바탕 */
+.o-head { background: #fff; color: var(--o-ink); box-shadow: 0 1px 0 var(--o-line); }
+.o-logo, .o-nav a { color: var(--o-ink) !important; }
+.o-logo small { color: #c2410c; }
+.o-nav a:hover, .o-nav a.is-on { background: #eef1f6; color: var(--o-ink) !important; box-shadow: inset 0 -3px 0 var(--o-hot); }
+.o-menu-btn { color: var(--o-ink); }
+@media (max-width: 860px) { .o-nav { background: #fff; box-shadow: 0 8px 0 rgba(24,32,44,.06); } }
+.o-head .o-pxline { height: 6px; }
+/* 첫 화면: 차가움 → 뜨거움 옅은 색띠 + 도트 격자 */
+.o-hero { background: var(--o-card); color: var(--o-ink); border-bottom: 3px solid var(--o-ink); }   /* 12-01 사용자 확인 H2: 표지와 같은 종이색 대문 */
+.o-hero::before { opacity: .55; background-image: linear-gradient(var(--o-line) 1px, transparent 1px), linear-gradient(90deg, var(--o-line) 1px, transparent 1px); background-size: 16px 16px; }
+/* 12-01 H2: 온도계 옆 최근 표지 엽서 3장(머리글 JS가 최근 글 그림으로 채움, 못 채우면 안 보임) */
+.o-hero-thermo { gap: 8px; align-items: center; }
+.o-hero-thermo svg { width: 150px; }
+.o-hero-cards { position: relative; width: 300px; height: 300px; flex: none; visibility: hidden; }
+.o-hero-cards.is-on { visibility: visible; }
+.o-hero-cards .pc { position: absolute; width: 150px; height: 150px; background: var(--o-card); border: 3px solid var(--o-ink); box-shadow: 5px 5px 0 var(--o-ink); padding: 6px; box-sizing: border-box; }
+.o-hero-cards .pc i { display: block; width: 100%; height: 100%; background-size: 255.32% auto; background-position: 91.5% 28.3%;   /* 12-01 버그 고침(디자인 지부 발견): 표지의 그림 칸만(출처 글줄 빼고) */ image-rendering: pixelated; }
+.o-hero-cards .pc:nth-child(1) { left: 0; top: 30px; transform: rotate(-6deg); }
+.o-hero-cards .pc:nth-child(2) { left: 95px; top: 0; transform: rotate(3deg); z-index: 2; }
+.o-hero-cards .pc:nth-child(3) { left: 60px; top: 140px; transform: rotate(-2deg); z-index: 3; }
+@media (max-width: 860px) {
+  .o-hero-thermo { justify-content: flex-start; }
+  .o-hero-thermo svg { width: 44px; }
+  .o-hero-cards { width: 236px; height: 84px; }
+  .o-hero-cards .pc { width: 72px; height: 72px; padding: 4px; border-width: 2px; box-shadow: 3px 3px 0 var(--o-ink); }
+  .o-hero-cards .pc:nth-child(1) { left: 0; top: 6px; }
+  .o-hero-cards .pc:nth-child(2) { left: 80px; top: 4px; }
+  .o-hero-cards .pc:nth-child(3) { left: 160px; top: 6px; }
+}
+.o-hero h1 { color: var(--o-ink) !important; }
+.o-hero h1 span { color: var(--o-hot); }
+.o-hero p.o-hero-sub { color: #3d4757; }
+.o-hero-kick { color: #c2410c; }
+.o-btn, .o-more a { background: var(--o-ink); color: #fff !important; box-shadow: 0 -4px 0 0 var(--o-ink), 0 4px 0 0 var(--o-ink), -4px 0 0 0 var(--o-ink), 4px 0 0 0 var(--o-ink), 4px 8px 0 0 var(--o-hot); }
+.o-btn:hover, .o-more a:hover { background: var(--o-hot); box-shadow: 0 -4px 0 0 var(--o-hot), 0 4px 0 0 var(--o-hot), -4px 0 0 0 var(--o-hot), 4px 0 0 0 var(--o-hot), 2px 4px 0 0 var(--o-ink); }
+.o-btn.is-ghost, .o-more a.wp-block-query-pagination-previous { background: #fff; color: var(--o-ink) !important; box-shadow: inset 0 0 0 2px var(--o-ink); }
+/* 분야 카드: 자기 온도색 바탕 */
+.o-cat { border: 0; box-shadow: none; padding-top: 28px; }
+.o-cat:hover { box-shadow: 6px 6px 0 var(--o-line); }
+.o-cat.t-etf { background: var(--t-etf-bg); border-top: 10px solid var(--t-etf); }
+.o-cat.t-energy { background: var(--t-energy-bg); border-top: 10px solid var(--t-energy); }
+.o-cat.t-society { background: var(--t-society-bg); border-top: 10px solid var(--t-society); }
+/* 온도판 띠: 밝게 */
+.o-boardband { background: #fff; color: var(--o-ink); border-top: 1px solid var(--o-line); border-bottom: 1px solid var(--o-line); }
+.o-boardband p { color: #3d4757; }
+.o-boardband .o-px { color: #c2410c; }
+/* 글 목록 카드: 분야 색 왼쪽 띠 */
+.o-list .wp-block-post { border: 0; border-left: 8px solid var(--o-line); }
+.o-list .wp-block-post.category-etf { border-left-color: var(--t-etf); }
+.o-list .wp-block-post.category-energy { border-left-color: var(--t-energy); }
+.o-list .wp-block-post.category-society { border-left-color: var(--t-society); }
+/* 글 머리: 분야 색 옅은 바탕 + 굵은 윗선(어두운 남색 띠 대신) */
+.o-post-head, .o-page-head, .o-arch-head { background: #fff; color: var(--o-ink); border-top: 8px solid var(--o-mild); border-bottom: 1px solid var(--o-line); }
+.o-post-head:has(a[href*="/category/etf/"]) { background: var(--t-etf-bg); border-top-color: var(--t-etf); }
+.o-post-head:has(a[href*="/category/energy/"]) { background: var(--t-energy-bg); border-top-color: var(--t-energy); }
+.o-post-head:has(a[href*="/category/society/"]) { background: var(--t-society-bg); border-top-color: var(--t-society); }
+.o-post-head .wp-block-post-title, .o-page-head .wp-block-post-title, .o-arch-head h1, .o-arch-head .wp-block-query-title { color: var(--o-ink) !important; }
+.o-post-head .wp-block-post-terms a { color: #c2410c !important; }
+.o-post-head .o-meta, .o-post-head .wp-block-post-date, .o-post-head .wp-block-post-date time, .o-post-head .o-meta p { color: var(--o-ink-3) !important; }
+/* 온도판: 카드 머리띠가 자기 온도색 */
+.obp-card { border: 0; box-shadow: 4px 4px 0 #d5dae4; }
+.obp-head { color: #fff; }
+.obp-card[data-t="0"] .obp-head { background: #2f5ae0; }
+.obp-card[data-t="1"] .obp-head { background: #17818b; }
+.obp-card[data-t="2"] .obp-head { background: #9a6b00; }
+.obp-card[data-t="3"] .obp-head { background: #c2410c; }
+.obp-card[data-t="4"] .obp-head { background: #c62f1e; }
+.obp-chip { display: none !important; }
+.o-foot { background: var(--o-ink); }
+.o-arch-head .o-px { color: #c2410c; }
+.o-arch-head .wp-block-term-description, .o-arch-head p { color: #3d4757; }
+.o-arch-head:has(.t-etf), body.category-etf .o-arch-head { border-top-color: var(--t-etf); background: var(--t-etf-bg); }
+body.category-energy .o-arch-head { border-top-color: var(--t-energy); background: var(--t-energy-bg); }
+body.category-society .o-arch-head { border-top-color: var(--t-society); background: var(--t-society-bg); }
+
+/* 11-19 한/영 두 벌: Polylang이 <html lang>을 바꿈 - 맞는 언어만 보임 */
+html[lang^="en"] .o-ko { display: none !important; }
+html:not([lang^="en"]) .o-en { display: none !important; }
+html[lang^="en"] .o-side { display: none !important; }
+.o-lang { display: inline-flex; gap: 4px; margin-left: 8px; align-items: center; }
+.o-nav .o-flag { display: inline-flex; align-items: center; gap: 5px; padding: 6px 8px; font-family: var(--o-px); font-size: 12px; letter-spacing: .05em; opacity: .65; }
+.o-nav .o-flag svg { width: 18px; height: 12px; box-shadow: 0 0 0 1px rgba(0,0,0,.25); image-rendering: pixelated; }
+.o-nav .o-flag.is-cur, .o-nav .o-flag:hover { opacity: 1; }
+@media (max-width: 860px) { .o-lang { margin: 8px 0 0; padding-top: 8px; border-top: 1px solid rgba(127,127,127,.25); } }
+
+/* ===== 11-19 글 화면 2단계 개편(lab/THINKING '최선의 상태' 14바퀴) - 화면 틀 JS(o-post-js)가 본문 단서를 읽어 그림 ===== */
+/* 왼쪽 계기판: 읽기 온도계 + 목차 + KEY NUMBER를 한 장의 종이 카드로, 위치·따라오기는 그대로(사용자 규칙) */
+@media (min-width: 1101px) {
+  .o-post { gap: 24px; }
+  .o-post > .o-toc-col { position: sticky; top: 96px; align-self: start; background: var(--o-card); border: 2px solid var(--o-ink); box-shadow: 6px 6px 0 var(--o-ink); max-height: calc(100vh - 120px); overflow: auto; }
+  .o-toc-col .o-readtemp { position: static; margin: 0; padding: 14px 14px 12px; border-bottom: 2px dashed var(--o-line); align-items: center; }
+  .o-toc-col .o-readtemp svg { width: 22px; height: 48px; }
+  .o-toc-col .o-readtemp .o-px { font-size: 12px; }
+  .o-toc-col .o-toc { position: static; max-height: none; overflow: visible; border-left: 0; padding: 12px 14px 14px; }
+  .o-toc-col .o-toc a.is-on { box-shadow: none; color: var(--o-ink) !important; }
+  .o-toc-col .o-toc a.is-on::before { content: '▸ '; color: var(--o-warm); }
+  .o-keyn { border-top: 2px dashed var(--o-line); padding: 12px 14px 14px; }
+  .o-keyn .o-px { display: inline-block; font-size: 10px; letter-spacing: .1em; color: #fff; background: var(--o-navy); padding: 3px 7px; }
+  .o-keyn b { display: block; font-size: 24px; font-weight: 800; margin-top: 6px; font-variant-numeric: tabular-nums; color: var(--o-ink); }
+}
+.o-keyn { display: none; }
+@media (min-width: 1101px) { .o-keyn { display: block; } }
+/* 결론 먼저 카드 */
+.o-read .o-answer { background: var(--o-card); border: 2px solid var(--o-ink); box-shadow: 6px 6px 0 var(--o-ink); margin: 0 0 2em; }
+.o-answer-h { display: flex; justify-content: space-between; gap: 10px; background: var(--o-navy); color: #fff; padding: 8px 14px; font-family: var(--o-px); font-size: 12px; letter-spacing: .12em; }
+.o-answer-n { padding: 14px 18px 0; display: flex; align-items: baseline; gap: 12px; flex-wrap: wrap; }
+.o-answer-n b { font-size: 40px; font-weight: 800; line-height: 1.1; color: var(--o-ink); font-variant-numeric: tabular-nums; letter-spacing: -.01em; }
+.o-answer-n small { font-family: var(--o-px); font-size: 11px; letter-spacing: .1em; color: #b8430f; }
+.o-read .o-answer > p { margin: 0 !important; padding: 10px 18px 18px; font-size: 18px; line-height: 1.8; }
+/* 형광펜(제목의 핵심 숫자만, 최대 5곳) */
+.o-read mark.o-hl { background: linear-gradient(transparent 58%, #ffe08a 58%); color: inherit; font-weight: 800; padding: 0 1px; }
+/* 용어 풍선 */
+.o-term { position: relative; border-bottom: 2px dotted var(--o-cold); cursor: help; outline: none; }
+.o-term .o-tip { display: none; position: absolute; left: 0; top: calc(100% + 8px); z-index: 30; width: max-content; max-width: min(300px, 80vw); background: var(--o-ink); color: #fff; font-size: 14px; font-weight: 400; line-height: 1.6; padding: 10px 12px; box-shadow: 4px 4px 0 var(--o-cold); white-space: normal; }
+.o-term:hover .o-tip, .o-term:focus .o-tip, .o-term.is-open .o-tip { display: block; }
+/* 소제목 도트 번호 */
+.o-read .wp-block-post-content h3 .o-secn { display: inline-flex; align-items: center; justify-content: center; min-width: 34px; height: 26px; padding: 0 6px; margin-right: 10px; vertical-align: 3px; font-family: var(--o-px); font-size: 12px; font-weight: 400; letter-spacing: .06em; color: #fff; background: var(--o-navy); box-shadow: 3px 3px 0 var(--o-warm); }
+/* 스스로 확인할 것(체크리스트) */
+.o-read .o-check { background: var(--o-card); border: 2px solid var(--o-ink); box-shadow: 6px 6px 0 var(--o-line); margin: 1.2em 0 1.6em; }
+.o-check-h { display: flex; align-items: center; gap: 10px; padding: 10px 16px; border-bottom: 2px dashed var(--o-line); font-weight: 800; font-size: 16px; }
+.o-check-h span { font-family: var(--o-px); font-size: 11px; letter-spacing: .1em; color: #fff; background: #2450d4; padding: 3px 7px; font-weight: 400; }
+.o-read .o-check ul { list-style: none !important; margin: 0 !important; padding: 8px 16px 12px !important; }
+.o-read .o-check li { display: flex; gap: 12px; align-items: flex-start; margin: 8px 0; line-height: 1.7; }
+.o-read .o-check li::before { content: ''; flex: none; width: 16px; height: 16px; margin-top: 6px; border: 2px solid var(--o-ink); box-shadow: 2px 2px 0 var(--o-cold); background: #fff; }
+/* 계산표 카드(온도판 카드와 같은 문법) */
+.o-read .o-card-table { background: var(--o-card); border: 2px solid var(--o-ink); box-shadow: 6px 6px 0 var(--o-line); padding: 14px 16px; }
+.o-read .o-card-table table { margin: .6em 0 0 !important; }
+.o-read .o-card-table th { background: var(--o-navy) !important; color: #fff !important; border: 1px solid var(--o-navy) !important; font-weight: 700; }
+.o-read .o-card-table td { border: 1px solid var(--o-line) !important; font-variant-numeric: tabular-nums; }
+.o-read .o-card-table > p:first-child { font-family: var(--o-sans); }
+@media (max-width: 600px) { .o-answer-n b { font-size: 32px; } .o-read .o-answer > p { font-size: 17px; } }
+
+/* 11-19 고침(모양 변경 아님 - 결함): 대표 이미지가 없는 글은 카드 위 이미지 칸(189px 빈 공간)을 접고,
+   워드프레스 기본 여백(두 번째 칸부터 margin-top 24~32px) 때문에 카드가 엇갈리던 것을 맞춤 */
+.o-list .wp-block-post-template > li { margin-top: 0 !important; margin-block-start: 0 !important; }
+.o-list .wp-block-post-featured-image:not(:has(img)) { display: none !important; }
+.o-list .wp-block-post-featured-image:not(:has(img)) + .wp-block-post-terms { padding-top: 18px; }
+/* 12-01 사용자 확인 T14 ①: 카드 그림 = 표지의 그림 칸만(제목이 표지 글자·카드 글자로 두 번 나오던 것 정리).
+   표지 틀(ondo/media/cover.py: 1200x675, 그림 470 정사각형 x668 y58)에 맞춘 숫자 - 틀을 바꾸면 여기도(tests/test_front_topics.py가 잡음) */
+.o-list .wp-block-post-featured-image { aspect-ratio: 4/3; overflow: hidden; margin: 0 0 14px !important; border-bottom: 3px solid var(--o-ink); position: relative; }
+.o-list .wp-block-post-featured-image a { display: block; height: 100%; }
+.o-list .wp-block-post-featured-image img { aspect-ratio: auto !important; width: 255.32% !important; max-width: none !important; height: 191.49% !important; object-fit: fill !important; position: absolute; left: -142.13%; top: -33.12%; margin: 0 !important; image-rendering: pixelated; }
+/* T14 ②: 글 더 보기(첫 화면 2쪽, 링크라 검색이 옛 글까지 따라감) */
+.o-more { display: flex !important; justify-content: center; gap: 16px; margin-top: 32px !important; }
+.o-more a { font-style: normal !important; }
+/* T14 ③: 휴대폰 대문 위아래 여백 */
+@media (max-width: 860px) { .o-hero .o-wrap { padding-top: 28px; padding-bottom: 36px; gap: 24px; } }
+
+/* 11-19: KEY NUMBER는 결론 카드가 화면 밖으로 지나간 뒤에만(한 화면에 같은 숫자 두 번 방지) - 스르륵 나타남 */
+@media (min-width: 1101px) { .o-keyn { max-height: 0; overflow: hidden; padding-top: 0 !important; padding-bottom: 0 !important; border-top-width: 0 !important; opacity: 0; transition: max-height .25s, opacity .25s; }
+  .o-keyn.o-on { max-height: 120px; padding-top: 12px !important; padding-bottom: 14px !important; border-top-width: 2px !important; opacity: 1; } }
+
+/* ══ 11-19 글꼴 정리(사용자: '글꼴만 바꿔도 느낌이 달라짐' → 비교 시안 A·E·F·G 중 E) ══
+   큰 것만 도트: 글 제목·분야 머리·첫 화면 섹션 제목·큰 숫자(결론 카드·KEY NUMBER) = Galmuri11 Bold.
+   작은 제목(본문 소제목·목록 카드 제목·온도판 이름)은 도트가 빽빽해 보여 Wanted Sans 800으로. 본문은 Pretendard 그대로. */
+:root { --o-sub: 'Wanted Sans Variable', 'Wanted Sans', var(--o-sans); }
+.o-read h2, .o-read h3, .o-list .wp-block-post-title, .o-cat h3, .obp-sec h3, .obp-name { font-family: var(--o-sub) !important; font-weight: 800 !important; letter-spacing: -.01em !important; }
+.o-read h2 { font-size: 25px !important; } .o-read h3 { font-size: 22px !important; }
+.o-answer-n b, .o-keyn b { font-family: var(--o-head) !important; font-weight: 700 !important; letter-spacing: 0 !important; }
+.o-answer-n b { font-size: 44px; }
+
+/* ══ 11-19 글 화면 오른쪽 옛 위젯 4개(환율 정보 센터·최근 발행글·용어사전·투자 수익 계산기) 걷어냄 ══
+   왜: 새 디자인과 따로 놀고(흰 상자), 휴대폰에선 글 끝에 쌓임. 용어사전은 본문 용어 풍선이, 최근 글은 글 끝 '함께 읽을 글'(Jetpack)이 대신함.
+   계산기는 '예상 수익률'을 넣게 하는 일반 계산기라 이 블로그의 '자료로 계산' 원칙과 맞지 않음 → 글마다 자료로 그리는 계산기(백로그 25)로.
+   원래 틀은 lab/backup 대신 git 기록(11-19 이전 single.html)에 있음. 2단 = 왼쪽 계기판(목차 위치 그대로) + 본문. */
+@media (min-width: 1101px) { .o-post { grid-template-columns: 240px minmax(0, var(--o-read)) !important; gap: 40px; } }
+.o-post > .o-side { display: none !important; }
+
+/* 12-01 T4 B안(사용자 확인): 글 없는 분야 카드는 첫 화면에서 지움(theme_push.hide_empty). 남은 분야가 하나면 한 줄 가득 + 인기 태그 바로가기 */
+.o-cats.o-cats-one { grid-template-columns: 1fr; }
+.o-cat-tags { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 16px; }
+.o-cat-tags .o-px { font-size: 10px; letter-spacing: .1em; color: var(--o-ink-3); margin-right: 4px; }
+.o-cat-tags a { font-size: 14px; padding: 6px 12px; border: 2px solid var(--o-ink); background: var(--o-paper); color: var(--o-ink); text-decoration: none; box-shadow: 3px 3px 0 var(--o-ink); }
+
+/* 11-19: 글 화면 결론 카드 위 빈 여백 54px - 본문 묶음의 자동 위 여백(32px, 숨은 휴대폰 목차 다음이라 붙음) + 빈 문단(22px) */
+.o-read > .wp-block-post-content { margin-top: 0 !important; margin-block-start: 0 !important; }
+.o-read .wp-block-post-content > p:empty { display: none !important; }
+
+/* ══ 11-20 오른쪽 계기판(사용자 승인) - 왼쪽 계기판과 같은 카드 모양 ══
+   넓은 화면(1400px↑): 3단(목차 | 본문 | 계기판), 따라오기. 그보다 좁으면 본문 아래에 카드가 나란히, 휴대폰은 한 줄씩. */
+.o-rail { min-width: 0; }
+.o-rail-in { display: flex; flex-direction: column; gap: 22px; }
+.o-rcard { background: var(--o-card); border: 2px solid var(--o-ink); box-shadow: 6px 6px 0 var(--o-ink); padding: 14px 16px 16px; }
+.o-rlab { display: inline-block; font-size: 11px; letter-spacing: .1em; color: #fff; background: var(--o-ink); padding: 3px 7px; margin-bottom: 4px; }
+.o-rrow { display: flex; justify-content: space-between; gap: 10px; font-size: 14px; margin: 12px 0 5px; color: var(--o-ink); }
+.o-rrow b { font-variant-numeric: tabular-nums; white-space: nowrap; }
+.o-rbar { display: grid; grid-template-columns: repeat(20, 1fr); gap: 2px; }
+.o-rbar i { display: block; height: 9px; background: #e3e6ee; }
+.o-rbar i.on { outline: 2px solid var(--o-ink); outline-offset: 0; }
+.o-rnote { display: block; font-size: 12px; line-height: 1.6; color: var(--o-ink-2) !important; text-decoration: none !important; margin-top: 12px; }
+.o-rnote:hover { color: var(--o-navy-3) !important; }
+.o-rterm { font-size: 14px; line-height: 1.6; color: var(--o-ink-2); margin: 10px 0 0; }
+.o-rterm b { color: var(--o-ink); border-bottom: 2px dotted var(--o-cold); margin-right: 2px; }
+.o-rpost { display: block; font-size: 14px; font-weight: 700; line-height: 1.45; color: var(--o-ink) !important; text-decoration: none !important; margin: 12px 0 0; }
+.o-rpost:hover { color: var(--o-navy-3) !important; }
+.o-rpost small { display: block; font-weight: 400; font-size: 12px; color: var(--o-ink-3); margin-top: 2px; }
+@media (min-width: 1400px) {
+  .o-post { grid-template-columns: 240px minmax(0, var(--o-read)) 280px !important; max-width: 1480px; }
+  .o-rail { grid-column: 3; grid-row: 1; }
+  .o-rail-in { position: sticky; top: 96px; }
+}
+@media (max-width: 1399px) {
+  .o-rail { grid-column: 1 / -1; margin: 8px 0 32px; }
+  .o-rail-in { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 22px; max-width: calc(var(--o-read) + 280px); margin: 0 auto; }
+}
+@media (min-width: 1101px) and (max-width: 1399px) { .o-rail { grid-column: 2; } .o-rail-in { max-width: none; } }
+
+/* 오른쪽 계기판 계산기(2026-11-20): 글 속 계산표와 같은 공식, 입력만 독자가 바꿈 */
+.o-rcalc .o-cin { display: flex; justify-content: space-between; align-items: center; gap: 10px; font-size: 13px; color: var(--o-ink-2); margin: 10px 0 0; }
+.o-rcalc .o-cin-w { display: flex; align-items: center; gap: 4px; flex: none; }
+.o-rcalc input { width: 84px; border: 2px solid var(--o-ink); border-radius: 0; background: var(--o-card); color: var(--o-ink); padding: 4px 6px; font-family: inherit; font-size: 14px; font-weight: 600; text-align: right; font-variant-numeric: tabular-nums; }
+.o-rcalc input:focus { outline: 3px solid var(--o-warm, #f4c44e); outline-offset: 0; }
+.o-rcalc .o-cin em { font-style: normal; font-size: 12px; color: var(--o-ink-2); min-width: 34px; }
+.o-rcalc .o-cout { border-top: 2px dashed var(--o-line, #e3dccb); margin-top: 12px; padding-top: 2px; }
+.o-rcalc .o-cout .o-rrow span { flex: 1; min-width: 0; padding-right: 8px; }
+.o-rcalc .o-cgap { font-size: 12px; color: var(--o-ink-2); text-align: right; margin-top: -2px; }
+/* 오른쪽 계기판 '이 글의 자료 출처'(2026-11-20) */
+.o-rsrc { display: block; font-size: 13px; line-height: 1.5; color: var(--o-ink) !important; text-decoration: underline !important; text-underline-offset: 3px; margin: 8px 0 0; word-break: break-word; }
+.o-rsrc::after { content: " ↗"; color: var(--o-ink-2); }
+/* 계산기 한국 종목 이름(번호 아래 작게, 2026-11-20) */
+.o-rcalc .o-rnick { display: block; font-size: 11.5px; font-weight: 500; color: var(--o-ink-2); line-height: 1.4; margin-top: 1px; }
+/* 기업 소개 글 '최근 소식'(제품·기술 글 한 줄 + 링크, 2026-11-20) */
+.o-conews { margin: 36px 0 8px; padding: 18px 20px; background: var(--o-card); border: 2px solid var(--o-ink); box-shadow: 6px 6px 0 var(--o-ink); }
+.o-conews h2 { font-family: var(--o-sub, inherit); font-size: 20px; margin: 0 0 8px; }
+.o-conews ul { list-style: none; margin: 0; padding: 0; }
+.o-conews li { padding: 10px 0; border-top: 1px dashed var(--o-line); font-size: 15.5px; line-height: 1.6; }
+.o-conews li:first-child { border-top: 0; }
+.o-conews time { display: block; font-size: 12px; color: var(--o-ink-2); font-variant-numeric: tabular-nums; }
+.o-conews a { color: var(--o-ink) !important; text-decoration: none !important; }
+.o-conews a:hover { text-decoration: underline !important; }
+.o-conews-more { color: var(--o-navy-3, #3d6dff); font-weight: 600; white-space: nowrap; }
+
+/* 11-25 사용자 '글 끝이 텅텅 비어 보임 - 좁게': 구분선·표지 그림·출처·안내 문구·공유하기·ondo 소개 사이 위아래 여백을 줄임(내용·순서는 그대로) */
+.o-read .o-endsep { margin: 32px 0 14px !important; }
+.o-read .wp-block-post-content > .ondo-art, .o-read .wp-block-post-content > div[style*="background:#f8f9fa"] { margin-top: 12px !important; }
+.o-read .wp-block-post-content > p[style*="font-size:12px"] { margin-top: 12px !important; margin-bottom: 0 !important; }
+.o-read .sharedaddy { margin-top: 0 !important; }
+.o-read .sharedaddy h3.sd-title { margin-top: 30px !important; padding-top: 40px !important; margin-bottom: 10px !important; }
+.o-read .sharedaddy .sd-content ul { margin-bottom: 0 !important; }
+.o-read .o-byline { margin-top: 26px !important; }
+
+/* 11-25 사용자 확인(B안): 글 끝 출처는 상자 없이 각주처럼 - 본문(읽기 층) 규칙: 도트·이름표·그림자 없이 깔끔하게 */
+.o-read .wp-block-post-content > .ondo-art, .o-read .wp-block-post-content > div[style*="background:#f8f9fa"] { background: none !important; border: 0 !important; border-radius: 0 !important; padding: 0 !important; margin: 14px 0 0 !important; font-size: 13.5px !important; line-height: 1.75 !important; color: var(--o-ink-2) !important; }
+.o-read .wp-block-post-content > .ondo-art img.emoji, .o-read .wp-block-post-content > div[style*="background:#f8f9fa"] img.emoji { display: none !important; }
+.o-read .wp-block-post-content > .ondo-art strong, .o-read .wp-block-post-content > div[style*="background:#f8f9fa"] strong { color: var(--o-ink) !important; }
+.o-read .wp-block-post-content > p[style*="font-size:12px"] { margin-top: 16px !important; padding-top: 12px; border-top: 1px solid var(--o-line); }
+
+/* 11-25 사용자 확인: 글 끝 각주 글씨 PC 12.5 / 휴대폰 13(링크가 한 줄에 들어가고 누르기 편한 크기), 안내 문구 PC 11 */
+html body .o-read .wp-block-post-content > .ondo-art, html body .o-read .wp-block-post-content > div[style*="background:#f8f9fa"] { font-size: 12.5px !important; line-height: 1.7 !important; }
+html body .o-read .wp-block-post-content > p[style*="font-size:12px"] { font-size: 11px !important; }
+@media (max-width: 600px) { html body .o-read .wp-block-post-content > .ondo-art, html body .o-read .wp-block-post-content > div[style*="background:#f8f9fa"] { font-size: 13px !important; } html body .o-read .wp-block-post-content > p[style*="font-size:12px"] { font-size: 12px !important; } }
+
+/* 11-25 사용자 확인: 표·그래프 도트 느낌(single.html 같은 날 스크립트와 짝) */
+html body .o-read .ondo-calc table { display: table !important; width: 100% !important; }
+html body .o-read .ondo-calc td { text-align: right !important; font-variant-numeric: tabular-nums; padding: 9px 12px !important; }
+html body .o-read .ondo-calc td:first-child { text-align: center !important; font-weight: 700; color: var(--o-ink); }
+html body .o-read .ondo-calc th { text-align: center !important; padding: 9px 10px !important; }
+html body .o-read .ondo-calc tr:nth-child(odd) td { background: #f7f4ec !important; }
+html body.single-post .o-read .wp-block-post-content .ondo-calc td.o-key, html body .o-read .ondo-calc td.o-key { color: var(--o-hot, #ec4a37) !important; font-weight: 800; }
+html body .o-read .o-px-tag{display:inline-block;font-family:var(--o-px);font-size:11px;letter-spacing:.1em;color:#fff;background:var(--o-ink,#18202c);padding:3px 8px;margin-bottom:6px}
+html body .o-read figure.ondo-chart{border:2px solid var(--o-ink,#18202c);box-shadow:4px 4px 0 var(--o-ink,#18202c);background:var(--o-card,#fffdf7);padding:14px 14px 10px}
+html body .o-read .o-tsbtn{display:inline-flex;gap:0;margin-left:10px;vertical-align:top}
+html body .o-read .o-tsbtn button{font:700 12px/1 inherit;padding:5px 12px;border:2px solid var(--o-ink,#18202c);background:var(--o-card,#fffdf7);color:var(--o-ink,#18202c);cursor:pointer;margin-left:-2px}
+html body .o-read .o-tsbtn button.on{background:#f4c44e}
+html body .o-read .o-rng{margin-left:8px}
+html body .o-read .o-tsbtn{margin:0 0 6px 0}
+@media (max-width:600px){html body .o-read .ondo-calc td,html body .o-read .ondo-calc th{padding:8px 4px !important;font-size:13px;letter-spacing:-.02em}
+ html body .o-read figure.ondo-chart{padding:12px 8px 8px;box-shadow:3px 3px 0 var(--o-ink,#18202c)}}
+@media (max-width:600px){html body .o-read .ondo-calc table{display:block !important;overflow-x:auto;width:100% !important}
+ html body .o-read .ondo-calc td:first-child,html body .o-read .ondo-calc th:first-child{position:sticky;left:0;z-index:1;background:var(--o-card,#fffdf7) !important;box-shadow:2px 0 0 var(--o-line,#e3dccb)}
+ html body .o-read .ondo-calc th:first-child{background:var(--o-ink,#18202c) !important}}
+html body .o-read .ondo-calc tr:nth-child(odd) td{background:#f7f4ec !important}html body .o-read figure.ondo-chart figcaption{color:var(--o-ink-3,#5c6575) !important}
+
+/* 11-25 사용자 확인: 첫 화면 문구 질문 링크 */
+html body .o-hero-sub a.o-hero-q { color: inherit; text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+html body .o-hero-sub a.o-hero-q:hover { color: var(--o-hot); }
+/* T6 소개 글 B안(12-01 사용자 확인): 첫 화면 띠 + 소개 페이지 엽서 모음 - 엽서는 site_pages/postcards.py가 채움 */
+.o-intro { background: var(--o-paper); border-bottom: 1px solid var(--o-line); }
+.o-intro .o-wrap { display: flex; align-items: center; gap: 20px; padding-top: 22px; padding-bottom: 22px; }
+.o-intro-tag { flex: none; font-family: var(--o-px); font-size: 11px; letter-spacing: .12em; color: var(--o-card); background: var(--o-ink); padding: 5px 9px; box-shadow: 3px 3px 0 var(--o-hot); }
+.o-intro-txt p { margin: 0; font-family: var(--o-sans); line-height: 1.6; }
+.o-intro-1 { font-size: 17px; font-weight: 700; color: var(--o-ink); }
+.o-intro-2 { font-size: 15px; color: var(--o-ink-2); }
+.o-intro-2 a { color: var(--o-ink); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+@media (max-width: 620px) {
+  .o-intro .o-wrap { align-items: flex-start; gap: 12px; padding-top: 16px; padding-bottom: 16px; }
+  .o-intro-tag { display: none; }
+  .o-intro-1 { font-size: 15px; }
+  .o-intro-2 { font-size: 14px; }
+}
+/* 소개 페이지 */
+.o-about-lead p { font-size: 19px; line-height: 1.85; color: var(--o-ink); margin: 0 0 28px; }
+.o-postcards { margin: 0 0 44px; }
+.o-pc-head { display: flex; align-items: baseline; gap: 12px; margin: 0 0 16px !important; }
+.o-pc-head span { font-family: var(--o-px); font-size: 12px; letter-spacing: .12em; color: var(--o-hot); }
+.o-pc-head b { font-size: 14px; font-weight: 600; color: var(--o-ink-2); }
+.o-pc-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+.o-pcard { display: block; background: var(--o-card); border: 3px solid var(--o-ink); box-shadow: 5px 5px 0 var(--o-ink); padding: 8px 8px 10px; color: var(--o-ink); text-decoration: none !important; }
+.o-pcard:nth-child(odd) { transform: rotate(-1.5deg); }
+.o-pcard:nth-child(even) { transform: rotate(1.2deg); }
+.o-pcard i { display: block; aspect-ratio: 1; position: relative; overflow: hidden; border: 1px solid var(--o-line); }
+.o-pcard i img { position: absolute; width: 255.32% !important; max-width: none !important; height: 143.62% !important; left: -142.13%; top: -12.34%; margin: 0 !important; image-rendering: pixelated; }   /* 표지(1200x675)의 그림 칸(x668·y58·470)만 - cover.py와 같은 수치, tests/test_front_topics.py */
+.o-pc-name { display: block; font-family: var(--o-px); font-size: 13px; letter-spacing: .1em; margin: 10px 0 2px; }
+.o-pcard small { display: block; font-size: 12.5px; color: var(--o-ink-3); line-height: 1.4; }
+.o-pcard:hover { transform: rotate(0) translate(-2px, -2px); box-shadow: 7px 7px 0 var(--o-ink); }
+.o-pcard.is-next { border-style: dashed; box-shadow: none; color: var(--o-ink-3); }
+.o-pcard.is-next i { background: repeating-linear-gradient(45deg, var(--o-paper) 0 8px, var(--o-card) 8px 16px); }
+@media (max-width: 620px) {
+  .o-about-lead p { font-size: 17px; }
+  .o-pc-row { gap: 12px; }
+  .o-pcard { padding: 5px 5px 7px; border-width: 2px; box-shadow: 3px 3px 0 var(--o-ink); }
+  .o-pc-name { font-size: 10px; margin-top: 7px; }
+  .o-pcard small { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .o-pcard, .o-pcard:hover { transform: none; } }
+
+/* G20 재정 페이지(12-01 T16 사용자 확인 '알아서 최선으로' - 디자인 지부 시안 PR 563, 휴대폰은 목록+펼치기) - 온도판 카드·글 안 표(.ondo-calc) 모양을 페이지에서도. 색은 :root 토큰만, 온도 단계 = t0~t4 클래스 */
+.g20 { max-width: 1100px; margin: 0 auto; color: var(--o-ink); }
+.g-kick { font-family: var(--o-px); font-size: 13px; letter-spacing: .14em; color: var(--o-navy); margin: 0 0 4px !important; }
+.g-sub { font-size: 13px; color: var(--o-ink-3); margin: 0 0 18px !important; }
+.g20 > p { font-size: 16px; line-height: 1.8; }
+.t0 { --t: var(--o-cold); } .t1 { --t: var(--o-cool); } .t2 { --t: var(--o-mild); } .t3 { --t: var(--o-warm); } .t4 { --t: var(--o-hot); }
+.g-legend { display: flex; flex-wrap: wrap; gap: 6px 18px; align-items: center; font-size: 12.5px; color: var(--o-ink-3); margin: 0 0 10px; }
+.g-scale { display: inline-flex; gap: 12px; }
+.g-chip { display: inline-block; width: 9px; height: 9px; background: var(--t, var(--o-line)); border: 1px solid var(--o-ink); margin-right: 5px; vertical-align: 1px; }
+.g-chip.tx { background: var(--o-card); }
+.g-bar { display: inline-grid; grid-template-columns: repeat(20, 4px); gap: 1px; vertical-align: middle; }
+.g-bar i { display: block; height: 10px; background: var(--o-line); }
+.g-bar i[class^="t"] { background: var(--t); }
+.g-bar i.is-now { outline: 2px solid var(--o-ink); outline-offset: 1px; }
+.g-deg { font: 800 17px/1 var(--o-sans); font-variant-numeric: tabular-nums; color: var(--o-ink); margin-left: 10px; }
+.g-lv { display: block; font-size: 12px; color: var(--o-ink-3); margin-top: 3px; }
+.g-rank { display: inline-block; min-width: 20px; font-size: 12px; color: var(--o-ink-3); font-variant-numeric: tabular-nums; margin-right: 6px; }
+.g-na { color: var(--o-ink-3); font-size: 12.5px; }
+/* ① 표: 글 안 표와 같은 꼴(남색 머리줄·종이색 줄무늬·잉크 테두리+픽셀 그림자) */
+.g-tablewrap { overflow-x: auto; background: var(--o-card); border: 3px solid var(--o-ink); box-shadow: 6px 6px 0 var(--o-ink); margin: 0 0 30px; }
+.g-table { width: 100%; min-width: 0; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.g-table thead th { background: var(--o-navy); color: #fff; font-size: 13px; font-weight: 700; padding: 10px 8px; text-align: right; line-height: 1.35; vertical-align: bottom; }
+.g-table thead th small { display: block; white-space: normal; font-weight: 500; font-size: 11.5px; opacity: .8; }
+.g-table thead th:nth-child(-n+2) { text-align: left; }
+.g-table tbody tr:nth-child(odd) { background: var(--o-paper); }
+.g-table tbody th { text-align: left; font-weight: 700; font-size: 14.5px; padding: 10px 8px; min-width: 96px; }
+.g-table td { text-align: right; padding: 9px 8px; font-size: 14px; white-space: nowrap; border-left: 1px solid var(--o-line); }
+.g-table td b { font-weight: 700; }
+.g-table td small { display: block; font-size: 12px; color: var(--o-ink-3); margin-top: 2px; }
+.g-table td sup { font-size: 10px; color: var(--o-ink-3); margin-left: 2px; }
+.g-table td.g-temp { text-align: left; }
+.g-table td.g-temp .g-bar { display: grid; margin: 2px 0 6px; }
+.g-table td.g-temp .g-deg { margin-left: 0; font-size: 16px; }
+.g-table td.g-temp .g-lv { display: inline; margin-left: 5px; }
+.g-table tr.is-kr th, .g-table tr.is-kr td { background: var(--o-card); box-shadow: inset 0 2px 0 var(--o-ink), inset 0 -2px 0 var(--o-ink); }
+.g-table tr.is-kr th { box-shadow: inset 4px 0 0 var(--o-hot), inset 0 2px 0 var(--o-ink), inset 0 -2px 0 var(--o-ink); }
+.g-list { display: none; }
+/* 글·출처(글 끝 각주 꼴 11-25 B안) */
+.g-text h3 { font-family: var(--o-sub) !important; font-weight: 800 !important; font-size: 19px !important; margin: 30px 0 10px !important; }
+.g-text p, .g-text li { font-size: 15.5px; line-height: 1.8; color: var(--o-ink); }
+.g-src { border-top: 1px dashed var(--o-line); margin: 30px 0 0; padding: 14px 0 0; }
+.g-src p { font-size: 12.5px; line-height: 1.7; color: var(--o-ink-3); margin: 0 !important; }
+.g-src .g-srch { font-weight: 700; color: var(--o-ink); margin-bottom: 4px !important; }
+.g-src a { color: var(--o-ink-2); }
+.g-disc { font-size: 11px !important; color: var(--o-ink-3); border-top: 1px solid var(--o-line); padding-top: 10px; margin-top: 18px !important; line-height: 1.6 !important; }
+@media (max-width: 620px) {
+  .g20 > p { font-size: 15.5px; }
+  .g-src p { font-size: 13px; } .g-disc { font-size: 12px !important; }
+  .g-mode-list .g-tablewrap { display: none; }   /* 휴대폰은 표 대신 목록(12-01 처음 옮길 때 이 줄이 빠져 표·목록이 둘 다 보였음) */
+  /* 안 B(추천): 순위 목록 + 눌러서 펼치기 */
+  .g-mode-list .g-list { display: block; list-style: none; padding: 0; margin: 0 0 30px; border: 2px solid var(--o-ink); background: var(--o-card); box-shadow: 4px 4px 0 var(--o-ink); }
+  .g-list li { border-bottom: 1px solid var(--o-line); }
+  .g-list li:nth-child(odd) { background: var(--o-paper); }
+  .g-list li:last-child { border-bottom: 0; }
+  .g-list summary { display: grid; grid-template-columns: 24px 1fr auto 44px; align-items: center; gap: 8px; padding: 11px 12px; list-style: none; cursor: pointer; }
+  .g-list summary::-webkit-details-marker { display: none; }
+  .g-list .g-name { font-size: 15px; }
+  .g-list .g-bar { grid-template-columns: repeat(20, 3px); }
+  .g-list .g-deg { font-size: 15px; margin: 0; text-align: right; }
+  .g-list details[open] summary { border-bottom: 1px dashed var(--o-line); }
+  .g-list dl { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; margin: 0; padding: 10px 12px 14px 44px; font-size: 14px; }
+  .g-list dt { color: var(--o-ink-2); } .g-list dt small { font-size: 11.5px; color: var(--o-ink-3); }
+  .g-list dd { margin: 0; text-align: right; font-variant-numeric: tabular-nums; } .g-list dd small { display: block; font-size: 12px; color: var(--o-ink-3); }
+  .g-list li.is-kr { box-shadow: inset 4px 0 0 var(--o-hot); }
+}
+/* ── 2차: 지도·정렬·칸 설명·순위 문장·용어 풀이 ── */
+.g-map { margin: 20px 0 14px; }
+.g-map summary { font: 700 13px/1 var(--o-sans); color: var(--o-ink-2); cursor: pointer; margin: 0 0 8px; }
+.g-map svg { display: block; width: 100%; height: auto; background: var(--o-card); border: 2px solid var(--o-ink); padding: 8px; box-sizing: border-box; }
+.g-land rect { fill: var(--o-line); }
+.g-dot rect { fill: var(--t); stroke: var(--o-ink); stroke-width: 1.5; cursor: pointer; }
+.g-dot:hover rect, .g-dot:focus rect { stroke-width: 3; }
+.g-maphint { font-size: 12px; color: var(--o-ink-3); margin: 6px 0 0 !important; }
+.g-ctrl { display: flex; flex-wrap: wrap; gap: 8px 14px; align-items: center; margin: 0 0 12px; }
+.g-seg { display: inline-flex; border: 2px solid var(--o-ink); background: var(--o-card); }
+.g-seg button { font: 600 13px/1 var(--o-sans); color: var(--o-ink); background: none; border: 0; border-right: 2px solid var(--o-ink); padding: 8px 11px; cursor: pointer; }
+.g-seg button:last-child { border-right: 0; }
+.g-seg button[aria-pressed="true"] { background: var(--o-ink); color: var(--o-card); }
+.g-sel { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600; }
+.g-sel select { font: 600 13px var(--o-sans); color: var(--o-ink); background: var(--o-card); border: 2px solid var(--o-ink); border-radius: 0; padding: 6px 8px; }
+@media (min-width: 621px) { .g-tablewrap { overflow: visible; } }
+.g-table thead .o-term { border-bottom-color: var(--o-mild); }
+.g-table thead th:nth-child(n+5) .o-tip { left: auto; right: 0; }
+.g-table thead .o-tip { text-align: left; font-size: 13.5px; }
+.g-table tr.is-hit th, .g-table tr.is-hit td { background: var(--o-card); box-shadow: inset 0 3px 0 var(--o-mild), inset 0 -3px 0 var(--o-mild); }
+.g-list li.is-hit { background: var(--o-card); box-shadow: inset 0 0 0 3px var(--o-mild); }
+.g-ranks { margin: -8px 0 30px; }
+.g-ranksh { font-weight: 700; font-size: 14px; margin: 0 0 6px !important; }
+.g-ranks ul { margin: 0; padding-left: 18px; }
+.g-ranks li { font-size: 14px; line-height: 1.7; color: var(--o-ink-2); }
+.g-ranks b { color: var(--o-ink); font-weight: 600; }
+.g-gloss { display: grid; grid-template-columns: 110px 1fr; gap: 8px 14px; margin: 0; font-size: 15px; line-height: 1.7; }
+.g-gloss dt { font-weight: 700; } .g-gloss dd { margin: 0; color: var(--o-ink); }
+@media (max-width: 620px) {
+  .g-map svg { padding: 4px; }
+  .g-seg button { padding: 7px 8px; font-size: 12.5px; }
+  .g-gloss { grid-template-columns: 1fr; gap: 2px; } .g-gloss dd { margin-bottom: 10px; }
+  .g-mode-list .g-list summary .o-term { border: 0; }
+}
+.g-table thead .o-term { display: inline-block; margin-bottom: 4px; }
+
+/* T8 세계 증시 연표(market-events-timeline) - 12-11 */
+.t8 { max-width: 960px; margin: 0 auto; }
+.t8-lede { font-size: 17px; line-height: 1.75; color: var(--o-ink-2); margin: 0 0 22px; }
+.t8-ctrl { display: flex; flex-wrap: wrap; gap: 10px 16px; margin: 0 0 14px; }
+.t8-seg { display: inline-flex; border: 2px solid var(--o-ink); background: var(--o-card); }
+.t8-seg button { font: 600 13px/1 var(--o-sans); color: var(--o-ink); background: none; border: 0; border-right: 2px solid var(--o-ink); padding: 9px 12px; cursor: pointer; }
+.t8-seg button:last-child { border-right: 0; }
+.t8-seg button[aria-pressed="true"] { background: var(--o-ink); color: var(--o-card); }
+.t8-chart { position: relative; background: var(--o-card); border: 3px solid var(--o-ink); box-shadow: 6px 6px 0 var(--o-ink); padding: 8px 6px 2px; }
+.t8-tag { position: absolute; left: 10px; top: 8px; z-index: 2; font-family: var(--o-px); font-size: 11px; letter-spacing: .12em; color: var(--o-card); background: var(--o-ink); padding: 3px 7px; }
+.t8-sample { position: absolute; right: 12px; top: 10px; z-index: 2; font-family: var(--o-px); font-size: 11px; letter-spacing: .12em; color: var(--o-hot); border: 2px dashed var(--o-hot); padding: 2px 6px; }
+.t8-key { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 18px; font-size: 13px; color: var(--o-ink-3); margin: 16px 0 34px; }
+.t8-key .is-up::before, .t8-key .is-down::before { content: ""; display: inline-block; width: 11px; height: 11px; border: 2px solid var(--o-ink); margin-right: 6px; vertical-align: -1px; }
+.t8-key .is-up::before { background: var(--o-hot); }
+.t8-key .is-down::before { background: var(--o-cold); }
+.t8-note { flex-basis: 100%; font-size: 12.5px; }
+.t8-list { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--o-ink); }
+.t8-list li { display: grid; grid-template-columns: 150px 1fr; gap: 20px; padding: 22px 8px; border-bottom: 1px dashed var(--o-line); scroll-margin-top: 90px; }
+.t8-list li.is-on { background: var(--o-card); box-shadow: inset 4px 0 0 var(--o-ink); }
+.t8-when b { display: inline-grid; place-items: center; width: 26px; height: 26px; border: 2px solid var(--o-ink); color: #fff; font-size: 13px; margin-right: 8px; }
+.t8-list li.is-up .t8-when b { background: var(--o-hot); }
+.t8-list li.is-down .t8-when b { background: var(--o-cold); }
+.t8-when span { font: 600 14px/1.4 var(--o-sans); color: var(--o-ink-2); font-variant-numeric: tabular-nums; }
+.t8-body h3 { font-family: var(--o-sub) !important; font-weight: 800 !important; font-size: 19px !important; margin: 0 0 10px !important; color: var(--o-ink); }
+.t8-body dl { display: grid; grid-template-columns: 64px 1fr; gap: 6px 10px; margin: 0; font-size: 15.5px; line-height: 1.6; }
+.t8-body dt { color: var(--o-ink-3); font-size: 13px; padding-top: 2px; }
+.t8-body dd { margin: 0; color: var(--o-ink); }
+.t8-todo { color: var(--o-ink-3); border-bottom: 1px dashed var(--o-ink-3); }
+.t8-src { font-size: 12.5px; color: var(--o-ink-3); margin: 10px 0 0 !important; }
+.t8-src a { color: var(--o-ink); text-decoration: underline; }
+@media (max-width: 620px) {
+  .t8-lede { font-size: 15.5px; }
+  .t8-ctrl { gap: 8px; }
+  .t8-seg button { padding: 8px 9px; font-size: 12.5px; }
+  .t8-chart { box-shadow: 4px 4px 0 var(--o-ink); border-width: 2px; }
+  .t8-list li { grid-template-columns: 1fr; gap: 8px; padding: 18px 4px; }
+  .t8-body dl { grid-template-columns: 52px 1fr; font-size: 15px; }
+}
+/* ── 2판 더한 것 ── */
+.t8-now { background: var(--o-card); border: 2px solid var(--o-ink); padding: 16px 18px 12px; margin: 0 0 26px; }
+.t8-now h2, .t8-more h2, .t8-dec { font-family: var(--o-sub) !important; font-weight: 800 !important; font-size: 20px !important; margin: 0 0 12px !important; color: var(--o-ink); }
+.t8-now table, .t8-mini, .t8-toptbl { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+.t8-now th, .t8-now td { text-align: right; padding: 7px 8px; border-bottom: 1px solid var(--o-line); font-size: 14.5px; }
+.t8-now th:first-child, .t8-now thead th:first-child { text-align: left; }
+.t8-now thead th { font-size: 12.5px; font-weight: 600; color: var(--o-ink-3); }
+.t8-now tbody th { font-weight: 700; color: var(--o-ink); }
+.t8-dd { color: var(--o-cold); font-weight: 700; white-space: nowrap; }
+.t8-ddbar { display: inline-block; width: 70px; height: 8px; background: var(--o-paper); border: 1px solid var(--o-ink); margin-right: 8px; vertical-align: 0; position: relative; }
+.t8-ddbar i { position: absolute; right: 0; top: 0; bottom: 0; background: var(--o-cold); }
+.t8-upd { font-size: 12.5px; color: var(--o-ink-3); margin: 8px 0 0 !important; }
+.t8-ctrl { flex-direction: column; gap: 8px; }
+.t8-row { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 14px; }
+.t8-krw { font-size: 13.5px; font-weight: 600; color: var(--o-ink); display: inline-flex; align-items: center; gap: 6px; cursor: pointer; }
+.t8-krw input { width: 16px; height: 16px; accent-color: var(--o-hot); }
+.t8-jump { position: sticky; top: 0; z-index: 5; display: flex; gap: 6px; overflow-x: auto; background: var(--o-paper); border-top: 2px solid var(--o-ink); border-bottom: 2px solid var(--o-ink); padding: 8px 2px; margin: 0 0 8px; scrollbar-width: none; }
+.t8-jump a { flex: none; font-size: 13.5px; font-weight: 700; color: var(--o-ink); text-decoration: none; border: 1.5px solid var(--o-ink); background: var(--o-card); padding: 5px 10px; }
+.t8-dec { padding: 26px 0 0; scroll-margin-top: 60px; }
+.t8-list { border-top: 2px solid var(--o-ink); }
+.t8-list li { scroll-margin-top: 70px; }
+.t8-mini { margin: 12px 0 0; font-size: 13.5px; }
+.t8-mini th, .t8-mini td { padding: 5px 8px; border-bottom: 1px solid var(--o-line); text-align: right; }
+.t8-mini thead th { font-size: 12px; font-weight: 600; color: var(--o-ink-3); border-bottom: 1.5px solid var(--o-ink); }
+.t8-mini th:first-child { text-align: left; font-weight: 600; color: var(--o-ink); }
+.t8-mini tbody tr:nth-child(odd) { background: var(--o-card); }
+.t8-mini td { color: var(--o-ink-3); }
+.t8-none { text-align: left !important; font-size: 12.5px; }
+.t8-show { font: 700 12.5px/1 var(--o-sans); color: var(--o-ink); background: var(--o-card); border: 1.5px solid var(--o-ink); padding: 6px 9px; margin-right: 12px; cursor: pointer; }
+.t8-more { margin: 44px 0 0; scroll-margin-top: 60px; }
+.t8-more .t8-seg { margin: 0 0 12px; }
+.t8-scroll { overflow-x: auto; border: 2px solid var(--o-ink); background: var(--o-card); }
+.t8-toptbl th, .t8-toptbl td { padding: 8px 10px; text-align: right; border-bottom: 1px solid var(--o-line); font-size: 14px; white-space: nowrap; }
+.t8-toptbl thead th { font-size: 12.5px; color: var(--o-ink-3); border-bottom: 1.5px solid var(--o-ink); }
+.t8-toptbl td:first-child, .t8-toptbl th:first-child { text-align: center; }
+.t8-toptbl tbody tr:nth-child(even) { background: var(--o-paper); }
+.t8-toptbl .is-down { color: var(--o-cold); font-weight: 700; }
+.t8-toptbl .is-up { color: var(--o-hot); font-weight: 700; }
+@media (max-width: 620px) {
+  .t8-now { padding: 12px 12px 10px; }
+  .t8-now th, .t8-now td { padding: 6px 4px; font-size: 13px; }
+  .t8-now thead th:last-child, .t8-now td:last-child { display: none; }   /* 휴대폰: 고점 날짜 칸 숨김 */
+  .t8-ddbar { width: 40px; margin-right: 5px; }
+  .t8-mini { font-size: 12.5px; }
+  .t8-mini th, .t8-mini td { padding: 5px 4px; }
+  .t8-jump a { font-size: 12.5px; padding: 5px 8px; }
+}
+
+@media (max-width: 620px) { .t8-mini th, .t8-mini td { padding: 4px 4px; } .t8-list li { padding: 16px 4px; } }
+/* ── 3판: 목록 위 지수 버튼(그래프 지수 버튼과 한 상태) - 연대 줄과 함께 화면 위에 붙음 ── */
+.t8-stick { position: sticky; top: 0; z-index: 5; background: var(--o-paper); border-top: 2px solid var(--o-ink); border-bottom: 2px solid var(--o-ink); margin: 0 0 8px; }
+.t8-stick .t8-jump { position: static; border: 0; margin: 0; padding: 6px 2px 8px; }
+.t8-idxrow { display: flex; align-items: center; gap: 10px; padding: 8px 2px 0; overflow-x: auto; scrollbar-width: none; }
+.t8-idxrow > span { flex: none; font-size: 12.5px; font-weight: 600; color: var(--o-ink-3); }
+.t8-idxrow .t8-seg { flex: none; }
+.t8-idxrow .t8-seg button { padding: 7px 10px; }
+.t8-mini tbody tr[hidden] { display: none; }
+.t8-mini tbody tr:not([hidden]) { background: none; }
+.t8-krw[hidden] { display: none; }
+@media (max-width: 620px) {
+  .t8-idxrow { gap: 0; padding: 6px 0 0; }
+  .t8-idxrow > span { display: none; }   /* 휴대폰: 줄 이름 빼고 버튼만(한 줄에 들어가게) */
+  .t8-idxrow .t8-seg { width: 100%; }
+  .t8-idxrow .t8-seg button, .t8-ctrl .t8-seg[data-k="idx"] button { flex: 1 1 auto; padding: 7px 4px; font-size: 12px; white-space: nowrap; }
+  .t8-ctrl .t8-seg[data-k="idx"], .t8-idxrow .t8-seg { display: flex; width: 100%; box-sizing: border-box; }
+  .t8-stick .t8-jump { padding: 6px 0 7px; }
+}
+.t8-chart .ondo-chart { overflow: hidden; }
+body{background:var(--o-paper);margin:0}.w{max-width:1000px;margin:0 auto;padding:16px}</style><div class=w><style>
+.obb{margin:34px 0 0}
+.obb-h{font-family:var(--o-sub,inherit);font-size:20px;font-weight:800;margin:0 0 6px}
+.obb-lead{font-size:14.5px;line-height:1.75;color:var(--o-ink-2);margin:0 0 16px}
+.obb-grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.obb-card{background:var(--o-card);border:2px solid var(--o-ink);box-shadow:6px 6px 0 var(--o-ink)}
+.obb-head{display:flex;justify-content:space-between;align-items:center;background:var(--o-navy);color:var(--o-card);padding:8px 12px;font-weight:700}
+.obb-head span{font-family:var(--o-px,monospace);font-size:11px;letter-spacing:.12em;font-weight:400}
+.obb-body{padding:12px 14px 14px}
+.obb-svg{width:100%;height:auto;display:block}
+.obb-band{fill:var(--o-cold);opacity:.13}
+.obb-mid{fill:none;stroke:var(--o-ink-2);stroke-width:1.2;stroke-dasharray:4 3}
+.obb-close{fill:none;stroke:var(--o-ink);stroke-width:2}
+.obb-dot{fill:var(--o-hot);stroke:var(--o-ink);stroke-width:1.5}
+.obb-grid{stroke:var(--o-line);stroke-width:1}
+.obb-ax{font-size:11px;fill:var(--o-ink-3)}
+.obb-key{font-size:12px;color:var(--o-ink-2);margin:4px 0 10px}
+.obb-key i{display:inline-block;width:14px;height:9px;margin:0 4px 0 10px;vertical-align:0}
+.obb-tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin:0 0 10px}
+.obb-tbl td{padding:5px 2px;border-bottom:1px dashed var(--o-line)}
+.obb-tbl td:last-child{text-align:right;font-weight:700}
+.obb-now{font-size:14.5px;line-height:1.75;margin:0;padding-left:18px}
+.obb-now li{margin:0 0 4px}
+.obb-how{font-size:13.5px;line-height:1.75;color:var(--o-ink-2);margin:16px 0 0}
+</style><section class="obb"><h2 class="obb-h">볼린저밴드로 본 지금: S&amp;P 500·코스피</h2><p class="obb-lead">최근 20거래일 평균과 변동 폭으로 그린 띠 안에서 오늘 종가가 어디쯤인지 봅니다. 매일 아침 전날 종가로 다시 계산합니다.</p><div class="obb-grid2"><div class="obb-card"><div class="obb-head">S&P 500<span>2026.12.10</span></div><div class="obb-body"><svg viewBox="0 0 460 210" class="obb-svg" role="img" aria-label="최근 6개월 종가와 볼린저밴드"><line x1="44" x2="454" y1="164.3" y2="164.3" class="obb-grid"/><text x="38" y="168.3" text-anchor="end" class="obb-ax">7,000</text><line x1="44" x2="454" y1="85.8" y2="85.8" class="obb-grid"/><text x="38" y="89.8" text-anchor="end" class="obb-ax">7,500</text><polygon points="44.0,62.0 47.3,60.6 50.6,60.1 53.8,60.6 57.1,60.3 60.4,60.2 63.7,59.8 67.0,60.1 70.2,60.6 73.5,62.2 76.8,64.6 80.1,67.2 83.4,70.7 86.6,72.5 89.9,74.1 93.2,72.9 96.5,72.2 99.8,70.3 103.0,70.2 106.3,69.6 109.6,68.3 112.9,67.8 116.2,67.4 119.4,67.4 122.7,67.8 126.0,67.4 129.3,67.9 132.6,68.8 135.8,69.9 139.1,71.3 142.4,71.2 145.7,68.6 149.0,68.7 152.2,68.6 155.5,66.9 158.8,58.9 162.1,53.0 165.4,48.8 168.6,43.8 171.9,38.9 175.2,35.4 178.5,31.9 181.8,26.9 185.0,22.8 188.3,20.4 191.6,19.1 194.9,17.6 198.2,18.2 201.4,18.8 204.7,20.2 208.0,21.7 211.3,28.7 214.6,32.8 217.8,37.4 221.1,38.9 224.4,38.6 227.7,38.7 231.0,38.2 234.2,38.9 237.5,39.7 240.8,39.8 244.1,39.7 247.4,42.6 250.6,45.2 253.9,46.0 257.2,45.0 260.5,45.9 263.8,45.8 267.0,43.5 270.3,41.3 273.6,40.9 276.9,40.5 280.2,40.2 283.4,40.6 286.7,40.8 290.0,40.8 293.3,40.8 296.6,41.4 299.8,39.9 303.1,36.2 306.4,33.6 309.7,32.8 313.0,30.5 316.2,28.9 319.5,28.3 322.8,30.8 326.1,31.3 329.4,31.4 332.6,31.8 335.9,32.3 339.2,31.9 342.5,31.6 345.8,31.1 349.0,31.0 352.3,31.0 355.6,31.2 358.9,31.4 362.2,29.4 365.4,27.8 368.7,28.9 372.0,30.7 375.3,24.6 378.6,23.5 381.8,26.5 385.1,29.7 388.4,31.0 391.7,33.2 395.0,33.9 398.2,34.0 401.5,33.9 404.8,35.7 408.1,32.6 411.4,22.4 414.6,24.8 417.9,28.8 421.2,34.3 424.5,40.9 427.8,44.0 431.0,46.1 434.3,48.9 437.6,55.8 440.9,56.0 444.2,56.5 447.4,60.4 450.7,64.0 454.0,70.0 454.0,166.4 450.7,163.3 447.4,162.8 444.2,162.2 440.9,160.2 437.6,159.6 434.3,162.0 431.0,162.2 427.8,162.1 424.5,161.5 421.2,161.5 417.9,158.2 414.6,154.0 411.4,149.5 408.1,128.1 404.8,117.4 401.5,112.4 398.2,106.4 395.0,102.2 391.7,101.4 388.4,101.2 385.1,100.9 381.8,99.7 378.6,98.6 375.3,90.7 372.0,78.1 368.7,78.2 365.4,75.3 362.2,70.1 358.9,65.9 355.6,66.9 352.3,68.5 349.0,69.4 345.8,69.2 342.5,66.8 339.2,65.9 335.9,66.3 332.6,66.0 329.4,65.2 326.1,65.5 322.8,67.6 319.5,72.7 316.2,75.6 313.0,76.9 309.7,77.0 306.4,78.9 303.1,78.9 299.8,77.6 296.6,76.9 293.3,77.1 290.0,77.1 286.7,77.4 283.4,77.4 280.2,77.3 276.9,77.2 273.6,77.3 270.3,77.3 267.0,76.9 263.8,75.9 260.5,76.1 257.2,75.8 253.9,72.6 250.6,70.9 247.4,70.9 244.1,71.6 240.8,69.1 237.5,67.7 234.2,67.3 231.0,67.4 227.7,67.4 224.4,66.7 221.1,64.7 217.8,67.5 214.6,75.6 211.3,84.4 208.0,97.0 204.7,102.4 201.4,107.5 198.2,112.2 194.9,116.5 191.6,118.3 188.3,119.8 185.0,122.2 181.8,123.2 178.5,122.4 175.2,121.6 171.9,121.1 168.6,119.9 165.4,117.7 162.1,116.2 158.8,114.0 155.5,109.7 152.2,108.9 149.0,109.0 145.7,108.4 142.4,102.9 139.1,102.6 135.8,105.0 132.6,106.9 129.3,108.6 126.0,111.2 122.7,111.3 119.4,110.8 116.2,111.4 112.9,111.4 109.6,111.2 106.3,111.6 103.0,112.9 99.8,117.7 96.5,118.2 93.2,118.7 89.9,119.4 86.6,120.3 83.4,120.9 80.1,122.5 76.8,123.5 73.5,123.8 70.2,122.1 67.0,120.0 63.7,117.7 60.4,115.7 57.1,116.0 53.8,116.7 50.6,118.3 47.3,119.5 44.0,120.4" class="obb-band"/><polyline points="44.0,91.2 47.3,90.0 50.6,89.2 53.8,88.7 57.1,88.1 60.4,87.9 63.7,88.8 67.0,90.0 70.2,91.3 73.5,93.0 76.8,94.1 80.1,94.8 83.4,95.8 86.6,96.4 89.9,96.8 93.2,95.8 96.5,95.2 99.8,94.0 103.0,91.6 106.3,90.6 109.6,89.7 112.9,89.6 116.2,89.4 119.4,89.1 122.7,89.6 126.0,89.3 129.3,88.2 132.6,87.8 135.8,87.4 139.1,87.0 142.4,87.0 145.7,88.5 149.0,88.8 152.2,88.8 155.5,88.3 158.8,86.5 162.1,84.6 165.4,83.3 168.6,81.8 171.9,80.0 175.2,78.5 178.5,77.1 181.8,75.1 185.0,72.5 188.3,70.1 191.6,68.7 194.9,67.1 198.2,65.2 201.4,63.2 204.7,61.3 208.0,59.3 211.3,56.5 214.6,54.2 217.8,52.5 221.1,51.8 224.4,52.6 227.7,53.1 231.0,52.8 234.2,53.1 237.5,53.7 240.8,54.4 244.1,55.7 247.4,56.8 250.6,58.1 253.9,59.3 257.2,60.4 260.5,61.0 263.8,60.9 267.0,60.2 270.3,59.3 273.6,59.1 276.9,58.9 280.2,58.8 283.4,59.0 286.7,59.1 290.0,58.9 293.3,58.9 296.6,59.1 299.8,58.7 303.1,57.6 306.4,56.3 309.7,54.9 313.0,53.7 316.2,52.2 319.5,50.5 322.8,49.2 326.1,48.4 329.4,48.3 332.6,48.9 335.9,49.3 339.2,48.9 342.5,49.2 345.8,50.1 349.0,50.2 352.3,49.8 355.6,49.1 358.9,48.6 362.2,49.8 365.4,51.6 368.7,53.5 372.0,54.4 375.3,57.7 378.6,61.1 381.8,63.1 385.1,65.3 388.4,66.1 391.7,67.3 395.0,68.1 398.2,70.2 401.5,73.1 404.8,76.5 408.1,80.4 411.4,86.0 414.6,89.4 417.9,93.5 421.2,97.9 424.5,101.2 427.8,103.1 431.0,104.1 434.3,105.5 437.6,107.7 440.9,108.1 444.2,109.3 447.4,111.6 450.7,113.7 454.0,118.2" class="obb-mid"/><polyline points="44.0,96.6 47.3,77.3 50.6,84.0 53.8,98.4 57.1,85.7 60.4,90.1 63.7,106.9 67.0,108.1 70.2,108.2 73.5,108.7 76.8,95.2 80.1,85.9 83.4,88.5 86.6,88.5 89.9,80.0 93.2,85.2 96.5,88.5 99.8,79.0 103.0,74.0 106.3,83.4 109.6,79.0 112.9,74.5 116.2,80.5 119.4,92.5 122.7,94.7 126.0,84.4 129.3,86.0 132.6,100.2 135.8,99.6 139.1,99.5 142.4,97.0 145.7,114.7 149.0,95.6 152.2,87.4 155.5,70.1 158.8,48.7 162.1,50.7 165.4,52.9 168.6,45.4 171.9,46.1 175.2,50.0 178.5,46.8 181.8,38.9 185.0,41.0 188.3,47.4 191.6,55.7 194.9,53.2 198.2,63.7 201.4,58.5 204.7,61.8 208.0,58.0 211.3,58.3 214.6,49.6 217.8,52.6 221.1,56.6 224.4,65.2 227.7,59.7 231.0,47.0 234.2,51.5 237.5,58.6 240.8,64.4 244.1,71.4 247.4,61.2 250.6,67.0 253.9,72.4 257.2,77.7 260.5,64.2 263.8,62.2 267.0,44.3 270.3,44.3 273.6,53.5 276.9,53.8 280.2,47.6 283.4,57.0 286.7,59.0 290.0,62.1 293.3,59.7 296.6,50.9 299.8,42.8 303.1,35.8 306.4,38.5 309.7,44.2 313.0,36.9 316.2,37.6 319.5,37.9 322.8,51.5 326.1,47.5 329.4,60.8 332.6,55.9 335.9,52.5 339.2,45.5 342.5,60.2 345.8,66.4 349.0,58.1 352.3,50.9 355.6,47.5 358.9,51.2 362.2,73.3 365.4,79.3 368.7,75.0 372.0,56.2 375.3,108.8 378.6,105.2 381.8,78.0 385.1,82.5 388.4,67.1 391.7,71.3 395.0,76.2 398.2,98.9 401.5,110.9 404.8,113.5 408.1,136.7 411.4,178.4 414.6,127.1 417.9,132.7 421.2,135.6 424.5,117.6 427.8,110.2 431.0,100.9 434.3,101.3 437.6,100.6 440.9,117.7 444.2,129.4 447.4,124.0 450.7,123.8 454.0,157.0" class="obb-close"/><circle cx="454.0" cy="157.0" r="4" class="obb-dot"/><text x="83.4" y="204" text-anchor="middle" class="obb-ax">7월</text><text x="155.5" y="204" text-anchor="middle" class="obb-ax">8월</text><text x="224.4" y="204" text-anchor="middle" class="obb-ax">9월</text><text x="293.3" y="204" text-anchor="middle" class="obb-ax">10월</text><text x="365.4" y="204" text-anchor="middle" class="obb-ax">11월</text><text x="431.0" y="204" text-anchor="middle" class="obb-ax">12월</text></svg><p class="obb-key"><i style="background:#18202c;height:3px"></i>종가<i style="border-top:2px dashed #4a5568;height:0"></i>20일 평균<i style="background:#3d6dff;opacity:.25"></i>밴드(±2σ)</p><table class="obb-tbl"><tr><td>종가</td><td>7,047</td></tr><tr><td>20일 평균</td><td>7,294</td></tr><tr><td>상단(평균+2σ)</td><td>7,601</td></tr><tr><td>하단(평균−2σ)</td><td>6,987</td></tr><tr><td>%B</td><td>0.10</td></tr><tr><td>밴드 폭</td><td>8.4% · 77번째 백분위</td></tr></table><ul class="obb-now"><li>S&P 500 종가(7,047)는 20거래일 평균(7,294)보다 3.4% 아래입니다. %B 0.10, 밴드 안 아래쪽입니다.</li><li>밴드 폭은 평균의 8.4%이고, 최근 5년 중 77번째 백분위(넓은 편)입니다. 폭이 넓을수록 최근 20거래일 등락이 컸다는 뜻입니다.</li><li>최근 20거래일 가운데 하단 아래 마감 2일, 상단 위 마감 0일.</li></ul></div></div><div class="obb-card"><div class="obb-head">코스피<span>2026.12.11</span></div><div class="obb-body"><svg viewBox="0 0 460 210" class="obb-svg" role="img" aria-label="최근 6개월 종가와 볼린저밴드"><line x1="44" x2="454" y1="130.9" y2="130.9" class="obb-grid"/><text x="38" y="134.9" text-anchor="end" class="obb-ax">6,000</text><line x1="44" x2="454" y1="66.9" y2="66.9" class="obb-grid"/><text x="38" y="70.9" text-anchor="end" class="obb-ax">8,000</text><polygon points="44.0,38.8 47.3,38.3 50.6,36.4 53.8,33.8 57.1,30.9 60.4,28.3 63.7,27.1 67.0,24.0 70.2,24.4 73.5,24.2 76.8,22.4 80.1,22.3 83.4,22.4 86.6,23.3 89.9,24.5 93.2,24.3 96.5,24.3 99.8,25.8 103.0,24.9 106.3,22.9 109.6,21.3 112.9,20.4 116.2,17.9 119.4,17.6 122.7,20.1 126.0,23.3 129.3,26.4 132.6,32.2 135.8,33.5 139.1,37.0 142.4,44.0 145.7,48.3 149.0,51.1 152.2,54.3 155.5,57.7 158.8,60.3 162.1,66.2 165.4,73.1 168.6,77.5 171.9,79.8 175.2,82.7 178.5,87.5 181.8,88.5 185.0,89.4 188.3,92.4 191.6,91.6 194.9,90.4 198.2,91.1 201.4,90.9 204.7,92.0 208.0,92.0 211.3,92.0 214.6,91.2 217.8,92.0 221.1,95.5 224.4,94.9 227.7,94.7 231.0,95.0 234.2,95.0 237.5,95.5 240.8,95.3 244.1,95.5 247.4,95.5 250.6,94.8 253.9,94.6 257.2,95.1 260.5,95.2 263.8,95.9 267.0,96.1 270.3,96.2 273.6,95.4 276.9,94.6 280.2,93.6 283.4,93.6 286.7,93.5 290.0,93.5 293.3,93.1 296.6,93.2 299.8,93.6 303.1,93.8 306.4,93.7 309.7,92.3 313.0,89.6 316.2,88.1 319.5,84.1 322.8,82.0 326.1,80.9 329.4,79.6 332.6,79.6 335.9,80.0 339.2,81.6 342.5,83.5 345.8,86.9 349.0,89.6 352.3,92.6 355.6,95.8 358.9,100.4 362.2,106.1 365.4,112.4 368.7,118.4 372.0,122.5 375.3,125.1 378.6,126.5 381.8,128.3 385.1,128.4 388.4,128.6 391.7,129.0 395.0,128.4 398.2,129.1 401.5,129.3 404.8,129.0 408.1,128.3 411.4,129.2 414.6,132.1 417.9,135.2 421.2,137.6 424.5,141.4 427.8,143.6 431.0,146.0 434.3,145.1 437.6,144.7 440.9,144.4 444.2,144.0 447.4,144.5 450.7,144.5 454.0,145.1 454.0,174.3 450.7,174.2 447.4,174.2 444.2,174.3 440.9,174.3 437.6,174.5 434.3,174.7 431.0,174.2 427.8,175.6 424.5,176.6 421.2,178.4 417.9,178.2 414.6,177.4 411.4,176.1 408.1,175.0 404.8,171.8 401.5,169.3 398.2,168.3 395.0,166.8 391.7,164.3 388.4,162.6 385.1,161.6 381.8,161.0 378.6,160.8 375.3,159.6 372.0,157.9 368.7,157.0 365.4,158.4 362.2,160.7 358.9,162.1 355.6,163.1 352.3,162.7 349.0,162.7 345.8,162.7 342.5,161.4 339.2,158.4 335.9,155.3 332.6,151.3 329.4,148.1 326.1,143.2 322.8,139.4 319.5,134.0 316.2,125.6 313.0,120.9 309.7,114.8 306.4,111.6 303.1,110.3 299.8,110.9 296.6,112.5 293.3,114.0 290.0,114.1 286.7,114.1 283.4,114.2 280.2,114.2 276.9,114.1 273.6,114.2 270.3,114.4 267.0,114.4 263.8,114.1 260.5,115.6 257.2,114.9 253.9,114.6 250.6,114.6 247.4,115.4 244.1,117.6 240.8,120.0 237.5,122.1 234.2,123.8 231.0,123.8 227.7,124.7 224.4,126.4 221.1,126.5 217.8,133.8 214.6,138.6 211.3,140.3 208.0,140.3 204.7,140.3 201.4,140.9 198.2,140.8 194.9,140.6 191.6,140.6 188.3,140.2 185.0,141.7 181.8,141.8 178.5,141.3 175.2,142.3 171.9,141.9 168.6,141.1 165.4,142.2 162.1,143.6 158.8,143.7 155.5,143.0 152.2,137.6 149.0,131.8 145.7,127.0 142.4,126.0 139.1,125.9 135.8,125.0 132.6,121.8 129.3,120.0 126.0,115.0 122.7,111.0 119.4,108.4 116.2,102.1 112.9,94.1 109.6,91.1 106.3,88.0 103.0,84.4 99.8,82.1 96.5,85.5 93.2,85.2 89.9,81.9 86.6,81.5 83.4,81.4 80.1,81.2 76.8,81.8 73.5,82.3 70.2,83.4 67.0,84.9 63.7,86.0 60.4,90.8 57.1,93.8 53.8,95.2 50.6,96.7 47.3,96.5 44.0,97.0" class="obb-band"/><polyline points="44.0,67.9 47.3,67.4 50.6,66.5 53.8,64.5 57.1,62.4 60.4,59.5 63.7,56.6 67.0,54.5 70.2,53.9 73.5,53.2 76.8,52.1 80.1,51.7 83.4,51.9 86.6,52.4 89.9,53.2 93.2,54.8 96.5,54.9 99.8,54.0 103.0,54.7 106.3,55.4 109.6,56.2 112.9,57.2 116.2,60.0 119.4,63.0 122.7,65.5 126.0,69.1 129.3,73.2 132.6,77.0 135.8,79.2 139.1,81.4 142.4,85.0 145.7,87.7 149.0,91.5 152.2,96.0 155.5,100.3 158.8,102.0 162.1,104.9 165.4,107.6 168.6,109.3 171.9,110.9 175.2,112.5 178.5,114.4 181.8,115.1 185.0,115.6 188.3,116.3 191.6,116.1 194.9,115.5 198.2,116.0 201.4,115.9 204.7,116.2 208.0,116.2 211.3,116.2 214.6,114.9 217.8,112.9 221.1,111.0 224.4,110.6 227.7,109.7 231.0,109.4 234.2,109.4 237.5,108.8 240.8,107.6 244.1,106.6 247.4,105.4 250.6,104.7 253.9,104.6 257.2,105.0 260.5,105.4 263.8,105.0 267.0,105.2 270.3,105.3 273.6,104.8 276.9,104.3 280.2,103.9 283.4,103.9 286.7,103.8 290.0,103.8 293.3,103.6 296.6,102.8 299.8,102.3 303.1,102.1 306.4,102.7 309.7,103.6 313.0,105.2 316.2,106.9 319.5,109.0 322.8,110.7 326.1,112.0 329.4,113.9 332.6,115.5 335.9,117.6 339.2,120.0 342.5,122.5 345.8,124.8 349.0,126.2 352.3,127.7 355.6,129.4 358.9,131.2 362.2,133.4 365.4,135.4 368.7,137.7 372.0,140.2 375.3,142.4 378.6,143.6 381.8,144.7 385.1,145.0 388.4,145.6 391.7,146.7 395.0,147.6 398.2,148.7 401.5,149.3 404.8,150.4 408.1,151.6 411.4,152.6 414.6,154.7 417.9,156.7 421.2,158.0 424.5,159.0 427.8,159.6 431.0,160.1 434.3,159.9 437.6,159.6 440.9,159.3 444.2,159.2 447.4,159.3 450.7,159.3 454.0,159.7" class="obb-mid"/><polyline points="44.0,74.4 47.3,62.9 50.6,49.4 53.8,43.6 57.1,39.2 60.4,32.8 63.7,33.2 67.0,31.2 70.2,60.3 73.5,51.8 76.8,37.1 80.1,53.7 83.4,54.2 86.6,51.6 89.9,57.2 93.2,78.1 96.5,64.0 99.8,65.2 103.0,77.9 106.3,91.0 109.6,89.5 112.9,83.7 116.2,105.1 119.4,103.5 122.7,89.8 126.0,104.6 129.3,114.4 132.6,107.0 135.8,105.4 139.1,95.8 142.4,108.8 145.7,106.7 149.0,130.2 152.2,141.7 155.5,143.9 158.8,111.8 162.1,122.7 165.4,119.4 168.6,111.8 171.9,121.4 175.2,122.6 178.5,121.3 181.8,119.9 185.0,112.4 188.3,104.9 191.6,99.6 194.9,103.1 198.2,115.8 201.4,103.6 204.7,101.7 208.0,108.6 211.3,107.1 214.6,105.0 217.8,101.7 221.1,105.7 224.4,104.7 227.7,104.2 231.0,112.9 234.2,112.4 237.5,108.9 240.8,99.0 244.1,100.4 247.4,97.2 250.6,97.8 253.9,101.8 257.2,109.0 260.5,110.8 263.8,107.9 267.0,108.0 270.3,102.3 273.6,98.6 276.9,98.3 280.2,96.3 283.4,102.4 286.7,103.0 290.0,104.1 293.3,99.8 296.6,98.8 299.8,100.8 303.1,105.2 306.4,110.9 309.7,118.6 313.0,129.8 316.2,130.6 319.5,145.2 322.8,141.5 326.1,138.3 329.4,145.2 332.6,139.4 335.9,145.8 339.2,145.3 342.5,147.9 345.8,142.5 349.0,130.5 352.3,132.9 355.6,139.5 358.9,135.4 362.2,142.2 365.4,141.0 368.7,150.7 372.0,161.0 375.3,162.3 378.6,155.3 381.8,150.9 385.1,152.0 388.4,153.6 391.7,159.7 395.0,163.9 398.2,160.8 401.5,158.5 404.8,167.1 408.1,172.3 411.4,162.7 414.6,172.6 417.9,172.2 421.2,165.6 424.5,155.9 427.8,153.8 431.0,151.8 434.3,146.3 437.6,155.2 440.9,155.8 444.2,152.4 447.4,154.6 450.7,151.7 454.0,160.9" class="obb-close"/><circle cx="454.0" cy="160.9" r="4" class="obb-dot"/><text x="89.9" y="204" text-anchor="middle" class="obb-ax">7월</text><text x="162.1" y="204" text-anchor="middle" class="obb-ax">8월</text><text x="227.7" y="204" text-anchor="middle" class="obb-ax">9월</text><text x="293.3" y="204" text-anchor="middle" class="obb-ax">10월</text><text x="358.9" y="204" text-anchor="middle" class="obb-ax">11월</text><text x="427.8" y="204" text-anchor="middle" class="obb-ax">12월</text></svg><p class="obb-key"><i style="background:#18202c;height:3px"></i>종가<i style="border-top:2px dashed #4a5568;height:0"></i>20일 평균<i style="background:#3d6dff;opacity:.25"></i>밴드(±2σ)</p><table class="obb-tbl"><tr><td>종가</td><td>5,064</td></tr><tr><td>20일 평균</td><td>5,101</td></tr><tr><td>상단(평균+2σ)</td><td>5,559</td></tr><tr><td>하단(평균−2σ)</td><td>4,644</td></tr><tr><td>%B</td><td>0.46</td></tr><tr><td>밴드 폭</td><td>17.9% · 84번째 백분위</td></tr></table><ul class="obb-now"><li>코스피 종가(5,064)는 20거래일 평균(5,101)보다 0.7% 아래입니다. %B 0.46, 밴드 안 가운데쯤입니다.</li><li>밴드 폭은 평균의 17.9%이고, 최근 5년 중 84번째 백분위(넓은 편)입니다. 폭이 넓을수록 최근 20거래일 등락이 컸다는 뜻입니다.</li><li>최근 20거래일 가운데 하단 아래 마감 0일, 상단 위 마감 0일.</li></ul></div></div></div><p class="obb-how"><b>읽는 법·한계</b> 볼린저밴드는 최근 20거래일 종가의 평균을 가운데 선으로, 그 위아래 2표준편차를 띠로 그린 것입니다. %B는 종가가 띠의 어디에 있는지를 0(하단)~1(상단)로 나타내며, 0보다 작거나 1보다 크면 띠 밖입니다. 띠 밖에서 마감했다는 것은 최근 20일에 비해 움직임이 컸다는 사실일 뿐, 다음 움직임의 방향을 알려 주지 않습니다. 밴드 폭 백분위는 최근 약 5년 동안 매일 잰 폭 가운데 오늘 폭보다 좁거나 같은 날의 비율입니다. 지수는 배당을 뺀 가격(Yahoo Finance 종가)입니다.</p></section></div>
