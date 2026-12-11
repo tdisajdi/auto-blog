@@ -1,0 +1,388 @@
+"""세계 시장 큰 사건 연표(T8) - 지수 그래프 + 연대별 사건 목록(사건마다 4개 지수 표) + 지금 낙폭 + TOP 10 + 위기 겹쳐 보기.
+모양은 사용자가 고른 3판 시안(lab/mock/t8-timeline-v3, DECISIONS 79·80) 그대로. 만들기는 애드센스 신청(12-11) 뒤, 공개는 사용자 확인 뒤.
+
+  python site_pages/t8_timeline.py preview   # 자료만 받아 lab/t8_timeline.json·html (올리지 않음) - 깃허브 실행 site_pages=t8-timeline
+  python site_pages/t8_timeline.py draft     # 비공개 초안 페이지로 (공개는 사용자 확인 뒤)
+  python site_pages/t8_timeline.py publish   # 공개(사용자 확인 뒤), 이미 공개면 숫자만 갱신
+
+숫자는 모두 코드가 Yahoo Finance 일별 종가(배당 빼고 가격만)로 계산한다. 손으로 적은 숫자는 없다(사건 날짜·설명만 사람이 정함).
+사건 표 계산(페이지 '계산 방법'에도 같은 말):
+- 내린 사건: 사건 기간 안 가장 낮은 종가(저점) / 사건 시작 12개월 전부터 저점까지 가장 높은 종가(고점). 걸린 기간 = 고점→저점,
+  고점 회복까지 = 저점 다음 처음으로 고점 종가 이상으로 닫은 날까지. 끝이 없는 사건은 시작부터 6개월을 기간으로 본다.
+- 오른 사건: 사건 시작 달 가장 낮은 종가(저점) → 사건 기간 안 가장 높은 종가(고점). 끝이 없는 사건은 12개월, 끝이 ''이면 지금까지.
+"""
+import html
+import json
+import os
+import sys
+from datetime import date, datetime, timedelta
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+SLUG = "market-events-timeline"
+TITLE = "세계 증시 폭락·급등 연표: 블랙먼데이부터 AI 상승까지"
+IDX = [("spx", "^GSPC", "S&P 500"), ("n225", "^N225", "닛케이 225"), ("kospi", "^KS11", "코스피"), ("dax", "^GDAXI", "DAX")]
+FX = ("usdkrw", "KRW=X")
+YAHOO_PAGE = "https://finance.yahoo.com/quote/{t}/history/"
+
+# 사건(날짜·설명은 실제, 최종 목록은 주간 회의). end: None=한 시점 사건, ''=지금도 이어짐. src: (기관·언론 이름, 주소)
+EVENTS = [
+    dict(d="1987-10", end=None, up=False, ko=("블랙먼데이", "프로그램 매매와 고평가 우려가 겹침", "10월 19일 하루에 미국 주가가 크게 떨어짐"),
+         src=("Federal Reserve History", "https://www.federalreservehistory.org/essays/stock-market-crash-of-1987")),
+    dict(d="1995-01", end="2000-03", up=True, ko=("닷컴 상승", "인터넷 기업에 대한 기대가 커짐", "기술주 중심으로 오래 오름"),
+         src=("Federal Reserve Bank of San Francisco", "https://www.frbsf.org/research-and-insights/publications/economic-letter/2000/10/what-happened-to-the-dot-com-boom/")),
+    dict(d="1997-07", end="1998-06", up=False, ko=("아시아 외환위기", "달러 빚이 많던 아시아 나라에서 돈이 빠져나감", "태국 바트화 폭락 뒤 한국은 IMF 구제금융"),
+         src=("Federal Reserve History", "https://www.federalreservehistory.org/essays/asian-financial-crisis")),
+    dict(d="2000-03", end="2002-10", up=False, ko=("닷컴 붕괴", "이익 없는 기업 주가가 버티지 못함", "나스닥 중심으로 2년 넘게 내림"),
+         src=("Federal Reserve Bank of San Francisco", "https://www.frbsf.org/research-and-insights/publications/economic-letter/2000/10/what-happened-to-the-dot-com-boom/")),
+    dict(d="2008-09", end="2009-03", up=False, ko=("리먼 브러더스 파산", "미국 주택 대출 부실이 금융회사로 번짐", "세계 금융시장이 함께 흔들림"),
+         src=("Federal Reserve History", "https://www.federalreservehistory.org/essays/great-recession-of-200709")),
+    dict(d="2009-03", end=None, up=True, ko=("미국 양적완화 확대", "연준이 국채·주택채권을 대규모로 사들이기로 함", "금융위기 바닥 뒤 긴 상승의 출발점"),
+         src=("Federal Reserve", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20090318a.htm")),
+    dict(d="2011-08", end=None, up=False, ko=("미국 신용등급 강등·유럽 재정위기", "S&P가 미국 신용등급을 처음 낮추고 남유럽 나라 빚 걱정이 커짐", "8월 초 세계 주가가 함께 내림"),
+         src=("Federal Reserve History", "https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath")),
+    dict(d="2015-06", end="2015-08", up=False, ko=("중국 증시 폭락", "빚을 낸 주식 투자가 몰린 뒤 거품이 꺼짐", "상하이 증시가 크게 내리고 8월 위안화 절하로 세계 시장도 흔들림"),
+         src=("IMF", "https://www.imf.org/en/News/Articles/2015/09/28/04/53/socar081415a")),
+    dict(d="2018-03", end="2018-12", up=False, ko=("미중 무역전쟁", "미국과 중국이 서로 관세를 올림", "연말에 금리 걱정까지 겹쳐 주가가 내림"),
+         src=("USTR", "https://ustr.gov/issue-areas/enforcement/section-301-investigations/section-301-china")),
+    dict(d="2020-02", end="2020-03", up=False, ko=("코로나19 폭락", "전염병으로 경제 활동이 멈춤", "몇 주 만에 크게 떨어진 뒤 빠르게 회복"),
+         src=("WHO", "https://www.who.int/director-general/speeches/detail/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020")),
+    dict(d="2022-01", end="2022-10", up=False, ko=("금리 급등", "물가를 잡으려 미국 금리가 빠르게 오름", "주식과 채권이 함께 내림"),
+         src=("Federal Reserve", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm")),
+    dict(d="2022-11", end="", up=True, ko=("ChatGPT와 AI 상승", "생성형 AI 공개 뒤 반도체·빅테크에 돈이 몰림", "엔비디아 등 AI 관련주 중심으로 오름"),
+         src=("OpenAI", "https://openai.com/index/chatgpt/")),
+]
+OVERLAY = ["1987-10", "2000-03", "2008-09", "2020-02", "2022-01"]   # 위기 겹쳐 보기(S&P 500) - 시안과 같은 다섯
+
+
+# ---------------------------------------------------------------- 자료 받기(깃허브 실행)
+def _yahoo_daily(ticker):
+    import yfinance as yf
+    df = yf.Ticker(ticker).history(period="max", interval="1d", auto_adjust=False)
+    s = df["Close"].dropna()
+    return {d.strftime("%Y-%m-%d"): round(float(v), 4) for d, v in s.items() if v > 0}
+
+
+def _check_sources():
+    import requests
+    out = {}
+    for e in EVENTS:
+        u = e["src"][1]
+        try:
+            r = requests.get(u, timeout=20, headers={"User-Agent": "Mozilla/5.0"}, allow_redirects=True)
+            out[u] = r.status_code
+        except Exception as ex:
+            out[u] = type(ex).__name__
+    return out
+
+
+def collect():
+    raw = {k: _yahoo_daily(t) for k, t, _ in IDX}
+    raw[FX[0]] = _yahoo_daily(FX[1])
+    return {"raw": raw, "src_status": _check_sources(), "fetched": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")}
+
+
+# ---------------------------------------------------------------- 계산(인터넷 없이 시험할 수 있게 분리)
+def _d(s):
+    return datetime.strptime(s[:10], "%Y-%m-%d").date()
+
+
+def _month_end(ym):
+    y, m = map(int, ym.split("-"))
+    nxt = date(y + (m == 12), m % 12 + 1, 1)
+    return nxt - timedelta(days=1)
+
+
+def _add_months(ym, n):
+    y, m = map(int, ym.split("-"))
+    t = y * 12 + m - 1 + n
+    return f"{t // 12:04d}-{t % 12 + 1:02d}"
+
+
+def _span(a, b):
+    """두 날짜 사이를 '○일'(60일 미만) 또는 '약 ○개월'로."""
+    days = (_d(b) - _d(a)).days
+    return f"{days}일" if days < 60 else f"약 {round(days / 30.44)}개월"
+
+
+def event_stats(series, e, today=None):
+    """한 지수(날짜순 [(날짜, 종가)])·한 사건 → 표 한 줄(dict) 또는 None(자료가 사건 전에 없음)."""
+    if not series:
+        return None
+    first = series[0][0]
+    start = e["d"] + "-01"
+    if e["up"]:
+        end_ym = e["end"] if e["end"] else (None if e["end"] == "" else _add_months(e["d"], 12))
+    else:
+        end_ym = e["end"] if e["end"] else (None if e["end"] == "" else _add_months(e["d"], 6))
+    end = (_month_end(end_ym).isoformat() if end_ym else "9999-12-31")
+    look = _add_months(e["d"], -12) + "-01"
+    if first > (start if e["up"] else look):
+        return None
+    win = [(d, v) for d, v in series if start <= d <= end]
+    if not win:
+        return None
+    if e["up"]:
+        first_month = [(d, v) for d, v in win if d[:7] == e["d"]]
+        lo_d, lo = min(first_month or win[:1], key=lambda x: x[1])
+        hi_d, hi = max(((d, v) for d, v in win if d >= lo_d), key=lambda x: x[1])
+        return {"pct": round((hi / lo - 1) * 100, 1), "from": lo_d, "to": hi_d, "took": _span(lo_d, hi_d)}
+    tr_d, tr = min(win, key=lambda x: x[1])
+    pk_d, pk = max(((d, v) for d, v in series if look <= d <= tr_d), key=lambda x: x[1])
+    rec = next((d for d, v in series if d > tr_d and v >= pk), None)
+    last_d, last_v = series[-1]
+    return {"pct": round((tr / pk - 1) * 100, 1), "from": pk_d, "to": tr_d, "took": _span(pk_d, tr_d),
+            "rec": _span(tr_d, rec) if rec else None, "rec_date": rec,
+            "now_vs_peak": None if rec else round((last_v / pk - 1) * 100, 1)}
+
+
+def now_stats(series):
+    hi_d, hi = max(series, key=lambda x: x[1])
+    last_d, last = series[-1]
+    return {"last": round(last, 2), "date": last_d, "high": round(hi, 2), "high_date": hi_d, "dd": round((last / hi - 1) * 100, 1)}
+
+
+def top_moves(series, n=10):
+    ch = [(series[i][0], (series[i][1] / series[i - 1][1] - 1) * 100) for i in range(1, len(series))
+          if (_d(series[i][0]) - _d(series[i - 1][0])).days <= 7]          # 자료가 빈 긴 틈을 하루 변동으로 세지 않음
+    falls = sorted(ch, key=lambda x: x[1])[:n]
+    rises = sorted(ch, key=lambda x: -x[1])[:n]
+    return [{"fd": f[0], "f": round(f[1], 1), "rd": r[0], "r": round(r[1], 1)} for f, r in zip(falls, rises)]
+
+
+def weekly(series):
+    """금요일 기준 주간 마지막 종가 → (첫 금요일, [값 또는 None]) - 날짜를 매번 적지 않아 페이지가 가벼움."""
+    by = {}
+    for d, v in series:
+        dd = _d(d)
+        fri = dd + timedelta(days=(4 - dd.weekday()) % 7)
+        by[fri] = v
+    if not by:
+        return None, []
+    f0, f1 = min(by), max(by)
+    out, k = [], f0
+    while k <= f1:
+        v = by.get(k)
+        out.append(None if v is None else float(f"{v:.4g}"))
+        k += timedelta(days=7)
+    return f0.isoformat(), out
+
+
+def overlay(series, e):
+    st = event_stats(series, dict(e, up=False))
+    if not st:
+        return None
+    pk_d = _d(st["from"])
+    pk = dict(series)[st["from"]]
+    pts, nxt = [], 0
+    for d, v in series:
+        day = (_d(d) - pk_d).days
+        if day < 0:
+            continue
+        if day > 1100:
+            break
+        if day >= nxt:
+            pts.append([day, round((v / pk - 1) * 100, 1)])
+            nxt = day + 7
+    return {"name": e["d"][:4] + " " + e["ko"][0], "pts": pts}
+
+
+def compute(data):
+    raw = data["raw"]
+    ser = {k: sorted(raw.get(k, {}).items()) for k in list(dict.fromkeys([k for k, _, _ in IDX] + [FX[0]]))}
+    evs = []
+    for i, e in enumerate(sorted(EVENTS, key=lambda x: x["d"]), 1):
+        evs.append(dict(e, n=i, rows={k: event_stats(ser[k], e) for k, _, _ in IDX}))
+    weeks = {k: weekly(ser[k]) for k in ser}
+    starts = {k: ser[k][0][0] if ser[k] else None for k in ser}
+    return {"events": evs, "now": {k: now_stats(ser[k]) for k, _, _ in IDX if ser[k]},
+            "top": {k: top_moves(ser[k]) for k, _, _ in IDX if ser[k]},
+            "weeks": weeks, "starts": starts,
+            "overlay": [o for o in (overlay(ser["spx"], e) for e in EVENTS if e["d"] in OVERLAY) if o],
+            "src_status": data.get("src_status", {}), "fetched": data.get("fetched")}
+
+
+# ---------------------------------------------------------------- 페이지 HTML
+def _dot(s):
+    return s.replace("-", ".")
+
+
+def _when(e):
+    return _dot(e["d"]) + ("" if e["end"] is None else " – " + (_dot(e["end"]) if e["end"] else ""))
+
+
+def _seg(k, arr, on):
+    return (f'<div class="t8-seg" data-k="{k}" role="group">'
+            + "".join(f'<button type="button" data-i="{i}"' + (' aria-pressed="true"' if i == on else "") + f">{a}</button>"
+                      for i, a in enumerate(arr)) + "</div>")
+
+
+def _pct(v):
+    return ("+" if v > 0 else "−" if v < 0 else "") + f"{abs(v):.1f}%"
+
+
+def _mini(e):
+    up = e["up"]
+    cols = ["지수", "저점→고점", "걸린 기간"] if up else ["지수", "고점→저점", "걸린 기간", "고점 회복까지"]
+    trs = []
+    for i, (k, _, name) in enumerate(IDX):
+        r = e["rows"].get(k)
+        if not r:
+            trs.append(f'<tr data-i="{i}"><th>{name}</th><td colspan="{len(cols) - 1}" class="t8-none">이때 자료 없음</td></tr>')
+            continue
+        cells = f'<td title="{_dot(r["from"])} → {_dot(r["to"])}">{_pct(r["pct"])}</td><td>{r["took"]}</td>'
+        if not up:
+            cells += f'<td>{r["rec"]}</td>' if r["rec"] else f'<td>아직(고점 대비 {_pct(r["now_vs_peak"])})</td>'
+        trs.append(f'<tr data-i="{i}"><th>{name}</th>{cells}</tr>')
+    return ('<table class="t8-mini"><thead><tr>' + "".join(f"<th>{c}</th>" for c in cols) + "</tr></thead><tbody>"
+            + "".join(trs) + "</tbody></table>")
+
+
+def build_html(c):
+    names = [n for _, _, n in IDX]
+    idx5 = names + ["4개 모두"]
+    first = min(e["d"] for e in c["events"])[:4]
+    lede = (f"<p class=\"t8-lede\">{first}년부터 세계 증시를 크게 움직인 사건을 지수 그래프 한 장에 모았습니다. "
+            "사건마다 미국(S&P 500)·일본(닛케이 225)·한국(코스피)·독일(DAX) 지수가 얼마나 떨어지거나 올랐는지, "
+            "떨어진 뒤 이전 고점을 되찾기까지 얼마나 걸렸는지를 표로 같이 봅니다.</p>")
+    now_rows = []
+    for k, _, name in IDX:
+        s = c["now"].get(k)
+        if not s:
+            continue
+        w = min(100, round(-s["dd"] * 2))
+        now_rows.append(f'<tr><th>{name}</th><td>{s["last"]:,.0f}</td><td class="t8-dd"><span class="t8-ddbar"><i style="width:{w}%"></i></span>'
+                        f'{_pct(s["dd"])}</td><td>{_dot(s["high_date"])}</td></tr>')
+    asof = max(s["date"] for s in c["now"].values())
+    now = ('<section class="t8-now"><h2>지금 고점에서 몇 % 아래</h2><table><thead><tr><th>지수</th><th>지금</th><th>고점 대비</th><th>고점 날짜</th></tr></thead><tbody>'
+           + "".join(now_rows) + f'</tbody></table><p class="t8-upd">기준일 {_dot(asof)} · 종가 기준</p></section>')
+    ctrl = ('<div class="t8-ctrl"><div class="t8-row">' + _seg("idx", idx5, 4)
+            + '<label class="t8-krw" hidden><input type="checkbox" id="t8-krw"> 원화로 본 S&amp;P 500</label></div>'
+            + '<div class="t8-row">' + _seg("unit", ["주", "월", "년"], 1) + _seg("per", ["전체", "20년", "10년", "5년"], 0)
+            + _seg("scale", ["로그", "보통"], 0) + '</div><div class="t8-row">' + _seg("ev", ["전체 사건", "오른 사건", "내린 사건"], 0) + "</div></div>")
+    chart = '<div class="t8-chart" id="t8-chartbox"><span class="t8-tag">DATA</span><div id="t8-plot" class="ondo-chart"></div></div>'
+    key = ('<p class="t8-key"><span class="is-up">오른 사건</span><span class="is-down">내린 사건</span><span class="t8-note">'
+           "가격: Yahoo Finance 종가, 배당 빼고 가격만. 원화 선 = S&amp;P 500 × 원/달러 환율. 로그 눈금은 어느 높이에서든 같은 10% 움직임을 같은 크기로 보여 줍니다. "
+           "'4개 모두'는 네 지수 자료가 모두 있는 첫날(또는 보이는 구간 첫날)을 모두 100으로 맞춘 선입니다.</span></p>")
+    decades = list(dict.fromkeys(e["d"][:3] + "0" for e in c["events"]))
+    stick = ('<div class="t8-stick"><div class="t8-idxrow"><span>표에 보일 지수</span>' + _seg("idx", idx5, 4) + '</div><nav class="t8-jump" aria-label="연대">'
+             + "".join(f'<a href="#t8-d{d}">{d}년대</a>' for d in decades) + '<a href="#t8-top">TOP 10</a><a href="#t8-over">겹쳐 보기</a></nav></div>')
+    lists = []
+    for d in decades:
+        lis = []
+        for e in [e for e in c["events"] if e["d"].startswith(d[:3])]:
+            t = e["ko"]
+            src_name, src_url = e["src"]
+            lis.append(f'<li id="t8-e{e["n"]}" class="{"is-up" if e["up"] else "is-down"}"><div class="t8-when"><b>{e["n"]}</b><span>{_when(e)}</span></div>'
+                       f'<div class="t8-body"><h3>{html.escape(t[0])}</h3><dl><dt>왜</dt><dd>{html.escape(t[1])}</dd><dt>무슨 일</dt><dd>{html.escape(t[2])}</dd></dl>'
+                       + _mini(e) + f'<p class="t8-src"><button type="button" class="t8-show" data-n="{e["n"]}">그래프에서 보기 ↑</button>'
+                       f'출처: <a href="{src_url}" target="_blank" rel="noopener nofollow">{html.escape(src_name)}</a></p></div></li>')
+        lists.append(f'<h2 class="t8-dec" id="t8-d{d}">{d}년대</h2><ol class="t8-list">' + "".join(lis) + "</ol>")
+    tops = []
+    for i, (k, _, name) in enumerate(IDX):
+        rows = c["top"].get(k) or []
+        tops.append(f'<div class="t8-scroll" data-top="{i}"' + ("" if i == 0 else " hidden") + '><table class="t8-toptbl"><thead><tr><th>순위</th><th>날짜</th><th>하락</th><th>날짜</th><th>상승</th></tr></thead><tbody>'
+                    + "".join(f'<tr><td>{j}</td><td>{_dot(r["fd"])}</td><td class="is-down">{_pct(r["f"])}</td><td>{_dot(r["rd"])}</td><td class="is-up">{_pct(r["r"])}</td></tr>'
+                              for j, r in enumerate(rows, 1)) + "</tbody></table></div>")
+    starts = " · ".join(f"{n} {_dot(c['starts'][k])}" for k, _, n in IDX if c["starts"].get(k))
+    top = ('<section class="t8-more" id="t8-top"><h2>하루 최대 하락일·상승일 TOP 10</h2>' + _seg("topidx", names, 0) + "".join(tops)
+           + f'<p class="t8-upd">하루 변동 = 그날 종가 ÷ 전 거래일 종가. 자료 시작: {starts}</p></section>')
+    over = ('<section class="t8-more" id="t8-over"><h2>위기 겹쳐 보기</h2><p class="t8-upd">S&amp;P 500 · 0일 = 하락 직전 고점. 선은 그 고점에서 몇 % 아래인지입니다.</p>'
+            '<div class="t8-chart"><span class="t8-tag">DATA</span><div id="t8-over-plot" class="ondo-chart"></div></div></section>')
+    method = ('<section class="t8-more t8-text"><h2>계산 방법</h2><ul>'
+              "<li><strong>내린 사건</strong>: 사건 기간 안에서 가장 낮은 종가를 저점으로, 사건 시작 12개월 전부터 그 저점까지 가장 높은 종가를 고점으로 봅니다. "
+              "'걸린 기간'은 고점에서 저점까지, '고점 회복까지'는 저점 뒤 처음으로 고점 이상으로 마감한 날까지입니다. 끝 날짜가 없는 사건은 시작부터 6개월을 기간으로 봅니다.</li>"
+              "<li><strong>오른 사건</strong>: 사건이 시작된 달의 가장 낮은 종가에서 사건 기간 안 가장 높은 종가까지입니다. 끝 날짜가 없는 사건은 12개월, 지금도 이어지는 사건은 오늘까지입니다.</li>"
+              "<li>지수는 배당을 뺀 가격 지수라 실제 투자 수익과 다릅니다. 지수마다 자료가 시작된 날이 달라, 그 전 사건은 '이때 자료 없음'으로 둡니다.</li>"
+              "<li>표의 퍼센트 칸에 마우스를 올리면 고점·저점 날짜가 보입니다.</li></ul></section>")
+    src = (f'<div class="g-src"><p class="g-srch">데이터 출처</p><p>지수·환율: Yahoo Finance 일별 종가('
+           + ", ".join(f'<a href="{YAHOO_PAGE.format(t=t.replace("^", "%5E"))}" target="_blank" rel="noopener nofollow">{t}</a>' for _, t, _ in IDX + [("", FX[1], "")])
+           + ") · 사건 설명: 사건마다 적은 기관·언론 · 계산: ondo</p></div>")
+    disc = '<p class="g-disc">이 페이지는 공개 데이터를 정리한 정보 제공용이며, 특정 지수·자산의 매수·매도를 권유하지 않습니다. 과거 움직임이 앞으로를 보장하지 않으며, 투자 판단과 책임은 본인에게 있습니다.</p>'
+    data = {"names": names, "starts": {k: c["starts"].get(k) for k in [k for k, _, _ in IDX] + [FX[0]]},
+            "weeks": {k: c["weeks"][k] for k in c["weeks"]},
+            "events": [{"n": e["n"], "d": e["d"], "end": e["end"], "up": e["up"], "t": e["ko"][0]} for e in c["events"]],
+            "keys": [k for k, _, _ in IDX], "fx": FX[0], "overlay": c["overlay"]}
+    blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return ('<div class="t8">' + lede + now + ctrl + chart + key + stick + "".join(lists) + top + over + method + src + disc + "</div>"
+            + f'<script type="application/json" id="t8-data">{blob}</script>' + SCRIPT)
+
+
+SCRIPT = r"""<script>(function(){var R=document.querySelector('.t8');if(!R)return;
+var D=JSON.parse(document.getElementById('t8-data').textContent),K=D.keys,E=D.events,mob=innerWidth<620;
+var COL=['#18202c','#2bb3c0','#ff8a3d','#5c6575'],DASH=['solid','solid','solid','dash'],RED='#ec4a37',BLUE='#3d6dff',INK='#18202c',INK3='#5c6575';
+var S={idx:4,unit:1,per:0,scale:0,ev:0,krw:false,hi:null};
+function day(s){return Date.parse(s+'T00:00:00Z')/864e5;}
+function iso(t){return new Date(t*864e5).toISOString().slice(0,10);}
+var SER={};Object.keys(D.weeks).forEach(function(k){var w=D.weeks[k];if(!w||!w[0])return;var t0=day(w[0]),m={};w[1].forEach(function(v,i){if(v!=null)m[t0+7*i]=v;});SER[k]=m;});
+var all=[];Object.keys(SER).forEach(function(k){Object.keys(SER[k]).forEach(function(t){all.push(+t);});});all=Array.from(new Set(all)).sort(function(a,b){return a-b;});
+var LAST=all[all.length-1],COMMON=Math.max.apply(null,K.map(function(k){return day(D.starts[k]);}));
+function grid(){var keep=[1e9,365.25*20,365.25*10,365.25*5][S.per],t=all.filter(function(x){return LAST-x<keep;});
+ var u=S.hi?0:S.unit;if(u===0)return t;var out=[],last=null;t.forEach(function(x,i){var d=iso(x),key=u===1?d.slice(0,7):d.slice(0,4);if(key!==last&&i){out.push(t[i-1]);}last=key;});out.push(t[t.length-1]);return out;}
+function val(k,t){var m=SER[k];if(!m)return null;for(var j=0;j<14;j+=7){if(m[t-j]!=null)return m[t-j];}return null;}
+function draw(){var x=grid(),allIdx=S.idx===4,one=allIdx?null:S.idx,krw=S.krw&&S.idx===0,norm=allIdx||krw;
+ var span=function(e){var a=day(e.d+'-01')-550,b=Math.min(day((e.end||iso(LAST).slice(0,7))+'-01')+550,LAST);return [a,b];};
+ var vis=S.hi?(function(){var s=span(E.find(function(e){return e.n===S.hi;}));return x.filter(function(t){return t>=s[0]&&t<=s[1];});})():x;
+ var base=Math.max(vis[0],allIdx?COMMON:vis[0]);
+ var ks=allIdx?[0,1,2,3]:[one],Y={};
+ ks.forEach(function(k){var key=K[k],b=null;for(var i=0;i<x.length;i++){if(x[i]>=base&&val(key,x[i])!=null){b=val(key,x[i]);break;}}
+   Y[k]=x.map(function(t){var v=val(key,t);return v==null?null:(norm&&b?v/b*100:v);});});
+ var hv='%{x|%Y.%m}  %{y:,.0f}<extra>%{fullData.name}</extra>',xs=x.map(iso);
+ var tr=ks.map(function(k){return {type:'scatter',mode:'lines',x:xs,y:Y[k],connectgaps:false,name:krw?'달러로 본 S&P 500':D.names[k],line:{color:allIdx?COL[k]:INK,width:allIdx&&k?1.5:1.8,dash:allIdx?DASH[k]:'solid'},hovertemplate:hv};});
+ if(krw){var b0=null;for(var i=0;i<x.length;i++){var a=val('spx',x[i]),f=val(D.fx,x[i]);if(a&&f&&x[i]>=base){b0=a*f;break;}}
+   tr.push({type:'scatter',mode:'lines',x:xs,y:x.map(function(t){var a=val('spx',t),f=val(D.fx,t);return a&&f&&b0?a*f/b0*100:null;}),name:'원화로 본 S&P 500',line:{color:RED,width:1.6,dash:'dot'},hovertemplate:hv});}
+ var bk=allIdx?0:one,st=day(D.starts[K[bk]]);
+ var L=E.filter(function(e){return (S.ev===0||(S.ev===1)===e.up)&&day(e.d+'-01')>=x[0]&&day(e.d+'-01')>=st;});
+ var yAt=function(d){var t=day(d+'-01'),j=x.findIndex(function(v){return v>=t;});var v=Y[bk][j<0?0:j];return v||Y[bk].find(function(v){return v;});};
+ [true,false].forEach(function(up){var M=L.filter(function(e){return e.up===up;});tr.push({type:'scatter',mode:'markers+text',x:M.map(function(e){return e.d+'-01';}),y:M.map(function(e){return yAt(e.d)*(up?0.72:1.38);}),text:M.map(function(e){return String(e.n);}),
+  textfont:{color:'#fff',size:mob?10:11},customdata:M.map(function(e){return e.n;}),hovertext:M.map(function(e){return e.t;}),hoverinfo:'text',marker:{size:mob?16:20,color:up?RED:BLUE,symbol:'square',line:{color:INK,width:2}},showlegend:false});});
+ var shapes=L.filter(function(e){return e.end!==null;}).map(function(e){return {type:'rect',xref:'x',yref:'paper',x0:e.d+'-01',x1:(e.end||iso(LAST).slice(0,7))+'-01',y0:0,y1:1,fillcolor:e.up?RED:BLUE,opacity:S.hi===e.n?.18:.07,line:{width:0},layer:'below'};});
+ var lay={height:mob?(norm?330:290):420,margin:{l:mob?40:52,r:12,t:norm&&!mob?44:36,b:norm&&mob?62:36},paper_bgcolor:'#fffdf7',plot_bgcolor:'#fffdf7',shapes:shapes,showlegend:norm,legend:{orientation:'h',x:mob?0:0.08,y:mob?-0.14:1.11,font:{size:mob?10.5:11.5}},
+  xaxis:{showgrid:false,linecolor:INK,linewidth:2,tickformat:'%Y'},yaxis:{type:S.scale?'linear':'log',title:norm?{text:allIdx?'네 지수가 다 있는 첫날 = 100':'보이는 구간 시작 = 100',font:{size:11}}:null,gridcolor:'#e3dccb',griddash:'dot',tickformat:',.2~f',zeroline:false},
+  font:{family:'Pretendard, sans-serif',color:INK3,size:mob?11:12},hoverlabel:{bgcolor:INK,font:{color:'#fff'}}};
+ if(S.hi){var s=span(E.find(function(e){return e.n===S.hi;}));lay.xaxis.range=[iso(s[0]),iso(s[1])];lay.xaxis.tickformat='%Y.%m';}
+ Plotly.react('t8-plot',tr,lay,{displayModeBar:false,responsive:true});
+ R.querySelectorAll('.t8-list li').forEach(function(li){var e=E.find(function(e){return 't8-e'+e.n===li.id;});li.hidden=!(S.ev===0||(S.ev===1)===e.up);});
+ R.querySelectorAll('.t8-mini tbody tr').forEach(function(r){r.hidden=!allIdx&&+r.dataset.i!==one;});
+ R.querySelectorAll('.t8-seg[data-k="idx"] button').forEach(function(b){+b.dataset.i===S.idx?b.setAttribute('aria-pressed','true'):b.removeAttribute('aria-pressed');});
+ R.querySelector('.t8-krw').hidden=S.idx!==0;}
+function over(){Plotly.newPlot('t8-over-plot',D.overlay.map(function(o,k){return {type:'scatter',mode:'lines',x:o.pts.map(function(p){return p[0];}),y:o.pts.map(function(p){return p[1];}),name:o.name,
+  line:{width:k===D.overlay.length-1?2.6:1.6,color:[BLUE,'#2bb3c0','#f4c44e','#ff8a3d',RED][k%5]},hovertemplate:o.name+' · %{x}일 %{y:.1f}%<extra></extra>'};}),
+ {height:mob?300:360,margin:{l:44,r:12,t:mob?80:52,b:40},paper_bgcolor:'#fffdf7',plot_bgcolor:'#fffdf7',legend:{orientation:'h',x:mob?0:0.1,y:mob?1.36:1.16},font:{family:'Pretendard, sans-serif',color:INK3,size:12},
+  xaxis:{title:{text:'고점부터 지난 날',font:{size:12}},showgrid:false,linecolor:INK,linewidth:2},yaxis:{ticksuffix:'%',gridcolor:'#e3dccb',griddash:'dot',tickformat:',.2~f',zeroline:true,zerolinecolor:INK}},{displayModeBar:false,responsive:true});}
+function go(){draw();over();
+ var pick=function(n){R.querySelectorAll('.t8-list li').forEach(function(li){li.classList.toggle('is-on',li.id==='t8-e'+n);});var li=document.getElementById('t8-e'+n);if(li)li.scrollIntoView({behavior:'smooth',block:'center'});};
+ document.getElementById('t8-plot').on('plotly_click',function(ev){var p=ev.points[0];if(p.customdata)pick(p.customdata);});
+ R.querySelectorAll('.t8-show').forEach(function(b){b.onclick=function(){S.hi=+b.dataset.n;draw();document.getElementById('t8-chartbox').scrollIntoView({behavior:'smooth',block:'center'});};});
+ R.querySelectorAll('.t8-seg button').forEach(function(b){b.onclick=function(){var g=b.parentNode;g.querySelectorAll('button').forEach(function(x){x.removeAttribute('aria-pressed');});b.setAttribute('aria-pressed','true');
+  var k=g.dataset.k;if(k==='topidx'){R.querySelectorAll('[data-top]').forEach(function(t){t.hidden=+t.dataset.top!==+b.dataset.i;});return;}if(k in S){S[k]=+b.dataset.i;S.hi=null;draw();}};});
+ document.getElementById('t8-krw').onchange=function(ev){S.krw=ev.target.checked;draw();};}
+if(window.Plotly)go();else{var s=document.getElementById('ondo-plotly');if(!s){s=document.createElement('script');s.id='ondo-plotly';s.src='https://cdn.plot.ly/plotly-2.34.0.min.js';document.head.appendChild(s);}s.addEventListener('load',go);}
+})();</script>"""
+
+
+def main(mode="preview"):
+    if mode == "local":      # 받은 자료(lab/t8_timeline.json)로 페이지만 다시 만듦 - 인터넷 없이
+        c = json.load(open(os.path.join(ROOT, "lab", "t8_timeline.json"), encoding="utf-8"))
+    else:
+        c = compute(collect())
+        json.dump(c, open(os.path.join(ROOT, "lab", "t8_timeline.json"), "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
+    page_html = build_html(c)
+    open(os.path.join(ROOT, "lab", "t8_timeline.html"), "w", encoding="utf-8").write(page_html)
+    print("자료 시작:", c["starts"], "| 지금:", {k: v["dd"] for k, v in c["now"].items()}, "| 크기", len(page_html))
+    bad = {u: s for u, s in (c.get("src_status") or {}).items() if s != 200}
+    print("출처 확인:", "모두 200" if not bad else f"❌ {bad}")
+    if mode not in ("draft", "publish"):
+        return 0
+    from site_pages.upload import upsert_page, refresh_page
+    page = {"slug": SLUG, "title": TITLE, "html": page_html}
+    ok, msg = upsert_page(page, mode)
+    if not ok and "이미 있어 건드리지 않음" in msg:
+        ok, msg = refresh_page(page)
+    print(("✅ " if ok else "❌ ") + msg)
+    return 0 if ok else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main(*(sys.argv[1:2] or ["preview"])))

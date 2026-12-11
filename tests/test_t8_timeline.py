@@ -1,0 +1,56 @@
+"""T8 연표 계산(인터넷 없이) - 사건 표·지금 낙폭·TOP 10·주간 압축."""
+import os
+import sys
+
+sys.path.insert(0, os.path.join(os.path.dirname(__file__), ".."))
+from datetime import date, timedelta  # noqa: E402
+
+from site_pages import t8_timeline as t8  # noqa: E402
+
+
+def _series(points, start="2007-01-01", end="2012-12-31"):
+    """(날짜, 값) 꺾은선을 영업일마다 채움."""
+    pts = [(date.fromisoformat(d), v) for d, v in points]
+    out, d = [], date.fromisoformat(start)
+    while d <= date.fromisoformat(end):
+        if d.weekday() < 5:
+            for (a, va), (b, vb) in zip(pts, pts[1:]):
+                if a <= d <= b:
+                    out.append((d.isoformat(), va + (vb - va) * (d - a).days / max(1, (b - a).days)))
+                    break
+        d += timedelta(days=1)
+    return out
+
+
+S = _series([("2007-01-01", 100), ("2007-10-09", 150), ("2009-03-09", 60), ("2012-06-01", 151), ("2012-12-31", 160)])
+
+
+def test_down_event_peak_trough_recovery():
+    e = dict(d="2008-09", end="2009-03", up=False)
+    r = t8.event_stats(S, e)
+    assert r["from"] == "2007-10-09" and r["to"] == "2009-03-09"
+    assert r["pct"] == -60.0 and r["took"].startswith("약 17")
+    assert r["rec"] and r["rec_date"] > "2012-05"
+
+
+def test_before_data_and_up_event():
+    assert t8.event_stats(S, dict(d="2006-05", end=None, up=False)) is None
+    u = t8.event_stats(S, dict(d="2009-03", end=None, up=True))
+    assert u["from"] == "2009-03-09" and u["pct"] > 0
+
+
+def test_now_top_weekly():
+    n = t8.now_stats(S)
+    assert n["dd"] == 0.0 and n["high_date"] == S[-1][0]
+    top = t8.top_moves(S)
+    assert len(top) == 10 and top[0]["f"] <= top[-1]["f"]
+    f0, vals = t8.weekly(S)
+    assert date.fromisoformat(f0).weekday() == 4 and len(vals) > 300
+
+
+def test_page_builds_with_no_sample_marks():
+    data = {"raw": {k: dict(S) for k in ["spx", "n225", "kospi", "dax", "usdkrw"]}, "src_status": {}, "fetched": "x"}
+    c = t8.compute(data)
+    h = t8.build_html(c)
+    assert "SAMPLE" not in h and "○" not in h and 'id="t8-data"' in h
+    assert h.count('class="t8-mini"') == len(t8.EVENTS) and "이때 자료 없음" in h   # 1987 등은 자료 전
