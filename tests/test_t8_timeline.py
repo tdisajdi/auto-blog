@@ -92,3 +92,9 @@ def test_t8_short_shock_window():
     s = [("2024-03-04", 120.0), ("2024-07-11", 100.0), ("2024-08-05", 80.0), ("2024-09-02", 95.0), ("2024-12-09", 70.0)]
     r = event_stats(s, {"d": "2024-08", "end": None, "up": False})
     assert r["from"] == "2024-07-11" and r["to"] == "2024-08-05" and r["pct"] == -20.0
+
+
+def test_t8_runner_has_no_ampersand():
+    # 12-11: 워드프레스가 본문 스크립트의 &를 &#038;로 바꿈 → 실제로 실행되는 스크립트(실행기)엔 & 글자가 없어야 함
+    from site_pages.t8_timeline import RUNNER, SCRIPT
+    assert "&" not in RUNNER and SCRIPT.startswith("<script>")
