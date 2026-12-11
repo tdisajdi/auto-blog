@@ -162,7 +162,12 @@ def main(mode="preview"):
         c = collect()
         json.dump(c, open(os.path.join(ROOT, "lab", "twin_table.json"), "w", encoding="utf-8"), ensure_ascii=False, indent=1)
     out, ok_all = [], True
+    only = mode[8:] if mode.startswith("publish-") else ""   # 12-11 하루 1쪽씩: publish-sp500 → 그 페이지만 공개
+    if only:
+        mode = "publish"
     for group, slug, label in PAGES:
+        if only and not slug.startswith(only):
+            continue
         rows = rows_for(c, group)
         print(f"{group}: 상품 {len(c['groups'].get(group, []))}개 중 표 {len(rows)}개 | 보수 있음 {sum(1 for x in rows if x.get('fee') is not None)}")
         if len(rows) < 2:
