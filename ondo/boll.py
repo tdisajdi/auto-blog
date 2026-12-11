@@ -6,7 +6,6 @@
 - 설명 문장은 숫자를 말로 옮긴 것만(오른다/내린다·사라/팔라 같은 예측·판단 없음 - DECISIONS 11-11 온도판 원칙).
 - 그래프는 서버에서 그린 SVG, 탭은 CSS만(스크립트 없음 - 12-11 워드프레스 & 바꿈 문제와 무관, 검색도 읽음).
 실행: python site_pages/upload.py boll(-local)  → lab/boll.json, lab/boll.html"""
-import base64
 import json
 import os
 import sys
@@ -312,8 +311,8 @@ def main(mode="preview"):
     data = json.load(open(p, encoding="utf-8")) if mode == "local" else collect()
     if mode != "local":
         json.dump(data, open(p, "w", encoding="utf-8"), ensure_ascii=False, separators=(",", ":"))
-    if mode == "preview":       # 로그 가림(***)에 안 걸리게 base64로
-        print("[boll-b64]", base64.b64encode(json.dumps(data, separators=(",", ":")).encode()).decode())
+    if mode == "preview":       # 로그 가림(***: 여러 줄 비밀값의 '{'·'}' 줄 등)에 안 걸리게 바이트마다 '.'로 띄운 16진수로
+        print("[boll-hex]", ".".join(f"{b:02x}" for b in json.dumps(data, separators=(",", ":")).encode()))
     h = section(data)
     open(os.path.join(ROOT, "lab", "boll.html"), "w", encoding="utf-8").write(h)
     for k, d in data.items():
