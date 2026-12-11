@@ -109,6 +109,10 @@ def _cross_check(raw):
         top = top_moves(s, 5)
         out[k] = {"etf": etf, "days": [[t["fd"], t["f"], ch.get(t["fd"])] for t in top] + [[t["rd"], t["r"], ch.get(t["rd"])] for t in top],
                   "now": [now_stats(s)["dd"], now_stats(e)["dd"] if e else None]}
+        # 12-11: 코스피 2026-07-31 지수 +17.9% vs ETF +24.2% - 앞뒤 며칠 종가를 둘 다 남겨 빈 날·튀는 값을 직접 봄
+        ed = dict(e)
+        out[k]["near"] = {t[0]: [[d, round(v, 2), ed.get(d)] for d, v in s if abs((_d(d) - _d(t[0])).days) <= 4]
+                          for t in out[k]["days"] if t[0] >= "2024" and (t[2] is None or abs(t[1] - t[2]) > 2)}
     return out
 
 
