@@ -118,7 +118,7 @@ def pixel_bar(pos):
     return f'<div class="obp-bar" role="img" aria-label="1Y {int(pos)}°">{"".join(cells)}</div>'
 
 
-def render(cards, updated, lang="ko"):
+def render(cards, updated, lang="ko", extra=""):
     """cards: [(item, stats)]. 페이지 HTML(스타일 포함). 11-12 사용자 지적('다 픽셀 컨셉 아니었어?')으로 사이트 개편 디자인에 맞춤:
     밝은 종이 카드 + 굵은 테두리·각진 그림자, 영어 라벨은 도트 글꼴, 1년 범위는 20칸 도트 막대. 숫자·한국어는 읽기 글꼴."""
     css = """<style>
@@ -181,6 +181,7 @@ def render(cards, updated, lang="ko"):
             f'<div class="obp-row">{r2}</div>'
             f'<div class="obp-note">{html.escape(meaning)} · {s["as_of"]} {close}</div></div></div>')
     out.append('</div>')
+    out.append(extra)      # 12-11 사용자: 카드 아래 볼린저밴드 칸(ondo/boll.py, 일봉·주봉·월봉 탭). 자료 못 받으면 빈 문자열
     # 11-20: 글 화면 오른쪽 계기판이 읽는 숫자(같은 계산값만 - 새 숫자 없음). 숨은 div의 data-json(스크립트 막힘 걱정 없음)
     data = {"updated": updated, "items": [
         {"t": tk, "name": (EN.get(tk, (name,))[0] if en else name), "unit": (EN.get(tk, (name, unit))[1] if en else unit),
@@ -221,9 +222,18 @@ def build():
                 print(f"ℹ️ {it[1]}: 자료 부족 - 뺌")
         except Exception as e:
             print(f"ℹ️ {it[1]}: 못 받음({type(e).__name__}) - 뺌")
+    bko = ben = ""
+    try:                                   # 12-11 볼린저밴드 칸 - 실패해도 온도판 카드 갱신은 그대로
+        from ondo import boll
+        bd = boll.collect()
+        bko, ben = boll.section(bd, "ko"), boll.section(bd, "en")
+        print(f"볼린저밴드 칸: {len(bko)}자 / 영어 {len(ben)}자")
+    except Exception as e:
+        print("ℹ️ 볼린저밴드 칸 건너뜀:", type(e).__name__, str(e)[:120])
     from ondo.config import kst_now
     now = kst_now()
-    return cards, render(cards, f"{now:%Y-%m-%d %H:%M} (한국 시간)"), render(cards, f"{now:%Y-%m-%d %H:%M} KST", "en")
+    return (cards, render(cards, f"{now:%Y-%m-%d %H:%M} (한국 시간)", extra=bko),
+            render(cards, f"{now:%Y-%m-%d %H:%M} KST", "en", extra=ben))
 
 
 def main(status="draft"):

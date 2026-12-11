@@ -138,6 +138,68 @@ def together(s, tf="d"):
             f"긴 기준인 {ma_b}{uu}선보다 종가가 {'아래' if below_long else '위'}에 있습니다. {tail}")
 
 
+# 영어판(ondo-board-en) - 같은 숫자, 같은 원칙(사실만)
+UNIT_EN = {"d": ("day", "days", "daily"), "w": ("week", "weeks", "weekly"), "m": ("month", "months", "monthly")}
+TAB_EN = {"d": "Daily", "w": "Weekly", "m": "Monthly"}
+
+
+def _ord(n):
+    return f"{n}{'th' if 10 <= n % 100 <= 20 else {1: 'st', 2: 'nd', 3: 'rd'}.get(n % 10, 'th')}"
+
+
+def sentences_en(name, s, tf="d"):
+    one, many, _ = UNIT_EN[tf]
+    gap = (s["close"] / s["mid"] - 1) * 100
+    where = ("outside the band, below the lower line" if s["pb"] < 0 else "outside the band, above the upper line" if s["pb"] > 1 else
+             "inside the band, lower part" if s["pb"] < 0.35 else "inside the band, upper part" if s["pb"] > 0.65 else "inside the band, around the middle")
+    out = [f"The {name} close ({_n(s['close'])}) is {abs(gap):.1f}% {'below' if gap < 0 else 'above'} its 20-{one} average ({_n(s['mid'])}). "
+           f"%B is {s['pb']:.2f}: {where}."]
+    wide = "wide" if s["width_rank"] >= 70 else "narrow" if s["width_rank"] <= 30 else "middling"
+    out.append(f"The band is {s['width']:.1f}% of the average wide, the {_ord(s['width_rank'])} percentile of the past {s['years']:g} years ({wide}). "
+               f"A wider band means bigger swings over the last 20 {many}.")
+    if s["side"] != "in":
+        out.append(f"It has closed {'below' if s['side'] == 'below' else 'above'} the band for {s['streak']} {many if s['streak'] > 1 else one} in a row.")
+    out.append(f"Of the last 20 {many}: {s['below20']} closed below the lower line, {s['above20']} above the upper line.")
+    return out
+
+
+def others_en(s, tf="d"):
+    one, many, _ = UNIT_EN[tf]
+    ma_a, ma_b = TFD[tf][4]
+    rows, c = [], s["close"]
+    if s.get("rsi") is not None:
+        r = s["rsi"]
+        pos = ("70 or above (the zone called 'overbought')" if r >= 70 else "30 or below (the zone called 'oversold')" if r <= 30 else
+               "between 30 and 70 (normal zone), below 50" if r < 50 else "between 30 and 70 (normal zone), above 50")
+        rows.append((f"RSI (14 {many})", f"{r:.0f}", pos))
+    for k, n in (("ma_a", ma_a), ("ma_b", ma_b)):
+        g = (c / s[k] - 1) * 100
+        rows.append((f"{n}-{one} moving average", _n(s[k]),
+                     f"close is {abs(g):.1f}% {'above' if g >= 0 else 'below'} · the average is {'higher' if s[k] > s[k + '_prev'] else 'lower'} than 4 {many} ago"))
+    up = s["ma_a"] > s["ma_b"]
+    rows.append((f"{ma_a}- vs {ma_b}-{one} line", "short above" if up else "short below",
+                 f"the {ma_a}-{one} line is {'above' if up else 'below'} the {ma_b}-{one} line"))
+    if s.get("vol_ratio"):
+        v = s["vol_ratio"]
+        what = "Previous day's" if tf == "d" else ("Last week's" if tf == "w" else "Last month's")
+        rows.append(("Volume", f"{v:.1f}x", f"{what} volume ÷ average of the 20 before · "
+                     + ("above usual" if v >= 1.3 else "below usual" if v <= 0.7 else "about usual")))
+    return rows
+
+
+def together_en(s, tf="d"):
+    one, many, _ = UNIT_EN[tf]
+    ma_a, ma_b = TFD[tf][4]
+    short = [s["pb"] < 0.5, (s.get("rsi") or 50) < 50, s["close"] < s["ma_a"]]
+    n, below_long = sum(short), s["close"] < s["ma_b"]
+    sh = "all 3 are below their midlines" if n == 3 else "all 3 are above their midlines" if n == 0 else f"{n} of 3 are below their midlines"
+    same = (n == 3 and below_long) or (n == 0 and not below_long)
+    tail = ("Even when short and long measures sit on the same side, these numbers do not tell the next move." if same else
+            "Short and long measures often sit on different sides, and these numbers do not tell which way it will move next.")
+    return (f"Shorter measures (%B, RSI, {ma_a}-{one} line): {sh} (midlines: 20-{one} average, 50, {ma_a}-{one} average). "
+            f"The close is {'below' if below_long else 'above'} the longer {ma_b}-{one} line. {tail}")
+
+
 def _ticks(lo, hi):
     """보기 좋은 둥근 눈금 2~4개."""
     raw = (hi - lo) / 4
@@ -151,18 +213,21 @@ def _ticks(lo, hi):
     return out
 
 
-def _xlabel(prev, cur, tf):
+MON_EN = "Jan Feb Mar Apr May Jun Jul Aug Sep Oct Nov Dec".split()
+
+
+def _xlabel(prev, cur, tf, lang="ko"):
     """가로 눈금: 일봉 달마다 'N월', 주봉 분기마다 'YY.M', 월봉 2년마다 'YYYY'."""
     if prev is None:
         return None
     if tf == "d":
-        return f"{int(cur[5:7])}월" if cur[:7] != prev[:7] else None
+        return (MON_EN[int(cur[5:7]) - 1] if lang == "en" else f"{int(cur[5:7])}월") if cur[:7] != prev[:7] else None
     if tf == "w":
-        return f"{cur[2:4]}.{int(cur[5:7])}" if cur[:7] != prev[:7] and int(cur[5:7]) in (1, 4, 7, 10) else None
+        return (f"{MON_EN[int(cur[5:7]) - 1]} '{cur[2:4]}" if lang == "en" else f"{cur[2:4]}.{int(cur[5:7])}") if cur[:7] != prev[:7] and int(cur[5:7]) in (1, 4, 7, 10) else None
     return cur[:4] if cur[:4] != prev[:4] and int(cur[:4]) % 2 == 0 else None
 
 
-def svg(chart, tf="d", w=460, h=210):
+def svg(chart, tf="d", w=460, h=210, lang="ko"):
     """밴드(면)·평균(점선)·종가(굵은 선). 세로 둥근 눈금, 가로는 기간 머리."""
     ys = [v for r in chart for v in (r[1], r[3], r[4])]
     lo, hi = min(ys), max(ys)
@@ -178,11 +243,12 @@ def svg(chart, tf="d", w=460, h=210):
                     for v in _ticks(lo, hi))
     xs = []
     for i, r in enumerate(chart):
-        lab = _xlabel(chart[i - 1][0] if i else None, r[0], tf)
+        lab = _xlabel(chart[i - 1][0] if i else None, r[0], tf, lang)
         if lab and 12 < X(i) < w - 14:
             xs.append(f'<text x="{X(i):.1f}" y="{h - 6}" text-anchor="middle" class="obb-ax">{lab}</text>')
     i0 = len(chart) - 1
-    return (f'<svg viewBox="0 0 {w} {h}" class="obb-svg" role="img" aria-label="{TFD[tf][1]} 종가와 볼린저밴드">'
+    aria = TAB_EN[tf] + " closes and Bollinger Bands" if lang == "en" else TFD[tf][1] + " 종가와 볼린저밴드"
+    return (f'<svg viewBox="0 0 {w} {h}" class="obb-svg" role="img" aria-label="{aria}">'
             f'{ticks}<polygon points="{band}" class="obb-band"/><polyline points="{pts(2)}" class="obb-mid"/>'
             f'<polyline points="{pts(1)}" class="obb-close"/><circle cx="{X(i0):.1f}" cy="{Y(chart[-1][1]):.1f}" r="4" class="obb-dot"/>'
             + "".join(xs) + "</svg>")
@@ -229,47 +295,84 @@ CSS = """<style>
 </style>"""
 
 
-def panel(name, s, tf):
-    rows = [("종가", _n(s["close"])), (f"20{'일' if tf == 'd' else TFD[tf][2]} 평균", _n(s["mid"])),
-            ("상단(평균+2σ)", _n(s["up"])), ("하단(평균−2σ)", _n(s["lo"])),
-            ("%B", f"{s['pb']:.2f}"), ("밴드 폭", f"{s['width']:.1f}% · {s['width_rank']}번째 백분위")]
-    return (f'<div class="obb-p obb-p-{tf}">' + svg(s["chart"], tf)
-            + '<p class="obb-key"><i class="obb-k1"></i>종가<i class="obb-k2"></i>20봉 평균<i class="obb-k3"></i>밴드(±2σ)</p>'
+def panel(name, s, tf, lang="ko"):
+    en = lang == "en"
+    one = UNIT_EN[tf][0]
+    if en:
+        rows = [("Close", _n(s["close"])), (f"20-{one} average", _n(s["mid"])), ("Upper (avg + 2σ)", _n(s["up"])),
+                ("Lower (avg − 2σ)", _n(s["lo"])), ("%B", f"{s['pb']:.2f}"), ("Band width", f"{s['width']:.1f}% · {_ord(s['width_rank'])} pct")]
+        sent, oth, tog = sentences_en(name, s, tf), others_en(s, tf), together_en(s, tf)
+        key = '<i class="obb-k1"></i>Close<i class="obb-k2"></i>20-bar average<i class="obb-k3"></i>Band (±2σ)'
+        h3 = "Other indicators people check"
+    else:
+        rows = [("종가", _n(s["close"])), (f"20{'일' if tf == 'd' else TFD[tf][2]} 평균", _n(s["mid"])),
+                ("상단(평균+2σ)", _n(s["up"])), ("하단(평균−2σ)", _n(s["lo"])),
+                ("%B", f"{s['pb']:.2f}"), ("밴드 폭", f"{s['width']:.1f}% · {s['width_rank']}번째 백분위")]
+        sent, oth, tog = sentences(name, s, tf), others(s, tf), together(s, tf)
+        key = '<i class="obb-k1"></i>종가<i class="obb-k2"></i>20봉 평균<i class="obb-k3"></i>밴드(±2σ)'
+        h3 = "함께 보는 지표"
+    return (f'<div class="obb-p obb-p-{tf}">' + svg(s["chart"], tf, lang=lang)
+            + f'<p class="obb-key">{key}</p>'
             + '<table class="obb-tbl">' + "".join(f"<tr><td>{a}</td><td>{b}</td></tr>" for a, b in rows) + "</table>"
-            + '<ul class="obb-now">' + "".join(f"<li>{x}</li>" for x in sentences(name, s, tf)) + "</ul>"
-            + '<h3 class="obb-h3">함께 보는 지표</h3><table class="obb-tbl">'
-            + "".join(f"<tr><td>{a}<small>{c}</small></td><td>{b}</td></tr>" for a, b, c in others(s, tf)) + "</table>"
-            + f'<p class="obb-tog">{together(s, tf)}</p></div>')
+            + '<ul class="obb-now">' + "".join(f"<li>{x}</li>" for x in sent) + "</ul>"
+            + f'<h3 class="obb-h3">{h3}</h3><table class="obb-tbl">'
+            + "".join(f"<tr><td>{a}<small>{c}</small></td><td>{b}</td></tr>" for a, b, c in oth) + "</table>"
+            + f'<p class="obb-tog">{tog}</p></div>')
 
 
-def section(data):
+HOW_KO = ('<p class="obb-how"><b>읽는 법·한계</b> 볼린저밴드는 최근 20봉(일봉이면 20거래일, 주봉이면 20주, 월봉이면 20개월) 종가의 평균을 가운데 선으로, '
+          '그 위아래 2표준편차를 띠로 그린 것입니다. %B는 종가가 띠의 어디에 있는지를 0(하단)~1(상단)로 나타내며, 0보다 작거나 1보다 크면 띠 밖입니다. '
+          '띠 밖에서 마감했다는 것은 그 기간에 비해 움직임이 컸다는 사실일 뿐, 다음 움직임의 방향을 알려 주지 않습니다. '
+          '밴드 폭 백분위는 일봉 최근 약 5년, 주봉 약 10년, 월봉 최대 30년 동안 잰 폭 가운데 지금 폭보다 좁거나 같은 봉의 비율입니다. '
+          '주봉·월봉의 마지막 봉은 아직 끝나지 않은 이번 주·이번 달이라 가장 최근 종가까지 반영합니다. '
+          '지수는 배당을 뺀 가격(Yahoo Finance 종가)이고, 매일 아침 전 거래일 종가로 다시 계산합니다.</p>'
+          '<p class="obb-how"><b>함께 보는 지표</b> RSI(14봉)는 최근 14봉 동안 오른 폭이 오르내린 폭 전체에서 차지하는 비율을 0~100으로 나타낸 값(와일더 방식)으로, '
+          '70 이상을 과열, 30 이하를 침체라 부르는 관례가 있지만 그 구간에 오래 머무는 경우도 많습니다. '
+          '이동평균은 종가의 단순 평균으로 일봉·주봉은 50·200봉, 월봉은 12·60개월(1년·5년)을 씁니다. 짧은 선이 긴 선 위에 있으면 정배열, 아래면 역배열이라 부릅니다. '
+          '거래량은 일봉이면 전 거래일, 주봉·월봉이면 직전에 끝난 주·달의 거래량을 그 앞 20봉 평균과 견준 배수입니다. '
+          '볼린저밴드를 만든 존 볼린저도 밴드만 보지 말고 성격이 다른 지표(거래량·모멘텀 등)와 함께 보라고 권했습니다. '
+          '어느 지표도 다음 움직임을 알려 주지 않으며, 이 칸은 매수·매도 권유가 아닙니다.</p>')
+HOW_EN = ('<p class="obb-how"><b>How to read it, and its limits</b> Bollinger Bands draw the average of the last 20 closes (20 trading days on the daily tab, 20 weeks on weekly, 20 months on monthly) '
+          'as the middle line, with a band 2 standard deviations above and below. %B shows where the close sits in the band, from 0 (lower line) to 1 (upper line); below 0 or above 1 means outside the band. '
+          'A close outside the band only says the move was large for that period; it does not tell the direction of the next move. '
+          'The band-width percentile is the share of bars, over about the last 5 years (daily), 10 years (weekly) or up to 30 years (monthly), whose band was as narrow as or narrower than now. '
+          'The last weekly and monthly bar is the current, unfinished week or month, up to the latest close. '
+          'Indices are price-only, excluding dividends (Yahoo Finance closes), recalculated every morning (Korea time) with the previous close.</p>'
+          '<p class="obb-how"><b>Other indicators</b> RSI (14 bars, Wilder method) is the share of gains in the total up-and-down moves over the last 14 bars, on a 0-100 scale. '
+          'By convention 70 or above is called overbought and 30 or below oversold, but prices often stay in those zones for a long time. '
+          'Moving averages are simple averages of closes: 50 and 200 bars on the daily and weekly tabs, 12 and 60 months (1 and 5 years) on monthly. '
+          'Volume compares the previous day (daily) or the last finished week or month with the average of the 20 bars before it. '
+          'John Bollinger, who created the bands, also advised reading them together with indicators of a different kind, such as volume or momentum. '
+          'No indicator tells the next move, and this section is not a recommendation to buy or sell.</p>')
+
+
+def section(data, lang="ko"):
+    en = lang == "en"
     cards = []
     for t, name, key in TICKERS:
         d = data.get(key) or {}
         tfs = [x for x in TF if d.get(x[0])]
         if not tfs:
             continue
-        radios = "".join(f'<input type="radio" name="obb-{key}" id="obb-{key}-{x[0]}" aria-label="{x[1]}"{" checked" if i == 0 else ""}>'
+        nm = "KOSPI" if (en and key == "kospi") else name
+        tab = (lambda x: TAB_EN[x[0]]) if en else (lambda x: x[1])
+        radios = "".join(f'<input type="radio" name="obb-{key}" id="obb-{key}-{x[0]}" aria-label="{tab(x)}"{" checked" if i == 0 else ""}>'
                          for i, x in enumerate(tfs))
-        labels = '<div class="obb-tabs">' + "".join(f'<label for="obb-{key}-{x[0]}">{x[1]}</label>' for x in tfs) + "</div>"
-        cards.append(f'<div class="obb-card"><div class="obb-head">{name}<span>{d[tfs[0][0]]["date"].replace("-", ".")}</span></div>'
-                     '<div class="obb-body">' + radios + labels + "".join(panel(name, d[x[0]], x[0]) for x in tfs) + "</div></div>")
-    how = ('<p class="obb-how"><b>읽는 법·한계</b> 볼린저밴드는 최근 20봉(일봉이면 20거래일, 주봉이면 20주, 월봉이면 20개월) 종가의 평균을 가운데 선으로, '
-           '그 위아래 2표준편차를 띠로 그린 것입니다. %B는 종가가 띠의 어디에 있는지를 0(하단)~1(상단)로 나타내며, 0보다 작거나 1보다 크면 띠 밖입니다. '
-           '띠 밖에서 마감했다는 것은 그 기간에 비해 움직임이 컸다는 사실일 뿐, 다음 움직임의 방향을 알려 주지 않습니다. '
-           '밴드 폭 백분위는 일봉 최근 약 5년, 주봉 약 10년, 월봉 최대 30년 동안 잰 폭 가운데 지금 폭보다 좁거나 같은 봉의 비율입니다. '
-           '주봉·월봉의 마지막 봉은 아직 끝나지 않은 이번 주·이번 달이라 가장 최근 종가까지 반영합니다. '
-           '지수는 배당을 뺀 가격(Yahoo Finance 종가)이고, 매일 아침 전 거래일 종가로 다시 계산합니다.</p>'
-           '<p class="obb-how"><b>함께 보는 지표</b> RSI(14봉)는 최근 14봉 동안 오른 폭이 오르내린 폭 전체에서 차지하는 비율을 0~100으로 나타낸 값(와일더 방식)으로, '
-           '70 이상을 과열, 30 이하를 침체라 부르는 관례가 있지만 그 구간에 오래 머무는 경우도 많습니다. '
-           '이동평균은 종가의 단순 평균으로 일봉·주봉은 50·200봉, 월봉은 12·60개월(1년·5년)을 씁니다. 짧은 선이 긴 선 위에 있으면 정배열, 아래면 역배열이라 부릅니다. '
-           '거래량은 일봉이면 전 거래일, 주봉·월봉이면 직전에 끝난 주·달의 거래량을 그 앞 20봉 평균과 견준 배수입니다. '
-           '볼린저밴드를 만든 존 볼린저도 밴드만 보지 말고 성격이 다른 지표(거래량·모멘텀 등)와 함께 보라고 권했습니다. '
-           '어느 지표도 다음 움직임을 알려 주지 않으며, 이 칸은 매수·매도 권유가 아닙니다.</p>')
-    return (CSS + '<section class="obb"><h2 class="obb-h">볼린저밴드로 본 지금: S&amp;P 500·코스피</h2>'
-            '<p class="obb-lead">평균과 변동 폭으로 그린 띠 안에서 지금 종가가 어디쯤인지 일봉·주봉·월봉으로 나눠 봅니다. '
-            '일봉은 최근 몇 주, 주봉은 몇 달, 월봉은 몇 년의 흐름에 비춘 위치입니다.</p>'
-            '<div class="obb-grid2">' + "".join(cards) + "</div>" + how + "</section>")
+        labels = '<div class="obb-tabs">' + "".join(f'<label for="obb-{key}-{x[0]}">{tab(x)}</label>' for x in tfs) + "</div>"
+        cards.append(f'<div class="obb-card"><div class="obb-head">{nm}<span>{d[tfs[0][0]]["date"].replace("-", ".")}</span></div>'
+                     '<div class="obb-body">' + radios + labels + "".join(panel(nm, d[x[0]], x[0], lang) for x in tfs) + "</div></div>")
+    if not cards:
+        return ""
+    if en:
+        head = ('<h2 class="obb-h">Bollinger Bands now: S&amp;P 500 and KOSPI</h2>'
+                '<p class="obb-lead">Where the latest close sits inside a band drawn from the average and the size of recent swings, on daily, weekly and monthly bars. '
+                'Daily reflects the last few weeks, weekly the last few months, monthly the last few years.</p>')
+    else:
+        head = ('<h2 class="obb-h">볼린저밴드로 본 지금: S&amp;P 500·코스피</h2>'
+                '<p class="obb-lead">평균과 변동 폭으로 그린 띠 안에서 지금 종가가 어디쯤인지 일봉·주봉·월봉으로 나눠 봅니다. '
+                '일봉은 최근 몇 주, 주봉은 몇 달, 월봉은 몇 년의 흐름에 비춘 위치입니다.</p>')
+    return (CSS + '<section class="obb">' + head + '<div class="obb-grid2">' + "".join(cards) + "</div>"
+            + (HOW_EN if en else HOW_KO) + "</section>")
 
 
 def resample(daily, vols, tf):
@@ -294,7 +397,14 @@ def collect():
     import yfinance as yf
     data = {}
     for t, name, key in TICKERS:
-        h = yf.Ticker(t).history(period="max")
+        try:
+            h = yf.Ticker(t).history(period="max")
+        except Exception as e:
+            print(f"[boll] {key} 못 받음({type(e).__name__}) - 뺌")
+            continue
+        if h is None or len(h) < 500:
+            print(f"[boll] {key} 자료 부족 - 뺌")
+            continue
         h = h[h["Close"].notna()]
         daily = [(f"{i:%Y-%m-%d}", float(v)) for i, v in h["Close"].items()]
         vols = [float(x) for x in h["Volume"].fillna(0)]
