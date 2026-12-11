@@ -236,7 +236,33 @@ def build():
             render(cards, f"{now:%Y-%m-%d %H:%M} KST", "en", extra=ben))
 
 
+MARK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lab", "board_refreshed.txt")
+
+
+def refresh_if_due():
+    """12-12: 깃허브 예약(22:30 UTC 아침 잡)이 매일 5~13시간 늦게 돎(12-05~12-11 실제 시작 12:22~20:39 KST).
+    10분 점검(외부 알람)에서 불러, 한국 07:40 지났고 오늘 아직 안 했으면 온도판·소개 엽서 갱신."""
+    from ondo.config import kst_now
+    now = kst_now()
+    today = f"{now:%Y-%m-%d}"
+    done = open(MARK).read().strip() if os.path.exists(MARK) else ""
+    if done == today or (now.hour, now.minute) < (7, 40):
+        print(f"아침 갱신 안전망: 할 일 없음(마지막 {done or '없음'}, 지금 {now:%H:%M} KST)")
+        return 0
+    rc = main("refresh")
+    try:
+        sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site_pages"))
+        import upload
+        for sl in ("about-ondo", "about-ondo-en"):
+            print(sl, upload.refresh_slug(sl))
+    except Exception as e:
+        print("소개 엽서 갱신 건너뜀:", type(e).__name__)
+    return rc
+
+
 def main(status="draft"):
+    if status == "refresh-if-due":
+        return refresh_if_due()
     cards, page, page_en = build()
     print(f"온도판 카드 {len(cards)}/{len(ITEMS)}개")
     if len(cards) < 4:
@@ -274,6 +300,9 @@ def main(status="draft"):
     if status == "refresh":              # 영어판이 있으면 같이 숫자 갱신(없으면 건너뜀)
         ok2, msg2 = upload.refresh_page(pg_en)
         print(("✅ " if ok2 else "ℹ️ ") + msg2)
+        if ok:                           # 12-12 오늘 했음 표시(10분 점검의 아침 갱신 안전망이 다시 안 하게)
+            from ondo.config import kst_now
+            open(MARK, "w").write(f"{kst_now():%Y-%m-%d}\n")
     return 0 if ok else 1
 
 
