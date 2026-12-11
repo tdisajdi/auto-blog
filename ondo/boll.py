@@ -402,6 +402,14 @@ def collect():
         except Exception as e:
             print(f"[boll] {key} 못 받음({type(e).__name__}) - 뺌")
             continue
+        try:      # 12-12: period=max는 마지막 거래일이 빠지는 날이 있음(코스피 12-11 빠짐 실제 확인) → 최근 1달로 덮어 보충
+            import pandas as pd
+            r = yf.Ticker(t).history(period="1mo")
+            if r is not None and len(r):
+                h = pd.concat([h, r])
+                h = h[~h.index.normalize().duplicated(keep="last")].sort_index()
+        except Exception as e:
+            print(f"[boll] {key} 최근 1달 보충 건너뜀({type(e).__name__})")
         if h is None or len(h) < 500:
             print(f"[boll] {key} 자료 부족 - 뺌")
             continue

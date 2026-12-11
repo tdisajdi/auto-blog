@@ -215,7 +215,15 @@ def build():
     cards = []
     for it in ITEMS:
         try:
-            s = card_stats(yf.Ticker(it[0]).history(period="5y")["Close"])
+            c = yf.Ticker(it[0]).history(period="5y")["Close"]
+            try:   # 12-12: 긴 기간 자료에서 마지막 거래일이 빠지는 날이 있음(코스피 12-11) → 최근 1달로 보충
+                import pandas as pd
+                r = yf.Ticker(it[0]).history(period="1mo")["Close"]
+                c = pd.concat([c, r])
+                c = c[~c.index.normalize().duplicated(keep="last")].sort_index()
+            except Exception:
+                pass
+            s = card_stats(c)
             if s:
                 cards.append((it, s))
             else:
