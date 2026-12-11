@@ -54,3 +54,18 @@ def test_page_builds_with_no_sample_marks():
     h = t8.build_html(c)
     assert "SAMPLE" not in h and "○" not in h and 'id="t8-data"' in h
     assert h.count('class="t8-mini"') == len(t8.EVENTS) and "이때 자료 없음" in h   # 1987 등은 자료 전
+
+
+def test_twin_table_offline():
+    """쌍둥이 비교표: 거래대금 1억 미만 뺌·환헤지 따로·보수 원화 계산·판단 낱말 없음."""
+    from site_pages import twin_table as tw
+    g = [{"code": "360750", "name": "TIGER 미국S&P500", "price": 100, "nav": 99.9, "r3m": 5.0, "amount": 5e10, "marcap": 9e4, "fee": 0.07},
+         {"code": "379800", "name": "KODEX 미국S&P500", "price": 100, "nav": 100.1, "r3m": 4.9, "amount": 2e10, "marcap": 4e4, "fee": 0.0099},
+         {"code": "448290", "name": "TIGER 미국S&P500(H)", "price": 100, "nav": 100, "r3m": 3.0, "amount": 3e9, "marcap": 3e3, "fee": 0.05},
+         {"code": "000001", "name": "작은 S&P500", "price": 100, "nav": 100, "r3m": 1.0, "amount": 5e7, "marcap": 10, "fee": 0.5}]
+    c = {"groups": {"S&P500": g}, "fetched": "2026-12-11 05:00 UTC"}
+    rows = tw.rows_for(c, "S&P500")
+    assert [x["code"] for x in rows] == ["360750", "379800", "448290"] and rows[0]["fee_won"] == 7000
+    h = tw.build_html(c, "S&P500", "S&P500")
+    assert "환헤지" in h and "작은" not in h and "6,010원" in h
+    assert not any(w in h for w in ("추천", "적합", "유리", "저렴"))
