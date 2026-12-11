@@ -188,7 +188,7 @@ jobs:
           git add logs 2>/dev/null || true
           git add key_alerts.json 2>/dev/null || true
           git add schedule_state.json 2>/dev/null || true
-          git add site_backup 2>/dev/null || true
+          git add site_backup lab/board_refreshed.txt 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "ℹ️ 변경 없음"
           else
@@ -305,7 +305,8 @@ jobs:
           python site_pages/schedule_tick.py || { echo "⚠️ 공개 예약 처리 실패 - 점검은 계속 진행"; echo "❌ ⚠️ 공개 예약 처리 실패" >> "$GITHUB_STEP_SUMMARY"; }
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add lab/publish_schedule.json lab/translate 2>/dev/null || true
+          python ondo/board.py refresh-if-due || echo "❌ ⚠️ 아침 갱신 안전망 실패" >> "$GITHUB_STEP_SUMMARY"   # 12-12 깃허브 아침 예약이 5~13시간 늦음
+          git add lab/publish_schedule.json lab/translate lab/board_refreshed.txt 2>/dev/null || true
           git diff --staged --quiet || (git commit -m "chore: 공개 예약 기록 ($(date -u +'%Y-%m-%d %H:%M UTC'))" -q && bash git_push_retry.sh) || true
 
       # 깃허브 자체 예약으로 돌 때만: 외부 알람(cron-job.org)이 1시간 넘게 안 불렀으면 텔레그램 알림 (watchdog.py)
