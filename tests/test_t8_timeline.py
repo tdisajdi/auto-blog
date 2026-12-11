@@ -84,3 +84,11 @@ def test_twin_publish_one_page(monkeypatch, tmp_path):
     monkeypatch.setattr(u, "upsert_page", lambda p, m: (calls.append((p["slug"], m)) or (True, "ok")))
     t.main("publish-nasdaq100")
     assert calls == [("nasdaq100-etf-compare", "publish")]
+
+
+def test_t8_short_shock_window():
+    # 12-11: 끝 날짜 없는 하락은 앞뒤 3개월만 - 5개월 뒤 더 낮은 날(2024-12)이 섞이지 않게
+    from site_pages.t8_timeline import event_stats
+    s = [("2024-03-04", 120.0), ("2024-07-11", 100.0), ("2024-08-05", 80.0), ("2024-09-02", 95.0), ("2024-12-09", 70.0)]
+    r = event_stats(s, {"d": "2024-08", "end": None, "up": False})
+    assert r["from"] == "2024-07-11" and r["to"] == "2024-08-05" and r["pct"] == -20.0

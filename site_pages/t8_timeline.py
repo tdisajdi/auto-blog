@@ -168,9 +168,11 @@ def event_stats(series, e, today=None):
     if e["up"]:
         end_ym = e["end"] if e["end"] else (None if e["end"] == "" else _add_months(e["d"], 12))
     else:
-        end_ym = e["end"] if e["end"] else (None if e["end"] == "" else _add_months(e["d"], 6))
+        end_ym = e["end"] if e["end"] else (None if e["end"] == "" else _add_months(e["d"], 2))
     end = (_month_end(end_ym).isoformat() if end_ym else "9999-12-31")
-    look = _add_months(e["d"], -12) + "-01"
+    # 12-11: 끝 날짜 없는 하락(짧은 충격)은 앞뒤 3개월만 봄 - 12개월·6개월로 보니 엔 캐리(2024-08) 코스피 칸에 2024-12 하락이,
+    # 관세(2025-04) 닛케이 칸에 2024-07 고점이 섞임. 긴 위기(끝 날짜 있음)는 그대로 12개월 전 고점(2008 리먼 → 2007-10 고점)
+    look = _add_months(e["d"], -12 if (e["up"] or e["end"]) else -3) + "-01"
     if first > start:
         return None
     look = max(look, first)            # 자료가 사건 전에 시작했으면 있는 만큼만 거슬러 봄(코스피 1996.12 → 1997 외환위기)
