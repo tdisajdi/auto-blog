@@ -85,9 +85,24 @@ def _marcap(v):
     return v * 1e8 if v < 1e7 else v
 
 
+# 12-11 첫 실행: 이름 규칙 묶음에 섹터·채권혼합·배당귀족·동일가중·액티브가 섞임(S&P500 28개 중 절반) → 쌍둥이 = 네이버 기초지수가
+# 정확히 같은 상품만. 액티브·혼합·선물은 기초지수 이름이 같아도 운용이 달라 뺌. 새 상품이 늘어도 지수 이름으로 걸러져 버팀.
+CORE = {"S&P500": "s&p500", "나스닥100": "nasdaq100", "미국 배당다우존스": "dowjonesusdividend100", "코스피200": "코스피200"}
+_NOT_TWIN = re.compile(r"액티브|혼합|선물|레버리지|인버스|커버드콜")
+
+
+def core_index(t):
+    t = re.sub(r"total return|price return|tr지수|index|지수|\(usd\)|\bpr\b|\btr\b", "", str(t or "").lower())
+    return re.sub(r"[^0-9a-z&가-힣]", "", t)
+
+
+def is_twin(x, group):
+    return core_index(x.get("index")) == CORE.get(group) and not _NOT_TWIN.search(x["name"])
+
+
 def rows_for(c, group):
-    rows = [dict(x, hedged="(H)" in x["name"], tr=bool(re.search(r"\bTR\b|TR\)", x["name"])), marcap_won=_marcap(x.get("marcap")))
-            for x in c["groups"].get(group, []) if (x.get("amount") or 0) >= MIN_AMOUNT]
+    rows = [dict(x, hedged="(H)" in x["name"], tr=bool(re.search(r"TR(\b|$)", x["name"])), marcap_won=_marcap(x.get("marcap")))
+            for x in c["groups"].get(group, []) if (x.get("amount") or 0) >= MIN_AMOUNT and is_twin(x, group)]
     for x in rows:
         x["gap"] = round((x["price"] / x["nav"] - 1) * 100, 2) if x.get("price") and x.get("nav") else None
         x["fee_won"] = round(10_000_000 * x["fee"] / 100) if x.get("fee") is not None else None
@@ -114,7 +129,7 @@ def build_html(c, group, label):
     plain, hedged = [x for x in rows if not x["hedged"]], [x for x in rows if x["hedged"]]
     asof = c["fetched"][:10].replace("-", ".")
     fees = [x["fee"] for x in rows if x.get("fee") is not None]
-    intro = (f"<p>{label} 지수를 따르는 국내 상장 ETF {len(rows)}개를 한 표에 모았습니다(하루 거래대금 1억 원 이상). "
+    intro = (f"<p>{label} 지수를 그대로 따르는 국내 상장 ETF {len(rows)}개를 한 표에 모았습니다(하루 거래대금 1억 원 이상, 액티브·채권혼합·선물형은 뺌). "
              "같은 지수를 따르면 가격이 거의 같이 움직이므로, 상품을 가르는 것은 대부분 보수·규모·거래량·괴리율 같은 숫자입니다. "
              + (f"총보수는 연 {min(fees):.4g}%에서 {max(fees):.4g}%까지이며, 1,000만 원을 1년 두면 보수 차이는 약 "
                 f"{round(10_000_000 * (max(fees) - min(fees)) / 100):,}원입니다. " if len(fees) >= 2 else "")
@@ -130,7 +145,8 @@ def build_html(c, group, label):
                  "<dt>총보수(연)</dt><dd>운용사·판매사·수탁사 보수를 합한 1년 비용 비율. 자산에서 매일 조금씩 빠지며, 이 비율 밖의 기타 비용·매매 비용은 들어 있지 않습니다.</dd>"
                  "<dt>괴리율</dt><dd>시장 가격이 ETF가 실제로 가진 자산 가치(NAV)보다 얼마나 높거나 낮은지. 0에 가까울수록 제값에 거래된다는 뜻이며, 해외 지수 상품은 시차 때문에 날마다 오르내릴 수 있습니다.</dd>"
                  "<dt>하루 거래대금</dt><dd>전 거래일에 사고판 금액. 거래가 많은 상품일수록 원하는 가격에 사고팔기 쉬운 편입니다.</dd>"
-                 "<dt>TR</dt><dd>분배금을 나눠 주지 않고 자동으로 다시 투자하는 상품. 분배금을 받는 상품과 3개월 수익률을 견줄 때는 분배 시점 차이가 섞입니다.</dd></dl>"
+                 + ("<dt>TR</dt><dd>분배금을 나눠 주지 않고 자동으로 다시 투자하는 상품. 분배금을 받는 상품과 3개월 수익률을 견줄 때는 분배 시점 차이가 섞입니다.</dd>"
+                    if any(x["tr"] for x in rows) else "") + "</dl>"
                  "<h3>표를 볼 때 주의할 점</h3><ul><li>3개월 수익률 차이에는 보수 말고도 분배금 지급 시점, 환헤지 여부, 운용 방식 차이가 섞여 있습니다.</li>"
                  "<li>하루 거래대금이 1억 원 미만인 상품은 표에서 뺐습니다.</li>"
                  '<li>같은 지수를 따르는 국내 상장 ETF끼리는 세금 계산 방식과 쓸 수 있는 계좌가 같아, 세금은 이 표의 상품을 가르는 기준이 아닙니다. 숫자는 <a href="https://ondo99.com/tax-account-numbers/">세금·계좌 숫자 한 장</a>에서 볼 수 있습니다.</li></ul></div>')
