@@ -71,3 +71,16 @@ def test_twin_table_offline():
     h = tw.build_html(c, "S&P500", "S&P500")
     assert "환헤지" in h and "작은" not in h and "헬스케어" not in h and "액티브</" not in h and "6,010원" in h
     assert not any(w in h for w in ("추천", "적합", "유리", "저렴"))
+
+
+def test_twin_publish_one_page(monkeypatch, tmp_path):
+    # 12-11 하루 1쪽씩: publish-<slug 앞부분>은 그 페이지만 공개
+    import site_pages.twin_table as t, site_pages.upload as u
+    row = lambda g, i: {"code": str(i), "name": f"{g} {i}", "price": 100, "nav": 100, "r3m": 1.0, "amount": 5e9, "marcap": 9e4, "fee": 0.1, "index": t.CORE[g]}
+    c = {"groups": {g: [row(g, i) for i in range(3)] for g in t.CORE}, "fetched": "2026-12-11 05:00 UTC"}
+    monkeypatch.setattr(t, "collect", lambda: c)
+    monkeypatch.setattr(t, "ROOT", str(tmp_path)); (tmp_path / "lab").mkdir()
+    calls = []
+    monkeypatch.setattr(u, "upsert_page", lambda p, m: (calls.append((p["slug"], m)) or (True, "ok")))
+    t.main("publish-nasdaq100")
+    assert calls == [("nasdaq100-etf-compare", "publish")]
