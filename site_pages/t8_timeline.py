@@ -29,29 +29,33 @@ YAHOO_PAGE = "https://finance.yahoo.com/quote/{t}/history/"
 # 사건(날짜·설명은 실제, 최종 목록은 주간 회의). end: None=한 시점 사건, ''=지금도 이어짐. src: (기관·언론 이름, 주소)
 EVENTS = [
     dict(d="1987-10", end=None, up=False, ko=("블랙먼데이", "프로그램 매매와 고평가 우려가 겹침", "10월 19일 하루에 미국 주가가 크게 떨어짐"),
-         src=("Federal Reserve History", "https://www.federalreservehistory.org/essays/stock-market-crash-of-1987")),
+         src=[("Federal Reserve History", "https://www.federalreservehistory.org/essays/stock-market-crash-of-1987")]),
     dict(d="1995-01", end="2000-03", up=True, ko=("닷컴 상승", "인터넷 기업에 대한 기대가 커짐", "기술주 중심으로 오래 오름"),
-         src=("Federal Reserve Bank of San Francisco", "https://www.frbsf.org/research-and-insights/publications/economic-letter/2000/10/what-happened-to-the-dot-com-boom/")),
+         src=[("Federal Reserve", "https://www.federalreserve.gov/boarddocs/speeches/1996/19961205.htm")]),
     dict(d="1997-07", end="1998-06", up=False, ko=("아시아 외환위기", "달러 빚이 많던 아시아 나라에서 돈이 빠져나감", "태국 바트화 폭락 뒤 한국은 IMF 구제금융"),
-         src=("Federal Reserve History", "https://www.federalreservehistory.org/essays/asian-financial-crisis")),
+         src=[("Federal Reserve History", "https://www.federalreservehistory.org/essays/asian-financial-crisis")]),
     dict(d="2000-03", end="2002-10", up=False, ko=("닷컴 붕괴", "이익 없는 기업 주가가 버티지 못함", "나스닥 중심으로 2년 넘게 내림"),
-         src=("Federal Reserve Bank of San Francisco", "https://www.frbsf.org/research-and-insights/publications/economic-letter/2000/10/what-happened-to-the-dot-com-boom/")),
+         src=[("NBER", "https://www.nber.org/news/business-cycle-dating-committee-announcement-july-17-2003"),
+              ("BIS", "https://www.bis.org/publ/arpdf/ar2001e1.htm")]),
     dict(d="2008-09", end="2009-03", up=False, ko=("리먼 브러더스 파산", "미국 주택 대출 부실이 금융회사로 번짐", "세계 금융시장이 함께 흔들림"),
-         src=("Federal Reserve History", "https://www.federalreservehistory.org/essays/great-recession-of-200709")),
+         src=[("Federal Reserve History", "https://www.federalreservehistory.org/essays/great-recession-of-200709")]),
     dict(d="2009-03", end=None, up=True, ko=("미국 양적완화 확대", "연준이 국채·주택채권을 대규모로 사들이기로 함", "금융위기 바닥 뒤 긴 상승의 출발점"),
-         src=("Federal Reserve", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20090318a.htm")),
+         src=[("Federal Reserve", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20090318a.htm")]),
     dict(d="2011-08", end=None, up=False, ko=("미국 신용등급 강등·유럽 재정위기", "S&P가 미국 신용등급을 처음 낮추고 남유럽 나라 빚 걱정이 커짐", "8월 초 세계 주가가 함께 내림"),
-         src=("Federal Reserve History", "https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath")),
+         src=[("BIS", "https://www.bis.org/publ/qtrpdf/r_qt1109a.htm"),
+              ("Federal Reserve History", "https://www.federalreservehistory.org/essays/great-recession-and-its-aftermath")]),
     dict(d="2015-06", end="2015-08", up=False, ko=("중국 증시 폭락", "빚을 낸 주식 투자가 몰린 뒤 거품이 꺼짐", "상하이 증시가 크게 내리고 8월 위안화 절하로 세계 시장도 흔들림"),
-         src=("IMF", "https://www.imf.org/en/News/Articles/2015/09/28/04/53/socar081415a")),
+         src=[("BIS", "https://www.bis.org/publ/qtrpdf/r_qt1509a.htm"), ("IMF", "https://www.imf.org/en/News/Articles/2015/09/28/04/53/socar081415a")]),
     dict(d="2018-03", end="2018-12", up=False, ko=("미중 무역전쟁", "미국과 중국이 서로 관세를 올림", "연말에 금리 걱정까지 겹쳐 주가가 내림"),
-         src=("USTR", "https://ustr.gov/issue-areas/enforcement/section-301-investigations/section-301-china")),
+         src=[("USTR", "https://ustr.gov/issue-areas/enforcement/section-301-investigations/section-301-china")]),
     dict(d="2020-02", end="2020-03", up=False, ko=("코로나19 폭락", "전염병으로 경제 활동이 멈춤", "몇 주 만에 크게 떨어진 뒤 빠르게 회복"),
-         src=("WHO", "https://www.who.int/director-general/speeches/detail/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020")),
+         src=[("WHO", "https://www.who.int/director-general/speeches/detail/who-director-general-s-opening-remarks-at-the-media-briefing-on-covid-19---11-march-2020"),
+              ("WHO", "https://www.who.int/news/item/27-04-2020-who-timeline---covid-19"),
+              ("Federal Reserve", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20200315a.htm")]),
     dict(d="2022-01", end="2022-10", up=False, ko=("금리 급등", "물가를 잡으려 미국 금리가 빠르게 오름", "주식과 채권이 함께 내림"),
-         src=("Federal Reserve", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm")),
+         src=[("Federal Reserve", "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm")]),
     dict(d="2022-11", end="", up=True, ko=("ChatGPT와 AI 상승", "생성형 AI 공개 뒤 반도체·빅테크에 돈이 몰림", "엔비디아 등 AI 관련주 중심으로 오름"),
-         src=("OpenAI", "https://openai.com/index/chatgpt/")),
+         src=[("OpenAI", "https://openai.com/index/chatgpt/")]),
 ]
 OVERLAY = ["1987-10", "2000-03", "2008-09", "2020-02", "2022-01"]   # 위기 겹쳐 보기(S&P 500) - 시안과 같은 다섯
 
@@ -65,22 +69,49 @@ def _yahoo_daily(ticker):
 
 
 def _check_sources():
+    """사건마다 후보 출처를 차례로 열어 처음 200인 것을 고름 + 페이지 제목(회장이 내용이 맞는지 봄). {사건 날짜: [이름, 주소, 응답, 제목]}"""
+    import re
     import requests
     out = {}
     for e in EVENTS:
-        u = e["src"][1]
+        tried = []
+        for name, u in e["src"]:
+            try:
+                r = requests.get(u, timeout=20, headers={"User-Agent": "Mozilla/5.0"}, allow_redirects=True)
+                m = re.search(r"<title[^>]*>(.*?)</title>", r.text[:20000], re.S | re.I)
+                tried.append([name, u, r.status_code, html.unescape(m.group(1)).strip()[:140] if m else ""])
+            except Exception as ex:
+                tried.append([name, u, type(ex).__name__, ""])
+            if tried[-1][2] == 200:
+                break
+        out[e["d"]] = tried
+    return out
+
+
+CROSS = {"spx": "SPY", "n225": "1321.T", "kospi": "069500.KS", "dax": "EXS1.DE"}   # 지수 숫자 대조용 ETF(같은 날 움직임)
+
+
+def _cross_check(raw):
+    """지수 TOP 하루 변동·지금 낙폭이 Yahoo 자료 오류가 아닌지, 같은 지수를 따르는 ETF의 같은 날 변동으로 대조(회장이 봄)."""
+    out = {}
+    for k, etf in CROSS.items():
         try:
-            r = requests.get(u, timeout=20, headers={"User-Agent": "Mozilla/5.0"}, allow_redirects=True)
-            out[u] = r.status_code
+            e = sorted(_yahoo_daily(etf).items())
         except Exception as ex:
-            out[u] = type(ex).__name__
+            out[k] = type(ex).__name__
+            continue
+        ch = {e[i][0]: round((e[i][1] / e[i - 1][1] - 1) * 100, 1) for i in range(1, len(e))}
+        s = sorted(raw[k].items())
+        top = top_moves(s, 5)
+        out[k] = {"etf": etf, "days": [[t["fd"], t["f"], ch.get(t["fd"])] for t in top] + [[t["rd"], t["r"], ch.get(t["rd"])] for t in top],
+                  "now": [now_stats(s)["dd"], now_stats(e)["dd"] if e else None]}
     return out
 
 
 def collect():
     raw = {k: _yahoo_daily(t) for k, t, _ in IDX}
     raw[FX[0]] = _yahoo_daily(FX[1])
-    return {"raw": raw, "src_status": _check_sources(), "fetched": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")}
+    return {"raw": raw, "src_status": _check_sources(), "cross": _cross_check(raw), "fetched": datetime.utcnow().strftime("%Y-%m-%d %H:%M UTC")}
 
 
 # ---------------------------------------------------------------- 계산(인터넷 없이 시험할 수 있게 분리)
@@ -103,7 +134,10 @@ def _add_months(ym, n):
 def _span(a, b):
     """두 날짜 사이를 '○일'(60일 미만) 또는 '약 ○개월'로."""
     days = (_d(b) - _d(a)).days
-    return f"{days}일" if days < 60 else f"약 {round(days / 30.44)}개월"
+    if days < 60:
+        return f"{days}일"
+    mo = round(days / 30.44)
+    return f"약 {mo}개월" if mo < 24 else f"약 {days / 365.25:.1f}년"
 
 
 def event_stats(series, e, today=None):
@@ -118,8 +152,9 @@ def event_stats(series, e, today=None):
         end_ym = e["end"] if e["end"] else (None if e["end"] == "" else _add_months(e["d"], 6))
     end = (_month_end(end_ym).isoformat() if end_ym else "9999-12-31")
     look = _add_months(e["d"], -12) + "-01"
-    if first > (start if e["up"] else look):
+    if first > start:
         return None
+    look = max(look, first)            # 자료가 사건 전에 시작했으면 있는 만큼만 거슬러 봄(코스피 1996.12 → 1997 외환위기)
     win = [(d, v) for d, v in series if start <= d <= end]
     if not win:
         return None
@@ -193,14 +228,16 @@ def compute(data):
     ser = {k: sorted(raw.get(k, {}).items()) for k in list(dict.fromkeys([k for k, _, _ in IDX] + [FX[0]]))}
     evs = []
     for i, e in enumerate(sorted(EVENTS, key=lambda x: x["d"]), 1):
-        evs.append(dict(e, n=i, rows={k: event_stats(ser[k], e) for k, _, _ in IDX}))
+        ok = [t for t in (data.get("src_status") or {}).get(e["d"], []) if t[2] == 200]
+        src = (ok[0][0], ok[0][1]) if ok else (e["src"][0] if not data.get("src_status") else None)
+        evs.append(dict(e, n=i, src=src, rows={k: event_stats(ser[k], e) for k, _, _ in IDX}))
     weeks = {k: weekly(ser[k]) for k in ser}
     starts = {k: ser[k][0][0] if ser[k] else None for k in ser}
     return {"events": evs, "now": {k: now_stats(ser[k]) for k, _, _ in IDX if ser[k]},
             "top": {k: top_moves(ser[k]) for k, _, _ in IDX if ser[k]},
             "weeks": weeks, "starts": starts,
             "overlay": [o for o in (overlay(ser["spx"], e) for e in EVENTS if e["d"] in OVERLAY) if o],
-            "src_status": data.get("src_status", {}), "fetched": data.get("fetched")}
+            "src_status": data.get("src_status", {}), "cross": data.get("cross", {}), "fetched": data.get("fetched")}
 
 
 # ---------------------------------------------------------------- 페이지 HTML
@@ -273,11 +310,12 @@ def build_html(c):
         lis = []
         for e in [e for e in c["events"] if e["d"].startswith(d[:3])]:
             t = e["ko"]
-            src_name, src_url = e["src"]
+            src_name, src_url = e["src"] or ("", "")
             lis.append(f'<li id="t8-e{e["n"]}" class="{"is-up" if e["up"] else "is-down"}"><div class="t8-when"><b>{e["n"]}</b><span>{_when(e)}</span></div>'
                        f'<div class="t8-body"><h3>{html.escape(t[0])}</h3><dl><dt>왜</dt><dd>{html.escape(t[1])}</dd><dt>무슨 일</dt><dd>{html.escape(t[2])}</dd></dl>'
                        + _mini(e) + f'<p class="t8-src"><button type="button" class="t8-show" data-n="{e["n"]}">그래프에서 보기 ↑</button>'
-                       f'출처: <a href="{src_url}" target="_blank" rel="noopener nofollow">{html.escape(src_name)}</a></p></div></li>')
+                       + (f'출처: <a href="{src_url}" target="_blank" rel="noopener nofollow">{html.escape(src_name)}</a>' if src_url else "")
+                       + "</p></div></li>")
         lists.append(f'<h2 class="t8-dec" id="t8-d{d}">{d}년대</h2><ol class="t8-list">' + "".join(lis) + "</ol>")
     tops = []
     for i, (k, _, name) in enumerate(IDX):
@@ -371,8 +409,9 @@ def main(mode="preview"):
     page_html = build_html(c)
     open(os.path.join(ROOT, "lab", "t8_timeline.html"), "w", encoding="utf-8").write(page_html)
     print("자료 시작:", c["starts"], "| 지금:", {k: v["dd"] for k, v in c["now"].items()}, "| 크기", len(page_html))
-    bad = {u: s for u, s in (c.get("src_status") or {}).items() if s != 200}
-    print("출처 확인:", "모두 200" if not bad else f"❌ {bad}")
+    for d, tried in (c.get("src_status") or {}).items():
+        print("출처", d, tried)
+    print("대조:", json.dumps(c.get("cross"), ensure_ascii=False))
     if mode not in ("draft", "publish"):
         return 0
     from site_pages.upload import upsert_page, refresh_page
