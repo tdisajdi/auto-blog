@@ -16,7 +16,7 @@
  },
  {
   "old": "이 수치는 시장 심리가 불안 구간에 들어섰을 때 주가가 단기적으로 상승할 확률이 통계상 높았음에도 불구하고, 최악의 경우 단기적으로 -17% 이상의 하락을 버텨내야 했다는 사실을 보여줍니다. <a href=\"https://news.google.com/rss/articles/CBMiWkFVX3lxTE5VVDhPbUVMQXRjeHc0WXZGazBqcG5yWWE1a09tN3pLZ2ZWUjUzeDZ5N2pkNkpBUXZsRGI2QmdVenlTZUhXQ3pRWVdXT2NnSkV2SGM4ZXd4dHQtdw?oc=5\" target=\"_blank\" rel=\"noopener\">한국경제</a> 보도처럼 공포 속 매수가 늘어나는 환경에서도 하방으로 -17.3% 수준의 흔들림이 발생할 수 있음을 사전 기준으로 삼는 것이 필요합니다.",
-  "new": "같은 구간에서도 평균과 가장 나빴던 경우가 이만큼 벌어져 있어, 평균 상승만 보고 하방 위험을 가볍게 보기는 어렵습니다.",
+  "new": "같은 구간에서도 평균과 가장 나빴던 경우가 이만큼 벌어져 있어, 이 통계를 볼 때는 평균 상승보다 가장 나빴던 경우의 크기를 함께 보면 됩니다.",
   "why": "'상승 확률이 높았음에도'(매수 시점 신호로 읽힘, 검토 2) 삭제 + 한국경제 기사(국내 개인 매매 기사)를 미국 VIX 통계에 붙인 오인용 제거 + -17.3% 되풀이 줄임"
  },
  {
