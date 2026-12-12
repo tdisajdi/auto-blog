@@ -128,15 +128,35 @@ def past_tbl(name, t):
             f'<table class="hx-tbl hx-past"><tr><td></td><td>체온 {b0}~{b0 + 20}°였던 날</td><td>모든 날</td></tr>{"".join(out)}</table></div></div>')
 
 
-EVENTS = {"2000-03": "닷컴 거품", "2008-10": "금융위기", "2020-03": "코로나", "2022-09": "금리 급등"}
+TIMELINE = "https://ondo99.com/market-events-timeline/"
+
+
+def events():
+    """세계 증시 연표(site_pages/t8_timeline.py)의 사건 번호를 그대로 - 두 페이지가 같은 번호로 이어지게."""
+    try:
+        sys.path.insert(0, os.path.join(ROOT, "site_pages"))
+        import t8_timeline
+        return [(k, e["d"], e["up"], e["ko"][0]) for k, e in enumerate(t8_timeline.EVENTS, 1)]
+    except Exception:  # noqa: BLE001 - 연표를 못 읽어도 줄무늬는 그림
+        return []
 
 
 def history(t, name):
     m = D["detail"][t]["months"]
     sv = strip(m, 76, lambda d: d[:4] if d[:4] in ("1990", "1995", "2000", "2005", "2010", "2015", "2020", "2025") else None)
-    ev = [(i, d) for i, (d, _) in enumerate(m) if d in EVENTS]
-    marks = "".join(f'<span class="hx-e{k % 2}" style="left:{i / len(m) * 100:.1f}%">{EVENTS[d]}</span>' for k, (i, d) in enumerate(ev))
+    idx = {d: i for i, (d, _) in enumerate(m)}
+    marks = "".join(f'<a href="{TIMELINE}" class="hx-evm hx-r{k % 2}{" is-up" if up else ""}" style="left:{idx[d] / len(m) * 100:.1f}%" title="{nm}">{k}</a>'
+                    for k, d, up, nm in events() if d in idx)
     return f'<div class="hx-hist"><p class="hx-cap">{name} · {m[0][0][:4]}년부터 달마다(그 달 평균)</p><div class="hx-ev">{marks}</div>{sv}</div>'
+
+
+def ev_legend():
+    ev = events()
+    if not ev:
+        return ""
+    items = "".join(f'<li><b class="hx-evm{" is-up" if up else ""}">{k}</b>{d[:4]}.{d[5:]} {nm}</li>' for k, d, up, nm in ev if d >= "1988")
+    return (f'<ol class="hx-evl">{items}</ol><p class="hx-evlink">사건마다 지수가 얼마나 떨어지고 되찾기까지 얼마나 걸렸는지는 '
+            f'<a href="{TIMELINE}">세계 증시 폭락·급등 연표</a>에 같은 번호로 정리해 두었습니다.</p>')
 
 
 def band_card(t, name):
@@ -164,13 +184,14 @@ document.querySelectorAll('.hx-band').forEach(function(box){
  var card=box.closest('.hx-card'),N=750,tip=document.createElement('div');tip.className='hx-tip';box.appendChild(tip);
  function draw(){
   var old=box.querySelector('svg');if(old)old.remove();
-  var W=box.clientWidth,mob=W<480,H=mob?250:300,L=mob?44:54,R=mob?40:52,T=12,S=14,B=24,s0=n-N,PH=H-T-B-S-6;
+  var W=box.clientWidth,mob=W<480,H=mob?290:420,L=mob?44:54,R=mob?40:52,T=12,S=14,B=24,s0=n-N,PH=H-T-B-S-6;
   var ys=[];for(var i=s0;i<n;i++){ys.push(up[i],lo[i],D.c[i]);}
   var y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),pd=(y1-y0)*.04;y0-=pd;y1+=pd;
   function X(i){return L+(W-L-R)*(i-s0)/(N-1);}function Y(v){return T+PH*(1-(v-y0)/(y1-y0));}
   var g=E('svg',{viewBox:'0 0 '+W+' '+H,width:W,height:H,'class':'hx-bsvg'},null);box.insertBefore(g,tip);
   var st=Math.pow(10,Math.floor(Math.log10((y1-y0)/4)));[1,2,2.5,5,10].some(function(m){if((y1-y0)/(st*m)<=5){st*=m;return true;}return false;});
   for(var v=Math.ceil(y0/st)*st;v<y1;v+=st){E('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),'class':'hx-gl'},g);var tx=E('text',{x:L-6,y:Y(v)+4,'text-anchor':'end','class':'hx-ax'},g);tx.textContent=fmt(v);}
+  if(N>300){var a0=s0;for(var i=s0+1;i<=n;i++){if(i===n||bk(D.t[i])!==bk(D.t[a0])){E('rect',{x:X(a0),y:T,width:X(Math.min(i,n-1))-X(a0)+.5,height:PH,fill:COL[bk(D.t[a0])],opacity:.15,'shape-rendering':'crispEdges'},g);a0=i;}}}
   for(var i=s0;i<n-1;i++){var c=COL[bk(D.t[i])];
    E('polygon',{points:X(i)+','+Y(up[i])+' '+(X(i+1)+.6)+','+Y(up[i+1])+' '+(X(i+1)+.6)+','+Y(lo[i+1])+' '+X(i)+','+Y(lo[i]),fill:c,'class':'hx-bq'},g);
    E('rect',{x:X(i),y:H-B-S,width:Math.max(1,X(i+1)-X(i)+.6),height:S,fill:c,'shape-rendering':'crispEdges'},g);}
@@ -194,7 +215,7 @@ document.querySelectorAll('.hx-band').forEach(function(box){
 })();
 </script>"""
 CSS = """<style>
-.hx{max-width:1120px;margin:0 auto;padding:28px 16px 40px;color:var(--o-ink)}
+.hx{color:var(--o-ink)}\n.hx-g1{display:grid;gap:26px}
 .hx-tag{font-family:Silkscreen,var(--o-px),monospace;font-size:12px;letter-spacing:.14em;background:var(--o-ink);color:#fffdf7;display:inline-block;padding:3px 8px}
 .hx h1{font-family:Galmuri11,var(--o-sans);font-weight:700;font-size:34px;line-height:1.3;margin:12px 0 8px;letter-spacing:-.01em}
 .hx-lead{font-size:16px;line-height:1.75;color:var(--o-ink-2);margin:0 0 6px;max-width:760px}
@@ -236,8 +257,12 @@ CSS = """<style>
 .hx-tile-f{font-size:12px;color:var(--o-ink-2);margin-top:6px}
 .hx-avg{font-size:14px;margin:0 0 14px}
 .hx-hist{margin:0 0 22px}
-.hx-ev{position:relative;height:20px}
-.hx-ev span{position:absolute;bottom:2px;transform:translateX(-50%);font-size:11.5px;font-weight:700;white-space:nowrap;border-bottom:2px solid var(--o-ink)}
+.hx-ev{position:relative;height:26px}
+.hx-evm{position:absolute;bottom:4px;transform:translateX(-50%);min-width:18px;height:18px;line-height:18px;text-align:center;font-family:Galmuri11,var(--o-sans);font-size:11px;font-weight:700;background:var(--o-cold);color:#fff;border:1.5px solid var(--o-ink);text-decoration:none;padding:0 1px;box-sizing:border-box}
+.hx-evm.is-up{background:var(--o-hot)}
+.hx-evl{list-style:none;margin:6px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(230px,1fr));gap:6px 14px;font-size:13.5px}
+.hx-evl li{display:flex;gap:8px;align-items:center}.hx-evl .hx-evm{position:static;transform:none;flex:none}
+.hx-evlink{font-size:14px;margin:12px 0 0}.hx-evlink a{color:var(--o-ink);font-weight:700}
 .hx-past td:nth-child(2),.hx-past td:nth-child(3){text-align:right;width:auto}
 .hx-past td:nth-child(3){font-weight:400;color:var(--o-ink-2)}
 .hx-past th{text-align:left;font-size:13px;padding:12px 0 2px;border-bottom:2px solid var(--o-ink)}
@@ -263,7 +288,7 @@ CSS = """<style>
 .hx-bcap{font-size:13px;line-height:1.65;color:var(--o-ink-2);margin:8px 0 0}
 .hx-stale{display:none;background:var(--o-hot);color:#fff;font-size:12.5px;font-weight:700;padding:1px 7px;margin-left:4px}
 .hx-how{font-size:13.5px;line-height:1.8;color:var(--o-ink-2);margin:12px 0 0;max-width:820px}
-@media(max-width:520px){.hx-ev{height:36px}.hx-ev .hx-e1{bottom:19px}.hx-sw .hx-strip{height:60px!important}.hx h1{font-size:26px}.hx-num{font-size:52px}.hx-world{grid-template-columns:1fr 1fr;gap:10px}.hx-tile-n{font-size:26px}.hx-ev span{font-size:10.5px}}
+@media(max-width:520px){.hx-evm{min-width:15px;height:15px;line-height:15px;font-size:9.5px}.hx-ev{height:42px}.hx-ev .hx-r1{bottom:23px}.hx-sw .hx-strip{height:60px!important}.hx h1{font-size:26px}.hx-num{font-size:52px}.hx-world{grid-template-columns:1fr 1fr;gap:10px}.hx-tile-n{font-size:26px}.hx-ev span{font-size:10.5px}}
 .hx-head .hx-nm{font-family:var(--o-sans);font-size:16px;letter-spacing:0;font-weight:800}.hx-nm small{font-weight:500;font-size:12.5px;margin-left:8px;opacity:.85}
 .hx-now{border:2px solid var(--o-ink);background:#fffdf7;padding:14px 16px;margin:16px 0 0;max-width:820px;box-shadow:4px 4px 0 var(--o-ink)}
 .hx-now-h,.hx-guide-h,.hx-buy-q{font-family:Galmuri11,var(--o-sans);font-weight:700;font-size:15px;margin:0 0 8px}
@@ -352,7 +377,9 @@ def render(data, past=None, chk="", standalone=False, theme_css=""):
     pre = ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
            f'<title>{TITLE.replace("&", "&amp;")} - ondo99</title><style>{theme_css}</style>') if standalone else ""
     h1 = f'<h1>{TITLE.replace("&", "&amp;")}</h1>' if standalone else ""
-    return (pre + ('' if standalone else '<!-- wp:html -->\n') + CSS + '<div class="hx">'
+    if standalone:
+        pre += '<body><main style="max-width:1200px;margin:0 auto;padding:28px 24px 40px;box-sizing:border-box">'
+    return (pre + ('' if standalone else '<!-- wp:html -->\n') + CSS + '<div class="hx" id="ondo-heat">'
         '<span class="hx-tag">ONDO HEAT INDEX</span>' + h1 +
         f'<p class="hx-lead">공포·탐욕 같은 기분 대신, 지수가 최근 10년 중 얼마나 달아오르거나 식어 있는지를 0~100°로 잽니다. '
         f'{d0[:4]}년 {int(d0[5:7])}월 {int(d0[8:])}일 종가 기준, 매일 아침 갱신. <span class="hx-stale" data-d="{d0}">갱신 늦음 - 자료가 들어오는 대로 다시 잽니다</span></p>'
@@ -361,18 +388,18 @@ def render(data, past=None, chk="", standalone=False, theme_css=""):
         f'<div class="hx-scale">{scale}</div>'
         + GUIDE +
         '<h2>온도 밴드: 가격 위에 체온을 칠한 그래프</h2>'
-        '<div class="hx-g2">' + band_card("^KS11", "코스피") + band_card("^GSPC", "S&amp;P 500") + '</div>'
+        '<div class="hx-g1">' + band_card("^KS11", "코스피") + band_card("^GSPC", "S&amp;P 500") + '</div>'
         f'<h2>세계 체온 지도</h2><p>{len(world)}개 주요 지수의 오늘 체온. 뜨거운 곳부터.</p>'
         f'<p class="hx-avg">{len(world)}개 평균 <b>{avg:.0f}°</b> · 뜨거움 {sum(w["temp"] >= 80 for w in world)}곳 · 꽁꽁 {sum(w["temp"] < 20 for w in world)}곳</p>'
         '<div class="hx-world">' + "".join(tile(w) for w in world) + '</div>'
+        + '<h2>체온 줄무늬와 큰 사건: 지난 30여 년</h2><p>한 줄이 한 달입니다. 큰 하락장마다 파란 띠가, 긴 상승장마다 붉은 띠가 이어집니다. 네모 숫자는 연표의 사건 번호(빨강 = 오른 사건, 파랑 = 내린 사건).</p>'
+        + history("^GSPC", "S&amp;P 500") + history("^KS11", "코스피") + ev_legend()
         + buy_box() +
         '<h2>더 자세히</h2>'
         '<details class="hx-more"><summary>오늘 체온은 무엇으로 쟀나요? <small>여섯 잣대별 점수</small></summary>'
         '<p class="hx-dp">체온은 성격이 다른 여섯 잣대의 평균입니다. 잣대마다 지난 10년 중 몇 번째 높이인지 0~100으로 바꿨습니다.</p>'
         '<div class="hx-g2">' + hero("^KS11") + hero("^GSPC") + '</div></details>'
-        '<details class="hx-more"><summary>지난 30여 년 체온 줄무늬 <small>한 줄 = 한 달</small></summary>'
-        '<p class="hx-dp">큰 하락장마다 파란 띠가, 긴 상승장마다 붉은 띠가 이어집니다. 줄에 손가락·마우스를 올리면 그달 체온.</p>'
-        + history("^GSPC", "S&P 500") + history("^KS11", "코스피") + '</details>'
+
         '<details class="hx-more"><summary>지금과 같은 체온이었던 과거에는? <small>석 달 뒤·1년 뒤</small></summary>'
         '<p class="hx-dp">오늘과 같은 체온 구간이었던 날들 뒤에 지수가 어떻게 움직였는지, 모든 날과 나란히.</p>'
         '<div class="hx-g2">' + past_tbl("코스피", next(w["temp"] for w in world if w["t"] == "^KS11"))
