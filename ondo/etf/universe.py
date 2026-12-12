@@ -49,6 +49,7 @@ _KR_ETF_NAMES = {}
 
 
 NAVER_KR_INFO_URL = "https://m.stock.naver.com/api/stock/{code}/integration"
+NAVER_ETF_BASIC_URL = "https://m.stock.naver.com/api/etf/{code}/basic"   # 12-12: 이름·구성종목(크롬 긁기 대신)
 
 
 def _naver_kr_pairs(data):
@@ -104,6 +105,53 @@ def _naver_kr_info(code):
     except Exception as e:
         print(f"   ⚠️ 네이버 모바일 종목 자료 실패: {type(e).__name__}")
         return {}
+
+
+def _naver_etf_basic(code):
+    """국내 ETF 이름·상위 구성종목(12-12). 크롬으로 네이버 화면 표를 긁던 것이 깃허브 서버에서 0줄이 되어(probe-ext로 확인)
+    상위 보유 종목 표가 글에서 조용히 빠졌다 → 모바일 데이터 주소의 constituentList로. 반환 (이름, [{'symbol','name','weight'(%)}]), 실패 ("", [])."""
+    try:
+        r = requests.get(NAVER_ETF_BASIC_URL.format(code=str(code).replace(".KS", "")), timeout=(8, 20),
+                         headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"})
+        if r.status_code != 200:
+            return "", []
+        data = r.json()
+        out = []
+        for c in (data.get("constituentList") or [])[:10]:
+            try:
+                w = float(c.get("constituentWeight"))
+            except (TypeError, ValueError):
+                continue
+            sym = str(c.get("itemCode") or c.get("reutersCode") or "-")
+            if re.fullmatch(r"[A-Z]+\.[A-Z]{1,2}", sym):   # 로이터 코드 'AAPL.O' → 'AAPL'
+                sym = sym.split(".")[0]
+            out.append({"symbol": sym, "name": str(c.get("itemName") or "").strip(), "weight": w})
+        return str(data.get("stockName") or "").strip(), out
+    except Exception as e:
+        print(f"   ⚠️ 네이버 모바일 ETF 구성 자료 실패: {type(e).__name__}")
+        return "", []
+
+
+def _yf_fund_parts(ticker):
+    """미국 ETF 보수(%)·상위 보유 종목(12-12, 크롬으로 야후 화면 긁던 것 대신 - 보유표가 0줄이었음). 실패 (None, [])."""
+    er, out = None, []
+    try:
+        fd = yf.Ticker(ticker).funds_data
+        ops = fd.fund_operations
+        if ops is not None and len(ops):
+            row = [i for i in ops.index if "Expense" in str(i)]
+            v = float(ops.loc[row[0]].iloc[0]) if row else None
+            er = v * 100 if v and v > 0 else None
+        th = fd.top_holdings
+        if th is not None and len(th):
+            for sym, row in th.head(10).iterrows():
+                try:
+                    out.append({"symbol": str(sym), "name": str(row.get("Name", sym)), "weight": float(row["Holding Percent"]) * 100})
+                except (TypeError, ValueError, KeyError):
+                    continue
+    except Exception as e:
+        print(f"   ⚠️ yfinance 펀드 자료 실패: {type(e).__name__}")
+    return er, out
 
 
 def _kr_etf_name(code):
