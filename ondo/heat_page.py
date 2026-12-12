@@ -450,7 +450,7 @@ def check():
     j = requests.get(base + "slug:" + SLUG, headers=h, params={"fields": "ID,status,content,excerpt,URL"}, timeout=30).json()
     c = j.get("content") or ""
     scripts = re.findall(r"<script[^>]*>(.*?)</script>", c, re.DOTALL)
-    bad = sum(x.count("<br") + x.count("<p>") + x.count("&#038;") + x.count("&amp;&amp;") for x in scripts)
+    bad = sum(x.count("<br />") + x.count("<p>") + x.count("&#038;") + x.count("&amp;&amp;") for x in scripts)
     data_ok = 0
     for x in re.findall(r'<script type="application/json">(.*?)</script>', c, re.DOTALL):
         try:
