@@ -30,20 +30,25 @@ def no_browser():
         except Exception as e:
             print(f"[probe] 크롬없음 US {t}: 실패 {type(e).__name__} {str(e)[:100]}")
     for c in KR:
-        t0 = time.time()
-        try:
-            r = requests.get(f"https://finance.naver.com/item/main.naver?code={c}", headers=UA, timeout=15)
-            r.encoding = "euc-kr"
-            h = r.text
-            name = re.search(r'<div class="wrap_company">\s*<h2>\s*<a[^>]*>([^<]+)</a>', h)
-            ms = re.search(r'id="_market_sum">([^<]+)<', h)
-            dfs = pd.read_html(StringIO(h))
-            hold = [d for d in dfs if any("종목" in str(x) for x in d.columns) and any("비중" in str(x) for x in d.columns)]
-            fee = re.search(r"(?:펀드보수|총보수)[^%]{0,80}?(\d+\.\d+)\s*%", re.sub("<[^>]+>", " ", h))
-            print(f"[probe] 크롬없음 KR {c}: HTTP {r.status_code} 이름 {name.group(1).strip() if name else None} · 시총 {ms.group(1).strip() if ms else None} · "
-                  f"보수 {fee.group(1) if fee else None} · 보유표 {len(hold[0]) if hold else 0}줄 ({time.time()-t0:.1f}s)")
-        except Exception as e:
-            print(f"[probe] 크롬없음 KR {c}: 실패 {type(e).__name__} {str(e)[:100]}")
+        srcs = {
+            "main": f"https://finance.naver.com/item/main.naver?code={c}",
+            "integ": f"https://m.stock.naver.com/api/stock/{c}/integration",
+            "etfana": f"https://m.stock.naver.com/api/stock/{c}/etfAnalysis",
+            "etfbase": f"https://m.stock.naver.com/api/etf/{c}/basic",
+            "wise": f"https://navercomp.wisereport.co.kr/v2/ETF/index.aspx?cmp_cd={c}",
+        }
+        for k, u in srcs.items():
+            t0 = time.time()
+            try:
+                r = requests.get(u, headers=UA, timeout=15)
+                if k in ("main",): r.encoding = "euc-kr"
+                h = r.text
+                i = max(h.find("구성종목"), h.find("구성자산"), h.find("CU"))
+                ctx = re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", h[i:i+400])) if i >= 0 else ""
+                keys = re.findall(r'"([a-zA-Z]{4,30})":\s*\[', h)[:12] if h.lstrip()[:1] in "{[" else []
+                print(f"[probe] KR {c} {k}: HTTP {r.status_code} {len(h)}자 구성={i>=0} 배열키={keys} 앞뒤={ctx[:160]!r} ({time.time()-t0:.1f}s)")
+            except Exception as e:
+                print(f"[probe] KR {c} {k}: 실패 {type(e).__name__} {str(e)[:100]}")
 
 
 def with_browser():
@@ -89,7 +94,7 @@ def with_browser():
 
 def main():
     no_browser()
-    with_browser()
+    # with_browser()
     return 0
 
 
