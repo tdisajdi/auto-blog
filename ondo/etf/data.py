@@ -341,24 +341,10 @@ def _suggest_next_update_date(current_date_str):
 
 
 def _create_chrome_driver():
-    print("🚀 크롬 브라우저를 실행합니다...")
-    options = Options()
-    options.add_argument("--disable-blink-features=AutomationControlled")
-    # [신규] GitHub Actions 등 디스플레이(화면)가 없는 무인 실행 환경에서는
-    # 헤드리스 모드가 아니면 크롬 자체가 실행되지 않는다. NONINTERACTIVE=1일
-    # 때 자동으로 헤드리스로 전환하고, 로컬 터미널에서 직접 돌릴 때(사람이
-    # 화면으로 로그인/발행 과정을 지켜봐야 하는 경우)는 기존처럼 창이 보이게 유지한다.
-    if os.environ.get("NONINTERACTIVE"):
-        options.add_argument("--headless=new")
-        options.add_argument("--no-sandbox")
-        options.add_argument("--disable-dev-shm-usage")
-        options.add_argument("--window-size=1920,1080")
-    try:
-        return webdriver.Chrome(service=Service(ChromeDriverManager().install()), options=options)
-    except Exception as e:
-        print(f"❌ 크롬 드라이버 초기화 실패: {type(e).__name__}: {e}")
-        print("   확인해보세요: 1) 크롬 브라우저가 설치되어 있는지, 2) 인터넷 연결 상태(드라이버 자동 다운로드 필요), 3) 방화벽/백신이 드라이버 실행을 막고 있지는 않은지.")
-        raise SystemExit(1)
+    """12-12: 크롬을 더 띄우지 않는다. 네이버·야후 화면 표 긁기가 깃허브 서버에서 보유 종목 0줄(조용한 실패)이었고,
+    드라이버 내려받기가 실패하면 SystemExit로 글 작업 전체가 멈췄다 → 같은 자료를 브라우저 없이 받음
+    (_naver_etf_basic·_naver_kr_info·_yf_fund_parts). 부르는 곳(etf_auto·explainer_engine·company)이 그대로 돌게 None을 돌려준다."""
+    return None
 
 
 def get_macro_data():
@@ -644,57 +630,11 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
             calculated_yield = f"{kr_info['_div_ttm']:.2f}%"
         if kr_info.get("_market_value"):
             aum_str = f"약 {kr_info['_market_value']} 원"
-        # 2. 메타 정보 (네이버 금융 스크래핑)
-        try:
-            driver.get(f"https://finance.naver.com/item/main.naver?code={raw_code}")
-            time.sleep(2)
-            
-            try:
-                short_name = driver.find_element(By.XPATH, "//div[@class='wrap_company']/h2/a").text
-            except Exception:
-                short_name = raw_code
-            if not short_name or short_name == raw_code:
-                # 네이버 화면을 못 읽으면 이름이 숫자 코드만 남아 환율 영향 판단(_fx_exposure_label)이 빠졌다(2026-10-31)
-                short_name = _kr_etf_name(raw_code) or raw_code
-            
-            # AUM (시가총액으로 대체)
-            try:
-                if not aum_str:
-                    market_cap_text = driver.find_element(By.ID, "_market_sum").text
-                    aum_str = f"약 {market_cap_text}억 원"
-            except Exception as e:
-                print(f"   ⚠️ AUM 스크래핑 실패: {type(e).__name__}: {e}")
-            
-            dfs = pd.read_html(StringIO(driver.page_source))
-            for df in dfs:
-                df_str = df.to_string()
-                if ("펀드보수" in df_str or "총보수" in df_str) and expense_ratio == "N/A":
-                    for _, row in df.iterrows():
-                        r_text = " ".join([str(x) for x in row.values])
-                        if "펀드보수" in r_text or "총보수" in r_text:
-                            match = re.search(r"(\d+\.\d+)\s*%", r_text)
-                            if match: expense_ratio = f"{match.group(1)}%"
-                if "분배수익률" in df_str:
-                    for _, row in df.iterrows():
-                        r_text = " ".join([str(x) for x in row.values])
-                        if "분배수익률" in r_text and not isinstance(kr_info.get("_div_ttm"), (int, float)):
-                            match = re.search(r"(\d+\.\d+)\s*%", r_text)
-                            if match: calculated_yield = f"{match.group(1)}%"
-                # 11-21 백로그 87: 네이버 표 머리글이 '구성종목(구성자산)'·'구성비중(%)'처럼 달라도 찾기(여러 줄 머리글은 이어 붙임)
-                cols = [" ".join(map(str, c)) if isinstance(c, tuple) else str(c) for c in df.columns]
-                nc = next((i for i, c in enumerate(cols) if "종목" in c), None)
-                wc = next((i for i, c in enumerate(cols) if "비중" in c), None)
-                if nc is not None and wc is not None and not top_holdings:
-                    for _, row in df.iloc[:, [nc, wc]].dropna().head(10).iterrows():
-                        try:
-                            top_holdings.append({"symbol": "-", "name": str(row.iloc[0]).strip(),
-                                                 "weight": float(str(row.iloc[1]).replace('%', '').replace(',', ''))})
-                        except (ValueError, TypeError):
-                            continue
-            if not top_holdings:
-                print("   ⚠️ 보유 종목 표 못 찾음 - 표 머리글:", [list(map(str, d.columns))[:5] for d in dfs][:8])
-        except Exception as e:
-            print(f"   ⚠️ 네이버 스크래핑 실패: {e}")
+        # 2. 이름·상위 구성종목: 네이버 모바일 ETF 자료(12-12, 크롬 화면 긁기 대신)
+        nm, top_holdings = _naver_etf_basic(raw_code)
+        short_name = nm or _kr_etf_name(raw_code) or raw_code
+        if not top_holdings:
+            print("   ⚠️ 구성종목 자료 없음 - 상위 보유 종목 표 빠짐")
 
     else:
         # ==========================================
@@ -818,20 +758,10 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
             if raw_er and raw_er > 0:
                 expense_ratio = f"{raw_er * 100:.2f}%"
             else:
-                # API 누락 시 브라우저가 야후 파이낸스 메인에서 직접 수치를 뜯어옵니다.
-                try:
-                    driver.get(f"https://finance.yahoo.com/quote/{raw_code}")
-                    # 단순 시간 대기 대신, 'Expense Ratio' 텍스트가 로드될 때까지 최대 10초 대기
-                    WebDriverWait(driver, 10).until(
-                        lambda d: re.search(r'Expense Ratio', d.page_source, re.IGNORECASE)
-                    )
-                    time.sleep(0.5) # 브라우저 렌더링 안정화 여유 시간
-                    
-                    match = re.search(r'Expense Ratio.{0,150}?(\d+\.?\d*)\s*%', driver.page_source, re.IGNORECASE | re.DOTALL)
-                    if match:
-                        expense_ratio = f"{match.group(1)}%"
-                except Exception as e:
-                    print(f"   ⚠️ 보수율 스크래핑 실패: {e}")
+                # API 누락 시 펀드 운용 자료에서(12-12, 크롬으로 야후 화면 긁던 것 대신)
+                er_pct, top_holdings = _yf_fund_parts(raw_code)
+                if er_pct:
+                    expense_ratio = f"{er_pct:.2f}%"
 
             aum_str = _get_aum_trend(raw_code)
 
@@ -848,22 +778,8 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
             except (ValueError, TypeError):
                 yield_gap = None
 
-            try:
-                driver.get(f"https://finance.yahoo.com/quote/{raw_code}/holdings")
-                time.sleep(2)
-                for df in pd.read_html(StringIO(driver.page_source)):
-                    df_str = df.to_string().lower()
-                    if 'symbol' in df_str and 'name' in df_str:
-                        w_col = [col for col in df.columns if '%' in str(col) or 'assets' in str(col).lower()][0]
-                        for _, row in df.head(5).iterrows():
-                            try:
-                                sym = str(row.get('Symbol', row.iloc[0]))
-                                top_holdings.append({"symbol": sym, "name": str(row.get('Name', row.iloc[1])), "weight": float(str(row[w_col]).replace('%', ''))})
-                            except Exception:
-                                continue
-                        break
-            except Exception as e:
-                print(f"   ⚠️ Yahoo 스크래핑 실패: {e}")
+            if not top_holdings:
+                top_holdings = _yf_fund_parts(raw_code)[1]
 
             for h in top_holdings[:3]:
                 sym = h['symbol']

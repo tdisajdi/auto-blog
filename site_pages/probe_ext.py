@@ -1,92 +1,25 @@
-"""12-12 외부 의존 점검(사용자 '불안정한 외부 기능 직접 만들 만한 것'): 셀레니움(크롬) 화면 긁기 vs 크롬 없이 받는 방법 비교.
-실행: python site_pages/upload.py probe-ext  (깃허브 실행 - 작업 환경은 Yahoo·네이버가 막힘)"""
+"""외부 의존 점검(12-12): 크롬을 뺀 ETF 자료 수집(get_etf_real_data)이 깃허브에서 실제로 채워지는지 본다.
+upload.py probe-ext로 수동 실행. 출력은 [probe] 줄."""
 import os
-import re
 import sys
 import time
-from io import StringIO
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-US = ["SPY", "SCHD", "QQQ", "JEPI"]
-KR = ["069500", "360750", "458730"]
-UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
-
-
-def no_browser():
-    import pandas as pd
-    import requests
-    import yfinance as yf
-    for t in US:
-        t0 = time.time()
-        try:
-            fd = yf.Ticker(t).funds_data
-            ops = fd.fund_operations
-            er = None
-            if ops is not None and len(ops):
-                row = [i for i in ops.index if "Expense" in str(i)]
-                er = ops.loc[row[0]].iloc[0] if row else None
-            th = fd.top_holdings
-            print(f"[probe] 크롬없음 US {t}: 보수 {er} · 보유 {len(th) if th is not None else 0}개 {list(th.index[:3]) if th is not None and len(th) else ''} ({time.time()-t0:.1f}s)")
-        except Exception as e:
-            print(f"[probe] 크롬없음 US {t}: 실패 {type(e).__name__} {str(e)[:100]}")
-    import json
-    for c in KR:
-        try:
-            j = requests.get(f"https://m.stock.naver.com/api/etf/{c}/basic", headers=UA, timeout=15).json()
-            cl = j.get("constituentList") or []
-            top = {k: v for k, v in j.items() if not isinstance(v, (list, dict))}
-            print(f"[probe] KR {c} basic: 구성 {len(cl)}개 첫둘={json.dumps(cl[:2], ensure_ascii=False)[:500].encode().hex('.')}")
-            print(f"[probe] KR {c} basic 위: {json.dumps(top, ensure_ascii=False)[:600].encode().hex('.')}")
-        except Exception as e:
-            print(f"[probe] KR {c}: 실패 {type(e).__name__} {str(e)[:100]}")
-
-
-def with_browser():
-    t0 = time.time()
-    try:
-        from ondo.etf.data import _create_chrome_driver
-        d = _create_chrome_driver()
-    except Exception as e:
-        print(f"[probe] 크롬 띄우기 실패 {type(e).__name__} {str(e)[:150]} ({time.time()-t0:.1f}s)")
-        return
-    print(f"[probe] 크롬 띄움 {time.time()-t0:.1f}s")
-    import pandas as pd
-    try:
-        for t in US:
-            t0 = time.time()
-            try:
-                d.get(f"https://finance.yahoo.com/quote/{t}")
-                time.sleep(3)
-                src = d.page_source
-                m = re.search(r'Expense Ratio.{0,150}?(\d+\.?\d*)\s*%', src, re.I | re.S)
-                d.get(f"https://finance.yahoo.com/quote/{t}/holdings")
-                time.sleep(2)
-                n = 0
-                try:
-                    n = sum(len(x) for x in pd.read_html(StringIO(d.page_source)) if "symbol" in x.to_string().lower())
-                except Exception:
-                    pass
-                print(f"[probe] 크롬 US {t}: 보수 {m.group(1) if m else None} · 보유표 {n}줄 · 주소 {d.current_url[:60]} ({time.time()-t0:.1f}s)")
-            except Exception as e:
-                print(f"[probe] 크롬 US {t}: 실패 {type(e).__name__} {str(e)[:100]}")
-        for c in KR:
-            t0 = time.time()
-            try:
-                d.get(f"https://finance.naver.com/item/main.naver?code={c}")
-                time.sleep(2)
-                hold = [x for x in pd.read_html(StringIO(d.page_source)) if any("비중" in str(y) for y in x.columns)]
-                print(f"[probe] 크롬 KR {c}: 보유표 {len(hold[0]) if hold else 0}줄 ({time.time()-t0:.1f}s)")
-            except Exception as e:
-                print(f"[probe] 크롬 KR {c}: 실패 {type(e).__name__} {str(e)[:100]}")
-    finally:
-        d.quit()
 
 
 def main():
-    no_browser()
-    # with_browser()
-    return 0
+    import etf_auto as ea
+    macro = {"us_10y": "4.1%"}
+    for t in ["069500.KS", "360750.KS", "458730.KS", "SPY", "SCHD", "JEPI"]:
+        t0 = time.time()
+        try:
+            d = ea.get_etf_real_data(t, ea._create_chrome_driver(), macro) or {}
+            h = d.get("top_holdings") or []
+            top = ", ".join(f"{x['name']}({x['symbol']}) {x['weight']:.2f}%" for x in h[:3])
+            print("[probe-hex]", f"{t}: 이름 {d.get('name')} · 보수 {d.get('expense_ratio')} · 보유 {len(h)}개 · {top} · 실적일 {d.get('earnings_info')} ({time.time()-t0:.1f}s)".encode().hex("."))
+        except BaseException as e:
+            print(f"[probe] {t}: 실패 {type(e).__name__} {str(e)[:150]}")
 
 
 if __name__ == "__main__":
-    sys.exit(main())
+    main()
