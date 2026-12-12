@@ -21,3 +21,9 @@ def test_script_has_no_ampersand():
 
 def test_bad_spec_empty():
     assert ochart.chart_html({"kind": "pie"}) == ""
+
+
+def test_script_has_no_korean():
+    # 12-12: 영어판 검사(translate.py)가 '번역에 한글이 남음'으로 멈추지 않게 - 스크립트 본문에 한글 없음
+    import re
+    assert not re.search(r"[가-힣]", ochart.BODY + ochart.RUNNER)
