@@ -26,8 +26,8 @@ def _yahoo():
 
 
 def _naver_chart():
-    from ondo.boll import naver_days
-    return len(naver_days("^KS11", 10)) > 0
+    from ondo.boll import NAVER_SYM, naver_days
+    return len(naver_days(NAVER_SYM["^KS11"], 10)) > 0     # 12-12 처음 '^KS11'을 그대로 넣어 첫 점검이 거짓 실패
 
 
 def _naver_etf():
