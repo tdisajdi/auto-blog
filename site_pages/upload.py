@@ -140,6 +140,10 @@ def hide_pages(slugs):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "seo-probe":     # 12-12 구글 노출 진단
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import seo_probe
+        sys.exit(seo_probe.main())
     if len(sys.argv) > 1 and sys.argv[1] == "gsc":     # 수동 실행 site_pages=gsc(워크플로 글자 한도 때문에 여기로)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import gsc
