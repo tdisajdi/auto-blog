@@ -27,3 +27,10 @@ def test_script_has_no_korean():
     # 12-12: 영어판 검사(translate.py)가 '번역에 한글이 남음'으로 멈추지 않게 - 스크립트 본문에 한글 없음
     import re
     assert not re.search(r"[가-힣]", ochart.BODY + ochart.RUNNER)
+
+
+def test_candle_html():
+    v = {"name": "월봉", "labels": ["2026-01-31", "2026-02-28", "2026-03-31"], "o": [10, 11, 12], "h": [12, 13, 14], "l": [9, 10, 11], "c": [11, 12, 11]}
+    h = ochart.candle_html({"title": "KODEX 가격", "unit": "원", "views": [v, dict(v, name="주봉")]})
+    assert '"kind":"candle"' in h and "o-ch-tabs" in h and "시가" in h and "Plotly" not in h
+    assert ochart.candle_html({"views": [dict(v, c=[1])]}) == ""      # 길이 안 맞는 보기는 뺌 → 없으면 빈 문자열

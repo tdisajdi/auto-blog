@@ -1,4 +1,8 @@
 2026-12-12 (회장 아침)
+■ ETF 가격 그래프 자체 캔들(사용자 '그렇게 하자 - 도트·픽셀 콘셉트')
+- 무엇: ochart.candle_html - 월봉·주봉 픽셀 버튼, 오르면 빨강·내리면 파랑 도트 몸통+잉크 테두리, 값 풍선(시가·고가·저가·종가·전 봉 대비), 끌어 확대 + 시험 / 왜: ETF 글마다 캔들 하나 때문에 Plotly 3.6MB를 받음
+- 무엇: 시안 lab/mock/ochart/candle.py·candle.html(글 1136 실제 자료, PC·휴대폰) / 왜: 모양 바뀜 - 사용자 확인 뒤 visuals.py·공개 1136·1264 적용
+
 ■ 자체 움직이는 그래프(사용자 '직접 툴 만들어서 오류 안 나게' → '일단 적용하고')
 - 무엇: 새 글 그래프를 자체 그래프로(charts.plotly_html이 ochart를 부름, 옛 Plotly판은 _plotly_html) + 시나리오 시험 기대값 / 왜: 사용자 적용 확인
 - 무엇: site_pages/ochart_migrate.py(upload.py ochart-check:all / ochart:all) - 공개 글 Plotly 그래프 자료를 그대로 꺼내 자체 그래프로, 그래프 밖 본문이 바뀌면 멈춤, 원본은 lab/patches/ochart_backup, 다시 돌리면 최신 코드로 다시 그림 + 시험 / 왜: 고칠 때 명령 한 번으로 모든 글 새 판
