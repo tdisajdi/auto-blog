@@ -1039,6 +1039,24 @@
     "ko": "작자 미상의 작품 「Cho Jae-ho from Punhyang Cho Family」(1800s). 클리블랜드 미술관 소장 자료.",
     "en": "“Cho Jae-ho from Punhyang Cho Family” (1800s) by 작자 미상. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "korea/cma-160859.jpg",
+   "crop": [
+    0.0,
+    0.058,
+    1.0,
+    0.827
+   ],
+   "url": "https://clevelandart.org/art/1999.15.1",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.289,
+   "credit": "작자 미상, Cho Hyun-myeong from Punhyang Cho Family (1800s) · CC0",
+   "about": {
+    "ko": "작자 미상의 작품 「Cho Hyun-myeong from Punhyang Cho Family」(1800s). 클리블랜드 미술관 소장 자료.",
+    "en": "“Cho Hyun-myeong from Punhyang Cho Family” (1800s) by 작자 미상. From the Cleveland Museum of Art."
+   }
   }
  ],
  "japan": [
