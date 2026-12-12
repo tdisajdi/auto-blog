@@ -1,0 +1,8 @@
+{
+ "post": "1363",
+ "status": "draft",
+ "model": "gemini-3.6-flash",
+ "log": "12-issue-sentiment.json",
+ "issues": [],
+ "patch_applied": true
+}
