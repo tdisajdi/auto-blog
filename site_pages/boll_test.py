@@ -165,3 +165,67 @@ def main_fandata():
         out[key] = fan_data([f"{i:%Y-%m-%d}" for i in h.index], [float(v) for v in h["Close"]])
     print("FANJSON:" + json.dumps(out, ensure_ascii=False, separators=(",", ":")))
     return 0
+
+
+WORLD = [("^GSPC", "S&P 500", "US"), ("^IXIC", "나스닥", "US"), ("^KS11", "코스피", "KR"), ("^KQ11", "코스닥", "KR"),
+         ("^N225", "닛케이 225", "JP"), ("^TWII", "대만 가권", "TW"), ("^HSI", "항셍", "HK"), ("000001.SS", "상하이 종합", "CN"),
+         ("^BSESN", "센섹스", "IN"), ("^GDAXI", "DAX", "DE"), ("^FTSE", "FTSE 100", "UK"), ("^FCHI", "CAC 40", "FR"),
+         ("^STOXX50E", "유로스톡스 50", "EU"), ("^AXJO", "ASX 200", "AU"), ("^GSPTSE", "TSX", "CA"), ("^BVSP", "보베스파", "BR")]
+
+
+def main_heat():
+    """체온 확인 + 시안 자료. 출력: 표(확인용) + HEATB64:base64(JSON) (깃허브가 { }를 가려서)."""
+    import base64
+    import json
+    import numpy as np
+    import yfinance as yf
+    from ondo.heat import PARTS, temps
+    out = {"world": [], "detail": {}}
+    for t, name, cc in WORLD:
+        try:
+            h = yf.Ticker(t).history(period="max")
+            h = h[h["Close"].notna()]
+            h = h[h.index >= "1985-01-01"]
+            if len(h) < 1500:
+                print(name, "자료 부족")
+                continue
+        except Exception as e:
+            print(name, "못 받음", type(e).__name__)
+            continue
+        dates = [f"{i:%Y-%m-%d}" for i in h.index]
+        c = [float(v) for v in h["Close"]]
+        tt, pct = temps(c)
+        last = len(c) - 1
+        prev5 = tt[last - 5] if last >= 5 else np.nan
+        out["world"].append({"t": t, "name": name, "cc": cc, "date": dates[-1], "close": round(c[-1], 2),
+                             "temp": round(float(tt[last]), 1), "d5": round(float(tt[last] - prev5), 1),
+                             "chg20": round((c[-1] / c[-21] - 1) * 100, 1),
+                             "parts": {k: round(float(pct[k][last]), 0) for k, _, _ in PARTS}})
+        print(f"{name:10} {dates[-1]} 체온 {tt[last]:5.1f}° (5일 전 {prev5:5.1f}) " + " ".join(f"{k}{pct[k][last]:.0f}" for k, _, _ in PARTS))
+        if t not in ("^GSPC", "^KS11"):
+            continue
+        ok = ~np.isnan(tt)
+        print(f"\n=== {name} 체온 확인 ({dates[0]}~) ===")
+        for d in ("2000-03-24", "2002-10-09", "2007-10-09", "2008-11-20", "2011-09-22", "2018-01-26", "2020-02-19", "2020-03-23",
+                  "2021-12-31", "2022-10-12", "2024-07-16", "2025-04-08"):
+            i = next((k for k, x in enumerate(dates) if x >= d), None)
+            if i is not None and ok[i]:
+                print(f"  {dates[i]} {tt[i]:5.1f}°")
+        for H in (20, 60, 250):
+            print(f" -- 앞으로 {H}거래일, 체온 구간별 --")
+            for lo in range(0, 100, 20):
+                for part, a, b in (("전체", "0", "9"), ("~2007", "0", "2008"), ("2008~", "2008", "9")):
+                    idx = [i for i in range(len(c) - H) if ok[i] and lo <= tt[i] < lo + 20 and a <= dates[i] < b]
+                    if len(idx) < 20:
+                        print(f"  {lo:2}~{lo + 20:3}° {part:6} 날 {len(idx)}")
+                        continue
+                    r = np.array([c[i + H] / c[i] - 1 for i in idx])
+                    print(f"  {lo:2}~{lo + 20:3}° {part:6} 날 {len(idx):5} 평균 {r.mean() * 100:6.2f}% 오른 비율 {(r > 0).mean() * 100:5.1f}% 최악 {r.min() * 100:6.1f}% 최고 {r.max() * 100:6.1f}%")
+        months = {}
+        for i in np.where(ok)[0]:
+            months[dates[i][:7]] = round(float(tt[i]), 1)
+        out["detail"][t] = {"months": list(months.items()),
+                            "days": [[dates[i], round(float(tt[i]), 1), round(c[i], 2)] for i in range(len(c) - 260, len(c))],
+                            "parts_days": {k: [round(float(x), 0) for x in pct[k][-260:]] for k, _, _ in PARTS}}
+    print("HEATB64:" + base64.b64encode(json.dumps(out, ensure_ascii=False).encode()).decode())
+    return 0
