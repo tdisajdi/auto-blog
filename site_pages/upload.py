@@ -140,6 +140,10 @@ def hide_pages(slugs):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] in ("heat-draft", "heat-refresh", "heat-publish"):   # 12-12 시장 체온계 페이지(publish는 사용자 확인 후만)
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from ondo import heat_page
+        sys.exit(heat_page.main(sys.argv[1][5:]))
     if len(sys.argv) > 1 and sys.argv[1] == "seo-probe":     # 12-12 구글 노출 진단
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import seo_probe
