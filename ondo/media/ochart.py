@@ -37,7 +37,7 @@ function draw(fig){var box=fig.querySelector('.o-ch-plot'),D=JSON.parse(dec(fig.
  S.forEach(function(s,si){if(hid[si])return;var c=PAL[si%4],k=S.slice(0,si).filter(function(q,qi){return !hid[qi];}).length;
   if(bar){for(var i=i0;i<=i1;i++){var v=s.values[i],bx=x(i)-gw/2+bw*k+bw*0.06,w=bw*0.88,ya=Math.min(y(0),y(v)),hh=Math.max(Math.abs(y(v)-y(0)),1);
     var r=el('rect',{x:bx,y:ya,width:w,height:hh,fill:'url(#'+fig.id+'p'+si%4+')',stroke:INK,'stroke-width':2},svg);
-    var lt=fmt(v,u,true),fs=mob?11:13;while(fs>9){if(tw(lt,fs)<=bw+2)break;fs--;}if(tw(lt,fs)<=bw+2){var lb=el('text',{x:bx+w/2,y:v>=0?ya-5:ya+hh+fs+1,'text-anchor':'middle','font-size':fs,'font-weight':600,fill:INK},svg);lb.textContent=lt;}
+    var lt=fmt(v,u,true),fs=mob?11:13;while(fs>9){if(tw(lt,fs)<=slot/nv-2)break;fs--;}if(tw(lt,fs)<=slot/nv-2){var lb=el('text',{x:bx+w/2,y:v>=0?ya-5:ya+hh+fs+1,'text-anchor':'middle','font-size':fs,'font-weight':600,fill:INK},svg);lb.textContent=lt;}
     hits.push({x0:bx,x1:bx+w,i:i,si:si});}}
   else{var pts=[];for(var i=i0;i<=i1;i++)pts.push(x(i).toFixed(1)+','+y(s.values[i]).toFixed(1));el('polyline',{points:pts.join(' '),fill:'none',stroke:c,'stroke-width':2.5,'stroke-linejoin':'round'},svg);
    if(cnt<=40){for(var i=i0;i<=i1;i++)el('rect',{x:x(i)-3,y:y(s.values[i])-3,width:6,height:6,fill:c},svg);}}});
@@ -76,8 +76,25 @@ STYLE = ("<style>figure.o-chart{position:relative;margin:28px 0}.o-chart .o-ch-t
          "</style>")
 
 
+# 12-12 적용: 워드프레스가 본문 <style>을 지우거나 줄바꿈에 <br>을 넣을 수 있어 - 모양(CSS)은 스크립트가 머리에 넣고, 스크립트는 한 줄로
+CSS = STYLE[len("<style>"):-len("</style>")]
+BODY = ("(function(){if(document.getElementById('o-ch-css'))return;var t=document.createElement('style');t.id='o-ch-css';"
+        "t.textContent=" + json.dumps(CSS) + ";document.head.appendChild(t);})();" + SCRIPT.replace("\n", ""))
+
+
+def script_html():
+    """그리는 스크립트(글에 한 번이면 됨) - text/plain 본문 + 실행기."""
+    return f'<script type="text/plain" class="o-ch-js">{BODY}</script>' + RUNNER
+
+
 def chart_html(spec):
-    """spec(charts.plotly_html와 같은 모양) → 움직이는 자체 그래프. 모양이 맞지 않으면 빈 문자열."""
+    """spec(charts.plotly_html와 같은 모양) → 움직이는 자체 그래프(스크립트 포함). 모양이 맞지 않으면 빈 문자열."""
+    f = figure_html(spec)
+    return f + script_html() if f else ""
+
+
+def figure_html(spec):
+    """그래프 자리(자료 포함)만 - 스크립트는 script_html()."""
     if not valid(spec):
         return ""
     cid = "och" + uuid.uuid4().hex[:8]
@@ -92,4 +109,4 @@ def chart_html(spec):
             f'<div class="o-ch-leg"></div><button type="button" class="o-ch-reset">전체 보기</button>'
             f'<script type="application/json" class="o-ch-data">{blob}</script>'
             + (f'<figcaption style="font-size:13px;margin-top:6px;">{title} · 자료: {src}</figcaption>' if src else f'<figcaption style="font-size:13px;margin-top:6px;">{title}</figcaption>')
-            + "</figure>" + STYLE + f'<script type="text/plain" class="o-ch-js">{SCRIPT}</script>' + RUNNER)
+            + "</figure>")

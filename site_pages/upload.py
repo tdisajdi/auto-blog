@@ -156,6 +156,10 @@ if __name__ == "__main__":
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         from site_pages import twin_table
         sys.exit(twin_table.main(sys.argv[1][11:] or "preview"))
+    if len(sys.argv) > 1 and sys.argv[1].split(":")[0] in ("ochart", "ochart-check"):     # 12-12 공개 글 Plotly → 자체 그래프
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from site_pages import ochart_migrate
+        sys.exit(ochart_migrate.main(sys.argv[1].split(":", 1)[1], apply=sys.argv[1].startswith("ochart:")))
     if len(sys.argv) > 1 and sys.argv[1] == "probe-ext":     # 12-12 외부 의존 점검(크롬 긁기 vs 크롬 없이)
         sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
         import probe_ext

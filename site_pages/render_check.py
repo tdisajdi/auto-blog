@@ -21,9 +21,12 @@ OUT = os.path.join(ROOT, "lab", "shots", "render")
 JS = r"""() => {
   const out = {issues: []};
   const plots = [...document.querySelectorAll('.js-plotly-plot')];
-  const holders = [...document.querySelectorAll('figure.ondo-chart, .ondo-chart')];
-  if (holders.length && !plots.length) out.issues.push('그래프 자리는 있는데 그래프가 안 그려짐');
-  for (const t of document.querySelectorAll('.js-plotly-plot .ytick text, .js-plotly-plot .xtick text')) {
+  const holders = [...document.querySelectorAll('figure.ondo-chart')];
+  // 12-12 자체 그래프(o-chart): 자리마다 그림(svg)이 있어야 함 - 하나라도 비면 잡음
+  const empty = holders.filter(f => !f.querySelector('.js-plotly-plot, .o-ch-plot svg')).length;
+  if (empty) out.issues.push('그래프 자리 ' + holders.length + '개 중 ' + empty + '개가 안 그려짐');
+  out.counts_charts = holders.length;
+  for (const t of document.querySelectorAll('.js-plotly-plot .ytick text, .js-plotly-plot .xtick text, .o-ch-plot text')) {
     if (/\d[eE][-+]?\d/.test(t.textContent)) { out.issues.push('그래프 눈금 지수 표기: ' + t.textContent); break; }
   }
   for (const im of document.querySelectorAll('img')) {
