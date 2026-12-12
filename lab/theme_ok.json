@@ -1,8 +1,8 @@
 {
- "hash": "58d60e3919eac44a",
- "note": "사용자 확인: 머리글 '데이터' 탭 + 바닥글 '데이터 모음' 한 줄(12-12 사용자 '일단 올려줘봐 직접 봐야겠어')",
+ "hash": "860c176c8aa50668",
+ "note": "사용자 확인: 홈 ONDO BOARD 띠 → ONDO DATA 띠 4판(제목·세 링크·ALL DATA 한 줄, 12-12 사용자 '그럼 그렇게 진행하자')",
  "shots": [
-  "pc.png",
-  "m-menu.png"
+  "home-pc.png",
+  "home-m.png"
  ]
 }
