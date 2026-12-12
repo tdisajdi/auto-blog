@@ -352,7 +352,7 @@ def render(data, past=None, chk="", standalone=False, theme_css=""):
     pre = ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
            f'<title>{TITLE.replace("&", "&amp;")} - ondo99</title><style>{theme_css}</style>') if standalone else ""
     h1 = f'<h1>{TITLE.replace("&", "&amp;")}</h1>' if standalone else ""
-    return (pre + CSS + '<div class="hx">'
+    return (pre + ('' if standalone else '<!-- wp:html -->\n') + CSS + '<div class="hx">'
         '<span class="hx-tag">ONDO HEAT INDEX</span>' + h1 +
         f'<p class="hx-lead">공포·탐욕 같은 기분 대신, 지수가 최근 10년 중 얼마나 달아오르거나 식어 있는지를 0~100°로 잽니다. '
         f'{d0[:4]}년 {int(d0[5:7])}월 {int(d0[8:])}일 종가 기준, 매일 아침 갱신. <span class="hx-stale" data-d="{d0}">갱신 늦음 - 자료가 들어오는 대로 다시 잽니다</span></p>'
@@ -378,7 +378,7 @@ def render(data, past=None, chk="", standalone=False, theme_css=""):
         '<div class="hx-g2">' + past_tbl("코스피", next(w["temp"] for w in world if w["t"] == "^KS11"))
         + past_tbl("S&P 500", next(w["temp"] for w in world if w["t"] == "^GSPC")) + '</div></details>'
         '<details class="hx-more"><summary>어떻게 재나요, 한계는? <small>방법·자료</small></summary>' + HOW + '</details>'
-        + FAQ + BAND_JS + STALE_JS + '</div>')
+        + FAQ + BAND_JS + STALE_JS + '</div>' + ('' if standalone else '\n<!-- /wp:html -->'))
 
 
 def collect():
@@ -440,7 +440,32 @@ def usable(out):
     return len(out["world"]) >= 8 and all(t in have and t in out["detail"] for t in DETAIL)
 
 
+def check():
+    """올린 페이지를 API로 다시 받아 워드프레스가 본문을 바꿨는지 확인(비공개 초안은 화면 캡처가 안 돼서)."""
+    import requests
+
+    import blog_engine as be
+    h = {"Authorization": f"Bearer {be.WP_OAUTH_TOKEN}"}
+    base = f"https://public-api.wordpress.com/rest/v1.1/sites/{be.WP_SITE_ID}/posts/"
+    j = requests.get(base + "slug:" + SLUG, headers=h, params={"fields": "ID,status,content,excerpt,URL"}, timeout=30).json()
+    c = j.get("content") or ""
+    scripts = re.findall(r"<script[^>]*>(.*?)</script>", c, re.DOTALL)
+    bad = sum(x.count("<br") + x.count("<p>") + x.count("&#038;") + x.count("&amp;&amp;") for x in scripts)
+    data_ok = 0
+    for x in re.findall(r'<script type="application/json">(.*?)</script>', c, re.DOTALL):
+        try:
+            json.loads(x)
+            data_ok += 1
+        except ValueError:
+            pass
+    print(f"[heat-check] {j.get('status')} {j.get('URL')} 길이 {len(c)} 스크립트 {len(scripts)}개 · 깨진 흔적 {bad} · 그래프 자료 읽힘 {data_ok}/2 "
+          f"· 접기 {c.count('<details')} · 요약문 {'있음' if (j.get('excerpt') or '').strip() else '없음'}")
+    return 0 if bad == 0 and data_ok == 2 else 1
+
+
 def main(mode="preview"):
+    if mode == "check":
+        return check()
     out, past = collect()
     if not usable(out):
         print(f"[heat] 자료 모자람({len(out['world'])}개) - 올리지 않음(어제 페이지 그대로, 4일 넘으면 '갱신 늦음' 표시)")
