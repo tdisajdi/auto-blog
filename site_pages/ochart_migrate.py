@@ -189,7 +189,9 @@ def main(arg, apply=True):
         new, n, probs = convert(c)
         if _outside(c) != _outside(new):
             probs.append("그래프 밖 본문이 달라짐")
-        if probs or not n:
+        if not n and not probs:
+            continue        # 12-12 1303: 바꿀 수 없는 다른 그래프(ETF 백테스트 Plotly 등)만 있는 글 - 건너뜀
+        if probs:
             bad += 1
             print(f"{p['ID']}: 멈춤 {probs or '바꿀 그래프 없음'}")
             continue
