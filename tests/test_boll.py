@@ -59,3 +59,24 @@ def test_facts_only_no_prediction_words():
 def test_ordinal_and_missing_data():
     assert [boll._ord(x) for x in (1, 2, 3, 11, 13, 21, 51)] == ["1st", "2nd", "3rd", "11th", "13th", "21st", "51st"]
     assert boll.section({}, "ko") == "" and boll.stats([("2026-01-01", 1.0)] * 30) is None
+
+
+def test_fill_recent_naver_adds_missing_day():
+    """12-12: 야후에 코스피 마지막 거래일이 없을 때 네이버 일봉으로 이어 붙임(거래량 단위는 겹치는 날 비율)."""
+    from unittest import mock
+    import pandas as pd
+    tz = "Asia/Seoul"
+    idx = pd.DatetimeIndex([pd.Timestamp(d, tz=tz) for d in ["2026-12-09", "2026-12-10"]])
+    h = pd.DataFrame({"Close": [5260.88, 5351.09], "Volume": [404684000.0, 520664000.0]}, index=idx)
+    text = '[["날짜"],\n["20261209", 1, 2, 3, 5260.88, 202342, 0.0],\n["20261210", 1, 2, 3, 5351.09, 260332, 0.0],\n["20261211", 5139.76, 5192.66, 5064.08, 5064.32, 213598, 0.0]]'
+    resp = mock.Mock(status_code=200, text=text)
+    yt = mock.Mock(); yt.history.return_value = h.iloc[:0]
+    with mock.patch("requests.get", return_value=resp), mock.patch("yfinance.Ticker", return_value=yt):
+        out = boll.fill_recent("^KS11", h)
+        same = boll.fill_recent("^GSPC", h)
+    assert [f"{i:%Y-%m-%d}" for i in out.index] == ["2026-12-09", "2026-12-10", "2026-12-11"]
+    assert out["Close"].iloc[-1] == 5064.32
+    assert abs(out["Volume"].iloc[-1] - 213598 * 2000) < 1
+    assert len(same) == 2
+    with mock.patch("requests.get", side_effect=OSError), mock.patch("yfinance.Ticker", return_value=yt):
+        assert len(boll.fill_recent("^KS11", h)) == 2

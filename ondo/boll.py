@@ -393,6 +393,71 @@ def resample(daily, vols, tf):
     return [(d, c) for _, d, c in out], ov
 
 
+NAVER_CHART = ("https://m.stock.naver.com/front-api/external/chart/domestic/info"
+               "?symbol={sym}&requestType=1&startTime={a}&endTime={b}&timeframe=day")
+NAVER_SYM = {"^KS11": "KOSPI"}
+
+
+def naver_days(sym, days=40):
+    """네이버 일봉 [(YYYY-MM-DD, 종가, 거래량)] - 실패하면 []. 응답이 따옴표 섞인 표 글자라 숫자 줄만 골라 읽는다."""
+    import datetime as dt
+    import re
+    import requests
+    b = dt.date.today() + dt.timedelta(days=1)
+    a = b - dt.timedelta(days=days)
+    try:
+        r = requests.get(NAVER_CHART.format(sym=sym, a=f"{a:%Y%m%d}", b=f"{b:%Y%m%d}"), timeout=(8, 20),
+                         headers={"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 Chrome/120 Safari/537.36"})
+        if r.status_code != 200:
+            return []
+        out = []
+        for m in re.finditer(r'\["(\d{8})",\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+),\s*([\d.]+)', r.text):
+            d = m.group(1)
+            out.append((f"{d[:4]}-{d[4:6]}-{d[6:]}", float(m.group(5)), float(m.group(6))))
+        return out
+    except Exception as e:
+        print(f"[boll] 네이버 일봉 못 받음({type(e).__name__})")
+        return []
+
+
+def fill_recent(t, h):
+    """12-12: 야후 긴 기간 자료에서 마지막 거래일이 빠지는 날이 있다(코스피 12-11 - max·1mo 둘 다 없음 실제 확인).
+    ① 최근 1달로 덮어 보충 ② 코스피는 그래도 빠진 날을 네이버 일봉으로 이어 붙임(거래량은 겹치는 날의 비율로 단위를 맞춤)."""
+    import pandas as pd
+    import yfinance as yf
+    try:
+        r = yf.Ticker(t).history(period="1mo")
+        if r is not None and len(r):
+            h = pd.concat([h, r])
+            h = h[~h.index.normalize().duplicated(keep="last")].sort_index()
+    except Exception as e:
+        print(f"[boll] {t} 최근 1달 보충 건너뜀({type(e).__name__})")
+    if t not in NAVER_SYM or h is None or not len(h):
+        return h
+    try:
+        return _naver_fill(h, NAVER_SYM[t], t)
+    except Exception as e:      # 보충이 깨져도 야후 자료는 그대로
+        print(f"[boll] {t} 네이버 보충 실패({type(e).__name__}) - 야후 자료만")
+        return h
+
+
+def _naver_fill(h, sym, t):
+    import pandas as pd
+    nv = naver_days(sym)
+    have = {f"{i:%Y-%m-%d}": i for i in h.index}
+    last = max(have)
+    ratios = [float(h.loc[have[d], "Volume"]) / v for d, _, v in nv if d in have and v > 0 and h.loc[have[d], "Volume"] > 0]
+    ratio = sorted(ratios)[len(ratios) // 2] if ratios else 0.0
+    new = [(d, c, v) for d, c, v in nv if d > last]
+    if not new:
+        return h
+    tz = h.index.tz
+    idx = pd.DatetimeIndex([pd.Timestamp(d, tz=tz) for d, _, _ in new])
+    add = pd.DataFrame({"Close": [c for _, c, _ in new], "Volume": [v * ratio for _, _, v in new]}, index=idx)
+    print(f"[boll] {t} 야후에 없는 {len(new)}일을 네이버로 보충: {[d for d, _, _ in new]}")
+    return pd.concat([h, add]).sort_index()
+
+
 def collect():
     import yfinance as yf
     data = {}
@@ -402,14 +467,7 @@ def collect():
         except Exception as e:
             print(f"[boll] {key} 못 받음({type(e).__name__}) - 뺌")
             continue
-        try:      # 12-12: period=max는 마지막 거래일이 빠지는 날이 있음(코스피 12-11 빠짐 실제 확인) → 최근 1달로 덮어 보충
-            import pandas as pd
-            r = yf.Ticker(t).history(period="1mo")
-            if r is not None and len(r):
-                h = pd.concat([h, r])
-                h = h[~h.index.normalize().duplicated(keep="last")].sort_index()
-        except Exception as e:
-            print(f"[boll] {key} 최근 1달 보충 건너뜀({type(e).__name__})")
+        h = fill_recent(t, h)
         if h is None or len(h) < 500:
             print(f"[boll] {key} 자료 부족 - 뺌")
             continue
