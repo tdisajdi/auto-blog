@@ -52,5 +52,20 @@
   "new": "공포 지수 한 숫자보다 과거 낙폭과 상품별 5년 성적이 흔들림을 더 구체적으로 보여 줍니다.",
   "why": "'낙폭 한계' 오독 + 권유형 '확인하세요' 제거",
   "applied": true
+ },
+ {
+  "old": "<p>S&P 500 옵션 가격으로 계산한 '앞으로 30일 동안 예상되는 흔들림의 크기'를 뜻하는 VIX(",
+  "new": "<p>VIX(",
+  "why": "회장 읽기: VIX 뜻이 괄호 풀이와 두 번 되풀이"
+ },
+ {
+  "old": "배당수익률 0.48%를 형성하고 있습니다.",
+  "new": "배당수익률 0.48%입니다.",
+  "why": "회장 읽기: 어색한 '형성'"
+ },
+ {
+  "old": "<li><a href=\"https://news.google.com/rss/articles/CBMiUkFVX3lxTE1yX2dQcXlaY2tfS2l4UlZwMzRrU0ZadEE2N3BUOXYtTkNya010Y1BOUUtCemZyWXlsWTdJaTB5M3NpdkxkeHBmMktybU8yLVRZSVE?oc=5\" target=\"_blank\" rel=\"noopener\">매일경제 마켓</a> - 나스닥-블록체인, 미국 증권 토큰화 시대 열렸다[엠블록레터] - 매일경제 마켓</li>",
+  "new": "",
+  "why": "회장 읽기: 본문과 관계없는 뉴스(증권 토큰화)가 출처 목록에 있음"
  }
 ]
