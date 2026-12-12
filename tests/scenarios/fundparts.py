@@ -57,3 +57,10 @@ test_naver_basic_fail_is_empty()
 test_yf_fund_parts()
 test_no_browser_left()
 print("fundparts ok")
+# 12-12 주간 점검의 ETF 빈 칸 검사
+import etf_auto as ea
+from ondo.checks import weekly
+ea.get_etf_real_data = lambda t, d, m: {"name": "KODEX 200", "expense_ratio": "0.15%", "top_holdings": [{}] * 10} if t.endswith(".KS") else {"name": "SPY", "expense_ratio": "N/A", "top_holdings": []}
+r = weekly.check_etf_fields()
+assert r[0] == "ETF 069500.KS ✅" and "보수·보유 종목" in r[1] and "❌" in r[1], r
+print("fundparts weekly ok")

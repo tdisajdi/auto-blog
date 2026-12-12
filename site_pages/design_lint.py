@@ -9,7 +9,8 @@ theme_push.py approve 가 먼저 돌리고, 걸리면 확인 기록을 남기지
 막는 것(전부 실제로 어긴 일에서 나옴):
  1 색: theme/ondo.css :root 색(대표색·잉크·종이) 밖의 새 색 - 11-25 시안에 차가운 회색 #e3e8f2·#fbfcfe·#8a96b0
  2 도트 글자는 영어만: o-px 계열 요소에 한글 - 11-25 'DATA · 눌러서 보기'
- 3 움직이는 그래프 유지: 그래프(ondo-chart·js-plotly-plot)를 숨기거나 지우거나 갈아끼움 - 11-25 정지 도트 막대 시안
+ 3 움직이는 그래프 유지: 그래프(ondo-chart·js-plotly-plot)를 숨기거나 지우거나 갈아끼움 - 11-25 정지 도트 막대 시안,
+   12-12 그래프를 정지 SVG로 바꾼 시안(회장 2번째, 줄 검사가 '숨김'만 봐서 못 잡음 → 파일 통째로: ondo-chart인데 Plotly가 없으면)
 """
 import os
 import re
@@ -93,7 +94,11 @@ def run(files=None):
         for f in files:
             if f.endswith(".css"):
                 probs += comments_closed(open(f, encoding="utf-8").read(), f + ":")
-            probs += lint_lines([(i + 1, l) for i, l in enumerate(open(f, encoding="utf-8").read().split("\n"))], f + ":")
+            text = open(f, encoding="utf-8").read()
+            probs += lint_lines([(i + 1, l) for i, l in enumerate(text.split("\n"))], f + ":")
+            if re.search(r"class=[\"'][^\"']*\bondo-chart\b", text) and "Plotly" not in text:
+                probs.append(f"{f}: 그래프(ondo-chart)가 움직이는 그래프(Plotly)가 아님 - 정지 그림으로 바꾸지 않는다, "
+                             "색·격자·제목 느낌만 콘셉트에 맞춤(DESIGN_NOTES 데이터 층)")
     else:
         probs = lint_lines(added_since_ok())
         css = os.path.join(ROOT, "theme", "ondo.css") if "ROOT" in globals() else "theme/ondo.css"

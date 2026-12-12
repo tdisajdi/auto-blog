@@ -21,14 +21,30 @@ TOPICS = [   # (말 속 낱말, 칸 머리에 든 말)
 ]
 
 
+WATCH = re.compile(r"(^|/)(lab/mock/|design/|theme/)|ondo/media/charts\.py$")
+
+
 def main():
     try:
-        prompt = json.load(sys.stdin).get("prompt", "")
+        ev = json.load(sys.stdin)
     except Exception:
         return
-    if "task-notification" in prompt or prompt.lstrip().startswith("<system"):
-        return
+    tool = "--tool" in sys.argv
+    if tool:
+        # 12-12: 사용자 말에 디자인 낱말이 없어도 회장이 스스로 시안을 만들 때(그래프 SVG 시안 - '움직이는 그래프 유지'를 2번째 어김)
+        # → 시안·디자인·테마·그래프 파일을 쓰는 순간에도 그 칸을 띄운다(콘셉트 칸은 늘)
+        ti = ev.get("tool_input") or {}
+        fp = str(ti.get("file_path") or "")
+        if not WATCH.search(fp.replace("\\", "/")):
+            return
+        prompt = fp + " " + str(ti.get("content") or ti.get("new_string") or "")[:4000]
+    else:
+        prompt = ev.get("prompt", "")
+        if "task-notification" in prompt or prompt.lstrip().startswith("<system"):
+            return
     heads = [h for p, h in TOPICS if re.search(p, prompt, re.I)]
+    if tool and "콘셉트" not in heads:
+        heads.append("콘셉트")
     if not heads:
         return
     path = os.path.join(os.environ.get("CLAUDE_PROJECT_DIR", "."), "design", "DESIGN_NOTES.txt")
@@ -41,8 +57,11 @@ def main():
     for a, b in zip(starts, starts[1:]):
         if lines[a].startswith("[순서") or any(h in lines[a] for h in heads):
             out += [l for l in lines[a:b] if l.strip()]
-    print(f"[디자인 규칙 자동 알림 - 주제: {', '.join(heads)} / design/DESIGN_NOTES.txt에서]")
-    print("\n".join(out[:70]))
+    msg = f"[디자인 규칙 자동 알림 - 주제: {', '.join(heads)} / design/DESIGN_NOTES.txt에서]\n" + "\n".join(out[:70])
+    if tool:
+        print(json.dumps({"hookSpecificOutput": {"hookEventName": "PostToolUse", "additionalContext": msg}}, ensure_ascii=False))
+    else:
+        print(msg)
 
 
 main()
