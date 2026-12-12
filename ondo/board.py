@@ -310,6 +310,8 @@ def main(status="draft"):
             sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
             from ondo import heat_page
             print("시장 체온계:", "갱신" if heat_page.main("refresh") == 0 else "건너뜀(어제 값 그대로)")
+            from site_pages import data_hub          # 데이터 모음의 오늘 체온 숫자도 같이
+            print("데이터 모음:", "갱신" if data_hub.main("refresh") == 0 else "건너뜀")
         except Exception as e:
             print("시장 체온계 갱신 건너뜀:", type(e).__name__)
         if ok:                           # 12-12 오늘 했음 표시(10분 점검의 아침 갱신 안전망이 다시 안 하게)

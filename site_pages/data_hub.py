@@ -86,6 +86,10 @@ def render():
 
 
 def main(mode="preview"):
+    if mode != "preview" and not os.path.exists(os.path.join(ROOT, "lab", "heat.json")):   # 체온 숫자(따로 실행할 때)
+        sys.path.insert(0, ROOT)
+        from ondo import heat_page
+        heat_page.main("preview")
     html = render()
     if mode == "preview":
         print(html[:300])
