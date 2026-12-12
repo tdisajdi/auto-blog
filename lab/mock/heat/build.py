@@ -40,22 +40,20 @@ def thermo(t, h=230):
     return "".join(s)
 
 
-def strip(rows, w, h, lab_every):
-    """rows: [(날짜, 체온)] → 픽셀 줄무늬 SVG(칸마다 풍선 제목)."""
+def strip(rows, h, lab_every):
+    """rows: [(날짜, 체온)] → 픽셀 줄무늬(칸마다 풍선 제목) + 아래 HTML 눈금(휴대폰에서도 글자가 작아지지 않게)."""
     n = len(rows)
-    cw = w / n
-    s = [f'<svg viewBox="0 0 {w} {h + 16}" class="hx-strip" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="체온 줄무늬">']
+    s = [f'<svg viewBox="0 0 {n} 10" class="hx-strip" style="height:{h}px" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="체온 줄무늬">']
     for i, (d, t) in enumerate(rows):
-        s.append(f'<rect x="{i * cw:.2f}" y="0" width="{cw + .6:.2f}" height="{h}" fill="{COL[b(t)]}"><title>{d} · {t:.0f}°</title></rect>')
-    s.append(f'<rect x="0" y="0" width="{w}" height="{h}" fill="none" stroke="#18202c" stroke-width="2"/>')
-    prev = None
+        s.append(f'<rect x="{i}" y="0" width="1.05" height="10" fill="{COL[b(t)]}"><title>{d} · {t:.0f}°</title></rect>')
+    s.append("</svg>")
+    ax, prev = [], None
     for i, (d, t) in enumerate(rows):
         key = lab_every(d)
-        if key and key != prev and 10 < i * cw < w - 20:
-            s.append(f'<line x1="{i * cw:.1f}" x2="{i * cw:.1f}" y1="{h}" y2="{h + 4}" stroke="#18202c"/>'
-                     f'<text x="{i * cw:.1f}" y="{h + 14}" text-anchor="middle" class="hx-ax">{key}</text>')
+        if key and key != prev and 0.03 < i / n < 0.97:
+            ax.append(f'<span style="left:{i / n * 100:.2f}%">{key}</span>')
         prev = key if key else prev
-    return "".join(s) + "</svg>"
+    return '<div class="hx-sw">' + "".join(s) + '</div><div class="hx-axis">' + "".join(ax) + "</div>"
 
 
 def say(p):
@@ -74,7 +72,7 @@ def hero(t):
     d5 = w["d5"]
     rows = "".join(f'<tr><td><b>{nm}</b><small>{hp}</small></td><td>{cells(w["parts"][k])}</td><td>{w["parts"][k]:.0f}</td></tr>' for k, nm, hp in PARTS)
     days = D["detail"][t]["days"]
-    yr = strip([(d, v) for d, v, _ in days], 600, 34, lambda d: f"{int(d[5:7])}월" if d[5:7] in ("01", "04", "07", "10") else None)
+    yr = strip([(d, v) for d, v, _ in days], 30, lambda d: f"{int(d[5:7])}월" if d[5:7] in ("01", "04", "07", "10") else None)
     return (f'<div class="hx-card"><div class="hx-head">{w["name"]}<span>HEAT · {w["date"].replace("-", ".")}</span></div><div class="hx-body">'
             f'<div class="hx-top">{thermo(tt)}<div><div class="hx-num">{tt:.1f}<small>°</small></div>'
             f'<span class="hx-chip" style="background:{COL[b(tt)]};color:{"#18202c" if b(tt) in (1, 2, 3) else "#fff"}">{WORD[b(tt)]}</span>'
@@ -120,8 +118,9 @@ EVENTS = {"2000-03": "닷컴 거품", "2008-10": "금융위기", "2020-03": "코
 
 def history(t, name):
     m = D["detail"][t]["months"]
-    sv = strip(m, 1000, 70, lambda d: d[:4] if d[:4] in ("1990", "1995", "2000", "2005", "2010", "2015", "2020", "2025") else None)
-    marks = "".join(f'<span style="left:{i / len(m) * 100:.1f}%">{EVENTS[d]}</span>' for i, (d, _) in enumerate(m) if d in EVENTS)
+    sv = strip(m, 76, lambda d: d[:4] if d[:4] in ("1990", "1995", "2000", "2005", "2010", "2015", "2020", "2025") else None)
+    ev = [(i, d) for i, (d, _) in enumerate(m) if d in EVENTS]
+    marks = "".join(f'<span class="hx-e{k % 2}" style="left:{i / len(m) * 100:.1f}%">{EVENTS[d]}</span>' for k, (i, d) in enumerate(ev))
     return f'<div class="hx-hist"><p class="hx-cap">{name} · {m[0][0][:4]}년부터 달마다(그 달 평균)</p><div class="hx-ev">{marks}</div>{sv}</div>'
 
 
@@ -148,7 +147,7 @@ CSS = """<style>
 .hx-num small{font-size:34px;vertical-align:top}
 .hx-chip{display:inline-block;margin:8px 0 0;padding:3px 10px;font-weight:800;font-size:14px;border:2px solid var(--o-ink)}
 .hx-d5{font-size:13.5px;color:var(--o-ink-2);margin:8px 0 2px}
-.hx-up{color:#c8322a}.hx-dn{color:#2a55d6}
+.hx-up{color:var(--o-hot)}.hx-dn{color:var(--o-cold)}
 .hx-say{font-size:13.5px;line-height:1.6;margin:4px 0 0}
 .hx-tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin:8px 0 6px}
 .hx-tbl td{padding:6px 2px;border-bottom:1px dashed var(--o-line);vertical-align:middle}
@@ -157,7 +156,9 @@ CSS = """<style>
 .hx-c{display:inline-flex;gap:2px}.hx-c i{box-sizing:border-box;width:11px;height:11px;border:1px solid var(--o-ink);background:#fffdf7;display:block}
 .hx-c2 i{width:calc((100% - 18px)/10);height:9px;flex:none}.hx-c2{display:flex;width:100%}
 .hx-cap{font-size:12.5px;font-weight:700;color:var(--o-ink-2);margin:12px 0 5px}
-.hx-strip{width:100%;height:auto;display:block}
+.hx-sw{border:2px solid var(--o-ink);line-height:0}.hx-strip{width:100%;display:block}
+.hx-axis{position:relative;height:18px}.hx-axis span{position:absolute;transform:translateX(-50%);font-size:11px;color:#5c6575;top:3px}
+.hx-axis span:before{content:'';position:absolute;left:50%;top:-3px;height:3px;border-left:1px solid var(--o-ink)}
 .hx-ax{font-size:11px;fill:#5c6575}
 .hx-world{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
 .hx-tile{background:#fffdf7;border:2px solid var(--o-ink);padding:10px 11px 9px;box-shadow:4px 4px 0 var(--o-ink)}
@@ -168,13 +169,13 @@ CSS = """<style>
 .hx-tile-f{font-size:12px;color:var(--o-ink-2);margin-top:6px}
 .hx-avg{font-size:14px;margin:0 0 14px}
 .hx-hist{margin:0 0 22px}
-.hx-ev{position:relative;height:18px}
-.hx-ev span{position:absolute;transform:translateX(-50%);font-size:11.5px;font-weight:700;white-space:nowrap;border-bottom:2px solid var(--o-ink)}
+.hx-ev{position:relative;height:20px}
+.hx-ev span{position:absolute;bottom:2px;transform:translateX(-50%);font-size:11.5px;font-weight:700;white-space:nowrap;border-bottom:2px solid var(--o-ink)}
 .hx-past td:nth-child(2),.hx-past td:nth-child(3){text-align:right;width:auto}
 .hx-past td:nth-child(3){font-weight:400;color:var(--o-ink-2)}
 .hx-past th{text-align:left;font-size:13px;padding:12px 0 2px;border-bottom:2px solid var(--o-ink)}
 .hx-how{font-size:13.5px;line-height:1.8;color:var(--o-ink-2);margin:12px 0 0;max-width:820px}
-@media(max-width:520px){.hx h1{font-size:26px}.hx-num{font-size:52px}.hx-world{grid-template-columns:1fr 1fr;gap:10px}.hx-tile-n{font-size:26px}.hx-ev span{font-size:10.5px}}
+@media(max-width:520px){.hx-ev{height:36px}.hx-ev .hx-e1{bottom:19px}.hx-sw .hx-strip{height:60px!important}.hx h1{font-size:26px}.hx-num{font-size:52px}.hx-world{grid-template-columns:1fr 1fr;gap:10px}.hx-tile-n{font-size:26px}.hx-ev span{font-size:10.5px}}
 </style>"""
 HOW = ('<p class="hx-how"><b>어떻게 재나</b> 지수마다 성격이 다른 여섯 잣대(추세·모멘텀·밴드 위치·RSI·고점 거리·잔잔함)를 '
        '각각 지난 10년(2,520거래일) 중 몇 번째 높이인지 0~100으로 바꾼 뒤 평균한 값이 체온입니다. 그날까지의 자료만 쓰고, 매일 아침 전 거래일 종가로 다시 잽니다. '
