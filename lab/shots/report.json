@@ -490,6 +490,10 @@
   "overflow": 0,
   "lowContrast": []
  },
+ "map-desk": {
+  "overflow": 0,
+  "lowContrast": []
+ },
  "post-mock-desk": {
   "overflow": 0,
   "lowContrast": [
@@ -991,6 +995,10 @@
   ]
  },
  "data-mobile": {
+  "overflow": 0,
+  "lowContrast": []
+ },
+ "map-mobile": {
   "overflow": 0,
   "lowContrast": []
  },
