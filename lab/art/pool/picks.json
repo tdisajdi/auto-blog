@@ -531,6 +531,24 @@
     "ko": "John Frederick Kensett의 작품 「View near Newport」(1860s). 클리블랜드 미술관 소장 자료.",
     "en": "“View near Newport” (1860s) by John Frederick Kensett. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-115050.jpg",
+   "crop": [
+    0.397,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1935.217",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 0.874,
+   "credit": "John Henry Twachtman, Storm Clouds (1880) · CC0",
+   "about": {
+    "ko": "John Henry Twachtman의 작품 「Storm Clouds」(1880). 클리블랜드 미술관 소장 자료.",
+    "en": "“Storm Clouds” (1880) by John Henry Twachtman. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
