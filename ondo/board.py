@@ -215,14 +215,8 @@ def build():
     cards = []
     for it in ITEMS:
         try:
-            c = yf.Ticker(it[0]).history(period="5y")["Close"]
-            try:   # 12-12: 긴 기간 자료에서 마지막 거래일이 빠지는 날이 있음(코스피 12-11) → 최근 1달로 보충
-                import pandas as pd
-                r = yf.Ticker(it[0]).history(period="1mo")["Close"]
-                c = pd.concat([c, r])
-                c = c[~c.index.normalize().duplicated(keep="last")].sort_index()
-            except Exception:
-                pass
+            from ondo.boll import fill_recent   # 12-12: 마지막 거래일 빠짐 보충(1달·코스피는 네이버)
+            c = fill_recent(it[0], yf.Ticker(it[0]).history(period="5y"))["Close"].dropna()
             s = card_stats(c)
             if s:
                 cards.append((it, s))
