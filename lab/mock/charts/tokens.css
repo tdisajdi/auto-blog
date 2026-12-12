@@ -1,0 +1,20 @@
+
+  --o-ink: #18202c;
+  --o-ink-2: #4a5568;
+  --o-ink-3: #5c6575;
+  --o-paper: #f7f4ec;
+  --o-card: #fffdf7;
+  --o-line: #e3dccb;
+  --o-navy: #10203b;
+  --o-navy-2: #1a2e52;
+  --o-navy-3: #2a4373;
+  --o-cold: #3d6dff;
+  --o-cool: #2bb3c0;
+  --o-mild: #f4c44e;
+  --o-warm: #ff8a3d;
+  --o-hot: #ec4a37;
+  --o-px: 'Silkscreen', 'Courier New', monospace;
+  --o-sans: 'Pretendard Variable', Pretendard, -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', sans-serif;
+  --o-wrap: 1200px;
+  --o-read: 720px;
+  --o-grad: linear-gradient(90deg, var(--o-cold), var(--o-cool), var(--o-mild), var(--o-warm), var(--o-hot));
