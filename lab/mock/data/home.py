@@ -5,16 +5,11 @@ from pathlib import Path
 HERE = Path(__file__).resolve().parent
 ROOT = HERE.parent.parent.parent
 sys.path.insert(0, str(ROOT))
-from site_pages import theme_push
+from site_pages import theme_push, data_band
 
 OLD = '<section class="o-boardband o-ko">'
-NEW = ('<section class="o-boardband o-ko"><div class="o-wrap"><div><span class="o-px">ONDO DATA</span>'
-       '<p>직접 계산해 매일 갱신하는 시장 숫자 모음이에요. 코스피·S&amp;P 500은 지금 몇 도인지, 환율·금리는 지난 1년 중 어디쯤인지, 큰 폭락·급등은 언제였는지.</p>'
-       '<p class="o-dl"><a href="https://ondo99.com/market-heat-index/">시장 체온계 →</a><a href="https://ondo99.com/ondo-board/">온도판 →</a>'
-       '<a href="https://ondo99.com/market-events-timeline/">증시 폭락·급등 연표 →</a></p></div>'
-       '<div class="o-scale" aria-hidden="true"></div><a class="o-btn" href="https://ondo99.com/data/">ALL DATA</a></div></section>')
-CSS = ('.o-boardband p.o-dl{margin-top:12px;display:flex;gap:8px 20px;flex-wrap:wrap}'
-       '.o-boardband p.o-dl a{font-weight:700;color:var(--o-ink);text-decoration:underline;text-underline-offset:3px}')
+NEW = data_band.html()
+CSS = data_band.CSS
 
 
 def swap(t):
