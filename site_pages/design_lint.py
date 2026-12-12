@@ -96,8 +96,8 @@ def run(files=None):
                 probs += comments_closed(open(f, encoding="utf-8").read(), f + ":")
             text = open(f, encoding="utf-8").read()
             probs += lint_lines([(i + 1, l) for i, l in enumerate(text.split("\n"))], f + ":")
-            if re.search(r"class=[\"'][^\"']*\bondo-chart\b", text) and "Plotly" not in text:
-                probs.append(f"{f}: 그래프(ondo-chart)가 움직이는 그래프(Plotly)가 아님 - 정지 그림으로 바꾸지 않는다, "
+            if re.search(r"class=[\"'][^\"']*\bondo-chart\b", text) and "Plotly" not in text and "o-ch-js" not in text:
+                probs.append(f"{f}: 그래프(ondo-chart)가 움직이는 그래프(Plotly·자체 o-chart)가 아님 - 정지 그림으로 바꾸지 않는다, "
                              "색·격자·제목 느낌만 콘셉트에 맞춤(DESIGN_NOTES 데이터 층)")
     else:
         probs = lint_lines(added_since_ok())

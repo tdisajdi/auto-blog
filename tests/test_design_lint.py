@@ -38,6 +38,6 @@ def test_static_chart_mock_blocked(tmp_path, capsys):
     good = tmp_path / "g.html"
     good.write_text('<figure class="ondo-chart"><div id="c"></div><script>Plotly.newPlot(c,[],{})</script></figure>', encoding="utf-8")
     design_lint.run([str(bad)])
-    assert "움직이는 그래프(Plotly)가 아님" in capsys.readouterr().out
+    assert "움직이는 그래프(Plotly·자체 o-chart)가 아님" in capsys.readouterr().out
     design_lint.run([str(good)])
     assert "문제 0개" in capsys.readouterr().out
