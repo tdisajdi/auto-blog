@@ -1,15 +1,35 @@
 {
- "ticker": "ISSUE:sentiment",
- "label": "이슈 해설 - 시장 심리가 한쪽으로 쏠릴 때 ETF 투자자가 볼 것",
- "article_type": "이슈 해설",
- "reason": "공포/탐욕 지수 24점 (극단적 공포)",
- "candidates": [],
- "created_at": "2026-12-11T22:31:21.404471",
- "reminder_count": 0,
- "message_id": 703,
- "message_ids": [
-  703
- ],
- "sent_at": "2026-12-11T22:31:21.922025",
- "taken": "2026-12-12 지부 새글-심리이슈"
+  "ticker": "XLE,364980.KS",
+  "label": "XLE(섹터) vs TIGER 2차전지TOP10(섹터)",
+  "article_type": "비교",
+  "reason": "최근 7편의 포스팅 분포를 고려할 때, 아직 다루지 않은 '해외 주식' 및 '섹터' 분석의 필요성이 높습니다. XLE는 20일 평균 대비 2.15배의 거래량과 148%의 높은 검색 관심도 증가를 보여 시의성이 충분하며, 국내 자산 위주의 포스팅에서 벗어나 독자들에게 글로벌 에너지 섹터에 대한 심층적인 인사이트를 제공할 수 있어 가장 적합합니다.",
+  "candidates": [
+    {
+      "ticker": "0094M0.KS",
+      "signal_score": 15.91
+    },
+    {
+      "ticker": "466940.KS",
+      "signal_score": 14.11
+    },
+    {
+      "ticker": "105190.KS",
+      "signal_score": 12.1
+    },
+    {
+      "ticker": "498410.KS",
+      "signal_score": 11.52
+    },
+    {
+      "ticker": "XLE",
+      "signal_score": 10.54
+    }
+  ],
+  "created_at": "2026-12-12T22:33:50.657795",
+  "reminder_count": 0,
+  "message_id": 707,
+  "message_ids": [
+    707
+  ],
+  "sent_at": "2026-12-12T22:33:51.159891"
 }
