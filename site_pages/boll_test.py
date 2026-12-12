@@ -76,3 +76,40 @@ def main():
 
 if __name__ == "__main__":
     sys.exit(main())
+
+
+def fan(name, dates, closes, H=60, step=5):
+    """12-12 '온도 깔때기' 확인: 오늘 밴드 폭(변동성)과 비슷했던 과거 날들의 H일 뒤 수익 분포로 앞쪽 범위(10~90%)를 그리면
+    실제 결과가 그 안에 몇 % 들어가나(그 날 이전 자료만 씀 = 미래 엿보기 없음). 80%에 가까우면 '정직한 범위'."""
+    n = len(closes)
+    bw = [None] * n
+    for i in range(19, n):
+        w = closes[i - 19:i + 1]
+        m = sum(w) / 20
+        bw[i] = 4 * (sum((v - m) ** 2 for v in w) / 20) ** 0.5 / m
+    fwd = [closes[i + H] / closes[i] - 1 if i + H < n else None for i in range(n)]
+    res = {"같은 폭": [0, 0, []], "폭 무시": [0, 0, []]}
+    for i in range(2520 + 19, n - H, step):
+        past = [j for j in range(19, i - H)]
+        bws = sorted(bw[j] for j in past)
+        q = [bws[int(len(bws) * k / 5)] for k in range(1, 5)]
+        band = lambda v: sum(v > x for x in q)
+        for lab, sel in (("같은 폭", [j for j in past if band(bw[j]) == band(bw[i])]), ("폭 무시", past)):
+            r = sorted(fwd[j] for j in sel)
+            lo, hi = r[int(len(r) * 0.1)], r[int(len(r) * 0.9)]
+            res[lab][0] += 1
+            res[lab][1] += lo <= fwd[i] <= hi
+            res[lab][2].append(hi - lo)
+    print(f"\n=== 깔때기 {name} {H}일, 10~90% 범위(목표 80%) ===")
+    for lab, (t, ok, w) in res.items():
+        print(f"{lab}: 실제가 범위 안 {ok/t*100:.1f}% ({t}번) · 범위 폭 평균 {sum(w)/len(w)*100:.1f}%p · 좁을 때 {min(w)*100:.1f} 넓을 때 {max(w)*100:.1f}")
+
+
+def main_fan():
+    import yfinance as yf
+    for t, name in (("^GSPC", "S&P 500"), ("^KS11", "코스피")):
+        h = yf.Ticker(t).history(period="max")
+        h = h[h["Close"].notna()]
+        h = h[h.index >= "1985-01-01"]
+        fan(name, [f"{i:%Y-%m-%d}" for i in h.index], [float(v) for v in h["Close"]])
+    return 0
