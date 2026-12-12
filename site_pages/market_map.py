@@ -44,10 +44,19 @@ COUNTRIES = [
 
 def wb_latest(ind, codes, n=1):
     """세계은행 지표의 나라별 최근 값. n=1이면 {코드: (연도, 값)}, n=2면 {코드: [(최근), (그 전)]}."""
+    import time
+
     import requests
-    r = requests.get(WB.format(codes=";".join(codes), ind=ind), params={"format": "json", "mrnev": n, "per_page": 800},
-                     timeout=40)
-    j = r.json()
+    for k in range(3):   # 12-12 세계은행이 40초 안에 답하지 않아 공개가 멈춤 → 세 번까지 다시
+        try:
+            r = requests.get(WB.format(codes=";".join(codes), ind=ind), params={"format": "json", "mrnev": n, "per_page": 800},
+                             timeout=60)
+            j = r.json()
+            break
+        except (requests.RequestException, ValueError):
+            if k == 2:
+                raise
+            time.sleep(15 * (k + 1))
     out = {}
     for row in (j[1] if isinstance(j, list) and len(j) > 1 and j[1] else []):
         if row.get("value") is not None:
