@@ -7,7 +7,7 @@ import sys
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["https://ondo99.com/", "https://ondo99.com/about-ondo/", "https://ondo99.com/ondo-board/",
+PAGES = ["https://ondo99.com/2026/12/06/india-etf-usd-krw-returns/", "https://ondo99.com/category/etf/", "https://ondo99.com/", "https://ondo99.com/about-ondo/", "https://ondo99.com/ondo-board/",
          "https://ondo99.com/2026/12/11/" , "https://ondo99.com/market-events-timeline/", "https://ondo99.com/en/",
          "https://ondo99.com/sitemap_index.xml", "https://ondo99.com/post-sitemap.xml"]
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
@@ -28,11 +28,13 @@ def head_info(url):
          "title": g(r"<title[^>]*>(.*?)</title>"), "desc": g(r"<meta[^>]+name=.description.[^>]+content=.([^\"]+)"),
          "og": g(r"<meta[^>]+property=.og:title.[^>]+content=.([^\"]+)"), "h1": g(r"<h1[^>]*>(.*?)</h1>")[:80],
          "hl": len(re.findall("hreflang", h)), "ld": len(re.findall(r"application/ld\+json", h)),
+         "posts": len(set(re.findall(r'href="(https://ondo99\.com/(?:en/)?20\d\d/\d\d/\d\d/[^"#?]+)', h))),
+         "nofollow": len(re.findall(r'rel="[^"]*nofollow', h)), "noscript": len(re.findall("<noscript", h)),
          "loc": len(re.findall("<loc>", h)), "loc1": g(r"<loc>(.*?)</loc>"), "xr": r.headers.get("x-robots-tag", "-")}
     return (f"{url}\n   상태 {r.status_code} 최종 {r.url} X-Robots {v['xr']} 길이 {len(h)}\n"
             f"   robots {v['robots']} | canonical {v['canon']}\n   title {v['title']}\n   desc {v['desc']}\n"
             f"   og:title {v['og']} | hreflang {v['hl']}개 | JSON-LD {v['ld']}개 | h1 {v['h1']}\n"
-            f"   loc 수 {v['loc']} 첫 loc {v['loc1']}")
+            f"   loc 수 {v['loc']} 첫 loc {v['loc1']} | 글 링크(서로 다른 주소) {v['posts']}개 | nofollow {v['nofollow']}")
 
 
 def main():
@@ -40,7 +42,7 @@ def main():
     svc = gsc._service()
     if svc:
         end = date.today()
-        for dims in (["query"], ["page"], ["query", "page"], ["date"]):
+        for dims in (["query"], ["page"], ["query", "page"], ["country"], ["device"]):
             try:
                 r = svc.searchanalytics().query(siteUrl=gsc.SITE, body={
                     "startDate": str(end - timedelta(days=90)), "endDate": str(end), "dimensions": dims, "rowLimit": 50}).execute()
