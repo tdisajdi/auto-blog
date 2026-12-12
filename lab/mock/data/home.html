@@ -903,26 +903,27 @@ a.o-walker { text-decoration: none !important; cursor: pointer; padding-top: 22p
   .o-db-fig { padding: 36px 16px 14px; box-shadow: 4px 4px 0 var(--o-ink); }
   .o-db-fig svg { height: 110px; }
 }
-.o-dcalm .o-wrap { display: block; padding-top: 48px; padding-bottom: 48px; }
-.o-dc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
-.o-dc-head h2 { margin-bottom: 6px; }
-.o-dc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--o-ink); }
-.o-dc { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px 4px; border-left: 1px solid var(--o-line); text-decoration: none !important; color: var(--o-ink) !important; }
-.o-dc:first-child { border-left: 0; padding-left: 2px; }
-.o-dc svg { width: 24px; height: 24px; shape-rendering: crispEdges; margin-bottom: 6px; }
-.o-dc b { font-size: 17px; font-weight: 700; }
-.o-dc span { color: var(--o-ink-3); font-size: 14px; line-height: 1.55; }
-.o-dc em { font-style: normal; font-size: 14px; font-weight: 700; margin-top: 6px; color: var(--o-ink-2); }
-.o-dc:hover b, .o-dc:hover em { color: #c2410c; }
-@media (max-width: 860px) {
-  .o-dcalm .o-wrap { display: block; }
-  .o-dc-head { display: block; margin-bottom: 20px; }
-  .o-dc-head .o-btn { margin-top: 18px; }
-  .o-dc-row { grid-template-columns: 1fr; }
-  .o-dc { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; column-gap: 14px; padding: 14px 2px; border-left: 0; border-bottom: 1px solid var(--o-line); }
-  .o-dc svg { margin: 0; grid-row: span 2; }
-  .o-dc em { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
-  .o-dc span { grid-column: 2; font-size: 13px; }
+.o-dcalm .o-wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 3fr) auto; gap: 40px; align-items: center; padding-top: 32px; padding-bottom: 32px; }
+.o-dcalm h2 { font-size: 22px; margin: 0 0 4px; }
+.o-dcalm p { font-size: 14px; color: var(--o-ink-3); }
+.o-dc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.o-dc { display: grid; grid-template-columns: 20px 1fr; column-gap: 12px; row-gap: 2px; padding: 4px 20px; border-left: 1px solid var(--o-line); text-decoration: none !important; color: var(--o-ink) !important; }
+.o-dc svg { width: 20px; height: 20px; shape-rendering: crispEdges; grid-row: span 2; margin-top: 1px; }
+.o-dc b { font-size: 16px; font-weight: 700; white-space: nowrap; }
+.o-dc b em { font-style: normal; display: inline-block; transition: transform .15s; }
+.o-dc span { color: var(--o-ink-3); font-size: 13px; line-height: 1.5; }
+.o-dc:hover b { color: #c2410c; }
+.o-dc:hover b em { transform: translateX(3px); }
+@media (max-width: 1100px) {
+  .o-dcalm .o-wrap { grid-template-columns: 1fr auto; row-gap: 20px; }
+  .o-dc-row { grid-column: 1 / -1; grid-row: 2; }
+  .o-dc:first-child { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 700px) {
+  .o-dcalm .o-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-top: 32px; padding-bottom: 36px; }
+  .o-dc-row { grid-template-columns: 1fr; margin: 18px 0 22px; border-top: 2px solid var(--o-ink); }
+  .o-dc { padding: 13px 0; border-left: 0; border-bottom: 1px solid var(--o-line); }
+  .o-dcalm .o-btn { align-self: flex-start; }
 }
 </style><body class="o-lang-ko home"><div class="wp-site-blocks">
 <div class="o-head">
@@ -984,7 +985,7 @@ document.addEventListener('DOMContentLoaded',function(){document.querySelectorAl
 </div></div></section>
 
 
-<section class="o-databand o-dcalm o-ko"><div class="o-wrap"><div class="o-dc-head"><div><span class="o-px o-db-kick">ONDO DATA</span><h2>시장은 지금 몇 도일까요?</h2><p>공개 데이터로 직접 계산해 매일 갱신하는 숫자 모음이에요.</p></div><a class="o-btn" href="https://ondo99.com/data/">ALL DATA</a></div><div class="o-dc-row"><a class="o-dc" href="https://ondo99.com/market-heat-index/"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="3" y="0" width="2" height="5" fill="#18202c"/><rect x="3" y="2" width="2" height="3" fill="#ec4a37"/><rect x="2" y="5" width="4" height="3" fill="#ec4a37"/></svg><b>시장 체온계</b><span>코스피·S&amp;P 500은 지금 몇 도</span><em>보기 →</em></a><a class="o-dc" href="https://ondo99.com/ondo-board/"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="0" y="3" width="1.6" height="2" fill="#3d6dff"/><rect x="1.6" y="3" width="1.6" height="2" fill="#2bb3c0"/><rect x="3.2" y="3" width="1.6" height="2" fill="#f4c44e"/><rect x="4.8" y="3" width="1.6" height="2" fill="#ff8a3d"/><rect x="6.4" y="3" width="1.6" height="2" fill="#ec4a37"/><rect x="4.3" y="1" width="1" height="6" fill="#18202c"/></svg><b>온도판</b><span>환율·금리·유가가 1년 중 어디쯤</span><em>보기 →</em></a><a class="o-dc" href="https://ondo99.com/market-events-timeline/"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="0" y="6" width="8" height="1" fill="#18202c"/><rect x="1" y="2" width="1" height="4" fill="#3d6dff"/><rect x="3.5" y="4" width="1" height="2" fill="#ec4a37"/><rect x="6" y="1" width="1" height="5" fill="#f4c44e"/></svg><b>증시 폭락·급등 연표</b><span>블랙먼데이부터 15번의 큰 사건</span><em>보기 →</em></a></div></div></section>
+<section class="o-databand o-dcalm o-ko"><div class="o-wrap"><div class="o-dc-head"><div><span class="o-px o-db-kick">ONDO DATA</span><h2>시장은 지금 몇 도일까요?</h2><p>공개 데이터로 직접 계산해 매일 갱신하는 숫자 모음.</p></div></div><div class="o-dc-row"><a class="o-dc" href="https://ondo99.com/market-heat-index/"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="3" y="0" width="2" height="5" fill="#18202c"/><rect x="3" y="2" width="2" height="3" fill="#ec4a37"/><rect x="2" y="5" width="4" height="3" fill="#ec4a37"/></svg><b>시장 체온계 <em>→</em></b><span>코스피·S&amp;P 500 체온</span></a><a class="o-dc" href="https://ondo99.com/ondo-board/"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="0" y="3" width="1.6" height="2" fill="#3d6dff"/><rect x="1.6" y="3" width="1.6" height="2" fill="#2bb3c0"/><rect x="3.2" y="3" width="1.6" height="2" fill="#f4c44e"/><rect x="4.8" y="3" width="1.6" height="2" fill="#ff8a3d"/><rect x="6.4" y="3" width="1.6" height="2" fill="#ec4a37"/><rect x="4.3" y="1" width="1" height="6" fill="#18202c"/></svg><b>온도판 <em>→</em></b><span>환율·금리·유가 1년 위치</span></a><a class="o-dc" href="https://ondo99.com/market-events-timeline/"><svg viewBox="0 0 8 8" aria-hidden="true"><rect x="0" y="6" width="8" height="1" fill="#18202c"/><rect x="1" y="2" width="1" height="4" fill="#3d6dff"/><rect x="3.5" y="4" width="1" height="2" fill="#ec4a37"/><rect x="6" y="1" width="1" height="5" fill="#f4c44e"/></svg><b>증시 폭락·급등 연표 <em>→</em></b><span>1987년부터 큰 사건 15개</span></a></div><a class="o-btn" href="https://ondo99.com/data/">ALL DATA</a></div></section>
 <section class="o-boardband o-en"><div class="o-wrap"><div><span class="o-px">ONDO BOARD</span><p>A board that shows 7 numbers - exchange rate, interest rate, oil, gold and stock indices - as "where they sit in the past year's range". Only the numbers are updated each day; no interpretation is added.</p></div><div class="o-scale" aria-hidden="true"></div><a class="o-btn" href="https://ondo99.com/en/ondo-board-en/">BOARD</a></div></section>
 
 

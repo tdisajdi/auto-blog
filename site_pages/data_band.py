@@ -7,9 +7,9 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 COL = ["#3d6dff", "#2bb3c0", "#f4c44e", "#ff8a3d", "#ec4a37"]
 H = "https://ondo99.com"
-LINKS = [("market-heat-index", "시장 체온계", "코스피·S&amp;P 500은 지금 몇 도"),
-         ("ondo-board", "온도판", "환율·금리·유가가 1년 중 어디쯤"),
-         ("market-events-timeline", "증시 폭락·급등 연표", "블랙먼데이부터 15번의 큰 사건")]
+LINKS = [("market-heat-index", "시장 체온계", "코스피·S&amp;P 500 체온"),
+         ("ondo-board", "온도판", "환율·금리·유가 1년 위치"),
+         ("market-events-timeline", "증시 폭락·급등 연표", "1987년부터 큰 사건 15개")]
 
 
 def months():
@@ -43,11 +43,11 @@ ICON = {  # 8x8 도트 아이콘(브랜드 층) - 분야 아이콘과 같은 크
 
 def html_calm():
     """3판(12-12 사용자 '너무 정신없어'): 그림 없이 제목 줄 + 세 칸(도트 아이콘·이름·한 줄) - 카드 상자 없이 세로 줄로만 나눔."""
-    cols = "".join(f'<a class="o-dc" href="{H}/{s}/"><svg viewBox="0 0 8 8" aria-hidden="true">{ICON[s]}</svg><b>{t}</b><span>{d}</span><em>보기 →</em></a>'
+    cols = "".join(f'<a class="o-dc" href="{H}/{s}/"><svg viewBox="0 0 8 8" aria-hidden="true">{ICON[s]}</svg><b>{t} <em>→</em></b><span>{d}</span></a>'
                    for s, t, d in LINKS)
     return ('<section class="o-databand o-dcalm o-ko"><div class="o-wrap"><div class="o-dc-head"><div><span class="o-px o-db-kick">ONDO DATA</span>'
-            '<h2>시장은 지금 몇 도일까요?</h2><p>공개 데이터로 직접 계산해 매일 갱신하는 숫자 모음이에요.</p></div>'
-            f'<a class="o-btn" href="{H}/data/">ALL DATA</a></div><div class="o-dc-row">{cols}</div></div></section>')
+            '<h2>시장은 지금 몇 도일까요?</h2><p>공개 데이터로 직접 계산해 매일 갱신하는 숫자 모음.</p></div></div>'
+            f'<div class="o-dc-row">{cols}</div><a class="o-btn" href="{H}/data/">ALL DATA</a></div></section>')
 
 
 def html():
@@ -96,25 +96,26 @@ CSS = """
   .o-db-fig { padding: 36px 16px 14px; box-shadow: 4px 4px 0 var(--o-ink); }
   .o-db-fig svg { height: 110px; }
 }
-.o-dcalm .o-wrap { display: block; padding-top: 48px; padding-bottom: 48px; }
-.o-dc-head { display: flex; justify-content: space-between; align-items: flex-end; gap: 24px; margin-bottom: 28px; }
-.o-dc-head h2 { margin-bottom: 6px; }
-.o-dc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--o-ink); }
-.o-dc { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px 4px; border-left: 1px solid var(--o-line); text-decoration: none !important; color: var(--o-ink) !important; }
-.o-dc:first-child { border-left: 0; padding-left: 2px; }
-.o-dc svg { width: 24px; height: 24px; shape-rendering: crispEdges; margin-bottom: 6px; }
-.o-dc b { font-size: 17px; font-weight: 700; }
-.o-dc span { color: var(--o-ink-3); font-size: 14px; line-height: 1.55; }
-.o-dc em { font-style: normal; font-size: 14px; font-weight: 700; margin-top: 6px; color: var(--o-ink-2); }
-.o-dc:hover b, .o-dc:hover em { color: #c2410c; }
-@media (max-width: 860px) {
-  .o-dcalm .o-wrap { display: block; }
-  .o-dc-head { display: block; margin-bottom: 20px; }
-  .o-dc-head .o-btn { margin-top: 18px; }
-  .o-dc-row { grid-template-columns: 1fr; }
-  .o-dc { display: grid; grid-template-columns: 24px 1fr auto; align-items: center; column-gap: 14px; padding: 14px 2px; border-left: 0; border-bottom: 1px solid var(--o-line); }
-  .o-dc svg { margin: 0; grid-row: span 2; }
-  .o-dc em { grid-column: 3; grid-row: 1 / span 2; margin: 0; }
-  .o-dc span { grid-column: 2; font-size: 13px; }
+.o-dcalm .o-wrap { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 3fr) auto; gap: 40px; align-items: center; padding-top: 32px; padding-bottom: 32px; }
+.o-dcalm h2 { font-size: 22px; margin: 0 0 4px; }
+.o-dcalm p { font-size: 14px; color: var(--o-ink-3); }
+.o-dc-row { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.o-dc { display: grid; grid-template-columns: 20px 1fr; column-gap: 12px; row-gap: 2px; padding: 4px 20px; border-left: 1px solid var(--o-line); text-decoration: none !important; color: var(--o-ink) !important; }
+.o-dc svg { width: 20px; height: 20px; shape-rendering: crispEdges; grid-row: span 2; margin-top: 1px; }
+.o-dc b { font-size: 16px; font-weight: 700; white-space: nowrap; }
+.o-dc b em { font-style: normal; display: inline-block; transition: transform .15s; }
+.o-dc span { color: var(--o-ink-3); font-size: 13px; line-height: 1.5; }
+.o-dc:hover b { color: #c2410c; }
+.o-dc:hover b em { transform: translateX(3px); }
+@media (max-width: 1100px) {
+  .o-dcalm .o-wrap { grid-template-columns: 1fr auto; row-gap: 20px; }
+  .o-dc-row { grid-column: 1 / -1; grid-row: 2; }
+  .o-dc:first-child { border-left: 0; padding-left: 0; }
+}
+@media (max-width: 700px) {
+  .o-dcalm .o-wrap { display: flex; flex-direction: column; align-items: stretch; gap: 0; padding-top: 32px; padding-bottom: 36px; }
+  .o-dc-row { grid-template-columns: 1fr; margin: 18px 0 22px; border-top: 2px solid var(--o-ink); }
+  .o-dc { padding: 13px 0; border-left: 0; border-bottom: 1px solid var(--o-line); }
+  .o-dcalm .o-btn { align-self: flex-start; }
 }
 """
