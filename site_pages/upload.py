@@ -140,6 +140,10 @@ def hide_pages(slugs):
 
 
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] in ("data-hub-draft", "data-hub-publish", "data-hub-refresh"):   # 12-12 데이터 모음 페이지(머리글 '데이터' 탭)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import data_hub
+        sys.exit(data_hub.main(sys.argv[1][9:]))
     if len(sys.argv) > 1 and sys.argv[1] in ("heat-draft", "heat-refresh", "heat-publish", "heat-check"):   # 12-12 시장 체온계 페이지(publish는 사용자 확인 후만)
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         from ondo import heat_page

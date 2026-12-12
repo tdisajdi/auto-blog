@@ -303,7 +303,8 @@ def build_html(c):
     first = min(e["d"] for e in c["events"])[:4]
     lede = (f"<p class=\"t8-lede\">{first}년부터 세계 증시를 크게 움직인 사건을 지수 그래프 한 장에 모았습니다. "
             "사건마다 미국(S&P 500)·일본(닛케이 225)·한국(코스피)·독일(DAX) 지수가 얼마나 떨어지거나 올랐는지, "
-            "떨어진 뒤 이전 고점을 되찾기까지 얼마나 걸렸는지를 표로 같이 봅니다.</p>")
+            "떨어진 뒤 이전 고점을 되찾기까지 얼마나 걸렸는지를 표로 같이 봅니다. "
+            "그때 시장이 몇 도였는지는 <a href=\"https://ondo99.com/market-heat-index/\">시장 체온계</a>의 줄무늬에서 같은 사건 번호로 볼 수 있습니다.</p>")
     now_rows = []
     for k, _, name in IDX:
         s = c["now"].get(k)
