@@ -154,9 +154,8 @@ def ev_legend():
     ev = events()
     if not ev:
         return ""
-    items = "".join(f'<li><b class="hx-evm{" is-up" if up else ""}">{k}</b>{d[:4]}.{d[5:]} {nm}</li>' for k, d, up, nm in ev if d >= "1988")
-    return (f'<ol class="hx-evl">{items}</ol><p class="hx-evlink">사건마다 지수가 얼마나 떨어지고 되찾기까지 얼마나 걸렸는지는 '
-            f'<a href="{TIMELINE}">세계 증시 폭락·급등 연표</a>에 같은 번호로 정리해 두었습니다.</p>')
+    return (f'<p class="hx-evlink">사건마다 지수가 얼마나 떨어지고 되찾기까지 얼마나 걸렸는지는 '
+            f'<a href="{TIMELINE}">세계 증시 폭락·급등 연표</a>에 같은 번호로 정리해 두었습니다. 번호를 누르면 연표로 갑니다.</p>')
 
 
 def band_card(t, name):
