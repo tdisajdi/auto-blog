@@ -124,6 +124,60 @@ def history(t, name):
     return f'<div class="hx-hist"><p class="hx-cap">{name} · {m[0][0][:4]}년부터 달마다(그 달 평균)</p><div class="hx-ev">{marks}</div>{sv}</div>'
 
 
+def band_card(t, name):
+    days = D["detail"][t]["days"]
+    data = json.dumps({"d": [x[0] for x in days], "c": [x[2] for x in days], "t": [x[1] for x in days]}, separators=(",", ":"))
+    w = next(x for x in D["world"] if x["t"] == t)
+    tt = w["temp"]
+    return (f'<div class="hx-card"><div class="hx-head">{name}<span>ONDO HEAT BAND</span></div><div class="hx-body">'
+            f'<div class="hx-bt"><b class="hx-bnow" style="background:{COL[b(tt)]};color:{"#18202c" if b(tt) in (1, 2, 3) else "#fff"}">오늘 {tt:.1f}° {WORD[b(tt)]}</b>'
+            '<span class="hx-tabs"><button data-n="250" class="on">1년</button><button data-n="750">3년</button><button data-n="1250">5년</button></span></div>'
+            f'<div class="hx-band" data-k="{t}"><script type="application/json">{data}</script></div>'
+            '<p class="hx-bcap">볼린저밴드(20일 평균 ± 2표준편차)의 <b>띠 색 = 그날 체온</b>. 파랄수록 최근 10년에 비해 많이·거칠게 내려 있던 날, 붉을수록 많이·조용히 올라 있던 날.</p>'
+            '</div></div>')
+
+
+BAND_JS = r"""<script>
+(function(){
+var COL=['#3d6dff','#2bb3c0','#f4c44e','#ff8a3d','#ec4a37'],WORD=['꽁꽁','쌀쌀','보통','따뜻','뜨거움'];
+function bk(t){return Math.min(4,Math.floor(t/20));}
+function fmt(v){return Math.round(v).toLocaleString('en-US');}
+function E(n,a,p){var e=document.createElementNS('http://www.w3.org/2000/svg',n);for(var k in a)e.setAttribute(k,a[k]);if(p)p.appendChild(e);return e;}
+document.querySelectorAll('.hx-band').forEach(function(box){
+ var D=JSON.parse(box.querySelector('script').textContent),n=D.c.length,up=[],lo=[],mid=[];
+ for(var i=0;i<n;i++){if(i<19){up.push(null);lo.push(null);mid.push(null);continue;}var w=D.c.slice(i-19,i+1),m=0,v=0;w.forEach(function(x){m+=x/20;});w.forEach(function(x){v+=(x-m)*(x-m)/20;});var sd=Math.sqrt(v);mid.push(m);up.push(m+2*sd);lo.push(m-2*sd);}
+ var card=box.closest('.hx-card'),N=750,tip=document.createElement('div');tip.className='hx-tip';box.appendChild(tip);
+ function draw(){
+  var old=box.querySelector('svg');if(old)old.remove();
+  var W=box.clientWidth,mob=W<480,H=mob?250:300,L=mob?44:54,R=mob?40:52,T=12,S=14,B=24,s0=n-N,PH=H-T-B-S-6;
+  var ys=[];for(var i=s0;i<n;i++){ys.push(up[i],lo[i],D.c[i]);}
+  var y0=Math.min.apply(null,ys),y1=Math.max.apply(null,ys),pd=(y1-y0)*.04;y0-=pd;y1+=pd;
+  function X(i){return L+(W-L-R)*(i-s0)/(N-1);}function Y(v){return T+PH*(1-(v-y0)/(y1-y0));}
+  var g=E('svg',{viewBox:'0 0 '+W+' '+H,width:W,height:H,'class':'hx-bsvg'},null);box.insertBefore(g,tip);
+  var st=Math.pow(10,Math.floor(Math.log10((y1-y0)/4)));[1,2,2.5,5,10].some(function(m){if((y1-y0)/(st*m)<=5){st*=m;return true;}return false;});
+  for(var v=Math.ceil(y0/st)*st;v<y1;v+=st){E('line',{x1:L,x2:W-R,y1:Y(v),y2:Y(v),'class':'hx-gl'},g);var tx=E('text',{x:L-6,y:Y(v)+4,'text-anchor':'end','class':'hx-ax'},g);tx.textContent=fmt(v);}
+  for(var i=s0;i<n-1;i++){var c=COL[bk(D.t[i])];
+   E('polygon',{points:X(i)+','+Y(up[i])+' '+(X(i+1)+.6)+','+Y(up[i+1])+' '+(X(i+1)+.6)+','+Y(lo[i+1])+' '+X(i)+','+Y(lo[i]),fill:c,'class':'hx-bq'},g);
+   E('rect',{x:X(i),y:H-B-S,width:Math.max(1,X(i+1)-X(i)+.6),height:S,fill:c,'shape-rendering':'crispEdges'},g);}
+  E('rect',{x:L,y:H-B-S,width:W-L-R,height:S,fill:'none',stroke:'#18202c','stroke-width':1.5},g);
+  function pl(a,cls){var p=[];for(var i=s0;i<n;i++)p.push(X(i)+','+Y(a[i]));E('polyline',{points:p.join(' '),'class':cls},g);}
+  pl(up,'hx-be');pl(lo,'hx-be');pl(mid,'hx-bm');pl(D.c,'hx-bl');
+  var lx=X(n-1),ly=Y(D.c[n-1]);E('rect',{x:lx-4,y:ly-4,width:8,height:8,fill:COL[bk(D.t[n-1])],stroke:'#18202c','stroke-width':1.5},g);
+  var bt=E('text',{x:lx+6,y:ly+4,'class':'hx-bend'},g);bt.textContent=Math.round(D.t[n-1])+'°';
+  var pm='',py='';for(var i=s0;i<n;i++){var d=D.d[i],k=N>300?d.slice(0,4):d.slice(0,7);if(k!==pm){if(i>s0+N*.04){if(N>300?true:(+d.slice(5,7)%3===1)){var tx=E('text',{x:X(i),y:H-6,'text-anchor':'middle','class':'hx-ax'},g);tx.textContent=N>300?d.slice(0,4):(+d.slice(5,7))+'월';}}pm=k;}}
+  var vl=E('line',{y1:T,y2:H-B,'class':'hx-vl',visibility:'hidden'},g),dot=E('rect',{width:8,height:8,'class':'hx-hd',visibility:'hidden'},g);
+  function mv(ev){var r=g.getBoundingClientRect(),cx=(ev.touches?ev.touches[0].clientX:ev.clientX)-r.left,i=Math.round(s0+(cx-L)/(W-L-R)*(N-1));if(i<s0)i=s0;if(i>n-1)i=n-1;
+   vl.setAttribute('x1',X(i));vl.setAttribute('x2',X(i));vl.setAttribute('visibility','visible');dot.setAttribute('x',X(i)-4);dot.setAttribute('y',Y(D.c[i])-4);dot.setAttribute('visibility','visible');
+   var t=D.t[i];tip.innerHTML='<b>'+D.d[i].replace(/-/g,'.')+'</b><br>종가 '+fmt(D.c[i])+'<br><span style="background:'+COL[bk(t)]+'"></span>체온 '+t.toFixed(1)+'° '+WORD[bk(t)]+'<br><small>밴드 '+fmt(lo[i])+' ~ '+fmt(up[i])+'</small>';
+   tip.style.display='block';var tw=tip.offsetWidth;tip.style.left=(X(i)+12+tw>W?X(i)-12-tw:X(i)+12)+'px';tip.style.top=(T+6)+'px';}
+  g.addEventListener('mousemove',mv);g.addEventListener('touchstart',mv,{passive:true});g.addEventListener('touchmove',mv,{passive:true});
+  g.addEventListener('mouseleave',function(){tip.style.display='none';vl.setAttribute('visibility','hidden');dot.setAttribute('visibility','hidden');});
+ }
+ card.querySelectorAll('.hx-tabs button').forEach(function(bt){bt.addEventListener('click',function(){N=Math.min(+bt.dataset.n,n-20);card.querySelectorAll('.hx-tabs button').forEach(function(x){x.classList.remove('on');});bt.classList.add('on');draw();});});
+ N=Math.min(250,n-20);draw();var rw=box.clientWidth;window.addEventListener('resize',function(){if(box.clientWidth!==rw){rw=box.clientWidth;draw();}});
+});
+})();
+</script>"""
 world = sorted(D["world"], key=lambda w: -w["temp"])
 avg = sum(w["temp"] for w in world) / len(world)
 CSS = """<style>
@@ -174,6 +228,26 @@ CSS = """<style>
 .hx-past td:nth-child(2),.hx-past td:nth-child(3){text-align:right;width:auto}
 .hx-past td:nth-child(3){font-weight:400;color:var(--o-ink-2)}
 .hx-past th{text-align:left;font-size:13px;padding:12px 0 2px;border-bottom:2px solid var(--o-ink)}
+.hx-bt{display:flex;justify-content:space-between;align-items:center;gap:8px;margin:0 0 8px;flex-wrap:wrap}
+.hx-bnow{font-size:15px;padding:4px 10px;border:2px solid var(--o-ink)}
+.hx-tabs{display:flex;border:2px solid var(--o-ink)}
+.hx-tabs button{font:inherit;font-size:13.5px;font-weight:700;padding:5px 12px;background:#fffdf7;border:0;cursor:pointer;color:var(--o-ink-2)}
+.hx-tabs button+button{border-left:2px solid var(--o-ink)}
+.hx-tabs button.on{background:var(--o-navy);color:#fffdf7}
+.hx-band{position:relative}
+.hx-bsvg{display:block;touch-action:pan-y}
+.hx-gl{stroke:var(--o-line);stroke-dasharray:2 3}
+.hx-bq{opacity:.62}
+.hx-be{fill:none;stroke:var(--o-ink);stroke-width:.8;opacity:.55}
+.hx-bm{fill:none;stroke:var(--o-ink-2);stroke-width:1;stroke-dasharray:4 3}
+.hx-bl{fill:none;stroke:var(--o-ink);stroke-width:1.8}
+.hx-bend{font-family:Galmuri11,var(--o-sans);font-weight:700;font-size:13px;fill:var(--o-ink)}
+.hx-vl{stroke:var(--o-ink);stroke-width:1;stroke-dasharray:2 2}
+.hx-hd{fill:var(--o-mild);stroke:var(--o-ink);stroke-width:1.5}
+.hx-tip{display:none;position:absolute;z-index:3;background:#fffdf7;border:2px solid var(--o-ink);box-shadow:3px 3px 0 var(--o-ink);padding:6px 9px;font-size:12.5px;line-height:1.55;pointer-events:none;white-space:nowrap}
+.hx-tip span{display:inline-block;width:9px;height:9px;border:1px solid var(--o-ink);margin-right:4px}
+.hx-tip small{color:var(--o-ink-2)}
+.hx-bcap{font-size:13px;line-height:1.65;color:var(--o-ink-2);margin:8px 0 0}
 .hx-how{font-size:13.5px;line-height:1.8;color:var(--o-ink-2);margin:12px 0 0;max-width:820px}
 @media(max-width:520px){.hx-ev{height:36px}.hx-ev .hx-e1{bottom:19px}.hx-sw .hx-strip{height:60px!important}.hx h1{font-size:26px}.hx-num{font-size:52px}.hx-world{grid-template-columns:1fr 1fr;gap:10px}.hx-tile-n{font-size:26px}.hx-ev span{font-size:10.5px}}
 </style>"""
@@ -191,6 +265,8 @@ page = ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewpo
         f'<p class="hx-lead">추세·모멘텀·변동성 등 여섯 잣대를 지난 10년과 견줘 지수마다 0~100°로 잽니다. '
         f'{D["world"][0]["date"][:4]}년 {int(D["world"][0]["date"][5:7])}월 {int(D["world"][0]["date"][8:])}일 종가 기준, 매일 아침 갱신.</p>'
         f'<div class="hx-scale">{scale}</div>'
+        '<div class="hx-g2">' + band_card("^GSPC", "S&amp;P 500") + band_card("^KS11", "코스피") + '</div>'
+        '<h2>오늘 체온, 무엇으로 쟀나</h2><p>체온은 성격이 다른 여섯 잣대의 평균입니다. 잣대마다 지난 10년 중 몇 번째 높이인지(0~100).</p>'
         '<div class="hx-g2">' + hero("^GSPC") + hero("^KS11") + '</div>'
         '<h2>세계 체온 지도</h2><p>16개 주요 지수의 오늘 체온. 뜨거운 곳부터.</p>'
         f'<p class="hx-avg">16개 평균 <b>{avg:.0f}°</b> · 뜨거움 {sum(w["temp"] >= 80 for w in world)}곳 · 꽁꽁 {sum(w["temp"] < 20 for w in world)}곳</p>'
@@ -200,6 +276,6 @@ page = ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewpo
         + '<h2>지금과 같은 체온이었던 과거</h2><p>오늘과 같은 체온 구간이었던 날들 뒤에 지수가 어떻게 움직였는지, 모든 날과 나란히.</p>'
         '<div class="hx-g2">' + past_tbl("S&P 500", next(w["temp"] for w in world if w["t"] == "^GSPC"))
         + past_tbl("코스피", next(w["temp"] for w in world if w["t"] == "^KS11")) + '</div>'
-        + HOW + '</main>')
+        + HOW + BAND_JS + '</main>')
 open(os.path.join(HERE, "heat.html"), "w", encoding="utf-8").write(page)
 print("ok")
