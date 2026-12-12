@@ -3,6 +3,7 @@
   python site_pages/upload.py ochart-check:all        바꿀 곳만 셈(안 올림)
   python site_pages/upload.py ochart:all              공개 글 전부(한·영) 바꿈
   python site_pages/upload.py ochart:1129-900         그 글만
+  python site_pages/upload.py ochart:drafts           임시글 전부(공개 전 글도 자체 그래프로)
 - charts.plotly_html이 만든 그래프(id ondo_chart_…)만 바꾼다. ETF 기간 버튼 그래프(visuals.py)·T8 연표는 건드리지 않음(2단계).
 - 이미 자체 그래프인 글은 그 자료로 최신 코드로 다시 그림 → ochart.py를 고친 뒤 이 명령 한 번이면 모든 글이 새 판.
 - 바꾸기 전 본문은 lab/patches/ochart_backup/<글번호>.html에 남긴다(되돌리기용, 워크플로가 커밋).
@@ -111,10 +112,10 @@ def _outside(h):
 
 def _posts(ids, h, base):
     import requests
-    if ids == ["all"]:
+    if ids in (["all"], ["drafts"]):
         out, page = [], 1
         while True:
-            r = requests.get(base, headers=h, params={"status": "publish", "number": 100, "page": page, "context": "edit",
+            r = requests.get(base, headers=h, params={"status": "publish" if ids == ["all"] else "draft", "number": 100, "page": page, "context": "edit",
                                                      "fields": "ID,status,content,URL"}, timeout=60)
             got = (r.json() or {}).get("posts", []) if r.ok else []
             out += got
@@ -136,7 +137,7 @@ def main(arg, apply=True):
     import blog_engine as be
     h = {"Authorization": f"Bearer {be.WP_OAUTH_TOKEN}"}
     base = f"https://public-api.wordpress.com/rest/v1.1/sites/{be.WP_SITE_ID}/posts/"
-    ids = ["all"] if arg == "all" else arg.split("-")
+    ids = [arg] if arg in ("all", "drafts") else arg.split("-")
     bad, done = 0, 0
     bdir = os.path.join(ROOT, "lab", "patches", "ochart_backup")
     for p in _posts(ids, h, base):
