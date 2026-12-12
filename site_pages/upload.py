@@ -156,6 +156,10 @@ if __name__ == "__main__":
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         from site_pages import twin_table
         sys.exit(twin_table.main(sys.argv[1][11:] or "preview"))
+    if len(sys.argv) > 1 and sys.argv[1] == "boll-test":         # 12-12 기준을 합친 볼린저가 더 맞나 확인(과거 자료)
+        sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+        from site_pages import boll_test
+        sys.exit(boll_test.main())
     if len(sys.argv) > 1 and sys.argv[1] == "source-health":      # 12-12 자료원 건강 점검을 손으로 한 번(매일 아침 것과 같음)
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         from ondo.checks import source_health
