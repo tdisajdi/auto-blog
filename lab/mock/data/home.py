@@ -8,7 +8,7 @@ sys.path.insert(0, str(ROOT))
 from site_pages import theme_push, data_band
 
 OLD = '<section class="o-boardband o-ko">'
-NEW = data_band.html()
+NEW = data_band.html_calm()
 CSS = data_band.CSS
 
 
