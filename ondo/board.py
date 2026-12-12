@@ -272,7 +272,8 @@ def main(status="draft"):
         return 1
     sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site_pages"))
     import upload
-    pg = {"slug": "ondo-board", "title": "ONDO BOARD · 1년 범위로 보는 지금", "html": page}
+    pg = {"slug": "ondo-board", "title": "ONDO BOARD · 1년 범위로 보는 지금", "html": page,
+          "excerpt": "환율·금리·유가·금·코스피·S&P 500이 지난 1년 범위 중 지금 어디쯤인지 매일 아침 숫자로 보여 주는 온도판입니다. 해석 없이 숫자만 갱신합니다."}
     # refresh: 매일 아침 숫자만 바꿈(공개 여부 그대로 - 11-12). draft: 처음 만들 때(공개 페이지는 안 건드림)
     try:   # 11-20: 매일 한 번 사이트맵 캐시도 비움(승인 흐름으로 공개된 글이 사이트맵에서 빠지지 않게)
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -280,7 +281,8 @@ def main(status="draft"):
         flush_sitemap()
     except Exception as e:
         print("사이트맵 캐시 비우기 건너뜀:", type(e).__name__)
-    pg_en = {"slug": "ondo-board-en", "title": "ONDO BOARD · Where things stand in their 1-year range", "html": page_en}
+    pg_en = {"slug": "ondo-board-en", "title": "ONDO BOARD · Where things stand in their 1-year range", "html": page_en,
+             "excerpt": "Exchange rates, rates, oil, gold, KOSPI and the S&P 500: where each sits in its past 1-year range, updated every morning with numbers only."}
     if status == "en-create":
         # 영어판 처음 만들기(11-19): 임시로 올림 → 한국어 온도판과 연결 → 공개
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))

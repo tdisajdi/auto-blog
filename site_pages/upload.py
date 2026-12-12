@@ -45,7 +45,7 @@ def refresh_page(page, session=None):
     if r.status_code != 200 or (r.json() or {}).get("type") != "page":
         return False, f"{page['slug']}: 페이지가 없어 갱신 안 함"
     j = r.json()
-    r2 = s.post(base + str(j["ID"]), headers=h, data={"content": page["html"]}, timeout=60)
+    r2 = s.post(base + str(j["ID"]), headers=h, data={"content": page["html"], **({"excerpt": page["excerpt"]} if page.get("excerpt") else {})}, timeout=60)
     if r2.status_code != 200:
         return False, f"{page['slug']}: 갱신 실패 {r2.status_code} {r2.text[:160]}"
     after = (r2.json() or {}).get("status")
