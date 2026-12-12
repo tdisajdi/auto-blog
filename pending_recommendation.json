@@ -1,14 +1,15 @@
 {
-  "ticker": "ISSUE:sentiment",
-  "label": "이슈 해설 - 시장 심리가 한쪽으로 쏠릴 때 ETF 투자자가 볼 것",
-  "article_type": "이슈 해설",
-  "reason": "공포/탐욕 지수 24점 (극단적 공포)",
-  "candidates": [],
-  "created_at": "2026-12-11T22:31:21.404471",
-  "reminder_count": 0,
-  "message_id": 703,
-  "message_ids": [
-    703
-  ],
-  "sent_at": "2026-12-11T22:31:21.922025"
+ "ticker": "ISSUE:sentiment",
+ "label": "이슈 해설 - 시장 심리가 한쪽으로 쏠릴 때 ETF 투자자가 볼 것",
+ "article_type": "이슈 해설",
+ "reason": "공포/탐욕 지수 24점 (극단적 공포)",
+ "candidates": [],
+ "created_at": "2026-12-11T22:31:21.404471",
+ "reminder_count": 0,
+ "message_id": 703,
+ "message_ids": [
+  703
+ ],
+ "sent_at": "2026-12-11T22:31:21.922025",
+ "taken": "2026-12-12 지부 새글-심리이슈"
 }
