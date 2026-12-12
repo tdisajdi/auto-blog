@@ -187,6 +187,9 @@ def write_etf_article(etf_list, today_str, now):
                 calendar_charts.append(cal_html)
         widgets_html_block = (f'<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; width: 100%; '
                               f'margin: 30px auto;">{"".join(widget_items)}</div>' if is_multi else "".join(widget_items) + "<br>")
+        if 'class="ondo-chart o-chart"' in widgets_html_block:      # 12-12 자체 캔들: 그리는 스크립트는 글에 한 번
+            from ondo.media import ochart
+            widgets_html_block += ochart.script_html()
 
         recent_news = _get_recent_news_for_etfs(etf_data_cache, macro_data)
         print(f"✅ 최근 뉴스 {len(recent_news)}건 수집 완료" if recent_news else "⚠️ 최근 뉴스 수집 실패")

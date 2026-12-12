@@ -652,6 +652,14 @@ def _create_widget_html(ticker, data, wrapper_style, usd_krw_rate=1300.0):
 '''
             return f'<div style="{wrapper_style}">{sections_html}</div>'
 
+        # 12-12 사용자 '그렇게 하자': Plotly(외부 3.6MB) 대신 자체 캔들(ondo/media/ochart.py, 도트 모양·월봉/주봉 버튼·값 풍선·끌어 확대).
+        # 그리는 스크립트는 etf_auto가 위젯을 다 모은 뒤 한 번만 붙인다(with_script=False).
+        from ondo.media import ochart
+        views = [{"name": t["name"], "labels": t["x"], "o": t["open"], "h": t["high"], "l": t["low"], "c": t["close"]} for t in chart_data]
+        fig = ochart.candle_html({"title": f"{full_title} 가격", "unit": "원" if currency_symbol == "₩" else "$",
+                                  "source": "Yahoo Finance", "views": views}, with_script=False)
+        if fig:
+            return f'<div style="{wrapper_style} overflow: visible !important;">{fig}</div>'
         chart_div = f'<div id="{chart_id}" role="img" aria-label="{chart_aria_label}" style="width:100%;min-height:450px;"></div>'
         button_html = (
             f'<div style="display:flex; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:5px; margin-bottom:15px;">'

@@ -40,3 +40,14 @@ def test_wp_amp_in_data():
     wp = new.replace("S&P 원화", "S&#038;P 원화")
     again, n, probs = om.convert(wp)
     assert n == 2 and not probs and "S&P 원화" in again
+
+
+def test_etf_candle_1136_backup():
+    # 12-12: 옛 ETF 가격 그래프(Plotly 캔들+월봉/주봉 버튼) → 자체 캔들, 본문 그대로
+    import os
+    p = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site_backup/posts/1136-etf-comparison-395160-0182r0-475300.json")
+    c = json.load(open(p, encoding="utf-8"))["content"]
+    new, n, probs = om.convert(c)
+    assert n == 3 and not probs and "plot.ly" not in new and "initPlotly_" not in new
+    assert new.count('"kind":"candle"') == 3 and new.count('class="o-ch-js"') == 1
+    assert om._outside(c) == om._outside(new)
