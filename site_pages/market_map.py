@@ -144,6 +144,47 @@ def collect():
     return {"world": cap.get("WLD"), "rows": rows}
 
 
+MAP_POS = {"USA": (39, -98), "CAN": (56, -106), "GBR": (56, -4), "FRA": (46, 0), "DEU": (53, 13), "CHE": (47, 8), "SAU": (24, 45),
+           "IND": (22, 79), "CHN": (35, 104), "HKG": (22, 114), "KOR": (36, 128), "JPN": (36, 138), "AUS": (-25, 134), "TWN": (24, 121)}
+MAP_LABEL = {"USA": "r", "CAN": "r", "GBR": "l", "IND": "b", "CHN": "l", "KOR": "t", "JPN": "r", "AUS": "r"}   # 글자 자리(겹치지 않게), 나머지는 마우스 올리면
+
+
+def world_map(rows, world):
+    """12-12 사용자 '세계지도도 넣는 거 아니었어?': G20 페이지와 같은 도트 땅 위에 나라별 네모 - 크기 = 세계 대비 시가총액."""
+    m = json.load(open(os.path.join(ROOT, "site_pages", "data", "g20_worldmap.json"), encoding="utf-8"))
+    c = 6
+    land = "".join(f'<rect x="{x * c}" y="{y * c}" width="{c - 1}" height="{c - 1}"/>'
+                   for y, row in enumerate(m["map"]) for x, v in enumerate(row) if v == "1")
+    dots, labels = [], []
+    for r in sorted(rows, key=lambda r: -(r["cap"][1] if r.get("cap") else 0)):
+        if r["code"] not in MAP_POS:
+            continue
+        c_ = r.get("cap")
+        share = c_[1] / world[1] * 100 if (c_ and world and world[0] == c_[0] and not r.get("jump")) else None
+        la, lo = MAP_POS[r["code"]]
+        cx, cy = (lo + 180) / m["S"] * c, (m["top"] - la) / m["S"] * c
+        s = 7 + (share or 0) ** 0.5 * 3.4
+        tip = f'{r["ko"]} · 세계의 {share:.1f}%' if share is not None else f'{r["ko"]} · 세계 대비 계산 안 함'
+        cls = "mm-dot" if share is not None else "mm-dot is-na"
+        dots.append(f'<g class="{cls}"><title>{html.escape(tip)}</title><rect x="{cx - s / 2:.1f}" y="{cy - s / 2:.1f}" width="{s:.1f}" height="{s:.1f}"/></g>')
+        if r["code"] in MAP_LABEL:
+            lab = f'{r["ko"]} {share:.0f}%' if share is not None and share >= 1 else r["ko"]
+            side = MAP_LABEL[r["code"]]
+            x, y, a = {"r": (cx + s / 2 + 3, cy + 3, "start"), "l": (cx - s / 2 - 3, cy + 3, "end"),
+                       "t": (cx, cy - s / 2 - 4, "middle"), "b": (cx, cy + s / 2 + 10, "middle")}[side]
+            labels.append(f'<text x="{x:.1f}" y="{y:.1f}" text-anchor="{a}">{html.escape(lab)}</text>')
+    style = ("<style>.mm-map{margin:24px 0 8px;background:var(--o-card,#fffdf7);border:2px solid var(--o-ink,#18202c);box-shadow:6px 6px 0 var(--o-line,#e3dccb);padding:14px 14px 10px}"
+             ".mm-map svg{display:block;width:100%;height:auto}.mm-map .mm-land rect{fill:#e3dccb}"
+             ".mm-map .mm-dot rect{fill:#ec4a37;stroke:#18202c;stroke-width:1.4}.mm-map .mm-dot.is-na rect{fill:#fffdf7;stroke-dasharray:2 2}"
+             ".mm-map .mm-dot:hover rect{fill:#f4c44e}.mm-map text{font-size:9px;font-weight:700;fill:#18202c;paint-order:stroke;stroke:#fffdf7;stroke-width:3px}"
+             ".mm-map .mm-cap{font-size:13px;color:var(--o-ink-3,#5c6575);margin:8px 0 0;line-height:1.6}"
+             ".mm-map .o-px-tag{display:inline-block;font-family:var(--o-px);font-size:11px;letter-spacing:.1em;color:#fff;background:var(--o-ink,#18202c);padding:3px 8px;margin-bottom:8px}</style>")
+    return (style + f'<figure class="mm-map"><div class="o-px-tag">MAP</div><svg viewBox="0 0 {m["cols"] * c} {m["rows"] * c}" role="img" '
+            'aria-label="나라별 주식시장 크기를 네모 크기로 찍은 세계지도"><g class="mm-land">' + land + "</g>" + "".join(dots) + "".join(labels) + "</svg>"
+            '<figcaption class="mm-cap">네모가 클수록 세계 주식시장에서 차지하는 몫이 큽니다(상장 기업 시가총액 기준). '
+            '점선 네모는 연도가 달라 세계 대비를 계산하지 않은 나라입니다.</figcaption></figure>')
+
+
 def _pct(x, d=1):
     return "-" if x is None else f"{x:+.{d}f}%"
 
@@ -222,7 +263,8 @@ def build_html(data):
     warn = ("<h3>자료를 볼 때 주의할 점</h3><ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in flags) + "</ul>") if flags else ""
     related = ('<p>함께 보면 좋은 페이지: <a href="https://ondo99.com/g20-fiscal-temperature/">G20 국가부채 순위와 재정 온도</a>'
                ' · <a href="https://ondo99.com/ondo-board/">온도판</a></p>')      # 12-01 G20 재정 페이지와 서로 잇기
-    return intro + table + chart + warn + how + invest + related + src + disc
+    wmap = world_map(rows, world) if world else ""
+    return intro + wmap + table + chart + warn + how + invest + related + src + disc
 
 
 def main(mode="preview"):
