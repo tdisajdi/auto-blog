@@ -129,11 +129,11 @@ def band_card(t, name):
     data = json.dumps({"d": [x[0] for x in days], "c": [x[2] for x in days], "t": [x[1] for x in days]}, separators=(",", ":"))
     w = next(x for x in D["world"] if x["t"] == t)
     tt = w["temp"]
-    return (f'<div class="hx-card"><div class="hx-head">{name}<span>ONDO HEAT BAND</span></div><div class="hx-body">'
+    return (f'<div class="hx-card"><div class="hx-head"><span class="hx-nm">{name}<small>{SUB[t]}</small></span><span>HEAT BAND</span></div><div class="hx-body">'
             f'<div class="hx-bt"><b class="hx-bnow" style="background:{COL[b(tt)]};color:{"#18202c" if b(tt) in (1, 2, 3) else "#fff"}">오늘 {tt:.1f}° {WORD[b(tt)]}</b>'
             '<span class="hx-tabs"><button data-n="250" class="on">1년</button><button data-n="750">3년</button><button data-n="1250">5년</button></span></div>'
             f'<div class="hx-band" data-k="{t}"><script type="application/json">{data}</script></div>'
-            '<p class="hx-bcap">볼린저밴드(20일 평균 ± 2표준편차)의 <b>띠 색 = 그날 체온</b>. 파랄수록 최근 10년에 비해 많이·거칠게 내려 있던 날, 붉을수록 많이·조용히 올라 있던 날.</p>'
+            '<p class="hx-bcap"><b>띠 색 = 그날 체온.</b> 파랄수록 최근 10년에 비해 많이 내리고 출렁이던 날, 붉을수록 많이 오르고 잔잔하던 날. 띠는 볼린저밴드(20일 평균 ± 2표준편차)입니다.</p>'
             '</div></div>')
 
 
@@ -250,32 +250,107 @@ CSS = """<style>
 .hx-bcap{font-size:13px;line-height:1.65;color:var(--o-ink-2);margin:8px 0 0}
 .hx-how{font-size:13.5px;line-height:1.8;color:var(--o-ink-2);margin:12px 0 0;max-width:820px}
 @media(max-width:520px){.hx-ev{height:36px}.hx-ev .hx-e1{bottom:19px}.hx-sw .hx-strip{height:60px!important}.hx h1{font-size:26px}.hx-num{font-size:52px}.hx-world{grid-template-columns:1fr 1fr;gap:10px}.hx-tile-n{font-size:26px}.hx-ev span{font-size:10.5px}}
+.hx-head .hx-nm{font-family:var(--o-sans);font-size:16px;letter-spacing:0;font-weight:800}.hx-nm small{font-weight:500;font-size:12.5px;margin-left:8px;opacity:.85}
+.hx-now{border:2px solid var(--o-ink);background:#fffdf7;padding:14px 16px;margin:16px 0 0;max-width:820px;box-shadow:4px 4px 0 var(--o-ink)}
+.hx-now-h,.hx-guide-h,.hx-buy-q{font-family:Galmuri11,var(--o-sans);font-weight:700;font-size:15px;margin:0 0 8px}
+.hx-now ul{list-style:none;margin:0;padding:0}.hx-now li{display:flex;gap:10px;align-items:flex-start;font-size:15.5px;line-height:1.65;margin:0 0 6px}
+.hx-now li b{flex:none;font-family:Galmuri11,var(--o-sans);font-size:14px;padding:1px 7px;border:2px solid var(--o-ink);margin-top:2px}
+.hx-note{font-size:13.5px;color:var(--o-ink-2);margin:8px 0 0;line-height:1.6}
+.hx-guide{margin:0 0 8px}.hx-guide ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hx-guide li{border:2px dashed var(--o-ink);padding:10px 12px;font-size:13.5px;line-height:1.55;background:#fffdf7}
+.hx-guide svg{width:60px;height:30px;display:block;margin:0 0 6px}.hx-guide b{display:block}.hx-guide span{color:var(--o-ink-2)}
+.hx-buy{border:2px solid var(--o-ink);background:#fffdf7;padding:14px 18px;margin:34px 0 0;max-width:820px;font-size:14.5px;line-height:1.75}
+.hx-buy p{margin:0 0 8px}.hx-buy ul{margin:4px 0 0;padding-left:18px}.hx-buy a{color:var(--o-ink);font-weight:700}
+.hx-more{border:2px solid var(--o-ink);background:#fffdf7;margin:0 0 12px}
+.hx-more summary{cursor:pointer;padding:12px 14px;font-weight:800;font-size:15.5px;list-style:none}
+.hx-more summary::-webkit-details-marker{display:none}.hx-more summary:before{content:'+ ';font-family:Galmuri11,monospace}
+.hx-more[open] summary:before{content:'− '}.hx-more summary small{font-weight:500;color:var(--o-ink-2);font-size:12.5px;margin-left:6px}
+.hx-more[open]{padding:0 14px 14px}.hx-more[open] summary{padding-left:0}
+.hx-dp{font-size:14px;line-height:1.7;color:var(--o-ink-2);margin:0 0 12px}
+.hx-faq{max-width:820px}.hx-fq{font-weight:800;font-size:15px;margin:16px 0 4px}.hx-faq p:not(.hx-fq){font-size:14.5px;line-height:1.75;color:var(--o-ink-2);margin:0}
+@media(max-width:520px){.hx-guide ol{grid-template-columns:1fr}.hx-guide li{display:grid;grid-template-columns:60px 1fr;column-gap:10px}.hx-guide svg{grid-row:span 2;margin:0}.hx-now li{font-size:15px}.hx-scale span{font-size:10.5px;letter-spacing:-.03em;white-space:nowrap;flex:auto;padding:4px 2px}}
 </style>"""
 HOW = ('<p class="hx-how"><b>어떻게 재나</b> 지수마다 성격이 다른 여섯 잣대(추세·모멘텀·밴드 위치·RSI·고점 거리·잔잔함)를 '
        '각각 지난 10년(2,520거래일) 중 몇 번째 높이인지 0~100으로 바꾼 뒤 평균한 값이 체온입니다. 그날까지의 자료만 쓰고, 매일 아침 전 거래일 종가로 다시 잽니다. '
        '0~20° 꽁꽁, 20~40° 쌀쌀, 40~60° 보통, 60~80° 따뜻, 80~100° 뜨거움으로 부릅니다.</p>'
        '<p class="hx-how"><b>한계</b> 체온은 지금 상태를 지난 10년과 견준 것이지 다음 움직임을 알려 주는 신호가 아닙니다. '
-       '위 표처럼 차가웠던 날 뒤에 오른 경우도, 더 내린 경우도 많았습니다. 배당을 뺀 지수 종가(Yahoo Finance) 기준이며 매수·매도 권유가 아닙니다.</p>')
+       '여섯 잣대 중 다섯은 가격 흐름에서 나온 값이라 서로 겹치는 부분이 있습니다. 차가웠던 날 뒤에 오른 경우도, 더 내린 경우도 많았습니다. 배당을 뺀 지수 종가(Yahoo Finance) 기준이며 매수·매도 권유가 아닙니다.</p>')
 css = open(os.path.join(ROOT, "theme/ondo.css"), encoding="utf-8").read()
 scale = "".join(f'<span style="background:{c};color:{"#18202c" if i in (1, 2, 3) else "#fff"}">{WORD[i]} {i * 20}~{i * 20 + 20}°</span>' for i, c in enumerate(COL))
+SUB = {"^GSPC": "미국 대표 기업 500곳", "^KS11": "한국 증시 전체"}
+LEVEL = ["가장 차가운 쪽", "차가운 쪽", "중간쯤", "따뜻한 쪽", "가장 뜨거운 쪽"]
+
+
+def plain(t, name):
+    """처음 온 사람용 한 문장(용어 없이)."""
+    w = next(x for x in world if x["t"] == t)
+    p, tt = w["parts"], w["temp"]
+    move = "최근 석 달 많이 내렸고" if p["mom"] < 30 else "최근 석 달 많이 올랐고" if p["mom"] > 70 else "최근 석 달 큰 변화가 없고"
+    shake = "크게 출렁이는 편" if p["calm"] < 30 else "조용한 편" if p["calm"] > 70 else "출렁임은 보통"
+    return (f'<li><b style="background:{COL[b(tt)]};color:{"#18202c" if b(tt) in (1, 2, 3) else "#fff"}">{tt:.0f}°</b>'
+            f'<span><strong>{name}</strong>({SUB[t]}){"는" if t == "^KS11" else "은"} 최근 10년 중 <strong>{LEVEL[b(tt)]}</strong>이에요. {move}, {shake}이에요.</span></li>')
+
+
+def buy_box():
+    t = next(w["temp"] for w in world if w["t"] == "^GSPC")
+    rs = past("S&P 500", 250)
+    tot = sum(r[2] for r in rs)
+    allu = sum(r[2] * r[4] for r in rs) / tot
+    me = next(r for r in rs if r[0] <= t < r[1])
+    return ('<div class="hx-buy"><p class="hx-buy-q">Q. 체온이 낮으면 지금 사도 되나요?</p>'
+            f'<p><b>이 체온계로는 알 수 없어요.</b> S&amp;P 500이 지금처럼 {me[0]}~{me[1]}°였던 날 뒤 1년 동안 오른 비율은 {me[4]:.0f}%로, '
+            f'모든 날({allu:.0f}%)보다 오히려 낮았어요. 차가운 날 뒤에 더 내린 때도 많았다는 뜻이에요.</p>'
+            '<p>언제 살지보다 먼저 정해 두면 좋은 것들은 아래 글에 숫자로 정리해 두었어요.</p><ul>'
+            '<li><a href="https://ondo99.com/2026/11/21/lump-sum-vs-dca-actual-price-comparison/">한 번에 살까, 나눠 살까: 2021~2026년 실제 가격으로 비교</a></li>'
+            '<li><a href="https://ondo99.com/2026/11/20/mdd-etf-guide/">최대 낙폭(MDD)으로 내가 버틸 수 있는 ETF 고르기</a></li>'
+            '<li><a href="https://ondo99.com/2026/11/19/etf-total-expense-ratio-difference-10-years/">ETF 총보수 0.1% 차이, 10년 뒤 얼마?</a></li></ul></div>')
+
+
+GUIDE = ('<div class="hx-guide"><p class="hx-guide-h">처음이세요? 그래프 보는 법</p><ol>'
+         '<li><svg viewBox="0 0 60 30" aria-hidden="true"><polyline points="2,24 14,18 24,21 36,9 46,13 58,5" fill="none" stroke="#18202c" stroke-width="2.4"/></svg>'
+         '<b>검은 선 = 가격</b><span>지수가 날마다 끝난 값이에요.</span></li>'
+         '<li><svg viewBox="0 0 60 30" aria-hidden="true"><rect x="2" y="6" width="11" height="18" fill="#3d6dff"/><rect x="13" y="6" width="11" height="18" fill="#2bb3c0"/><rect x="24" y="6" width="11" height="18" fill="#f4c44e"/><rect x="35" y="6" width="11" height="18" fill="#ff8a3d"/><rect x="46" y="6" width="12" height="18" fill="#ec4a37"/></svg>'
+         '<b>띠 색 = 그날 체온</b><span>파랑은 최근 10년 중 많이 식은 날, 빨강은 많이 달아오른 날.</span></li>'
+         '<li><svg viewBox="0 0 60 30" aria-hidden="true"><polyline points="2,22 12,18 20,20" fill="none" stroke="#18202c" stroke-width="2"/><line x1="26" y1="2" x2="26" y2="28" stroke="#18202c" stroke-dasharray="2 2"/><rect x="21" y="15" width="10" height="10" fill="#f4c44e" stroke="#18202c" stroke-width="1.5"/></svg>'
+         '<b>맨 오른쪽 = 오늘</b><span>손가락·마우스를 올리면 그날 값이 보여요.</span></li></ol></div>')
+
+FAQ = ('<h2>자주 묻는 질문</h2><div class="hx-faq">'
+       '<p class="hx-fq">공포탐욕지수와 무엇이 다른가요?</p><p>CNN 공포탐욕지수는 미국 시장 하나를 투자 심리 지표로 보여 줍니다. '
+       '시장 체온계는 ondo가 따로 만든 것으로, 코스피를 포함한 16개 지수를 같은 방법으로 재고 그 지수 자신의 지난 10년과만 견줍니다. 두 지표는 서로 관계가 없습니다.</p>'
+       '<p class="hx-fq">코스피가 과열인지 알 수 있나요?</p><p>체온이 80° 이상이면 지난 10년 중 가장 많이·조용히 올라 있던 편이라는 뜻입니다. '
+       '다만 뜨거운 상태가 몇 달씩 이어진 때도 많아서, 높다고 곧 내린다는 뜻은 아닙니다.</p>'
+       '<p class="hx-fq">볼린저밴드와는 어떤 관계인가요?</p><p>그래프의 띠가 볼린저밴드(20일 평균 ± 2표준편차)입니다. 체온은 밴드 안의 위치를 포함한 여섯 잣대의 평균이고, 그 값을 띠 색으로 칠했습니다.</p></div>')
+
+d0 = D["world"][0]["date"]
 page = ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+        '<title>시장 체온계: 코스피·S&amp;P 500은 지금 몇 도? - ondo99</title>'
         f'<style>{css}</style>{CSS}<body><main class="hx">'
         '<span class="hx-tag">ONDO HEAT INDEX</span>'
-        '<h1>시장 체온계: 오늘 세계 증시는 몇 도?</h1>'
-        f'<p class="hx-lead">추세·모멘텀·변동성 등 여섯 잣대를 지난 10년과 견줘 지수마다 0~100°로 잽니다. '
-        f'{D["world"][0]["date"][:4]}년 {int(D["world"][0]["date"][5:7])}월 {int(D["world"][0]["date"][8:])}일 종가 기준, 매일 아침 갱신.</p>'
+        '<h1>시장 체온계: 코스피·S&amp;P 500은 지금 몇 도?</h1>'
+        f'<p class="hx-lead">공포·탐욕 같은 기분 대신, 지수가 최근 10년 중 얼마나 달아오르거나 식어 있는지를 0~100°로 잽니다. '
+        f'{d0[:4]}년 {int(d0[5:7])}월 {int(d0[8:])}일 종가 기준, 매일 아침 갱신.</p>'
+        '<div class="hx-now"><p class="hx-now-h">오늘 한 줄</p><ul>' + plain("^KS11", "코스피") + plain("^GSPC", "S&amp;P 500") + '</ul>'
+        '<p class="hx-note">좋다·나쁘다가 아니라 <b>지금 상태</b>를 잰 거예요. 앞으로 오를지 내릴지 알려 주는 신호는 아닙니다.</p></div>'
         f'<div class="hx-scale">{scale}</div>'
-        '<div class="hx-g2">' + band_card("^GSPC", "S&amp;P 500") + band_card("^KS11", "코스피") + '</div>'
-        '<h2>오늘 체온, 무엇으로 쟀나</h2><p>체온은 성격이 다른 여섯 잣대의 평균입니다. 잣대마다 지난 10년 중 몇 번째 높이인지(0~100).</p>'
-        '<div class="hx-g2">' + hero("^GSPC") + hero("^KS11") + '</div>'
+        + GUIDE +
+        '<h2>온도 밴드: 가격 위에 체온을 칠한 그래프</h2>'
+        '<div class="hx-g2">' + band_card("^KS11", "코스피") + band_card("^GSPC", "S&amp;P 500") + '</div>'
         '<h2>세계 체온 지도</h2><p>16개 주요 지수의 오늘 체온. 뜨거운 곳부터.</p>'
         f'<p class="hx-avg">16개 평균 <b>{avg:.0f}°</b> · 뜨거움 {sum(w["temp"] >= 80 for w in world)}곳 · 꽁꽁 {sum(w["temp"] < 20 for w in world)}곳</p>'
         '<div class="hx-world">' + "".join(tile(w) for w in world) + '</div>'
-        '<h2>체온 줄무늬: 지난 30여 년</h2><p>한 줄이 한 달입니다. 큰 하락장마다 파란 띠가, 긴 상승장마다 붉은 띠가 이어집니다. 줄에 손가락·마우스를 올리면 그달 체온.</p>'
-        + history("^GSPC", "S&P 500") + history("^KS11", "코스피")
-        + '<h2>지금과 같은 체온이었던 과거</h2><p>오늘과 같은 체온 구간이었던 날들 뒤에 지수가 어떻게 움직였는지, 모든 날과 나란히.</p>'
-        '<div class="hx-g2">' + past_tbl("S&P 500", next(w["temp"] for w in world if w["t"] == "^GSPC"))
-        + past_tbl("코스피", next(w["temp"] for w in world if w["t"] == "^KS11")) + '</div>'
-        + HOW + BAND_JS + '</main>')
+        + buy_box() +
+        '<h2>더 자세히</h2>'
+        '<details class="hx-more"><summary>오늘 체온은 무엇으로 쟀나요? <small>여섯 잣대별 점수</small></summary>'
+        '<p class="hx-dp">체온은 성격이 다른 여섯 잣대의 평균입니다. 잣대마다 지난 10년 중 몇 번째 높이인지 0~100으로 바꿨습니다.</p>'
+        '<div class="hx-g2">' + hero("^KS11") + hero("^GSPC") + '</div></details>'
+        '<details class="hx-more"><summary>지난 30여 년 체온 줄무늬 <small>한 줄 = 한 달</small></summary>'
+        '<p class="hx-dp">큰 하락장마다 파란 띠가, 긴 상승장마다 붉은 띠가 이어집니다. 줄에 손가락·마우스를 올리면 그달 체온.</p>'
+        + history("^GSPC", "S&P 500") + history("^KS11", "코스피") + '</details>'
+        '<details class="hx-more"><summary>지금과 같은 체온이었던 과거에는? <small>석 달 뒤·1년 뒤</small></summary>'
+        '<p class="hx-dp">오늘과 같은 체온 구간이었던 날들 뒤에 지수가 어떻게 움직였는지, 모든 날과 나란히.</p>'
+        '<div class="hx-g2">' + past_tbl("코스피", next(w["temp"] for w in world if w["t"] == "^KS11"))
+        + past_tbl("S&P 500", next(w["temp"] for w in world if w["t"] == "^GSPC")) + '</div></details>'
+        '<details class="hx-more"><summary>어떻게 재나요, 한계는? <small>방법·자료</small></summary>' + HOW + '</details>'
+        + FAQ + BAND_JS + '</main>')
 open(os.path.join(HERE, "heat.html"), "w", encoding="utf-8").write(page)
 print("ok")
