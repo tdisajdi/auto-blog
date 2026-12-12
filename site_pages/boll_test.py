@@ -225,7 +225,7 @@ def main_heat():
         for i in np.where(ok)[0]:
             months.setdefault(dates[i][:7], []).append(float(tt[i]))     # 줄무늬는 그 달 평균(월말 하루는 들쭉날쭉)
         out["detail"][t] = {"months": [(m, round(sum(v) / len(v), 1)) for m, v in months.items()],
-                            "days": [[dates[i], round(float(tt[i]), 1), round(c[i], 2)] for i in range(len(c) - 260, len(c))],
+                            "days": [[dates[i], round(float(tt[i]), 1), round(c[i], 2)] for i in range(len(c) - 1300, len(c))],
                             "parts_days": {k: [round(float(x), 0) for x in pct[k][-260:]] for k, _, _ in PARTS}}
     print("HEATB64:" + base64.b64encode(json.dumps(out, ensure_ascii=False).encode()).decode())
     return 0
