@@ -432,7 +432,10 @@ def fill_recent(t, h):
             h = h[~h.index.normalize().duplicated(keep="last")].sort_index()
     except Exception as e:
         print(f"[boll] {t} 최근 1달 보충 건너뜀({type(e).__name__})")
-    if t not in NAVER_SYM or h is None or not len(h):
+    if h is None or not len(h):
+        return h
+    h = h[h["Close"].notna()]   # 야후가 날짜만 있고 종가가 빈 줄을 줄 때가 있음 - 그날을 '있음'으로 보면 보충이 안 됨
+    if t not in NAVER_SYM:
         return h
     try:
         return _naver_fill(h, NAVER_SYM[t], t)
@@ -449,6 +452,7 @@ def _naver_fill(h, sym, t):
     ratios = [float(h.loc[have[d], "Volume"]) / v for d, _, v in nv if d in have and v > 0 and h.loc[have[d], "Volume"] > 0]
     ratio = sorted(ratios)[len(ratios) // 2] if ratios else 0.0
     new = [(d, c, v) for d, c, v in nv if d > last]
+    print(f"[boll] {t} 네이버 일봉 {len(nv)}개(마지막 {nv[-1][0] if nv else '-'}) · 야후 마지막 {last}")
     if not new:
         return h
     tz = h.index.tz

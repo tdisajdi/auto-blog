@@ -80,3 +80,15 @@ def test_fill_recent_naver_adds_missing_day():
     assert len(same) == 2
     with mock.patch("requests.get", side_effect=OSError), mock.patch("yfinance.Ticker", return_value=yt):
         assert len(boll.fill_recent("^KS11", h)) == 2
+
+
+def test_fill_recent_nan_close_row_counts_as_missing():
+    from unittest import mock
+    import pandas as pd
+    idx = pd.DatetimeIndex([pd.Timestamp(d, tz="Asia/Seoul") for d in ["2026-12-10", "2026-12-11"]])
+    h = pd.DataFrame({"Close": [5351.09, float("nan")], "Volume": [260332.0, 0.0]}, index=idx)
+    text = '["20261210", 1, 2, 3, 5351.09, 260332, 0.0],\n["20261211", 1, 2, 3, 5064.32, 213598, 0.0]'
+    yt = mock.Mock(); yt.history.return_value = h.iloc[:0]
+    with mock.patch("requests.get", return_value=mock.Mock(status_code=200, text=text)), mock.patch("yfinance.Ticker", return_value=yt):
+        out = boll.fill_recent("^KS11", h)
+    assert out["Close"].tolist() == [5351.09, 5064.32]
