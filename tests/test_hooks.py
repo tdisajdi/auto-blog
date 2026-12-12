@@ -18,7 +18,7 @@ def _design(prompt):
 
 def test_design_hook_topics():
     out = _design("표 뭔가 좀 에매하고, 이 그래프도 픽셀컨셉에 귀여운 느낌")
-    assert "움직이는 Plotly" in out and "[순서" in out
+    assert "움직이는 그래프" in out and "[순서" in out
     assert _design("오늘 올라갈 글들은 뭐가있지?") == ""
     assert _design("<task-notification>background done</task-notification>") == ""
     assert "캐릭터" in _design("캐릭터를 글 중간에 넣으면?")
