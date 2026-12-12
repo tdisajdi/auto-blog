@@ -1,8 +1,8 @@
 {
- "hash": "860c176c8aa50668",
- "note": "사용자 확인: 홈 ONDO BOARD 띠 → ONDO DATA 띠 4판(제목·세 링크·ALL DATA 한 줄, 12-12 사용자 '그럼 그렇게 진행하자')",
+ "hash": "cb6523705747f0db",
+ "note": "사용자 확인: 데이터 페이지(.o-page) 표·그래프·출처를 글과 같은 도트 모양으로(12-12 사용자 '당연히 해야하는거 아냐?')",
  "shots": [
-  "home-pc.png",
-  "home-m.png"
+  "pc.png",
+  "m.png"
  ]
 }

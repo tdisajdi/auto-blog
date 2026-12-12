@@ -149,17 +149,20 @@ def build_html(data):
     yr = f"{years[0]}년" if len(years) == 1 else (f"{years[0]}~{years[-1]}년" if years else "")
     trow = []
     flags = []
+    from collections import Counter
+    main_y = Counter(r["cap"][0] for r in rows if r.get("cap")).most_common(1)[0][0] if years else None
     for i, r in enumerate(rows, 1):
         c = r.get("cap")
         jp = r.get("jump")
         share = (c[1] / world[1] * 100) if (c and world and world[0] == c[0] and not jp) else None
-        cell = f"{c[1] / 1e12:,.2f}조 달러 ({c[0]})" if c else "세계은행 자료 없음"
+        # 12-12 표가 좁은 칸에서 세 줄로 접히던 것: 단위는 머리글로, 연도는 대부분과 다를 때만
+        cell = (f"{c[1] / 1e12:,.2f}" + (f" ({c[0]})" if c[0] != main_y else "")) if c else "자료 없음"
         if jp:
-            cell += f" ※ {jp[0]}년 {jp[1] / 1e12:,.2f}조"
+            cell += " ※"
             er = r.get("etf_year_ratio")
             flags.append(f"{r['ko']}: {c[0]}년 값이 {jp[0]}년({jp[1] / 1e12:,.2f}조 달러)의 {c[1] / jp[1]:.1f}배인데"
                          + (f", 같은 해 {r['etf']} 가격은 {(er - 1) * 100:+.0f}%만 움직였습니다" if er else "")
-                         + ". 집계 방식이 달라졌을 수 있어 세계 대비 비중에서 뺐습니다.")
+                         + f". 집계 방식이 달라졌을 수 있어 세계 대비 비중에서 뺐습니다(표의 ※, {jp[0]}년 값은 {jp[1] / 1e12:,.2f}조 달러).")
             flags.append("세계은행 세계 합계에는 이 값이 그대로 들어 있어, 다른 나라의 '세계 대비' 비중이 실제보다 조금 낮게 나올 수 있습니다.")
         if c and world and c[0] < world[0] - 2:
             flags.append(f"{r['ko']}: 세계은행의 가장 최근 값이 {c[0]}년이라 다른 나라와 시점이 다릅니다.")
@@ -172,13 +175,13 @@ def build_html(data):
             "최대 낙폭: 최근 5년, 배당 제외 가격. ETF는 그 나라 주식을 담은 미국 상장 대표 ETF 하나일 뿐 그 나라 시장 전체와 같지 않음. "
             "ondo 계산. 과거 자료로 계산한 값일 뿐 앞으로도 같다는 보장은 없음.")
     table = charts.table_html(f"나라별 주식시장 크기와 대표 ETF ({yr} 시가총액 기준)",
-                              ["순위", "나라", "상장 기업 시가총액", "세계 대비", "GDP 대비", "미국 상장 대표 ETF",
-                               "1년 수익(달러)", "1년 수익(원화 환산)", "5년 최대 낙폭"], trow, note)
+                              ["순위", "나라", f"시가총액(조 달러, {main_y}년)" if main_y else "시가총액(조 달러)", "세계 대비", "GDP 대비", "대표 ETF(미국)",
+                               "1년 수익(달러)", "1년 수익(원화)", "5년 최대 낙폭"], trow, note)
     top = [r for r in rows if r.get("cap") and world and r["cap"][0] == world[0] and not r.get("jump")][:10]   # 같은 연도·급변 없는 것만
     chart = ""
     if world and top:
-        chart = charts.plotly_html({"title": "세계 주식시장에서 각 나라가 차지하는 비중(%)", "kind": "bar", "unit": "%",
-                                    "labels": [r["ko"] for r in top],
+        chart = charts.plotly_html({"title": "세계 주식시장에서 각 나라가 차지하는 비중(%)", "kind": "bar", "unit": "%", "sign": False,
+                                    "labels": [r["ko"].replace("사우디아라비아", "사우디") for r in top],
                                     "values": [round(r["cap"][1] / world[1] * 100, 1) for r in top],
                                     "source": "세계은행 WDI(원자료 WFE), ondo 계산"})
     us = next((r for r in rows if r["code"] == "USA"), None)
@@ -199,7 +202,7 @@ def build_html(data):
               + (f"<ul>{kr_list}</ul>" if kr_list else "")
               + "<p>외국 투자자는 자기 나라 증권사를 통해 미국 상장 나라별 ETF(예: 한국은 EWY)나 그 나라 거래소에 직접 투자합니다.</p>")
     src = ('<div style="margin-top:30px;padding:16px;background:#f8f9fa;border-radius:6px;font-size:13px;line-height:1.7;">'
-           "<strong>📌 데이터 출처</strong><br/>"
+           "<strong>데이터 출처</strong><br/>"
            f'시가총액: <a href="{WB_PAGE.format(ind="CM.MKT.LCAP.CD")}" target="_blank" rel="noopener nofollow">세계은행 WDI - 상장 국내 기업 시가총액(현재 달러)</a> '
            '(원자료 <a href="https://www.world-exchanges.org/our-work/statistics" target="_blank" rel="noopener nofollow">세계거래소연맹 WFE</a>)<br/>'
            f'GDP 대비: <a href="{WB_PAGE.format(ind="CM.MKT.LCAP.GD.ZS")}" target="_blank" rel="noopener nofollow">세계은행 WDI - 시가총액(GDP 대비 %)</a><br/>'
