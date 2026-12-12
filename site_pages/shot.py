@@ -151,9 +151,16 @@ def main():
         # 깨진 링크: 우리 사이트 안 주소만 상태 확인(방문자 기준 - 로그인 없음)
         broken = []
         req = pw.request.new_context()
-        for u in sorted(links):
+        # 12-12: 깨진 링크 경고 36건이 모두 가짜였음(429 23건 = 연달아 물어서 막힘, 403 13건 = ?share= 공유 버튼이 봇을 막음)
+        # → 공유 버튼 주소는 빼고, 0.7초 간격, 429면 10초 쉬고 한 번 더. 진짜 깨진 링크가 소음에 묻히지 않게.
+        import time
+        for u in sorted(x for x in links if "share=" not in x and "nb=" not in x):
             try:
+                time.sleep(0.7)
                 r = req.get(u, timeout=30000, max_redirects=5)
+                if r.status == 429:
+                    time.sleep(10)
+                    r = req.get(u, timeout=30000, max_redirects=5)
                 if r.status >= 400:
                     broken.append([u, r.status])
             except Exception as e:
