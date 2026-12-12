@@ -29,26 +29,16 @@ def no_browser():
             print(f"[probe] 크롬없음 US {t}: 보수 {er} · 보유 {len(th) if th is not None else 0}개 {list(th.index[:3]) if th is not None and len(th) else ''} ({time.time()-t0:.1f}s)")
         except Exception as e:
             print(f"[probe] 크롬없음 US {t}: 실패 {type(e).__name__} {str(e)[:100]}")
+    import json
     for c in KR:
-        srcs = {
-            "main": f"https://finance.naver.com/item/main.naver?code={c}",
-            "integ": f"https://m.stock.naver.com/api/stock/{c}/integration",
-            "etfana": f"https://m.stock.naver.com/api/stock/{c}/etfAnalysis",
-            "etfbase": f"https://m.stock.naver.com/api/etf/{c}/basic",
-            "wise": f"https://navercomp.wisereport.co.kr/v2/ETF/index.aspx?cmp_cd={c}",
-        }
-        for k, u in srcs.items():
-            t0 = time.time()
-            try:
-                r = requests.get(u, headers=UA, timeout=15)
-                if k in ("main",): r.encoding = "euc-kr"
-                h = r.text
-                i = max(h.find("구성종목"), h.find("구성자산"), h.find("CU"))
-                ctx = re.sub(r"\s+", " ", re.sub("<[^>]+>", " ", h[i:i+400])) if i >= 0 else ""
-                keys = re.findall(r'"([a-zA-Z]{4,30})":\s*\[', h)[:12] if h.lstrip()[:1] in "{[" else []
-                print(f"[probe] KR {c} {k}: HTTP {r.status_code} {len(h)}자 구성={i>=0} 배열키={keys} 앞뒤={ctx[:160]!r} ({time.time()-t0:.1f}s)")
-            except Exception as e:
-                print(f"[probe] KR {c} {k}: 실패 {type(e).__name__} {str(e)[:100]}")
+        try:
+            j = requests.get(f"https://m.stock.naver.com/api/etf/{c}/basic", headers=UA, timeout=15).json()
+            cl = j.get("constituentList") or []
+            top = {k: v for k, v in j.items() if not isinstance(v, (list, dict))}
+            print(f"[probe] KR {c} basic: 구성 {len(cl)}개 첫둘={json.dumps(cl[:2], ensure_ascii=False)[:500].encode().hex('.')}")
+            print(f"[probe] KR {c} basic 위: {json.dumps(top, ensure_ascii=False)[:600].encode().hex('.')}")
+        except Exception as e:
+            print(f"[probe] KR {c}: 실패 {type(e).__name__} {str(e)[:100]}")
 
 
 def with_browser():
