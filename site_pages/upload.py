@@ -156,6 +156,10 @@ if __name__ == "__main__":
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         from site_pages import twin_table
         sys.exit(twin_table.main(sys.argv[1][11:] or "preview"))
+    if len(sys.argv) > 1 and sys.argv[1] == "probe-ext":     # 12-12 외부 의존 점검(크롬 긁기 vs 크롬 없이)
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import probe_ext
+        sys.exit(probe_ext.main())
     if len(sys.argv) > 1 and sys.argv[1].startswith("boll"):     # 12-11 온도판 볼린저밴드 칸 시안(boll)
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
         from ondo import boll
