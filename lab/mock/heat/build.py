@@ -1,0 +1,204 @@
+"""12-12 'ONDO 시장 체온계' 시안: 깃허브 실제 자료(heat.json·check.txt, site_pages=heat). python lab/mock/heat/build.py"""
+import json
+import os
+import re
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(os.path.dirname(HERE)))
+D = json.load(open(os.path.join(HERE, "heat.json"), encoding="utf-8"))
+CHK = open(os.path.join(HERE, "check.txt"), encoding="utf-8").read()
+COL = ["#3d6dff", "#2bb3c0", "#f4c44e", "#ff8a3d", "#ec4a37"]
+WORD = ["꽁꽁", "쌀쌀", "보통", "따뜻", "뜨거움"]
+b = lambda t: min(4, int(t // 20))
+PARTS = [("trend", "추세", "200일 평균선보다 얼마나 위·아래인가"), ("mom", "모멘텀", "석 달(60거래일) 동안 얼마나 올랐나"),
+         ("band", "밴드 위치", "볼린저밴드 안에서 지금 종가의 자리"), ("rsi", "RSI", "최근 14일 오른 힘과 내린 힘의 비율"),
+         ("high", "고점 거리", "52주 최고가에서 얼마나 떨어져 있나"), ("calm", "잔잔함", "20일 변동성 - 조용할수록 뜨겁게")]
+
+
+def cells(v, n=10, cls="hx-c"):
+    k = round(v / 100 * n)
+    return f'<span class="{cls}">' + "".join(f'<i style="background:{COL[min(4, j * 5 // n)]}"></i>' if j < k else "<i></i>" for j in range(n)) + "</span>"
+
+
+def thermo(t, h=230):
+    """픽셀 온도계: 칸 20개 + 구슬. 채운 칸은 그 칸 높이의 온도색."""
+    n, cw, x0, top = 20, 16, 22, 8
+    ch = (h - 70) / n
+    s = [f'<svg viewBox="0 0 60 {h}" class="hx-th" aria-hidden="true">',
+         f'<rect x="{x0 - 4}" y="{top - 4}" width="{cw + 8}" height="{n * ch + 8}" class="hx-tube"/>']
+    k = round(t / 100 * n)
+    for j in range(n):
+        y = top + (n - 1 - j) * ch
+        fill = COL[min(4, j * 5 // n)] if j < max(k, 1) else "#fffdf7"
+        s.append(f'<rect x="{x0}" y="{y + 1:.1f}" width="{cw}" height="{ch - 2:.1f}" fill="{fill}" class="hx-cell"/>')
+    for v in (0, 20, 40, 60, 80, 100):
+        y = top + n * ch * (1 - v / 100)
+        s.append(f'<line x1="{x0 + cw + 5}" x2="{x0 + cw + 10}" y1="{y:.1f}" y2="{y:.1f}" class="hx-tk"/>')
+    by = top + n * ch + 4
+    s.append(f'<rect x="{x0 - 10}" y="{by}" width="{cw + 20}" height="{cw + 20}" fill="{COL[b(t)]}" class="hx-bulb"/>'
+             f'<rect x="{x0 - 4}" y="{by + 6}" width="6" height="6" fill="#fffdf7" opacity=".7"/></svg>')
+    return "".join(s)
+
+
+def strip(rows, w, h, lab_every):
+    """rows: [(날짜, 체온)] → 픽셀 줄무늬 SVG(칸마다 풍선 제목)."""
+    n = len(rows)
+    cw = w / n
+    s = [f'<svg viewBox="0 0 {w} {h + 16}" class="hx-strip" preserveAspectRatio="none" shape-rendering="crispEdges" role="img" aria-label="체온 줄무늬">']
+    for i, (d, t) in enumerate(rows):
+        s.append(f'<rect x="{i * cw:.2f}" y="0" width="{cw + .6:.2f}" height="{h}" fill="{COL[b(t)]}"><title>{d} · {t:.0f}°</title></rect>')
+    s.append(f'<rect x="0" y="0" width="{w}" height="{h}" fill="none" stroke="#18202c" stroke-width="2"/>')
+    prev = None
+    for i, (d, t) in enumerate(rows):
+        key = lab_every(d)
+        if key and key != prev and 10 < i * cw < w - 20:
+            s.append(f'<line x1="{i * cw:.1f}" x2="{i * cw:.1f}" y1="{h}" y2="{h + 4}" stroke="#18202c"/>'
+                     f'<text x="{i * cw:.1f}" y="{h + 14}" text-anchor="middle" class="hx-ax">{key}</text>')
+        prev = key if key else prev
+    return "".join(s) + "</svg>"
+
+
+def say(p):
+    nm = {k: n for k, n, _ in PARTS}
+    hi, lo = max(p, key=p.get), min(p, key=p.get)
+    if p[hi] < 50:
+        return f"여섯 잣대 모두 지난 10년 중 아래쪽 절반에 있습니다. 가장 차가운 잣대는 {nm[lo]}({p[lo]:.0f})."
+    if p[lo] > 50:
+        return f"여섯 잣대 모두 지난 10년 중 위쪽 절반에 있습니다. 가장 뜨거운 잣대는 {nm[hi]}({p[hi]:.0f})."
+    return f"잣대가 엇갈립니다: 가장 뜨거운 {nm[hi]}({p[hi]:.0f}), 가장 차가운 {nm[lo]}({p[lo]:.0f})."
+
+
+def hero(t):
+    w = next(x for x in D["world"] if x["t"] == t)
+    tt = w["temp"]
+    d5 = w["d5"]
+    rows = "".join(f'<tr><td><b>{nm}</b><small>{hp}</small></td><td>{cells(w["parts"][k])}</td><td>{w["parts"][k]:.0f}</td></tr>' for k, nm, hp in PARTS)
+    days = D["detail"][t]["days"]
+    yr = strip([(d, v) for d, v, _ in days], 600, 34, lambda d: f"{int(d[5:7])}월" if d[5:7] in ("01", "04", "07", "10") else None)
+    return (f'<div class="hx-card"><div class="hx-head">{w["name"]}<span>HEAT · {w["date"].replace("-", ".")}</span></div><div class="hx-body">'
+            f'<div class="hx-top">{thermo(tt)}<div><div class="hx-num">{tt:.1f}<small>°</small></div>'
+            f'<span class="hx-chip" style="background:{COL[b(tt)]};color:{"#18202c" if b(tt) in (1, 2, 3) else "#fff"}">{WORD[b(tt)]}</span>'
+            f'<p class="hx-d5">5거래일 전 {tt - d5:.1f}° → <b class="{"hx-dn" if d5 < 0 else "hx-up"}">{"▼" if d5 < 0 else "▲"} {abs(d5):.1f}°</b></p>'
+            f'<p class="hx-say">{say(w["parts"])}</p></div></div>'
+            f'<table class="hx-tbl">{rows}</table>'
+            f'<p class="hx-cap">지난 1년, 날마다 체온</p>{yr}</div></div>')
+
+
+def tile(w):
+    t = w["temp"]
+    return (f'<div class="hx-tile"><div class="hx-tile-h"><span>{w["cc"]}</span>{w["name"]}</div>'
+            f'<div class="hx-tile-n">{t:.0f}°<em class="{"hx-dn" if w["d5"] < 0 else "hx-up"}">{"▼" if w["d5"] < 0 else "▲"}{abs(w["d5"]):.0f}</em></div>'
+            f'{cells(t, 10, "hx-c hx-c2")}<div class="hx-tile-f">{WORD[b(t)]} · 20일 {w["chg20"]:+.1f}%</div></div>')
+
+
+def past(name, H):
+    sec = CHK.split(f"=== {name} 체온 확인")[1].split("\n", 1)[1].split("===")[0]
+    blk = sec.split(f"-- 앞으로 {H}거래일")[1].split("\n", 1)[1].split(" -- ")[0]
+    rows = re.findall(r"(\d+)~\s*(\d+)° 전체\s+날\s+(\d+) 평균\s+([-\d.]+)% 오른 비율\s+([\d.]+)% 최악\s+([-\d.]+)% 최고\s+([-\d.]+)%", blk)
+    return [(int(a), int(z), int(n), float(m), float(u), float(lo), float(hi)) for a, z, n, m, u, lo, hi in rows]
+
+
+def past_tbl(name, t):
+    out = []
+    for H, lab in ((60, "석 달 뒤(60거래일)"), (250, "1년 뒤(250거래일)")):
+        rs = past(name, H)
+        tot = sum(r[2] for r in rs)
+        allm = sum(r[2] * r[3] for r in rs) / tot
+        allu = sum(r[2] * r[4] for r in rs) / tot
+        me = next(r for r in rs if r[0] <= t < r[1])
+        out.append(f'<tr><th colspan="3">{lab}</th></tr>'
+                   f'<tr><td>오른 비율</td><td><b>{me[4]:.0f}%</b></td><td>{allu:.0f}%</td></tr>'
+                   f'<tr><td>평균</td><td><b>{me[3]:+.1f}%</b></td><td>{allm:+.1f}%</td></tr>'
+                   f'<tr><td>가장 나빴을 때 / 좋았을 때</td><td><b>{me[5]:.0f}% / +{me[6]:.0f}%</b></td><td>{min(r[5] for r in rs):.0f}% / +{max(r[6] for r in rs):.0f}%</td></tr>')
+    b0 = b(t) * 20
+    return (f'<div class="hx-card"><div class="hx-head">{name}<span>PAST · {b0}~{b0 + 20}°</span></div><div class="hx-body">'
+            f'<table class="hx-tbl hx-past"><tr><td></td><td>체온 {b0}~{b0 + 20}°였던 날</td><td>모든 날</td></tr>{"".join(out)}</table></div></div>')
+
+
+EVENTS = {"2000-03": "닷컴 거품", "2008-10": "금융위기", "2020-03": "코로나", "2022-09": "금리 급등"}
+
+
+def history(t, name):
+    m = D["detail"][t]["months"]
+    sv = strip(m, 1000, 70, lambda d: d[:4] if d[:4] in ("1990", "1995", "2000", "2005", "2010", "2015", "2020", "2025") else None)
+    marks = "".join(f'<span style="left:{i / len(m) * 100:.1f}%">{EVENTS[d]}</span>' for i, (d, _) in enumerate(m) if d in EVENTS)
+    return f'<div class="hx-hist"><p class="hx-cap">{name} · {m[0][0][:4]}년부터 달마다(그 달 평균)</p><div class="hx-ev">{marks}</div>{sv}</div>'
+
+
+world = sorted(D["world"], key=lambda w: -w["temp"])
+avg = sum(w["temp"] for w in world) / len(world)
+CSS = """<style>
+.hx{max-width:1120px;margin:0 auto;padding:28px 16px 40px;color:var(--o-ink)}
+.hx-tag{font-family:Silkscreen,var(--o-px),monospace;font-size:12px;letter-spacing:.14em;background:var(--o-ink);color:#fffdf7;display:inline-block;padding:3px 8px}
+.hx h1{font-family:Galmuri11,var(--o-sans);font-weight:700;font-size:34px;line-height:1.3;margin:12px 0 8px;letter-spacing:-.01em}
+.hx-lead{font-size:16px;line-height:1.75;color:var(--o-ink-2);margin:0 0 6px;max-width:760px}
+.hx-scale{display:flex;max-width:520px;margin:14px 0 26px;border:2px solid var(--o-ink)}
+.hx-scale span{flex:1;text-align:center;font-size:12.5px;font-weight:700;padding:4px 0}
+.hx h2{font-family:Galmuri11,var(--o-sans);font-weight:700;font-size:23px;margin:46px 0 6px}
+.hx h2+p{font-size:14.5px;line-height:1.7;color:var(--o-ink-2);margin:0 0 16px}
+.hx-g2{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:22px}
+.hx-card{background:#fffdf7;border:2px solid var(--o-ink);box-shadow:6px 6px 0 var(--o-ink)}
+.hx-head{display:flex;justify-content:space-between;align-items:center;background:var(--o-navy);color:#fffdf7;padding:8px 12px;font-weight:800;font-size:16px}
+.hx-head span{font-family:Silkscreen,var(--o-px),monospace;font-size:11px;letter-spacing:.12em;font-weight:400}
+.hx-body{padding:14px 16px 16px}
+.hx-top{display:flex;gap:14px;align-items:center;margin-bottom:6px}
+.hx-th{width:62px;flex:none}
+.hx-tube{fill:#fffdf7;stroke:#18202c;stroke-width:2}.hx-cell{stroke:#18202c;stroke-width:.6}.hx-bulb{stroke:#18202c;stroke-width:2}.hx-tk{stroke:#18202c;stroke-width:1.2}
+.hx-num{font-family:Galmuri11,var(--o-sans);font-weight:700;font-size:64px;line-height:1;letter-spacing:-.02em}
+.hx-num small{font-size:34px;vertical-align:top}
+.hx-chip{display:inline-block;margin:8px 0 0;padding:3px 10px;font-weight:800;font-size:14px;border:2px solid var(--o-ink)}
+.hx-d5{font-size:13.5px;color:var(--o-ink-2);margin:8px 0 2px}
+.hx-up{color:#c8322a}.hx-dn{color:#2a55d6}
+.hx-say{font-size:13.5px;line-height:1.6;margin:4px 0 0}
+.hx-tbl{width:100%;border-collapse:collapse;font-size:13.5px;font-variant-numeric:tabular-nums;margin:8px 0 6px}
+.hx-tbl td{padding:6px 2px;border-bottom:1px dashed var(--o-line);vertical-align:middle}
+.hx-tbl td:last-child{text-align:right;font-weight:700;width:2.4em}
+.hx-tbl small{display:block;font-size:12px;color:var(--o-ink-2);line-height:1.4}
+.hx-c{display:inline-flex;gap:2px}.hx-c i{box-sizing:border-box;width:11px;height:11px;border:1px solid var(--o-ink);background:#fffdf7;display:block}
+.hx-c2 i{width:calc((100% - 18px)/10);height:9px;flex:none}.hx-c2{display:flex;width:100%}
+.hx-cap{font-size:12.5px;font-weight:700;color:var(--o-ink-2);margin:12px 0 5px}
+.hx-strip{width:100%;height:auto;display:block}
+.hx-ax{font-size:11px;fill:#5c6575}
+.hx-world{display:grid;grid-template-columns:repeat(auto-fill,minmax(168px,1fr));gap:14px}
+.hx-tile{background:#fffdf7;border:2px solid var(--o-ink);padding:10px 11px 9px;box-shadow:4px 4px 0 var(--o-ink)}
+.hx-tile-h{font-size:13.5px;font-weight:800;display:flex;gap:6px;align-items:center}
+.hx-tile-h span{font-family:Silkscreen,var(--o-px),monospace;font-size:10px;font-weight:400;background:var(--o-ink);color:#fffdf7;padding:1px 4px}
+.hx-tile-n{font-family:Galmuri11,var(--o-sans);font-weight:700;font-size:30px;margin:4px 0 6px}
+.hx-tile-n em{font-family:var(--o-sans);font-style:normal;font-size:12.5px;margin-left:6px;font-weight:700}
+.hx-tile-f{font-size:12px;color:var(--o-ink-2);margin-top:6px}
+.hx-avg{font-size:14px;margin:0 0 14px}
+.hx-hist{margin:0 0 22px}
+.hx-ev{position:relative;height:18px}
+.hx-ev span{position:absolute;transform:translateX(-50%);font-size:11.5px;font-weight:700;white-space:nowrap;border-bottom:2px solid var(--o-ink)}
+.hx-past td:nth-child(2),.hx-past td:nth-child(3){text-align:right;width:auto}
+.hx-past td:nth-child(3){font-weight:400;color:var(--o-ink-2)}
+.hx-past th{text-align:left;font-size:13px;padding:12px 0 2px;border-bottom:2px solid var(--o-ink)}
+.hx-how{font-size:13.5px;line-height:1.8;color:var(--o-ink-2);margin:12px 0 0;max-width:820px}
+@media(max-width:520px){.hx h1{font-size:26px}.hx-num{font-size:52px}.hx-world{grid-template-columns:1fr 1fr;gap:10px}.hx-tile-n{font-size:26px}.hx-ev span{font-size:10.5px}}
+</style>"""
+HOW = ('<p class="hx-how"><b>어떻게 재나</b> 지수마다 성격이 다른 여섯 잣대(추세·모멘텀·밴드 위치·RSI·고점 거리·잔잔함)를 '
+       '각각 지난 10년(2,520거래일) 중 몇 번째 높이인지 0~100으로 바꾼 뒤 평균한 값이 체온입니다. 그날까지의 자료만 쓰고, 매일 아침 전 거래일 종가로 다시 잽니다. '
+       '0~20° 꽁꽁, 20~40° 쌀쌀, 40~60° 보통, 60~80° 따뜻, 80~100° 뜨거움으로 부릅니다.</p>'
+       '<p class="hx-how"><b>한계</b> 체온은 지금 상태를 지난 10년과 견준 것이지 다음 움직임을 알려 주는 신호가 아닙니다. '
+       '위 표처럼 차가웠던 날 뒤에 오른 경우도, 더 내린 경우도 많았습니다. 배당을 뺀 지수 종가(Yahoo Finance) 기준이며 매수·매도 권유가 아닙니다.</p>')
+css = open(os.path.join(ROOT, "theme/ondo.css"), encoding="utf-8").read()
+scale = "".join(f'<span style="background:{c};color:{"#18202c" if i in (1, 2, 3) else "#fff"}">{WORD[i]} {i * 20}~{i * 20 + 20}°</span>' for i, c in enumerate(COL))
+page = ('<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width">'
+        f'<style>{css}</style>{CSS}<body><main class="hx">'
+        '<span class="hx-tag">ONDO HEAT INDEX</span>'
+        '<h1>시장 체온계: 오늘 세계 증시는 몇 도?</h1>'
+        f'<p class="hx-lead">추세·모멘텀·변동성 등 여섯 잣대를 지난 10년과 견줘 지수마다 0~100°로 잽니다. '
+        f'{D["world"][0]["date"][:4]}년 {int(D["world"][0]["date"][5:7])}월 {int(D["world"][0]["date"][8:])}일 종가 기준, 매일 아침 갱신.</p>'
+        f'<div class="hx-scale">{scale}</div>'
+        '<div class="hx-g2">' + hero("^GSPC") + hero("^KS11") + '</div>'
+        '<h2>세계 체온 지도</h2><p>16개 주요 지수의 오늘 체온. 뜨거운 곳부터.</p>'
+        f'<p class="hx-avg">16개 평균 <b>{avg:.0f}°</b> · 뜨거움 {sum(w["temp"] >= 80 for w in world)}곳 · 꽁꽁 {sum(w["temp"] < 20 for w in world)}곳</p>'
+        '<div class="hx-world">' + "".join(tile(w) for w in world) + '</div>'
+        '<h2>체온 줄무늬: 지난 30여 년</h2><p>한 줄이 한 달입니다. 큰 하락장마다 파란 띠가, 긴 상승장마다 붉은 띠가 이어집니다. 줄에 손가락·마우스를 올리면 그달 체온.</p>'
+        + history("^GSPC", "S&P 500") + history("^KS11", "코스피")
+        + '<h2>지금과 같은 체온이었던 과거</h2><p>오늘과 같은 체온 구간이었던 날들 뒤에 지수가 어떻게 움직였는지, 모든 날과 나란히.</p>'
+        '<div class="hx-g2">' + past_tbl("S&P 500", next(w["temp"] for w in world if w["t"] == "^GSPC"))
+        + past_tbl("코스피", next(w["temp"] for w in world if w["t"] == "^KS11")) + '</div>'
+        + HOW + '</main>')
+open(os.path.join(HERE, "heat.html"), "w", encoding="utf-8").write(page)
+print("ok")
