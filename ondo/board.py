@@ -6,7 +6,6 @@ import html
 import json
 import os
 import sys
-from datetime import datetime
 
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 
@@ -215,7 +214,9 @@ def build():
     cards = []
     for it in ITEMS:
         try:
-            from ondo.boll import fill_recent   # 12-12: 마지막 거래일 빠짐 보충(1달·코스피는 네이버)
+            from ondo.boll import (
+                fill_recent,  # 12-12: 마지막 거래일 빠짐 보충(1달·코스피는 네이버)
+            )
             c = fill_recent(it[0], yf.Ticker(it[0]).history(period="5y"))["Close"].dropna()
             s = card_stats(c)
             if s:
@@ -286,8 +287,9 @@ def main(status="draft"):
     if status == "en-create":
         # 영어판 처음 만들기(11-19): 임시로 올림 → 한국어 온도판과 연결 → 공개
         sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
-        from site_pages import pll_plugin
         import requests
+
+        from site_pages import pll_plugin
         ok, msg = upload.upsert_page(pg_en, "draft")
         print(("✅ " if ok else "❌ ") + msg)
         h, S = pll_plugin._auth()
@@ -304,6 +306,12 @@ def main(status="draft"):
     if status == "refresh":              # 영어판이 있으면 같이 숫자 갱신(없으면 건너뜀)
         ok2, msg2 = upload.refresh_page(pg_en)
         print(("✅ " if ok2 else "ℹ️ ") + msg2)
+        try:                             # 12-12 시장 체온계도 같은 아침에(실패해도 온도판 갱신은 그대로)
+            sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
+            from ondo import heat_page
+            print("시장 체온계:", "갱신" if heat_page.main("refresh") == 0 else "건너뜀(어제 값 그대로)")
+        except Exception as e:
+            print("시장 체온계 갱신 건너뜀:", type(e).__name__)
         if ok:                           # 12-12 오늘 했음 표시(10분 점검의 아침 갱신 안전망이 다시 안 하게)
             from ondo.config import kst_now
             open(MARK, "w").write(f"{kst_now():%Y-%m-%d}\n")

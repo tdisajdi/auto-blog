@@ -701,6 +701,10 @@ jobs:
             elif [ "${{ github.event.inputs.site_pages }}" = "board-refresh" ]; then
               python ondo/board.py refresh || { echo "온도판 갱신 실패"; echo "❌ 온도판 갱신 실패" >> "$GITHUB_STEP_SUMMARY"; }
               (pip install -q playwright && python -m playwright install --with-deps chromium >/dev/null 2>&1 && python site_pages/shot.py) || { echo "화면 캡처 실패"; echo "❌ 화면 캡처 실패" >> "$GITHUB_STEP_SUMMARY"; }
+            elif [ "${{ github.event.inputs.site_pages }}" = "heat-draft" ] || [ "${{ github.event.inputs.site_pages }}" = "heat-publish" ] || [ "${{ github.event.inputs.site_pages }}" = "heat-refresh" ]; then
+              # 12-12 시장 체온계 페이지(ondo/heat_page.py) - publish는 사용자 확인 후만
+              M=$(echo "${{ github.event.inputs.site_pages }}" | cut -c6-)
+              python ondo/heat_page.py "$M" || { echo "체온계 실패"; echo "❌ 체온계 $M 실패" >> "$GITHUB_STEP_SUMMARY"; }
             elif [ "${{ github.event.inputs.site_pages }}" = "board-publish" ]; then
               # 11-12 사용자 '공개해': 온도판 공개 + 머리·바닥글 링크 복원(BOARD_LIVE) + 화면 확인
               python ondo/board.py publish || { echo "온도판 공개 실패"; echo "❌ 온도판 공개 실패" >> "$GITHUB_STEP_SUMMARY"; }
