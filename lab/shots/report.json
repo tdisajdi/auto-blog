@@ -445,9 +445,35 @@
    ]
   ]
  },
+ "heat-desk": {
+  "overflow": 0,
+  "lowContrast": [
+   [
+    "꽁꽁 0~20°",
+    4.3
+   ],
+   [
+    "뜨거움 80~100°",
+    3.7
+   ],
+   [
+    "꽁꽁",
+    4.3
+   ]
+  ]
+ },
  "post-mock-desk": {
   "overflow": 0,
-  "lowContrast": []
+  "lowContrast": [
+   [
+    "적립식(DCA)",
+    2.8
+   ],
+   [
+    "※ 상장 이후 약 1.9년 실제 가격 데이터를 기반으로",
+    3.5
+   ]
+  ]
  },
  "home-mobile": {
   "overflow": 0,
@@ -895,34 +921,35 @@
    ]
   ]
  },
+ "heat-mobile": {
+  "overflow": 0,
+  "lowContrast": [
+   [
+    "꽁꽁 0~20°",
+    4.3
+   ],
+   [
+    "뜨거움 80~100°",
+    3.7
+   ],
+   [
+    "꽁꽁",
+    4.3
+   ]
+  ]
+ },
  "post-mock-mobile": {
   "overflow": 0,
-  "lowContrast": []
- },
- "_broken_links": [
-  [
-   "https://ondo99.com/2026/11/19/overseas-vs-domestic-etf-tax/?share=twitter&nb=1",
-   403
-  ],
-  [
-   "https://ondo99.com/about-ondo/",
-   429
-  ],
-  [
-   "https://ondo99.com/en/",
-   429
-  ],
-  [
-   "https://ondo99.com/en/2026/11/19/overseas-vs-korea-listed-etf-tax/?share=facebook&nb=1",
-   429
-  ],
-  [
-   "https://ondo99.com/en/2026/11/19/overseas-vs-korea-listed-etf-tax/?share=twitter&nb=1",
-   429
-  ],
-  [
-   "https://ondo99.com/en/ondo-board-en/",
-   429
+  "lowContrast": [
+   [
+    "적립식(DCA)",
+    2.8
+   ],
+   [
+    "※ 상장 이후 약 1.9년 실제 가격 데이터를 기반으로",
+    3.5
+   ]
   ]
- ]
+ },
+ "_broken_links": []
 }
