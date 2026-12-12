@@ -35,11 +35,11 @@ function draw(fig){var box=fig.querySelector('.o-ch-plot'),D=JSON.parse(dec(fig.
  el('line',{x1:L,x2:W-R,y1:T+ph,y2:T+ph,stroke:INK,'stroke-width':2},svg);
  var fx=mob?11:13,lw=0;for(var j=i0;j<=i1;j++)lw=Math.max(lw,tw(cd?sd(D.labels[j]):D.labels[j],fx));var every=Math.max(1,Math.ceil(cnt/(mob?6:12)),Math.ceil((lw+10)/slot));for(var i=i0;i<=i1;i++){if((i-i0)%every)continue;var t=el('text',{x:x(i),y:T+ph+18,'text-anchor':'middle','font-size':fx,fill:INK},svg);t.textContent=cd?sd(D.labels[i]):D.labels[i];}
  var vis=S.map(function(s,si){return hid[si]?0:1;}),nv=vis.reduce(function(a,b){return a+b;},0)||1,gw=slot*(1-(mob?(nv>2?0.14:0.32):0.32)),bw=gw/nv,hits=[];
- var mt=function(t){var e=el('text',{'font-size':10,'font-weight':600,x:-999,y:-999},svg);e.textContent=t;var w=e.getComputedTextLength();svg.removeChild(e);return w;};var LF=0;if(bar){var mw=0;S.forEach(function(s,si){if(hid[si])return;for(var i=i0;i<=i1;i++)mw=Math.max(mw,mt(fmt(s.values[i],u,true)));});for(var f=mob?11:13;f>=8;f--){if(mw*f/10<=bw+8){LF=f;break;}}}
+ var mt=function(t){var e=el('text',{'font-size':10,'font-weight':600,x:-999,y:-999},svg);e.textContent=t;var w=e.getComputedTextLength();svg.removeChild(e);return w;};var LF=0;if(bar){var mw=0;S.forEach(function(s,si){if(hid[si])return;for(var i=i0;i<=i1;i++)mw=Math.max(mw,mt(fmt(s.values[i],u,!D.nosign)));});for(var f=mob?11:13;f>=8;f--){if(mw*f/10<=bw+8){LF=f;break;}}}
  S.forEach(function(s,si){if(hid[si])return;var c=PAL[si%4],k=S.slice(0,si).filter(function(q,qi){return !hid[qi];}).length;
   if(bar){for(var i=i0;i<=i1;i++){var v=s.values[i],bx=x(i)-gw/2+bw*k+bw*0.06,w=bw*0.88,ya=Math.min(y(0),y(v)),hh=Math.max(Math.abs(y(v)-y(0)),1);
     var r=el('rect',{x:bx,y:ya,width:w,height:hh,fill:'url(#'+fig.id+'p'+si%4+')',stroke:INK,'stroke-width':2},svg);
-    var lt=fmt(v,u,true),fs=LF;if(fs){var lb=el('text',{x:bx+w/2,y:v>=0?ya-5:ya+hh+fs+1,'text-anchor':'middle','font-size':fs,'font-weight':600,fill:INK},svg);lb.textContent=lt;}
+    var lt=fmt(v,u,!D.nosign),fs=LF;if(fs){var lb=el('text',{x:bx+w/2,y:v>=0?ya-5:ya+hh+fs+1,'text-anchor':'middle','font-size':fs,'font-weight':600,fill:INK},svg);lb.textContent=lt;}
     hits.push({x0:bx,x1:bx+w,i:i,si:si});}}
   else{var pts=[];for(var i=i0;i<=i1;i++)pts.push(x(i).toFixed(1)+','+y(s.values[i]).toFixed(1));el('polyline',{points:pts.join(' '),fill:'none',stroke:c,'stroke-width':2.5,'stroke-linejoin':'round'},svg);
    if(cnt<=40){for(var i=i0;i<=i1;i++)el('rect',{x:x(i)-3,y:y(s.values[i])-3,width:6,height:6,fill:c},svg);}}});
@@ -50,7 +50,7 @@ function draw(fig){var box=fig.querySelector('.o-ch-plot'),D=JSON.parse(dec(fig.
  function at(ev){var b=svg.getBoundingClientRect(),p=ev.touches?ev.touches[0]:ev;return [p.clientX-b.left,p.clientY-b.top];}
  function idx(px){return Math.max(i0,Math.min(i1,i0+Math.floor((px-L)/slot)));}
  function show(ev){var q=at(ev),px=q[0];if(px<L||px>W-R){tip.style.display='none';guide.setAttribute('visibility','hidden');return;}var i=idx(px),h='';
-  if(bar){var hit=hits.filter(function(o){return px>=o.x0-2;}).filter(function(o){return px<=o.x1+2;})[0];if(!hit){tip.style.display='none';return;}i=hit.i;h=html(D.labels[i]+' · '+S[hit.si].name)+'<br><b>'+fmt(S[hit.si].values[i],u,true)+'</b>';}
+  if(bar){var hit=hits.filter(function(o){return px>=o.x0-2;}).filter(function(o){return px<=o.x1+2;})[0];if(!hit){tip.style.display='none';return;}i=hit.i;h=html(D.labels[i]+' · '+S[hit.si].name)+'<br><b>'+fmt(S[hit.si].values[i],u,!D.nosign)+'</b>';}
   else if(cd){guide.setAttribute('x1',x(i));guide.setAttribute('x2',x(i));guide.setAttribute('visibility','visible');var w=D.words||{},ch=i>0?(V.c[i]/V.c[i-1]-1)*100:null;h='<b>'+html(D.labels[i])+'</b><br>'+html(w.o)+' '+fmt(V.o[i],u)+'<br>'+html(w.h)+' '+fmt(V.h[i],u)+'<br>'+html(w.l)+' '+fmt(V.l[i],u)+'<br><b>'+html(w.c)+' '+fmt(V.c[i],u)+'</b>'+(ch==null?'':' ('+fmt(ch,'%',true)+')');}
   else{guide.setAttribute('x1',x(i));guide.setAttribute('x2',x(i));guide.setAttribute('visibility','visible');h='<b>'+html(D.labels[i])+'</b>';S.forEach(function(s,si){if(!hid[si])h+='<br><span style="color:'+PAL[si%4]+'">■</span> '+html(s.name)+' '+fmt(s.values[i],u);});}
   tip.innerHTML=h;tip.style.display='block';var tw=tip.offsetWidth,lx=x(i)+12;if(lx+tw>W)lx=x(i)-tw-12;tip.style.left=Math.max(0,lx)+'px';tip.style.top=(box.offsetTop+Math.max(0,q[1]-tip.offsetHeight-10))+'px';}
@@ -110,6 +110,8 @@ def figure_html(spec):
     kind = spec.get("kind") or ("bar" if len(spec["labels"]) <= 6 else "line")
     data = {"title": spec.get("title", ""), "unit": spec.get("unit", ""), "kind": kind, "labels": [str(x) for x in spec["labels"]],
             "series": [{"name": str(s["name"]), "values": [float(v) for v in s["values"]]} for s in _series(spec)]}
+    if spec.get("sign") is False:   # 비중·크기처럼 +/- 뜻이 없는 막대는 '+48.8%' 대신 '48.8%'(12-12)
+        data["nosign"] = 1
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     title = html.escape(spec.get("title", "데이터 그래프"))
     src = html.escape(spec.get("source", ""))

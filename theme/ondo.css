@@ -853,3 +853,25 @@ html body .o-hero-sub a.o-hero-q:hover { color: var(--o-hot); }
   .o-dc { padding: 13px 0; border-left: 0; border-bottom: 1px solid var(--o-line); }
   .o-dcalm .o-btn { align-self: flex-start; }
 }
+/* ── 12-12 데이터 페이지(.o-page)도 글과 같은 표·그래프·출처 모양(사용자 '블로그 컨셉 느낌이 전혀 없다') */
+.o-page .ondo-calc { background: var(--o-card); border: 2px solid var(--o-ink); box-shadow: 6px 6px 0 var(--o-line); padding: 16px 18px 12px; margin: 28px 0 !important; }
+.o-page .ondo-calc > p:first-child { font-family: var(--o-sans); font-size: 16px; color: var(--o-ink); }
+.o-page .ondo-calc table { margin: .6em 0 0 !important; font-size: 14px !important; }
+.o-page .ondo-calc th { background: var(--o-navy) !important; color: #fff !important; border: 1px solid var(--o-navy) !important; font-weight: 700; font-size: 12.5px; line-height: 1.35; padding: 9px 6px !important; text-align: center !important; }
+.o-page .ondo-calc td { border: 1px solid var(--o-line) !important; text-align: right !important; font-variant-numeric: tabular-nums; padding: 9px 10px !important; white-space: nowrap; }
+.o-page .ondo-calc td:first-child, .o-page .ondo-calc td:nth-child(2) { text-align: center !important; font-weight: 700; color: var(--o-ink); }
+.o-page .ondo-calc tr:nth-child(odd) td { background: #f7f4ec !important; }
+.o-page .ondo-calc > p:last-child:not(:first-child) { color: var(--o-ink-3) !important; font-size: 12px !important; line-height: 1.65 !important; margin-top: 10px !important; }
+.o-page figure.ondo-chart { border: 2px solid var(--o-ink); box-shadow: 4px 4px 0 var(--o-ink); background: var(--o-card); padding: 14px 14px 10px; }
+.o-page .o-px-tag { display: inline-block; font-family: var(--o-px); font-size: 11px; letter-spacing: .1em; color: #fff; background: var(--o-ink); padding: 3px 8px; margin-bottom: 6px; }
+.o-page figure.ondo-chart figcaption { color: var(--o-ink-3) !important; }
+.o-page .wp-block-post-content h3 { font-size: 20px; margin-top: 2em; }
+.o-page .wp-block-post-content > div[style*="background:#f8f9fa"] { background: none !important; border: 0 !important; border-top: 2px solid var(--o-ink) !important; border-radius: 0 !important; padding: 14px 0 0 !important; margin-top: 36px !important; font-size: 13.5px !important; line-height: 1.75 !important; color: var(--o-ink-2) !important; }
+.o-page .wp-block-post-content > div[style*="background:#f8f9fa"] strong { color: var(--o-ink) !important; }
+.o-page .wp-block-post-content img.emoji { display: none !important; }
+@media (max-width: 600px) {
+  .o-page .ondo-calc { padding: 12px 10px 10px; box-shadow: 4px 4px 0 var(--o-line); }
+  .o-page .ondo-calc table { display: block !important; overflow-x: auto; width: 100% !important; }
+  .o-page .ondo-calc td, .o-page .ondo-calc th { padding: 8px 6px !important; font-size: 13px; }
+  .o-page figure.ondo-chart { padding: 12px 8px 8px; box-shadow: 3px 3px 0 var(--o-ink); }
+}
