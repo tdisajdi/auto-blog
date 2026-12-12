@@ -19,7 +19,7 @@ function dec(s){return s.split(A+'#038;').join(A).split(A+'amp;').join(A);}
 function nice(lo,hi){if(hi===lo)hi=lo+1;var raw=(hi-lo)/5,m=Math.pow(10,Math.floor(Math.log10(raw))),st=[1,2,2.5,5,10].map(function(x){return x*m;}).filter(function(x){return x>=raw;})[0];
  var a=Math.floor(lo/st)*st,out=[];while(a<=hi+st*1e-3){out.push(+a.toFixed(10));a+=st;}if(out[out.length-1]<hi)out.push(+(out[out.length-1]+st).toFixed(10));return out;}
 function num(v){var s=Math.abs(v)>=100?Math.round(v).toLocaleString('en-US'):(+v.toFixed(2)).toLocaleString('en-US',{maximumFractionDigits:2});return s;}
-function fmt(v,u,sign){var s=(sign?(v>0?'+':''):'')+(u==='%'?(+v).toFixed(1):num(v));if(u==='$')return (v<0?'-$':'$')+s.replace('-','');return s+(u==='%'||u==='%p'?u:(u?' '+u:''));}
+function fmt(v,u,sign){var s=(sign?(v>0?'+':''):'')+(u==='%'?(+v).toFixed(1):num(v));if(u==='$'||u==='\u20a9')return (v<0?'-':'')+u+s.replace('-','');return s+(u==='%'||u==='%p'?u:(u?' '+u:''));}
 function sd(s){return /^\d{4}-\d\d/.test(s)?s.slice(2,4)+'.'+(+s.slice(5,7)):s;}
 function draw(fig){var box=fig.querySelector('.o-ch-plot'),D=JSON.parse(dec(fig.querySelector('.o-ch-data').textContent)),cd=D.kind==='candle',V=null;if(cd){V=D.views[fig.__v||0];D.labels=V.labels;D.series=[];}
  var W=box.clientWidth,mob=W<520,H=mob?320:380,L=mob?44:54,R=12,T=14,B=cd?32:(mob?58:62),u=D.unit||'',S=D.series,n=D.labels.length,bar=D.kind==='bar';
@@ -122,6 +122,7 @@ def figure_html(spec):
 
 
 WORDS_KO = {"o": "시가", "h": "고가", "l": "저가", "c": "종가"}
+WORDS_EN = {"o": "Open", "h": "High", "l": "Low", "c": "Close"}
 
 
 def candle_html(spec, with_script=True):
@@ -138,14 +139,15 @@ def candle_html(spec, with_script=True):
         return ""
     cid = "och" + uuid.uuid4().hex[:8]
     data = {"title": spec.get("title", ""), "unit": spec.get("unit", ""), "kind": "candle", "views": views,
-            "words": spec.get("words") or WORDS_KO}
+            "words": spec.get("words") or (WORDS_EN if spec.get("lang") == "en" else WORDS_KO)}
     blob = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
     title = html.escape(spec.get("title", "가격 그래프"))
     src = html.escape(spec.get("source", ""))
-    cap = f"{title} · 자료: {src}" if src else title
+    en = spec.get("lang") == "en"
+    cap = (f"{title} · Source: {src}" if en else f"{title} · 자료: {src}") if src else title
     fig = (f'<figure class="ondo-chart o-chart" id="{cid}"><div class="o-px-tag">DATA</div>'
            f'<div class="o-ch-title">{title}</div><div class="o-ch-tabs"></div><div class="o-ch-plot" role="img" aria-label="{title}"></div><div class="o-ch-tip"></div>'
-           f'<div class="o-ch-leg"></div><button type="button" class="o-ch-reset">전체 보기</button>'
+           f'<div class="o-ch-leg"></div><button type="button" class="o-ch-reset">{"Reset zoom" if en else "전체 보기"}</button>'
            f'<script type="application/json" class="o-ch-data">{blob}</script>'
            f'<figcaption style="font-size:13px;margin-top:6px;">{cap}</figcaption></figure>')
     return fig + (script_html() if with_script else "")

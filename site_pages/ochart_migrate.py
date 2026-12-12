@@ -24,6 +24,8 @@ PLOTLY_FIG = re.compile(r'<figure class="ondo-chart"[^>]*>\s*<div id="ondo_chart
 OWN_FIG = re.compile(r'<figure class="ondo-chart o-chart".*?</figure>', re.S)
 OWN_TAIL = re.compile(r'\s*(<style>figure\.o-chart.*?</style>)?\s*<script type="text/plain" class="o-ch-js">.*?</script>'
                       r'\s*<script>\(function\(\)\{if\(window\.__ochart\).*?</script>', re.S)
+# 12-12 ETF 가격 그래프(visuals.py 옛판: Plotly 캔들 + 월봉/주봉 버튼 + 스크립트, 워드프레스가 스크립트 앞에 <p>를 넣기도 함)
+ETF_FIG = re.compile(r'<div id="chart_(\w+)"[^>]*></div>.*?initPlotly_\1\);\s*\}\}\)\(\);</script>(?:</p>)?', re.S)
 CAP_SRC = re.compile(r" · 자료: (.*?)</figcaption>", re.S)
 
 
@@ -56,6 +58,29 @@ def spec_from_plotly(fig):
             "source": H.unescape(m.group(1)).strip() if m else ""}
 
 
+def spec_from_etf(block):
+    """옛 ETF 캔들 덩어리 → candle spec(한국어·영어판 구분). 못 읽으면 None."""
+    dec = json.JSONDecoder()
+    i = block.find("var data = ")
+    if i < 0:
+        return None
+    try:
+        data, k = dec.raw_decode(_amp(block[i + 11:]))
+        lay, _ = dec.raw_decode(_amp(block[i + 11:])[k:].split("var layout = ", 1)[1])
+    except (ValueError, IndexError):
+        return None
+    t = lay.get("title", "")
+    t = t.get("text", "") if isinstance(t, dict) else t
+    name = t.rsplit(" - ", 1)[0]
+    en = not re.search(r"[가-힣]", name + "".join(str(d.get("name", "")) for d in data))
+    yt = str((lay.get("yaxis") or {}).get("title", ""))
+    unit = "$" if "$" in yt else ("₩" if en else "원")
+    views = [{"name": d.get("name", ""), "labels": d.get("x") or [], "o": d.get("open") or [], "h": d.get("high") or [],
+              "l": d.get("low") or [], "c": d.get("close") or []} for d in data if d.get("type") == "candlestick"]
+    return {"title": f"{name} price" if en else f"{name} 가격", "unit": unit, "source": "Yahoo Finance",
+            "views": views, "lang": "en" if en else "ko"}
+
+
 def spec_from_own(fig):
     m = re.search(r'<script type="application/json" class="o-ch-data">(.*?)</script>', fig, re.S)
     if not m:
@@ -65,8 +90,12 @@ def spec_from_own(fig):
     except ValueError:
         return None
     s = CAP_SRC.search(fig)
-    return {"title": d.get("title", ""), "kind": d.get("kind"), "unit": d.get("unit", ""), "labels": d.get("labels", []),
-            "series": d.get("series", []), "source": H.unescape(s.group(1)).strip() if s else ""}
+    sp = {"title": d.get("title", ""), "kind": d.get("kind"), "unit": d.get("unit", ""), "labels": d.get("labels", []),
+          "series": d.get("series", []), "source": H.unescape(s.group(1)).strip() if s else ""}
+    if d.get("kind") == "candle":
+        sp.update(views=d.get("views", []), words=d.get("words"),
+                  lang="en" if (d.get("words") or {}).get("o") == "Open" else "ko")
+    return sp
 
 
 def convert(content):
@@ -87,7 +116,7 @@ def convert(content):
     def own(m):
         nonlocal n
         sp = spec_from_own(m.group(0))
-        out = ochart.figure_html(sp) if sp else ""
+        out = (ochart.candle_html(sp, with_script=False) if sp.get("kind") == "candle" else ochart.figure_html(sp)) if sp else ""
         if not out:
             probs.append("자체 그래프 자료를 못 읽음: " + m.group(0)[:80])
             return m.group(0)
@@ -96,6 +125,18 @@ def convert(content):
 
     new = OWN_FIG.sub(own, content)             # 자체 그래프 먼저(방금 바꾼 Plotly를 두 번 세지 않게)
     new = PLOTLY_FIG.sub(plot, new)
+
+    def etf(m):
+        nonlocal n
+        sp = spec_from_etf(m.group(0))
+        out = ochart.candle_html(sp, with_script=False) if sp else ""
+        if not out:
+            probs.append("ETF 가격 그래프 자료를 못 읽음: " + m.group(0)[:80])
+            return m.group(0)
+        n += 1
+        return out
+
+    new = ETF_FIG.sub(etf, new)
     if n:
         last = [m.end() for m in OWN_FIG.finditer(new)][-1]
         new = new[:last] + ochart.script_html() + new[last:]
@@ -106,6 +147,7 @@ def _outside(h):
     """그래프 밖 본문(그래프·스크립트 뺀 글자) - 바꾸기 전후가 같아야 함."""
     h = OWN_TAIL.sub("", h)
     h = PLOTLY_FIG.sub("", h)
+    h = ETF_FIG.sub("", h)
     h = OWN_FIG.sub("", h)
     return re.sub(r"\s+", " ", h).strip()
 
@@ -142,7 +184,7 @@ def main(arg, apply=True):
     bdir = os.path.join(ROOT, "lab", "patches", "ochart_backup")
     for p in _posts(ids, h, base):
         c = p.get("content") or ""
-        if "ondo_chart_" not in c and "o-chart" not in c:
+        if "ondo_chart_" not in c and "o-chart" not in c and "initPlotly_" not in c:
             continue
         new, n, probs = convert(c)
         if _outside(c) != _outside(new):
