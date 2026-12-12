@@ -513,6 +513,24 @@
     "ko": "Sanford Robinson Gifford의 작품 「Autumn, a Wood Path」(1876). 클리블랜드 미술관 소장 자료.",
     "en": "“Autumn, a Wood Path” (1876) by Sanford Robinson Gifford. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-124771.jpg",
+   "crop": [
+    0.0,
+    0.0,
+    0.558,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1946.255",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 0.891,
+   "credit": "John Frederick Kensett, View near Newport (1860s) · CC0",
+   "about": {
+    "ko": "John Frederick Kensett의 작품 「View near Newport」(1860s). 클리블랜드 미술관 소장 자료.",
+    "en": "“View near Newport” (1860s) by John Frederick Kensett. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
