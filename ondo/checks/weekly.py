@@ -70,7 +70,25 @@ def check_sources():
             out.append("KOSIS 키 없음")
     except Exception as e:
         out.append(f"점검 실패 {type(e).__name__}")
+    out += check_etf_fields()
     return ["📊 자료원: " + " / ".join(out)]
+
+
+def check_etf_fields():
+    """12-12: 글에 들어가는 ETF 자료가 실제로 채워지는지(이름·보수·보유 종목). 크롬 긁기가 보유 종목을 처음부터 0줄로 받았는데
+    오류가 아니라 '표만 빠짐'이라 3주 넘게 몰랐다 → 빈 칸을 주간 점검에 ❌로 올린다."""
+    out = []
+    try:
+        import etf_auto as ea
+        for t in ("069500.KS", "SPY"):
+            d = ea.get_etf_real_data(t, None, {}) or {}
+            miss = [k for k, ok in (("이름", d.get("name") and d.get("name") != t.replace(".KS", "")),
+                                    ("보수", "%" in str(d.get("expense_ratio", ""))),
+                                    ("보유 종목", len(d.get("top_holdings") or []) >= 5)) if not ok]
+            out.append(f"ETF {t} " + ("✅" if not miss else "❌ 빈 칸 " + "·".join(miss)))
+    except Exception as e:
+        out.append(f"ETF 자료 점검 실패 {type(e).__name__}")
+    return out
 
 
 def site_screenshots(send_photo, latest_url=None):

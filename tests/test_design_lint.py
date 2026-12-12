@@ -29,3 +29,15 @@ def test_current_theme_passes():
     files = [os.path.join(root, "theme", f) for f in ("ondo.css", "icons.py")] + \
         [os.path.join(root, "theme", "templates", "single.html"), os.path.join(root, "site_pages", "mascot.py")]
     assert not design_lint.run(files)
+
+
+def test_static_chart_mock_blocked(tmp_path, capsys):
+    """12-12: 그래프를 정지 SVG로 바꾼 시안(2번째) - 파일에 ondo-chart가 있는데 Plotly가 없으면 잡음."""
+    bad = tmp_path / "m.html"
+    bad.write_text('<figure class="ondo-chart"><svg viewBox="0 0 10 10"></svg></figure>', encoding="utf-8")
+    good = tmp_path / "g.html"
+    good.write_text('<figure class="ondo-chart"><div id="c"></div><script>Plotly.newPlot(c,[],{})</script></figure>', encoding="utf-8")
+    design_lint.run([str(bad)])
+    assert "움직이는 그래프(Plotly)가 아님" in capsys.readouterr().out
+    design_lint.run([str(good)])
+    assert "문제 0개" in capsys.readouterr().out
