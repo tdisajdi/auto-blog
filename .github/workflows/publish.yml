@@ -177,6 +177,8 @@ jobs:
         run: |
           python site_pages/upload.py refresh about-ondo || echo "⚠️ 소개 엽서 갱신 실패 - 내일 다시"
           python site_pages/upload.py refresh about-ondo-en || echo "⚠️ 영어 소개 엽서 갱신 실패 - 내일 다시"
+      - name: 자료원 건강 점검 (3번 연속 실패 → 자체 도구로, 2주 5번 → 알림만 - 12-12)
+        run: python -m ondo.checks.source_health || echo "⚠️ 자료원 점검 자체가 실패 - 내일 다시"
       - name: 대기 상태 파일 커밋
         run: |
           git config user.name "github-actions[bot]"
