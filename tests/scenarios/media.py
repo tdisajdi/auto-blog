@@ -27,7 +27,7 @@ assert calls["featured"]==22 and calls["card"]==("제목","trend")
 assert b.count("ondo-photo")==1 and b.count("ondo-chart")==1
 assert b.index("ondo-photo")<b.index(">A</h3>") and b.index("ondo-chart")>b.index(">B</h3>")
 assert "</table><figure" not in b.replace("\n","")
-assert "cdn.plot.ly" in b and "&&" not in b.split("ondo-chart")[1][:3000], "움직이는 그래프로 들어가야 함"
+assert "o-ch-js" in b and "&" not in b.split("o-ch-js")[1].split("</script>")[0], "움직이는 자체 그래프로 들어가야 함(12-12)"
 print("trend ok")
 # ETF explainer: no photo, card yes
 calls.clear(); up=iter([(33,"https://ondo99.com/card.png")]); me.upload_png=lambda p: next(up)
@@ -48,7 +48,7 @@ xe.ea = types.SimpleNamespace(OVERSEAS_CG_DEDUCTION=2_500_000, TAX_OVERSEAS_CAPI
                               ISA_TAX_FREE_LIMIT=2_000_000, ISA_SEPARATE_TAX=0.099, PENSION_TAX=0.055, TAX_RULES_BASIS="기준")
 f, v = xe.tax_scenarios()
 assert "1,000만 원: 해외 상장 ETF (일반계좌) 165만 원, 국내 상장 해외지수 ETF (일반계좌) 154만 원, ISA 일반형 (3년 유지) 79만 원, 연금저축 (연금 수령) 55만 원" in f, f
-assert v.count("<table") == 1 and "cdn.plot.ly" in v
+assert v.count("<table") == 1 and "o-ch-js" in v and "cdn.plot.ly" not in v
 print("tax calc ok")
 
 # 가이드·이슈의 계산표 글자는 편집국으로 넘어가서, 작가가 베낀 표를 지울 때 쓰인다

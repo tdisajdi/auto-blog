@@ -41,7 +41,13 @@ def valid(spec):
 
 
 def plotly_html(spec):
-    """spec → <figure class="ondo-chart"> 움직이는 그래프. 모양이 맞지 않으면 빈 문자열."""
+    """spec → 움직이는 그래프. 12-12부터 자체 그래프(ondo/media/ochart.py, Plotly 없음 - 사용자 적용 확인). 옛 Plotly판은 _plotly_html."""
+    from ondo.media import ochart
+    return ochart.chart_html(spec)
+
+
+def _plotly_html(spec):
+    """옛 Plotly판(12-12까지 공개 글) - site_pages/ochart_migrate.py 시험용으로만 남김."""
     if not valid(spec):
         return ""
     cid = "ondo_chart_" + uuid.uuid4().hex[:8]
