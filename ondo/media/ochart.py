@@ -59,7 +59,7 @@ function draw(fig){var box=fig.querySelector('.o-ch-plot'),D=JSON.parse(dec(fig.
  var rs=fig.querySelector('.o-ch-reset');if(rs)rs.style.display=fig.__z?'inline-block':'none';
  var lg=fig.querySelector('.o-ch-leg');if(lg){lg.innerHTML='';if(S.length>1)S.forEach(function(s,si){var b=document.createElement('button');b.type='button';b.className='o-ch-li'+(hid[si]?' off':'');
   b.innerHTML='<i style="background:'+PAL[si%4]+'"></i>';b.appendChild(document.createTextNode(s.name));b.onclick=function(){var h=fig.__hid||{};h[si]=!h[si];fig.__hid=h;draw(fig);};lg.appendChild(b);});}}
-function all(){[].slice.call(document.querySelectorAll('figure.o-chart')).forEach(function(f){try{draw(f);}catch(e){}var r=f.querySelector('.o-ch-reset');if(r)r.onclick=function(){f.__z=null;draw(f);};});}
+function all(){var en=/^en/i.test(document.documentElement.lang||'');[].slice.call(document.querySelectorAll('figure.o-chart')).forEach(function(f){if(en){var b=f.querySelector('.o-ch-reset'),c=f.querySelector('figcaption');if(b)b.textContent='Reset zoom';if(c)c.innerHTML=c.innerHTML.replace(' · 자료: ',' · Source: ');}try{draw(f);}catch(e){}var r=f.querySelector('.o-ch-reset');if(r)r.onclick=function(){f.__z=null;draw(f);};});}
 var tm;window.addEventListener('resize',function(){clearTimeout(tm);tm=setTimeout(all,150);});
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',all);else all();})();"""
 
