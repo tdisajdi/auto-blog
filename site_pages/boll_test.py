@@ -113,3 +113,55 @@ def main_fan():
         h = h[h.index >= "1985-01-01"]
         fan(name, [f"{i:%Y-%m-%d}" for i in h.index], [float(v) for v in h["Close"]])
     return 0
+
+
+def fan_data(dates, closes, H=60):
+    """시안용 자료: 오늘 깔때기(5일 간격 10·25·50·75·90%) + 60일 전 깔때기(유령) + 날마다 '60일 전 깔때기 안이었나'(성적표)."""
+    n = len(closes)
+    bw = [None] * n
+    for i in range(19, n):
+        w = closes[i - 19:i + 1]
+        m = sum(w) / 20
+        bw[i] = 4 * (sum((v - m) ** 2 for v in w) / 20) ** 0.5 / m
+
+    def funnel(i):                       # i날 기준, i날 이전에 결과가 다 나온 날만 사용
+        past = range(19, i - H)
+        bws = sorted(bw[j] for j in past)
+        q = [bws[int(len(bws) * k / 5)] for k in range(1, 5)]
+        band = lambda v: sum(v > x for x in q)
+        sel = [j for j in past if band(bw[j]) == band(bw[i])]
+        out = []
+        for h in range(5, H + 1, 5):
+            r = sorted(closes[j + h] / closes[j] - 1 for j in sel)
+            out.append([h] + [round(closes[i] * (1 + r[int(len(r) * p)]), 2) for p in (.1, .25, .5, .75, .9)])
+        return out, band(bw[i]), len(sel)
+    now, quint, cnt = funnel(n - 1)
+    ghost, _, _ = funnel(n - 1 - H)
+    score, hit_all, tot_all = [], 0, 0
+    for i in range(2520 + 19 + H, n, 1 if n - 1 - 260 < 0 else 1):
+        if i < n - 260 and (i % 5):
+            continue
+        f, _, _ = funnel(i - H)
+        lo, hi = f[-1][1], f[-1][5]
+        ok = lo <= closes[i] <= hi
+        if i >= n - 260:
+            score.append([dates[i], int(ok)])
+        else:
+            hit_all += ok
+            tot_all += 1
+    return {"date": dates[-1], "close": closes[-1], "quint": quint, "cnt": cnt, "now": now, "ghost": ghost,
+            "ghost_from": dates[n - 1 - H], "score": score, "hit_old": [hit_all, tot_all],
+            "closes": [[d, round(c, 2)] for d, c in zip(dates[-126:], closes[-126:])]}
+
+
+def main_fandata():
+    import json
+    import yfinance as yf
+    out = {}
+    for t, key in (("^GSPC", "spx"), ("^KS11", "kospi")):
+        h = yf.Ticker(t).history(period="max")
+        h = h[h["Close"].notna()]
+        h = h[h.index >= "1985-01-01"]
+        out[key] = fan_data([f"{i:%Y-%m-%d}" for i in h.index], [float(v) for v in h["Close"]])
+    print("FANJSON:" + json.dumps(out, ensure_ascii=False, separators=(",", ":")))
+    return 0
