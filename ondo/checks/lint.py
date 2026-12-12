@@ -449,6 +449,32 @@ def link_sources(h, facts_text, fixes=None):
     return h
 
 
+def news_number_claims(h, facts_text):
+    """뉴스 링크가 든 문장에 그 기사 제목에 없는 숫자가 있으면 지적(12-12, 2번째 - 1325 '시장 보도 내용처럼'+계산 숫자,
+    1363 한국경제 기사를 미국 VIX 통계 문장에 붙임). 기사는 제목만 받으므로 제목에 없는 숫자를 그 기사 출처로 쓰면 오인용이다.
+    자료의 뉴스 줄 모양: '- 제목 - 매체 (매체) https://...'."""
+    titles = {}
+    for line in (facts_text or "").splitlines():
+        m = re.match(r"\s*-\s*(.+?)\s+\([^()\n]{2,30}\)\s+(https?://\S+)", line)
+        if m:
+            titles[m.group(2)] = m.group(1)
+    if not titles:
+        return []
+    out = []
+    for block in re.findall(r"<(?:p|li)\b[^>]*>.*?</(?:p|li)>", h or "", flags=re.S):
+        for url, anchor in re.findall(r'<a\b[^>]*href="([^"]+)"[^>]*>(.*?)</a>', block, flags=re.S):
+            title = titles.get(url)
+            if title is None:
+                continue
+            anchor = text_of(anchor).strip()
+            sent = next((x for x in _sentences(text_of(block)) if anchor and anchor in x), "")
+            bad = [n for n in re.findall(r"[-+]?\d[\d,]*(?:\.\d+)?", sent) if n.lstrip("+-") not in title]
+            if bad:
+                out.append(f"뉴스 링크 문장에 기사 제목에 없는 숫자 {', '.join(bad[:3])}('{sent[:50]}…') - 기사는 제목만 받았으므로 "
+                           f"자료 숫자는 링크 없는 문장으로 나누고, 링크 문장에는 제목에 있는 사실만 쓸 것")
+    return out
+
+
 TAX_PAGE = "https://ondo99.com/tax-account-numbers/"
 
 

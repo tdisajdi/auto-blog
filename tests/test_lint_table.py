@@ -51,3 +51,18 @@ def test_direct_vs_etf_soft():
     assert any("직접 투자 vs ETF" in i and i.startswith(lint.SOFT) for i in issues)
     _, issues, _ = lint.fix_and_check("<h1>엔비디아</h1><p>SPY에 100만 원을 넣으면 약 7만 원이 엔비디아 몫입니다.</p>")
     assert not any("직접 투자 vs ETF" in i for i in issues)
+
+
+def test_news_number_claims_1363():
+    """12-12: 뉴스 링크 문장에 기사 제목에 없는 숫자(1325·1363 오인용 2번째)."""
+    from ondo.checks import lint
+    facts = ("- 공포 속 개인 매수 늘어 - 한국경제 (한국경제) https://n.example/a1\n"
+             "- S&P 500 ETF inflows stay strong - Benzinga (Benzinga) https://n.example/b2\n")
+    bad = ('<p>VIX 20~30 구간에서 3개월 뒤 가장 나빴던 경우는 -17.3%였다는 점은 '
+           '<a href="https://n.example/a1">한국경제</a> 보도와 같은 흐름입니다.</p>')
+    good = ('<p><a href="https://n.example/b2">Benzinga</a>는 시장 불안에도 S&amp;P 500 지수 ETF로 자금 유입이 강하다고 전했습니다.</p>'
+            '<p>같은 구간 3개월 뒤 가장 나빴던 경우는 -17.3%였습니다.</p>')
+    got = lint.news_number_claims(bad, facts)
+    assert len(got) == 1 and "-17.3" in got[0] and not got[0].startswith(lint.SOFT)
+    assert lint.news_number_claims(good, facts) == []
+    assert lint.news_number_claims(bad, "") == []
