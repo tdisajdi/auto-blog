@@ -75,21 +75,25 @@
  {
   "old": "<li><a href=\"https://news.google.com/rss/articles/CBMiW0FVX3lxTE1xcXVrSm1tUWI0N3dHaTFfU0ZfWVNLbkdlUVpUcjVxSnBNeTdxbFRwZ2FWaWZtOVh2RnJuZUljYlVsQVpBQ3BjQkRFRlpGTHQ0b1FUczZTQkZNU2s?oc=5\" target=\"_blank\" rel=\"noopener\">중앙일보</a> - 유엔기후변화협약 총회, 빈손 결렬...“화석연료 산업 특혜 거부”｜Global Money Club - 중앙일보</li>",
   "new": "",
-  "why": "[회장 읽기] 글과 관계없는 출처(유엔 기후총회 기사) 뺌"
+  "why": "[회장 읽기] 글과 관계없는 출처(유엔 기후총회 기사) 뺌",
+  "applied": true
  },
  {
   "old": "<li><a href=\"https://news.google.com/rss/articles/CBMijwFBVV95cUxPZTdUWXR1RWxOc1EzMEJxc1NYWG5sQXBoeFpwSTNlaGwwVFh5bXVlUEh3ZkpjQWhCZzJsSURobklPcHF2ZTg3SktmVG5EeEdENGE2ZEIzbkRxZXUxOWxGcjBoaFFHYzVWVFVuYjdXOG4wQmVJejRsaWdfUkZFd3U4a3VBX2hMb3hiZE1LT0Zqdw?oc=5\" target=\"_blank\" rel=\"noopener\">Naver Blog</a> - ETF 다음은 대체투자…김우석의 선택은 이시완 : 네이버 블로그 - Naver Blog</li><li><a href=\"https://news.google.com/rss/articles/CBMiXEFVX3lxTE9jTnFIUWhIMkhyTi1EYlo1OTY0aVhaby16cU8wSHR6TXRQd2Ezb1M1VjBfSlJ4NDludHIwenptY0N2WDJfM1Z0WnU3LU4tcWlxUzJPRlBoWlBvSy1Q?oc=5\" target=\"_blank\" rel=\"noopener\">뉴스핌</a> - [ETF 특징주] XLE 1년간 57% 급등했지만 배당은 6% 증가에 그쳐 - 뉴스핌</li>",
   "new": "",
-  "why": "[회장 읽기] 개인 블로그 출처와 두 번 나온 뉴스핌 기사 뺌"
+  "why": "[회장 읽기] 개인 블로그 출처와 두 번 나온 뉴스핌 기사 뺌",
+  "applied": true
  },
  {
   "old": "ExxonMobil Holdings Corp이 23.60%",
   "new": "ExxonMobil(XOM)이 23.60%",
-  "why": "[회장 읽기] 자료의 회사 이름 'ExxonMobil Holdings Corp'이 실제 상장사 이름과 달라 티커로 표기"
+  "why": "[회장 읽기] 자료의 회사 이름 'ExxonMobil Holdings Corp'이 실제 상장사 이름과 달라 티커로 표기",
+  "applied": true
  },
  {
   "old": "8회 존재합니다",
   "new": "8회 있습니다",
-  "why": "[회장 읽기] 어색한 '존재합니다'"
+  "why": "[회장 읽기] 어색한 '존재합니다'",
+  "applied": true
  }
 ]
