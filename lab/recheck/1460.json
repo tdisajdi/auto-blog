@@ -3,6 +3,13 @@
  "status": "draft",
  "model": "gemini-3.6-flash",
  "log": "13-comparison-xle-364980.json",
- "issues": [],
+ "issues": [
+  {
+   "severity": "중요",
+   "quote": "이 기간에는 XLE가 두 쪽 모두에서 앞서, 어느 쪽을 중시해도 같은 결론이 나옵니다.",
+   "problem": "자료에 없는 임의 해석과 판단을 단정하여 작성했습니다.",
+   "fix": "자료에 없는 주관적 결론 문장을 삭제하고 자료에서 제시한 기준 내용으로 서술하세요."
+  }
+ ],
  "patch_applied": true
 }
