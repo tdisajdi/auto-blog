@@ -96,7 +96,7 @@ def growth_section(start, end, root=ROOT, today=None):
     out = ["", "## 품질·배움·확장 (기록에서 자동 셈)"]
     if kinds:
         tot = [sum(v[i] for v in kinds.values()) for i in range(3)]
-        out.append(f"- 실행 {tot[0]}번: 첫 판 통과 {tot[1]} · 마지막 판 통과 {tot[2]} · 사실 검증 치명 지적 {crit}개")
+        out.append(f"- AI 다시 쓰기 실행 {tot[0]}번(같은 주제 반복 포함, 회장 문장 고침 전 AI 채점만): 첫 판 통과 {tot[1]} · 그 실행의 마지막 판 통과 {tot[2]} · 채점마다 나온 치명 지적 {crit}개 - 공개 결과는 아래 '공개 가능' 줄")
         out.append("- 글 종류별 첫 판 통과: " + ", ".join(f"{k} {v[1]}/{v[0]}" for k, v in sorted(kinds.items())))
     else:
         out.append("- 이번 주 실행 기록 없음")
