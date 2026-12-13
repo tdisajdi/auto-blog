@@ -7,7 +7,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -23,14 +23,14 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    120,
+    96,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "0px",
+    "23.9219px",
     ""
    ],
    [
@@ -168,7 +168,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?w=1200&ssl=1 | true | 1200 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?w=1200&ssl=1 | true | 1200 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -184,14 +184,14 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    120,
+    96,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "0px",
+    "23.9219px",
     ""
    ],
    [
@@ -494,15 +494,19 @@
   "overflow": 0,
   "lowContrast": []
  },
+ "twin-sp500-desk": {
+  "overflow": 0,
+  "lowContrast": []
+ },
+ "twin-nasdaq100-desk": {
+  "overflow": 0,
+  "lowContrast": []
+ },
  "post-mock-desk": {
   "overflow": 0,
   "lowContrast": [
    [
-    "적립식(DCA)",
-    2.8
-   ],
-   [
-    "※ 상장 이후 약 1.9년 실제 가격 데이터를 기반으로",
+    "George Bellows, Boy in a Blue ",
     3.5
    ]
   ]
@@ -515,7 +519,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -531,7 +535,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    120,
+    96,
     "0px",
     ""
    ],
@@ -548,12 +552,12 @@
    ],
    [
     "li-top",
-    2318,
+    2294,
     "0px"
    ],
    [
     "li-top",
-    2862,
+    2838,
     "0px"
    ]
   ]
@@ -566,7 +570,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -582,7 +586,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    120,
+    96,
     "0px",
     ""
    ],
@@ -599,12 +603,12 @@
    ],
    [
     "li-top",
-    1069,
+    1045,
     "0px"
    ],
    [
     "li-top",
-    1619,
+    1595,
     "0px"
    ]
   ]
@@ -617,7 +621,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -633,7 +637,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    120,
+    96,
     "0px",
     ""
    ],
@@ -650,12 +654,12 @@
    ],
    [
     "li-top",
-    1097,
+    1073,
     "0px"
    ],
    [
     "li-top",
-    1647,
+    1623,
     "0px"
    ]
   ]
@@ -676,7 +680,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_29499545.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -692,7 +696,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    120,
+    96,
     "0px",
     ""
    ],
@@ -709,12 +713,12 @@
    ],
    [
     "li-top",
-    936,
+    912,
     "0px"
    ],
    [
     "li-top",
-    1479,
+    1455,
     "0px"
    ]
   ]
@@ -1002,15 +1006,19 @@
   "overflow": 0,
   "lowContrast": []
  },
+ "twin-sp500-mobile": {
+  "overflow": 0,
+  "lowContrast": []
+ },
+ "twin-nasdaq100-mobile": {
+  "overflow": 0,
+  "lowContrast": []
+ },
  "post-mock-mobile": {
   "overflow": 0,
   "lowContrast": [
    [
-    "적립식(DCA)",
-    2.8
-   ],
-   [
-    "※ 상장 이후 약 1.9년 실제 가격 데이터를 기반으로",
+    "George Bellows, Boy in a Blue ",
     3.5
    ]
   ]
