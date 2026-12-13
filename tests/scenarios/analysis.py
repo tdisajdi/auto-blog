@@ -116,6 +116,9 @@ assert blk.startswith("[같은 기간 비교") and _d[100].strftime("%Y-%m-%d") 
 assert _an.same_period_block(["VOO"], {"VOO": _A}) == ""
 assert not _an.is_twin(blk), blk          # 1.5배로 움직이는 두 상품은 쌍둥이 아님
 assert "[이 비교의 답 - 도입 첫 문단에 한 번]" in blk and "[판단 기준 - 본문 섹션 하나에 한 번" in blk and "%p 덜 올랐고" in blk, blk   # 12-08 1247
+_U = _pd.Series(_np.linspace(100, 250, 750), index=_d); _D = _pd.Series(_np.concatenate([_np.linspace(100, 160, 375), _np.linspace(160, 50, 375)]), index=_d)
+_blk2 = _an.same_period_block(["XLE", "BAT"], {"XLE": _U, "BAT": _D})
+assert "맞바꿈이 없었음" in _blk2 and "덜 받은 몫" not in _blk2, _blk2   # 12-13 1460: 한쪽이 둘 다 앞서면 조건문 대신
 print("same period ok")
 # 2026-11-08: 거의 같이 움직이는 두 상품(같은 지수 다른 운용사)은 쌍둥이 표시 → 필수 질문을 바꿈
 _T = _A * (1 + _np.random.default_rng(2).normal(0, 0.0003, 750))
