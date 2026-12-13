@@ -35,7 +35,7 @@ _json.dump({"started_at": "2026-11-20T10:00:00", "article_type": "guide",
 (_r / "PROJECT_STATUS.txt").write_text("- [L1·11-22·재발 0] a\n- [L2·11-22·재발 2] b\n", encoding="utf-8")
 (_r / "lab" / "BACKLOG.txt").write_text("[확장 효과 확인]  (x)\n- 11-20 | 기능A | 기준 | 11-23 | -\n- 11-10 | 기능B | 기준 | 11-15 | 유지\n[끝난 것]\n", encoding="utf-8")
 _g = "\n".join(_wr.growth_section(_dt.date(2026, 11, 16), _dt.date(2026, 11, 22), root=str(_r), today=_dt.date(2026, 11, 23)))
-assert "첫 판 통과 0 · 마지막 판 통과 1 · 사실 검증 치명 지적 1개" in _g and "guide 0/1" in _g, _g
+assert "첫 판 통과 0 · 그 실행의 마지막 판 통과 1 · 채점마다 나온 치명 지적 1개" in _g and "guide 0/1" in _g, _g
 assert "L2(2번)" in _g and "확장 1개" in _g and "확인 날이 된 확장: 기능A" in _g, _g
 print("growth ok")
 (_r / "lab" / "patches").mkdir(); (_r / "lab" / "recheck").mkdir()
