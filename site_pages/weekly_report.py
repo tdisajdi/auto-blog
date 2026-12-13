@@ -100,6 +100,29 @@ def growth_section(start, end, root=ROOT, today=None):
         out.append("- 글 종류별 첫 판 통과: " + ", ".join(f"{k} {v[1]}/{v[0]}" for k, v in sorted(kinds.items())))
     else:
         out.append("- 이번 주 실행 기록 없음")
+    try:   # 12-13 사용자 '부분 고침인데 왜 마지막 판 통과가 낮아?': 위 숫자는 실행(같은 주제 다시 쓰기 포함)마다 AI 검토만 셈 -
+        # 12-09부터 공개 길은 '최고 판 + Claude 문장 고침 + 좋은 모델 재검증 0'이라 주제 수·재검증 0까지 간 글 수를 따로 셈
+        topics, ok = set(), set()
+        rcs = {}
+        for f in glob.glob(os.path.join(root, "lab", "recheck", "*.json")):
+            j = json.load(open(f, encoding="utf-8"))
+            if not (j.get("issues") or []) and j.get("patch_applied") is not False:
+                rcs[j.get("log")] = 1
+        for f in glob.glob(os.path.join(root, "logs", "*", "*.json")):
+            try:
+                d = json.load(open(f, encoding="utf-8"))
+                day = dt.date.fromisoformat(str(d.get("started_at", ""))[:10])
+            except Exception:
+                continue
+            if start <= day <= end and any(str(x.get("step", "")).startswith("편집장 검토") for x in d.get("steps", [])):
+                t = re.sub(r"(-\d+)?\.json$", "", os.path.basename(f))[3:]
+                topics.add(t)
+                if os.path.basename(f) in rcs:
+                    ok.add(t)
+        if topics:
+            out.append(f"- 주제 {len(topics)}개 중 공개 가능(재검증 지적 0)까지 간 글 {len(ok)}개 - 실행 수는 같은 주제 다시 쓰기 포함")
+    except Exception:
+        pass
     try:   # 11-22: 공개 전 Claude가 고친 곳 수(lab/patches) - 글 만드는 장치가 배울수록 줄어야 함
         cnt = []     # 날짜 = 그 글을 쓴 실행 기록(lab/recheck의 log)의 시작일 - 파일 시각은 깃허브에서 모두 같아 못 씀
         for f in glob.glob(os.path.join(root, "lab", "patches", "*.json")):
