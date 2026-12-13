@@ -166,6 +166,10 @@ def check(pid):
     probs = compare(ko, en["html"])
     if re.search(r"[가-힣]", en["title"] + en["excerpt"]):
         probs.append("제목·요약에 한글이 남음")
+    # 12-13 1363: 'I looked at…' - 저자 1인칭은 직접 쓴 사람·경험을 내세움(CLAUDE.md '운영자가 직접 썼다' 금지와 같은 줄기)
+    txt = re.sub(r"<[^>]+>", " ", en["html"])
+    for m in re.findall(r"[^.?]{0,40}\bI(?:'ve)? (?:looked|look|checked|check|found|analy[sz]ed|compared|calculated|went|tested|bought|invested|held|own|reviewed|examined)\b[^.]{0,30}", txt):
+        probs.append(f"저자 1인칭('I looked' 등) - 글 주어로: …{m.strip()}…")   # 독자 질문('do I', 'my account')·'we'는 둠
     print("대조:", "통과" if not probs else "어긋남")
     for p in probs:
         print(" -", p)
