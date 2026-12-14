@@ -18,5 +18,15 @@
   "invented": 0,
   "findings": 6,
   "chair_right": null
+ },
+ {
+  "date": "2026-12-14",
+  "mode": "audit",
+  "model": "gemini-3.6-flash",
+  "changes": 116,
+  "canary_caught": true,
+  "invented": 0,
+  "findings": 8,
+  "chair_right": null
  }
 ]
