@@ -40,5 +40,31 @@
   "new": "상장 이후 평균 수익률과 배당은 눈에 띄지만 최근 몇 달의 하락과 아직 되찾지 못한 고점이 함께 있어, 어느 기간의 숫자를 보느냐에 따라 인상이 크게 달라집니다. 그래서 평균 수익률만 볼 때와 낙폭이 어디까지 줄었는지까지 볼 때의 판단이 달라질 수 있습니다.",
   "why": "검토 1 중요(정리 숫자 나열) R22 숫자 없이 의미 1~2문장, '자산 배분 기준을 잡는 것이 핵심' 권유 뉘앙스 제거",
   "applied": true
+ },
+ {
+  "old": "<li><a href=\"https://news.google.com/rss/articles/CBMiVEFVX3lxTE9TWGJPVU1LZ3pmdGQ0eHZYUnRxZWIycjdMdVNONGJ5ZGVnUk5DeEhXLWN5b01EN3pkQ0t0UTU1X0hyZzhqS19Nc1JNOEtrV204TU5Raw?oc=5\" target=\"_blank\" rel=\"noopener\">매일경제</a> - ‘미장 액티브’ ETF 전성시대…‘타임폴리오’ 약진 [스페셜리포트] - 매일경제</li>",
+  "new": "",
+  "why": "출처 목록: 글과 무관한 기사(회장 읽기)"
+ },
+ {
+  "old": "<li><a href=\"https://news.google.com/rss/articles/CBMie0FVX3lxTFB2WnZING1mbWdTb0Yxb0ZkMUNZQ2JycDFCT2Z6U3FtLTlIanRQZ3gwZzRpRmV6UkpvRV9NMTBjeVFSb1kyZ1ZuajVrQ0VZX2tFaE5LU0laZWhKYnZQNzFRb2EtOGlpdnJ3XzhiUEFXZFJza1l1eV83MTZPb9IBgAFBVV95cUxPeW01dHJMMmNwV1Z0X29jMm5vMW52Q3hRSHB3bXFqd09ZWkhWQTdpWlQ4NlJBeFRGZGlPQzM3b25YT0xYTEllMkI2dDdoTVdKZm80Ny1jUHBwbGtBU3pXc1oxR1M0WU9rRmkyYU5MaHF4RFdLQmRMS1l5dlJoT2pIZA?oc=5\" target=\"_blank\" rel=\"noopener\">뉴데일리 경제</a> - 금리보다 무서운 환율 … 엔저에 뭉칫돈, 달러 ETF는 이자 벌고도 손실 - 뉴데일리 경제</li>",
+  "new": "",
+  "why": "출처 목록: 글과 무관한 기사(회장 읽기)"
+ },
+ {
+  "old": "<li><a href=\"https://news.google.com/rss/articles/CBMiV0FVX3lxTFBqYXFCdVFPbmNDVWV4a25OSDJtU1FvelEtYUFuOE5UM2JOaFB1NEtZQ2JEQ0ZmN3hzVS1lbExLa2VxZFJvaG40TjcwZDN1Xzg1VS1DelNNWQ?oc=5\" target=\"_blank\" rel=\"noopener\">증권플러스</a> - 달러 인버스 ETF 베팅하는 개미들-증권플러스 - 증권플러스</li>",
+  "new": "",
+  "why": "출처 목록: 글과 무관한 기사(회장 읽기)"
+ },
+ {
+  "old": "기록한 최상단 고점에서",
+  "new": "기록한 최고점에서",
+  "why": "말 어색(같은 글 다른 곳은 '최고점')"
+ },
+ {
+  "field": "title",
+  "old": "466940 점검:",
+  "new": "TIGER 은행고배당플러스TOP10(466940) 점검:",
+  "why": "검색자는 상품 이름으로 찾음(번호만 있는 제목)"
  }
 ]
