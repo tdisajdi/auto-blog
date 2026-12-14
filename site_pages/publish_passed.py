@@ -129,8 +129,13 @@ def claude_route(pid, logf, d, text):
     reviews = [s for s in d.get("steps", []) if str(s.get("step", "")).startswith("편집장 검토")]
     if not reviews:
         return False, "편집장 검토 기록 없음"
-    if any(blocking(i) for i in reviews[-1].get("issues") or []):
-        return False, "마지막 자동 검토에 치명·중요 지적이 남음"
+    # 12-14 1460: 자동 검토의 치명·중요 지적은 Claude 고침 + 좋은 모델 다시 검증(아래, 지적 0이어야 함)이 확인하므로 여기서 막지 않음
+    #   (12-09 사용자 '미달이어도 네가 고치면 되잖아' - 이 줄이 막아 12-13 1460 예약 공개가 실패)
+    left = [i for i in reviews[-1].get("issues") or [] if blocking(i)]
+    for i in left:      # 지적이 인용한 문장이 고침으로 글에서 사라졌을 때만 넘어감(인용을 못 찾으면 막음)
+        q = re.search(r"'([^']{12,})", str(i))
+        if not q or _norm(q.group(1))[:20] in _norm(text):
+            return False, "마지막 자동 검토에 치명·중요 지적이 남음(인용 문장이 아직 글에 있음)"
     if not patches_in(pid, text):
         return False, "Claude 고침(lab/patches)이 없거나 글에 다 들어가지 않음"
     rf = os.path.join(ROOT, "lab", "recheck", f"{pid}.json")
@@ -145,7 +150,7 @@ def claude_route(pid, logf, d, text):
         return False, "다시 검증이 고침 전 글을 본 것일 수 있음(patch_applied 없음) - fact-recheck 다시"
     if any(i.get("severity") in ("치명", "중요") for i in rc.get("issues") or []):
         return False, "다시 검증에서 치명·중요 지적"
-    return True, "Claude 고침 + 좋은 모델 다시 검증 통과"
+    return True, "Claude 고침 + 좋은 모델 다시 검증 통과" + (f"(자동 검토 지적 {len(left)}개는 고침·재검증으로 확인)" if left else "")
 
 
 def plain(html_text):

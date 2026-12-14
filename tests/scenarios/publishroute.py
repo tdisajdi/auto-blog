@@ -27,6 +27,10 @@ rc(issues=[{"severity": "중요"}]); assert not pp.claude_route("9", "/a/x.json"
 rc()
 d2 = {"steps": [{"step": "편집장 검토 3", "passed": False, "issues": ["[중요·사실 검증] 틀림"]}]}
 assert not pp.claude_route("9", "/a/x.json", d2, text)[0]                           # 자동 검토 중요 지적 남음
+d3 = {"steps": [{"step": "편집장 검토 2", "passed": False, "issues": ["[중요·사실 검증] '앞 문장. 새 문구가 들어간 본문' → 틀림"]}]}
+assert not pp.claude_route("9", "/a/x.json", d3, text)[0]                           # 12-14: 인용 문장이 아직 글에 있음 → 막음
+d4 = {"steps": [{"step": "편집장 검토 2", "passed": False, "issues": ["[중요·사실 검증] '옛날에 있던 틀린 문장입니다 여기' → 틀림"]}]}
+assert pp.claude_route("9", "/a/x.json", d4, text)[0]                               # 12-14 1460: 고침으로 사라진 문장 + 재검증 0 → 통과
 os.remove(f"{tmp}/lab/patches/9.json"); assert not pp.claude_route("9", "/a/x.json", d, text)[0]
 json.dump([{"old": "<td>A S&amp;P 500 ETF T</td>", "new": "<td>S&amp;P 500 ETF Trust</td>"},
            {"field": "excerpt", "old": "x", "new": "요약"}], open(f"{tmp}/lab/patches/9.json", "w"))
