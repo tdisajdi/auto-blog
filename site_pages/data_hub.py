@@ -18,6 +18,8 @@ TABLES = [("market-events-timeline", "세계 증시 폭락·급등 연표", "블
           ("world-stock-markets", "세계 주식시장 지도", "나라별 시가총액은 얼마이고, 그 나라에 투자하려면 어떤 길이 있나."),
           ("g20-fiscal-temperature", "G20 국가부채 순위", "나라 빚은 GDP의 몇 %이고, 어느 나라가 빠르게 늘고 있나."),
           ("large-cap-ratio-table", "대형주 실적·PER 비교표", "미국·한국 대형주의 매출 증가율·영업이익률·PER을 같은 기준으로."),
+          ("sp500-etf-compare", "S&P 500 ETF 비교표", "같은 S&P 500을 따르는 국내 상장 ETF의 총보수·거래대금·괴리율을 한 표로."),
+          ("nasdaq100-etf-compare", "나스닥100 ETF 비교표", "같은 나스닥100을 따르는 국내 상장 ETF의 총보수·거래대금·괴리율을 한 표로."),
           ("tax-account-numbers", "세금·계좌 숫자", "해외 ETF 양도세 공제, ISA·연금계좌 한도처럼 법령 원문으로 확인한 숫자와 날짜.")]
 CSS = """<style>
 .dh{color:var(--o-ink)}
