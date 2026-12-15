@@ -134,7 +134,8 @@ def claude_route(pid, logf, d, text):
     left = [i for i in reviews[-1].get("issues") or [] if blocking(i)]
     for i in left:      # 지적이 인용한 문장이 고침으로 글에서 사라졌을 때만 넘어감(인용을 못 찾으면 막음)
         q = re.search(r"'([^']{12,})", str(i))
-        if not q or _norm(q.group(1))[:20] in _norm(text):
+        # 12-15 1499: 앞 20자만 보면 인용 끝쪽('더 낮은 타')만 고친 경우도 막힘 → 인용 전체(끝 공백·줄임표 뺌)가 그대로 남았을 때만 막음
+        if not q or _norm(q.group(1).rstrip(" .…"))in _norm(text):
             return False, "마지막 자동 검토에 치명·중요 지적이 남음(인용 문장이 아직 글에 있음)"
     if not patches_in(pid, text):
         return False, "Claude 고침(lab/patches)이 없거나 글에 다 들어가지 않음"
