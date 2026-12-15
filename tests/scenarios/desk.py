@@ -9,6 +9,7 @@ from ondo import keys
 from ondo.writing import llm, desk
 from ondo.checks import lint, numbers, editlog
 llm.PAUSE_AFTER_OK = 0
+llm.OVERLOAD_WAIT = 0
 sent = []
 be._telegram_send_message = lambda text, *a, **k: sent.append(text) or 1
 
@@ -511,3 +512,22 @@ assert "기준 2~3개" not in _rules98 and "다시 늘어놓지 마세요" in _r
 assert "스스로 확인할 기준" not in open(desk.PROMPTS / "review_reader.txt", encoding="utf-8").read()
 print("skeleton 98 ok")
 
+
+# 12-16) 모든 키가 과부하(503)뿐이면 쉬고 한 바퀴 더 → 성공, 429(한도)면 다시 안 돎
+_n = {"c": 0}
+_saved = llm._post; llm._excluded.clear()
+_n["c"] = 0
+def _post_ov2(url, payload, key):
+    _n["c"] += 1
+    return R(503, body="high demand") if _n["c"] <= len(llm.keys.gemini_keys()) else R(200, "ok-text")
+llm._post = _post_ov2
+r = llm.call("x", step="ov", models=["strong-a"])
+assert r.text == "ok-text", r
+def _post_429(url, payload, key):
+    _n["c"] += 1
+    return R(429, body="rate")
+_n["c"] = 0; llm._post = _post_429; llm._day_limited.clear()
+r = llm.call("x", step="ov", models=["strong-a"])
+assert r.text is None and r.limited and _n["c"] == len(llm.keys.gemini_keys()), _n
+llm._post = _saved; llm._excluded.clear(); llm._day_limited.clear()
+print("overload retry ok")
