@@ -7,7 +7,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -23,14 +23,14 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    72,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "23.9219px",
+    "47.8438px",
     ""
    ],
    [
@@ -168,7 +168,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?w=1200&ssl=1 | true | 1200 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?w=1200&ssl=1 | true | 1200 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -184,14 +184,14 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    72,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "23.9219px",
+    "47.8438px",
     ""
    ],
    [
@@ -231,7 +231,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_93271747.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_58389471.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -241,20 +241,20 @@
    ],
    [
     "H3.wp-block-post-title",
-    52,
+    78,
     "6px",
     ""
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    120,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "50.0156px",
+    "0px",
     ""
    ],
    [
@@ -291,7 +291,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_93271747.png?w=1200&ssl=1 | true | 1200 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_58389471.png?w=1200&ssl=1 | true | 1200 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -301,20 +301,20 @@
    ],
    [
     "H3.wp-block-post-title",
-    52,
+    78,
     "6px",
     ""
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    120,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "50.0156px",
+    "0px",
     ""
    ],
    [
@@ -506,8 +506,28 @@
   "overflow": 0,
   "lowContrast": [
    [
-    "George Bellows, Boy in a Blue ",
-    3.5
+    "기간",
+    1.1
+   ],
+   [
+    "EWT 달러 기준",
+    1.1
+   ],
+   [
+    "원/달러 환율",
+    1.1
+   ],
+   [
+    "EWT 원화 환산",
+    1.1
+   ],
+   [
+    "SPY 달러 기준",
+    1.1
+   ],
+   [
+    "Yahoo Finance 종가(배당 반영), 거래일 기",
+    2.8
    ]
   ]
  },
@@ -519,7 +539,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -535,7 +555,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    72,
     "0px",
     ""
    ],
@@ -552,12 +572,12 @@
    ],
    [
     "li-top",
-    2294,
+    2270,
     "0px"
    ],
    [
     "li-top",
-    2838,
+    2790,
     "0px"
    ]
   ]
@@ -570,7 +590,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -586,7 +606,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    72,
     "0px",
     ""
    ],
@@ -603,12 +623,12 @@
    ],
    [
     "li-top",
-    1045,
+    1021,
     "0px"
    ],
    [
     "li-top",
-    1595,
+    1547,
     "0px"
    ]
   ]
@@ -621,7 +641,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -637,7 +657,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    72,
     "0px",
     ""
    ],
@@ -654,12 +674,12 @@
    ],
    [
     "li-top",
-    1073,
+    1049,
     "0px"
    ],
    [
     "li-top",
-    1623,
+    1575,
     "0px"
    ]
   ]
@@ -680,7 +700,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65697939.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -696,7 +716,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    72,
     "0px",
     ""
    ],
@@ -713,12 +733,12 @@
    ],
    [
     "li-top",
-    912,
+    888,
     "0px"
    ],
    [
     "li-top",
-    1455,
+    1408,
     "0px"
    ]
   ]
@@ -743,7 +763,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_93271747.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_58389471.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -781,7 +801,7 @@
    ],
    [
     "li-top",
-    2738,
+    2714,
     "0px"
    ]
   ]
@@ -803,7 +823,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_93271747.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_58389471.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -841,7 +861,7 @@
    ],
    [
     "li-top",
-    1528,
+    1504,
     "0px"
    ]
   ]
@@ -1018,8 +1038,24 @@
   "overflow": 0,
   "lowContrast": [
    [
-    "George Bellows, Boy in a Blue ",
-    3.5
+    "EWT 달러 기준",
+    1.1
+   ],
+   [
+    "원/달러 환율",
+    1.1
+   ],
+   [
+    "EWT 원화 환산",
+    1.1
+   ],
+   [
+    "SPY 달러 기준",
+    1.1
+   ],
+   [
+    "Yahoo Finance 종가(배당 반영), 거래일 기",
+    2.8
    ]
   ]
  },
