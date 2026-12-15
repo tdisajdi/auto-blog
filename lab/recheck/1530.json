@@ -1,0 +1,15 @@
+{
+ "post": "1530",
+ "status": "draft",
+ "model": "gemini-3.6-flash",
+ "log": "16-comparison-498410-jepi.json",
+ "issues": [
+  {
+   "severity": "중요",
+   "quote": "한 줄 정리: 더 많이 오른 쪽이 낙폭도 19.5%p 더 깊었다는 점이 이 비교의 핵심입니다.",
+   "problem": "자료의 판단 기준 지침상 정리 문단에는 판단 기준 내용을 작성하지 않도록 규정되어 있습니다.",
+   "fix": "정리 문단에서 해당 판단 기준 관련 문장을 삭제하세요."
+  }
+ ],
+ "patch_applied": true
+}
