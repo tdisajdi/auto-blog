@@ -1,0 +1,43 @@
+[
+ {
+  "old": "세금 수치를 공시 자료를 바탕으로",
+  "new": "세금 수치를 공개 자료로",
+  "why": "자료는 공시가 아니라 가격·포털 자료(회장 읽기)"
+ },
+ {
+  "old": "현재 고점 대비 -44.79% 밀려 있는 상태입니다",
+  "new": "12월 8일 기준 고점 대비 -44.79% 아래에 있습니다",
+  "why": "'현재'는 기준일이 흐림(회장 읽기)"
+ },
+ {
+  "old": "매달 과세 비중과 지급 규모의 변동 경향이 발생할 수 있습니다",
+  "new": "달마다 과세 비중과 지급 규모가 달라질 수 있습니다",
+  "why": "말 어색(회장 읽기)"
+ },
+ {
+  "old": "높은 배당수익률 뒤에 발생하는 주가 하락 시의 손실 폭과 비과세·과세 분배금 구조를 종합적으로 고려할 필요가 있습니다.",
+  "new": "최근 1년 수익률(+34.35%)과 6개월 수익률(-40.04%)이 반대 방향일 만큼, 어느 기간을 보느냐에 따라 인상이 크게 달라지는 상품입니다. 같은 숫자를 다시 볼 때는 분배금을 받은 뒤에도 고점 대비 낙폭이 줄어드는지를 함께 보면 됩니다.",
+  "why": "정리가 당위('고려할 필요') - 글 숫자로 읽는 법(회장 읽기)"
+ },
+ {
+  "old": "<li><a href=\"https://news.google.com/rss/articles/CBMiXEFVX3lxTE9VRVdnejNJbXRPMGlfa0FCUHRmaDhNMG5GSUlVRUJYb3o1MVVxRFJuS3FTb3RLYTkxVGZScTc3WWs5dVNVS21pMzdxbTBFclQ4eXBXMTNVOXFlWjJm?oc=5\" target=\"_blank\" rel=\"noopener\">뉴스핌</a> - 삼성 KODEX 200커버드콜액티브, 특별배당 반영해 121원 분배 - 뉴스핌</li>",
+  "new": "",
+  "why": "출처 목록: 다른 상품·글과 무관(회장 읽기)"
+ },
+ {
+  "old": "<li><a href=\"https://news.google.com/rss/articles/CBMiWEFVX3lxTE5oTmhseVREZzlyUjFvRk5RdHl6RjkwZGF4SUswRXNkRklFY0Q3M2E0cXhoYUkxYlZXQUtxS0Q5T1RXOUhhS2pMNWVjZVZnY1lhQUFGQ3U2SDY?oc=5\" target=\"_blank\" rel=\"noopener\">네이버페이 머니스토리</a> - 환율이 오르면 돈 벌 수 있다고? 킹달러 시대 주목할 달러선물 ETF 총정리 - 네이버페이 머니스토리</li>",
+  "new": "",
+  "why": "출처 목록: 다른 상품·글과 무관(회장 읽기)"
+ },
+ {
+  "old": "<li><a href=\"https://news.google.com/rss/articles/CBMiakFVX3lxTFBjaDBHX2JlQTktVDA4bzB0dzhGN1NtODlLT0FfMVZOejN3ZDBSUU81RjNGMWFEZ2t0MkZMYlZSZFR0SkNvcXNKRS1HeWdrODVuZWx1cVVBbzdUSnhzY3hPcVRyd2VUOW0tZHfSAW5BVV95cUxQQmdFTHNqaXJ2Z0g3Ukw5RWwxZkhQbDRGcEFPSEJORzhEVGdzdlVWbkVXLUplT256U0NZZVZwdDIzbTFIVXljNkFzQkpIMTM2c2lGVVhnMEprRVpJNHVPT1Vzb2JWVGlKc2tNanF6QQ?oc=5\" target=\"_blank\" rel=\"noopener\">웰스매니지먼트</a> - [투자지혜 ❷] ‘달러 환테크’ 해볼까…예금부터 RP·달러채권·ETF까지 - 웰스매니지먼트</li>",
+  "new": "",
+  "why": "출처 목록: 다른 상품·글과 무관(회장 읽기)"
+ },
+ {
+  "field": "title",
+  "old": "498400 점검:",
+  "new": "KODEX 200타겟위클리커버드콜(498400) 점검:",
+  "why": "검색자는 상품 이름으로 찾음"
+ }
+]
