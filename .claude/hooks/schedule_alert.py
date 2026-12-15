@@ -27,7 +27,7 @@ def main():
     out = []
     for it in items:
         f = it.get("failed")
-        if f and now - dt.datetime.fromisoformat(f.replace("Z", "+00:00")) < dt.timedelta(hours=48):
+        if f and not it.get("done") and now - dt.datetime.fromisoformat(f.replace("Z", "+00:00")) < dt.timedelta(hours=48):
             out.append(f"- {it['id']} {it['kind']} 실패 {f}: {it.get('result', '')}")
         elif it.get("pre") == "어긋남" and not it.get("done"):
             out.append(f"- {it['id']} {it['kind']} 미리 대조 어긋남({it.get('pre_at')}), 예정 {it['at']}")
