@@ -23,6 +23,7 @@ DEFAULT_STRONG = ["gemini-3.6-flash", "gemini-3.5-flash"]
 DEFAULT_FAST = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 TIMEOUT = 240
 PAUSE_AFTER_OK = 3            # 같은 키를 연달아 두드리지 않도록 잠깐 쉼
+OVERLOAD_WAIT = 60            # 12-16: 모든 키·모델이 과부하(5xx·시간 초과)뿐이면 이만큼 쉬고 한 번 더(12-15 466940 2번·1247 재검증이 503으로 실행째 버려짐)
 
 _excluded = set()             # 이번 실행 동안 뺀 키(403·잘못된 키)
 _dead_models = set()          # 이번 실행 동안 없는 모델(404)
@@ -82,7 +83,25 @@ def call(prompt, *, step, log=None, tier="fast", json_out=False, thinking=0, sta
     models = models or models_for(tier)
     first_model = models[0] if models else ""
     saw_limit = saw_truncated = False
+    for attempt in range(2):
+        res, only_overload = _one_pass(prompt, step, log, models, all_keys, json_out, thinking, start_key,
+                                       max_tokens, first_model)
+        if res.text is not None:
+            return res
+        saw_limit, saw_truncated = saw_limit or res.limited, saw_truncated or res.truncated
+        if attempt or not only_overload:
+            break
+        print(f"⏳ [{step}] 모든 키가 과부하 - {OVERLOAD_WAIT}초 뒤 한 번 더")
+        if log:
+            log.step("과부하 다시", for_step=step, wait=OVERLOAD_WAIT)
+        time.sleep(OVERLOAD_WAIT)
+    return Result(limited=saw_limit, truncated=saw_truncated)
 
+
+def _one_pass(prompt, step, log, models, all_keys, json_out, thinking, start_key, max_tokens, first_model):
+    """모델·키를 한 바퀴 돈다 → (Result, 과부하(5xx·시간 초과)만 봤나)."""
+    saw_limit = saw_truncated = False
+    only_overload, tried = True, False
     for model in models:
         if model in _dead_models:
             continue
@@ -116,6 +135,9 @@ def call(prompt, *, step, log=None, tier="fast", json_out=False, thinking=0, sta
             except Exception as e:
                 status, reason = "error", f"{type(e).__name__}: {str(e)[:120]}"
             sec = time.time() - t0
+            tried = True
+            if status != "ok" and not (status.startswith("5") or status == "timeout"):
+                only_overload = False
             if log:
                 log.call(step, model, key_no, status, reason, sec, len(text or ""))
 
@@ -129,7 +151,7 @@ def call(prompt, *, step, log=None, tier="fast", json_out=False, thinking=0, sta
                 except Exception:
                     pass
                 time.sleep(PAUSE_AFTER_OK)
-                return Result(text, model, key_no)
+                return Result(text, model, key_no), False
             print(f"⚠️ [{step}] {model} 키{key_no}: {status} {reason[:80]}")
             if status == "429":
                 saw_limit = True
@@ -150,7 +172,7 @@ def call(prompt, *, step, log=None, tier="fast", json_out=False, thinking=0, sta
             if status == "400":
                 break                              # 요청 형식을 이 모델이 안 받음 → 다음 모델
             # 5xx·timeout·빈 답 → 다음 키
-    return Result(limited=saw_limit, truncated=saw_truncated)
+    return Result(limited=saw_limit, truncated=saw_truncated), only_overload and tried
 
 
 def parse_json(text):
