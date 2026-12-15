@@ -1093,6 +1093,24 @@
     "ko": "작자 미상의 작품 「Birds and Flowers」(late 1800s). 클리블랜드 미술관 소장 자료.",
     "en": "“Birds and Flowers” (late 1800s) by 작자 미상. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "korea/cma-160858.jpg",
+   "crop": [
+    0.136,
+    0.0,
+    0.775,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1999.15",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.256,
+   "credit": "작자 미상, Portraits of Cho Hyun-myeong and Cho Jae-ho (early 1800s) · CC0",
+   "about": {
+    "ko": "작자 미상의 작품 「Portraits of Cho Hyun-myeong and Cho Jae-ho」(early 1800s). 클리블랜드 미술관 소장 자료.",
+    "en": "“Portraits of Cho Hyun-myeong and Cho Jae-ho” (early 1800s) by 작자 미상. From the Cleveland Museum of Art."
+   }
   }
  ],
  "japan": [
