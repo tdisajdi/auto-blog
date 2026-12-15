@@ -1,15 +1,35 @@
 {
-  "ticker": "GUIDE:market-taiwan",
-  "label": "기초 가이드 - 대만 주식 ETF로 본 대만 시장: 수익률·낙폭·환율",
-  "article_type": "기초 가이드",
-  "reason": "최근 10편 중 가이드 비율 10% (목표 20%)",
-  "candidates": [],
-  "created_at": "2026-12-14T22:31:15.768733",
-  "reminder_count": 0,
-  "message_id": 720,
-  "message_ids": [
-    720
+  "ticker": "498410.KS,JEPI",
+  "label": "KODEX 금융고배당TOP10타겟위클리커버드콜(커버드콜) vs JEPI(커버드콜)",
+  "article_type": "비교",
+  "reason": "다양성 관리 부서의 가이드라인에 따라 아직 다루지 않은 '커버드콜' 전략을 주제로 선정했습니다. 최근 5.92%의 급락과 거래량 4배 폭증은 시장의 큰 화두이며, 이 상황에서 커버드콜 ETF가 하락장 방어막 역할을 하는지 분석하는 것은 독자들에게 매우 실효성 높은 투자 인사이트가 될 것입니다. 단순히 가격 변동을 다루는 것을 넘어, 월 분배금과 주가 하락 간의 상관관계를 심층 분석함으로써 독자들의 높은 흥미와 클릭을 유도할 수 있습니다.",
+  "candidates": [
+    {
+      "ticker": "476760.KS",
+      "signal_score": 26.16
+    },
+    {
+      "ticker": "091170.KS",
+      "signal_score": 22.29
+    },
+    {
+      "ticker": "498410.KS",
+      "signal_score": 21.1
+    },
+    {
+      "ticker": "161510.KS",
+      "signal_score": 8.41
+    },
+    {
+      "ticker": "XLF",
+      "signal_score": 5.98
+    }
   ],
-  "sent_at": "2026-12-14T22:31:16.378394",
-  "taken": "2026-12-15 지부 새글-대만시장가이드(1509)"
+  "created_at": "2026-12-15T22:33:55.584267",
+  "reminder_count": 0,
+  "message_id": 727,
+  "message_ids": [
+    727
+  ],
+  "sent_at": "2026-12-15T22:33:56.100673"
 }
