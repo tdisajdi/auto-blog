@@ -20,6 +20,7 @@ TABLES = [("market-events-timeline", "세계 증시 폭락·급등 연표", "블
           ("large-cap-ratio-table", "대형주 실적·PER 비교표", "미국·한국 대형주의 매출 증가율·영업이익률·PER을 같은 기준으로."),
           ("sp500-etf-compare", "S&P 500 ETF 비교표", "같은 S&P 500을 따르는 국내 상장 ETF의 총보수·거래대금·괴리율을 한 표로."),
           ("nasdaq100-etf-compare", "나스닥100 ETF 비교표", "같은 나스닥100을 따르는 국내 상장 ETF의 총보수·거래대금·괴리율을 한 표로."),
+          ("us-dividend-dowjones-etf-compare", "미국 배당다우존스 ETF 비교표", "같은 미국 배당다우존스를 따르는 국내 상장 ETF의 총보수·거래대금·괴리율을 한 표로."),
           ("tax-account-numbers", "세금·계좌 숫자", "해외 ETF 양도세 공제, ISA·연금계좌 한도처럼 법령 원문으로 확인한 숫자와 날짜.")]
 CSS = """<style>
 .dh{color:var(--o-ink)}
