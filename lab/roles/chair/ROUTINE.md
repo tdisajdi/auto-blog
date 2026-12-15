@@ -18,7 +18,7 @@
 ## 아침 계획 (매일 08:41 KST)
 1. 약속 대조: `python site_pages/promise_audit.py 24` → 빠진 약속을 오늘 계획 맨 앞에.
 2. 상태 한 번에: 예약표 실패·미리 대조 어긋남, 깃허브 실행 실패·취소, 열린 지부 PR, 한도로 멈춘 지부 세션(list_sessions children=true에서 failed·'hit your limit' → create_trigger persistent_session_id로 '이어서', L34), 아침 ETF 추천.
-3. BACKLOG 맨 위 '## 오늘(날짜)'에 계획: ① 빠진 약속 ② 실패·어긋남 ③ 열린 PR 검토 ④ 새 글 맡기기(공통 칸) ⑤ 통과 글 예약 ⑥ BACKLOG '기여도÷노력' 순(이미 고른 일만) ⑦ 화요일: 성적표 → 주간 QA(upload.py qa, 지적마다 코드·기록으로 대조한 뒤에만 맞음) → archive_logs.py 7.
+3. BACKLOG 맨 위 '## 오늘(날짜)'에 계획: ① 빠진 약속 ② 실패·어긋남 ③ 열린 PR 검토 ④ 새 글 맡기기(공통 칸) ⑤ 통과 글 예약 ⑥ BACKLOG '기여도÷노력' 순(이미 고른 일만) ⑦ 화요일: 지난 7일 BACKLOG 칸의 남은 [ ]·[~]를 하나씩 대조해 오늘 칸에 옮기고 차례로 진행(12-13 사용자 '화요일에 하나씩 고치기' - 12-15 빠뜨림, L32) → 성적표 → 주간 QA(upload.py qa, 지적마다 코드·기록으로 대조한 뒤에만 맞음) → archive_logs.py 7.
 4. 계획대로 하나씩 끝낸다.
 
 ## 5시간 안전망 (5시간마다)
