@@ -1111,6 +1111,24 @@
     "ko": "작자 미상의 작품 「Portraits of Cho Hyun-myeong and Cho Jae-ho」(early 1800s). 클리블랜드 미술관 소장 자료.",
     "en": "“Portraits of Cho Hyun-myeong and Cho Jae-ho” (early 1800s) by 작자 미상. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "korea/commons-27326003.jpg",
+   "crop": [
+    0.203,
+    0.0,
+    0.933,
+    1.0
+   ],
+   "url": "https://commons.wikimedia.org/wiki/File:Scholar%27s_Books_and_Objects_(Chaekkeori)_LACMA_M.89.128_(2_of_3).jpg",
+   "license": "public domain (Wikimedia Commons)",
+   "auto": true,
+   "score": 1.245,
+   "credit": "anonymous, Scholar's Books and Objects (Chaekkeori) (image 2 of 3) (19th centurydate QS:P571,+1850) · Public domain",
+   "about": {
+    "ko": "anonymous의 작품 「Scholar's Books and Objects (Chaekkeori) (image 2 of 3)」(19th centurydate QS:P571,+1850). 위키미디어 공용 자료.",
+    "en": "“Scholar's Books and Objects (Chaekkeori) (image 2 of 3)” (19th centurydate QS:P571,+1850) by anonymous. From Wikimedia Commons."
+   }
   }
  ],
  "japan": [
