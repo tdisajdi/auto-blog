@@ -1,17 +1,17 @@
 {
- "checked": "2026-12-11T01:22Z",
+ "checked": "2026-12-15T15:02Z",
  "indexed": 0,
- "total": 38,
+ "total": 49,
  "sitemaps": {
   "post-sitemap.xml": {
-   "downloaded": "2026-12-11T01:18:32.948Z",
+   "downloaded": "2026-12-15T14:57:35.350Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
-   "urls": 44
+   "urls": 51
   },
   "sitemap_index.xml": {
-   "downloaded": "2026-12-11T01:18:32.449Z",
+   "downloaded": "2026-12-15T14:57:37.401Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
@@ -19,6 +19,94 @@
   }
  },
  "posts": {
+  "1509": {
+   "url": "https://ondo99.com/2026/12/15/taiwan-stock-etf-market-guide/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1499": {
+   "url": "https://ondo99.com/2026/12/15/466940-tiger-bank-dividend-plus-top10-analysis/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1460": {
+   "url": "https://ondo99.com/2026/12/14/xle-vs-364980-etf-comparison/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1475": {
+   "url": "https://ondo99.com/en/2026/12/13/fear-greed-index-24-vix-23-2-etf-indicators/",
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1363": {
+   "url": "https://ondo99.com/2026/12/13/market-sentiment-etf-strategy/",
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1345": {
+   "url": "https://ondo99.com/en/2026/12/11/us-10-year-yield-4-9-bond-etf-growth-etf-reaction/",
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1325": {
+   "url": "https://ondo99.com/2026/12/11/interest-rate-change-bond-growth-etf/",
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "884": {
+   "url": "https://ondo99.com/2026/12/10/china-etf-csi300-msci-china-difference/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1310": {
+   "url": "https://ondo99.com/en/2026/12/09/korean-isa-pension-savings-irp-etf-tax/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1283": {
+   "url": "https://ondo99.com/en/2026/12/08/korea-cd-rate-money-market-parking-etf-vs-deposit/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1264": {
+   "url": "https://ondo99.com/en/2026/12/08/korean-semiconductor-etfs-395160-0182r0-475300-compared/",
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
   "857": {
    "url": "https://ondo99.com/2026/12/06/india-etf-usd-krw-returns/",
    "verdict": "NEUTRAL",
@@ -70,7 +158,7 @@
   "1136": {
    "url": "https://ondo99.com/2026/12/02/etf-comparison-395160-0182r0-475300/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -126,10 +214,10 @@
   "852": {
    "url": "https://ondo99.com/2026/11/28/isa-pension-etf-tax-diff/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-11T02:18:21Z",
+   "fetch": "SUCCESSFUL",
+   "robots": "ALLOWED"
   },
   "1041": {
    "url": "https://ondo99.com/en/2026/11/27/samsung-electronics-company-overview-revenue-drawdown-dividends/",
@@ -158,10 +246,10 @@
   "873": {
    "url": "https://ondo99.com/2026/11/27/voo-qqq-comparison-2026/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-11T02:38:33Z",
+   "fetch": "SUCCESSFUL",
+   "robots": "ALLOWED"
   },
   "865": {
    "url": "https://ondo99.com/2026/11/26/cd-rate-money-market-parking-etf/",
@@ -190,10 +278,10 @@
   "826": {
    "url": "https://ondo99.com/2026/11/25/hedged-vs-unhedged-etf-return-difference/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-11T02:42:25Z",
+   "fetch": "SUCCESSFUL",
+   "robots": "ALLOWED"
   },
   "1013": {
    "url": "https://ondo99.com/en/2026/11/25/3x-leveraged-etf-long-term-holding/",
@@ -222,15 +310,15 @@
   "776": {
    "url": "https://ondo99.com/2026/11/24/bond-etf-interest-rate-duration-guide/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-11T04:08:25Z",
+   "fetch": "SUCCESSFUL",
+   "robots": "ALLOWED"
   },
   "900": {
    "url": "https://ondo99.com/en/2026/11/22/dividend-growth-vs-yield-dividend-etf/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -238,10 +326,10 @@
   "771": {
    "url": "https://ondo99.com/2026/11/22/why-dividend-growth-rate-matters/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-11T04:02:40Z",
+   "fetch": "SUCCESSFUL",
+   "robots": "ALLOWED"
   },
   "833": {
    "url": "https://ondo99.com/en/2026/11/21/apple-company-overview-revenue-drawdown-dividends-etf/",
@@ -270,10 +358,10 @@
   "762": {
    "url": "https://ondo99.com/2026/11/21/lump-sum-vs-dca-actual-price-comparison/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-11T03:58:38Z",
+   "fetch": "SUCCESSFUL",
+   "robots": "ALLOWED"
   },
   "764": {
    "url": "https://ondo99.com/en/2026/11/20/max-drawdown-etf-guide/",
@@ -286,10 +374,10 @@
   "756": {
    "url": "https://ondo99.com/2026/11/20/mdd-etf-guide/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-11T02:34:59Z",
+   "fetch": "SUCCESSFUL",
+   "robots": "ALLOWED"
   },
   "731": {
    "url": "https://ondo99.com/en/2026/11/20/etf-expense-ratio-difference-10-years/",
@@ -302,10 +390,10 @@
   "705": {
    "url": "https://ondo99.com/2026/11/19/etf-total-expense-ratio-difference-10-years/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-11T02:31:25Z",
+   "fetch": "SUCCESSFUL",
+   "robots": "ALLOWED"
   },
   "703": {
    "url": "https://ondo99.com/en/2026/11/19/overseas-vs-korea-listed-etf-tax/",
@@ -318,10 +406,10 @@
   "701": {
    "url": "https://ondo99.com/2026/11/19/overseas-vs-domestic-etf-tax/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-11T02:20:07Z",
+   "fetch": "SUCCESSFUL",
+   "robots": "ALLOWED"
   }
  }
 }
