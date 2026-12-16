@@ -220,5 +220,28 @@ def main():
     return 0
 
 
+
+def visitors(days=14):
+    """12-16 사용자 '방문이 AI 방문 아니야?': 방문을 나라·도시·브라우저·OS·유입·기기로 쪼개 봄(우리 자동 점검·봇 가려내기)."""
+    end = dt.date.today() - dt.timedelta(days=1)
+    start = end - dt.timedelta(days=days - 1)
+    for dims in ("country,city,browser,operatingSystem", "sessionSource,sessionMedium,deviceCategory",
+                 "date,country", "newVsReturning,country", "landingPage,country"):
+        q = urlencode({"startDate": start, "endDate": end, "dimensions": dims, "limit": 60,
+                       "metrics": "sessions,engagedSessions,averageSessionDuration,screenPageViews"})
+        code, j = _get(f"/google-site-kit/v1/modules/analytics-4/data/report?{q}")
+        print(f"\n## {dims} ({start}~{end}, {code}) - 세션·참여 세션·평균 초·조회")
+        for r in (j or {}).get("rows", []) if isinstance(j, dict) else []:
+            d = " | ".join(unquote(x.get("value", "")) for x in r.get("dimensionValues", []))
+            m = [round(float(x.get("value") or 0)) for x in r.get("metricValues", [])]
+            print(f"- {d} → {m}")
+    return 0
+
+
 if __name__ == "__main__":
-    sys.exit(main())
+    rc = main()
+    try:          # 12-16: 성적표 뒤에 방문 쪼개 보기(사람 방문인지 가려내기 - 수동 실행 스크립트 길이 한도라 길을 따로 안 만듦)
+        visitors()
+    except Exception as e:
+        print("방문 쪼개 보기 실패:", type(e).__name__, e)
+    sys.exit(rc)
