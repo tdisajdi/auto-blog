@@ -232,14 +232,21 @@ def write_etf_article(etf_list, today_str, now):
         # 작가가 자료 없이 SPY 비교를 지어 쓰다 '일반론' '중요'(11-09 VOO도 [누락]). 조건이 안 맞으면 그 질문은 아예 넘기지 않는다.
         _must = [q for q in _analysis.MUST_ANSWER[must_key]
                  if not ("비교 자료가 있을 때" in q and not (drawer_html or {}).get("competition"))]
+        # 12-16: 제목 씨앗이 종목 코드만('498410 JEPI 비교…')이라 제목도 코드만 나옴(1247·1316·1460·1530 네 번 회장 patch) →
+        #   국내 상장은 '상품명(코드)', 해외 상장은 티커 그대로(JEPI·VOO가 검색어)
+        def _title_name(t):
+            code = t.replace(".KS", "").replace(".US", "")
+            nm = ((etf_data_cache.get(t) or {}).get("name") or "").strip()
+            return f"{nm}({code})" if t.endswith(".KS") and nm and code not in nm else code
+        title_names = ", ".join(_title_name(t) for t in etf_list) if len(etf_list) > 1 else _title_name(etf_list[0])
         produce_article(
             kind_label="ETF 비교" if kind == "comparison" else "ETF 분석",
             # 검색용 제목 최적화가 "환율과 금리가 S&P500 수익률에 미치는 영향"처럼 자료가 답하지 못하는 것을 약속해서
             # 필수 질문(제목에 답하기)에서 계속 걸렸다(2026-11-05 VOO). 편집국에는 자료가 답하는 것만 약속하는 제목을 준다.
             # 12-09 같은 지수 쌍둥이 비교는 세금이 두 상품에 똑같아 '세금'을 약속하면 과장(1247·1303, 2번째 → 코드로).
-            title_seed=(f"{title_tickers}, 같은 지수 두 ETF는 무엇이 같고 다른가" if must_key == "comparison_twin"
-                        else f"{title_tickers} 비교: 수익·낙폭·보수·세금을 같은 기준으로 보기" if kind == "comparison"
-                        else f"{title_tickers} 점검: 수익·낙폭·배당·세금을 숫자로 보기"),
+            title_seed=(f"{title_names}, 같은 지수 두 ETF는 무엇이 같고 다른가" if must_key == "comparison_twin"
+                        else f"{title_names} 비교: 수익·낙폭·보수·세금을 같은 기준으로 보기" if kind == "comparison"
+                        else f"{title_names} 점검: 수익·낙폭·배당·세금을 숫자로 보기"),
             facts_text=_facts,
             rules=_analysis.ANALYSIS_RULES, must_answer=_must,
             category_label=f"ETF/{'비교' if kind == 'comparison' else '종목 분석'}", article_type=kind,
