@@ -7,7 +7,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_32711369.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -23,14 +23,14 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    72,
+    120,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "47.8438px",
+    "0px",
     ""
    ],
    [
@@ -58,7 +58,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_32711369.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -74,14 +74,14 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    72,
+    120,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     34,
-    "47.8438px",
+    "0px",
     ""
    ],
    [
@@ -109,7 +109,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_32711369.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -125,14 +125,14 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    72,
+    120,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     34,
-    "47.8438px",
+    "0px",
     ""
    ],
    [
@@ -168,7 +168,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?w=1200&ssl=1 | true | 1200 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_32711369.png?w=1200&ssl=1 | true | 1200 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -184,14 +184,14 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    72,
+    120,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "47.8438px",
+    "0px",
     ""
    ],
    [
@@ -231,7 +231,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_58389471.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65355231.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -291,7 +291,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_58389471.png?w=1200&ssl=1 | true | 1200 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65355231.png?w=1200&ssl=1 | true | 1200 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -396,19 +396,23 @@
   "overflow": 0,
   "lowContrast": [
    [
-    "−9.6%",
+    "−10.6%",
+    4.3
+   ],
+   [
+    "−18.9%",
+    4.3
+   ],
+   [
+    "−43.7%",
+    4.3
+   ],
+   [
+    "−6.1%",
     4.3
    ],
    [
     "−20.5%",
-    4.3
-   ],
-   [
-    "−44.4%",
-    4.3
-   ],
-   [
-    "−5.4%",
     4.3
    ],
    [
@@ -438,10 +442,6 @@
    [
     "+11.8%",
     3.5
-   ],
-   [
-    "−10.0%",
-    4.3
    ]
   ]
  },
@@ -506,32 +506,24 @@
   "overflow": 0,
   "lowContrast": []
  },
+ "twin-kospi200-desk": {
+  "overflow": 0,
+  "lowContrast": []
+ },
  "post-mock-desk": {
   "overflow": 0,
   "lowContrast": [
    [
-    "기간",
-    1.1
-   ],
-   [
-    "EWT 달러 기준",
-    1.1
-   ],
-   [
-    "원/달러 환율",
-    1.1
-   ],
-   [
-    "EWT 원화 환산",
-    1.1
-   ],
-   [
-    "SPY 달러 기준",
-    1.1
-   ],
-   [
-    "Yahoo Finance 종가(배당 반영), 거래일 기",
+    "적립식(DCA)",
     2.8
+   ],
+   [
+    "※ 상장 이후 약 1.9년 실제 가격 데이터를 기반으로",
+    3.5
+   ],
+   [
+    "※ 최근 5년 실제 가격 데이터를 기반으로, 10,00",
+    3.5
    ]
   ]
  },
@@ -543,7 +535,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_32711369.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -559,7 +551,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    72,
+    144,
     "0px",
     ""
    ],
@@ -576,12 +568,12 @@
    ],
    [
     "li-top",
-    2270,
+    2342,
     "0px"
    ],
    [
     "li-top",
-    2790,
+    2912,
     "0px"
    ]
   ]
@@ -594,7 +586,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_32711369.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -610,7 +602,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    72,
+    144,
     "0px",
     ""
    ],
@@ -627,12 +619,12 @@
    ],
    [
     "li-top",
-    1021,
+    1093,
     "0px"
    ],
    [
     "li-top",
-    1547,
+    1669,
     "0px"
    ]
   ]
@@ -645,7 +637,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_32711369.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -661,7 +653,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    72,
+    144,
     "0px",
     ""
    ],
@@ -678,12 +670,12 @@
    ],
    [
     "li-top",
-    1049,
+    1121,
     "0px"
    ],
    [
     "li-top",
-    1575,
+    1697,
     "0px"
    ]
   ]
@@ -704,7 +696,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_34848273.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_32711369.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -720,7 +712,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    72,
+    144,
     "0px",
     ""
    ],
@@ -737,12 +729,12 @@
    ],
    [
     "li-top",
-    888,
+    960,
     "0px"
    ],
    [
     "li-top",
-    1408,
+    1529,
     "0px"
    ]
   ]
@@ -767,7 +759,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_58389471.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65355231.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -827,7 +819,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_58389471.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65355231.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -932,19 +924,23 @@
   "overflow": 0,
   "lowContrast": [
    [
-    "−9.6%",
+    "−10.6%",
+    4.3
+   ],
+   [
+    "−18.9%",
+    4.3
+   ],
+   [
+    "−43.7%",
+    4.3
+   ],
+   [
+    "−6.1%",
     4.3
    ],
    [
     "−20.5%",
-    4.3
-   ],
-   [
-    "−44.4%",
-    4.3
-   ],
-   [
-    "−5.4%",
     4.3
    ],
    [
@@ -974,10 +970,6 @@
    [
     "+11.8%",
     3.5
-   ],
-   [
-    "−10.0%",
-    4.3
    ]
   ]
  },
@@ -1042,28 +1034,24 @@
   "overflow": 0,
   "lowContrast": []
  },
+ "twin-kospi200-mobile": {
+  "overflow": 0,
+  "lowContrast": []
+ },
  "post-mock-mobile": {
   "overflow": 0,
   "lowContrast": [
    [
-    "EWT 달러 기준",
-    1.1
-   ],
-   [
-    "원/달러 환율",
-    1.1
-   ],
-   [
-    "EWT 원화 환산",
-    1.1
-   ],
-   [
-    "SPY 달러 기준",
-    1.1
-   ],
-   [
-    "Yahoo Finance 종가(배당 반영), 거래일 기",
+    "적립식(DCA)",
     2.8
+   ],
+   [
+    "※ 상장 이후 약 1.9년 실제 가격 데이터를 기반으로",
+    3.5
+   ],
+   [
+    "※ 최근 5년 실제 가격 데이터를 기반으로, 10,00",
+    3.5
    ]
   ]
  },
