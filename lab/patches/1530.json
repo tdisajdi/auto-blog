@@ -161,5 +161,15 @@
   "old": "<li><a href=\"https://news.google.com/rss/articles/CBMiZEFVX3lxTE1kVVczQjVPQnBSdk9naXBrMEdyNEZKdDZyMWVQNG9MOWMwWkEzeFNrSFZpVnVWQ0JNQ0ItQkYySVBYYkZlRkpuanY1TUVEbmVuS1lfaGVPYkwtVnEyWnlfQUdwLVA?oc=5\" target=\"_blank\" rel=\"noopener\">www.ppss.kr</a> - [ETF톺아보기] 겉은 &#x27;형제&#x27;, 속은 &#x27;딴판&#x27;… JEPI vs JEPQ, 2026년 투자 승자는? - www.ppss.kr</li>",
   "new": "",
   "why": "본문이 인용하지 않은 기사 - 출처는 본문 인용만(12-16 회장, 코드도 고침)"
+ },
+ {
+  "old": " 이름에 붙은 '타겟 15%'·'위클리'가 뜻하는 구체적인 방식은 확인하지 못했습니다.",
+  "new": "",
+  "why": "독자에게 '확인 못 함'을 드러내는 군말 - 자료 밖이라 설명 대신 삭제(12-16 회장)"
+ },
+ {
+  "old": "498410은 분배금 중 과세되는 비중을 운용사가 달마다 공지해 같은 방식으로 세금을 계산하지 못했습니다.",
+  "new": "498410은 분배금 중 과세되는 비중이 달마다 달라(운용사 공지) 같은 방식으로 한 번에 계산하기 어렵습니다.",
+  "why": "'계산하지 못했습니다'(글쓴이 사정) → 상품 사정으로(12-16 회장)"
  }
 ]
