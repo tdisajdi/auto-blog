@@ -35,6 +35,32 @@ def ga_by(dim, start, end, limit=10):
     return code, rows_of(j)
 
 
+def people_rows(rows):
+    """[(출처, [세션, 참여 세션])] → (사람 추정 참여 세션, 그중 검색 유입). 12-16: 조회 58 중 사람은 1명꼴이었음 -
+    운영자(wordpress.com 관리 화면에서 들어옴)·참여 0 봇·데이터센터를 빼고 '참여 세션'만 센다."""
+    people = search = 0
+    for src, m in rows:
+        if "wordpress.com" in src.lower() or src.lower() in ("ondo99.com",):
+            continue
+        eng = int(m[1]) if len(m) > 1 else 0
+        people += eng
+        if src.lower() in ("google", "bing", "naver", "daum", "yahoo", "duckduckgo"):
+            search += eng
+    return people, search
+
+
+def people_line(start, end):
+    q = urlencode({"startDate": start, "endDate": end, "metrics": "sessions,engagedSessions",
+                   "dimensions": "sessionSource", "limit": 50})
+    code, j = _get(f"/google-site-kit/v1/modules/analytics-4/data/report?{q}")
+    if code != 200:
+        return f"- 사람 방문 추정: 읽기 실패({code})"
+    rows = [(r["dimensionValues"][0].get("value", ""), [float(x.get("value") or 0) for x in r.get("metricValues", [])])
+            for r in (j or {}).get("rows", []) if isinstance(j, dict)]
+    p, s = people_rows(rows)
+    return f"- 사람 방문 추정(참여 세션, 운영자·봇 뺌): {p}회 - 그중 검색 유입 {s}회 (조회 수는 사람 수가 아님)"
+
+
 def search_pages(start, end, limit=20):
     q = urlencode({"startDate": start, "endDate": end, "dimensions": "page", "limit": limit})
     code, j = _get(f"/google-site-kit/v1/modules/search-console/data/searchanalytics?{q}")
@@ -207,6 +233,11 @@ def main():
     tn, tp = int(sum(m[0] for _, m in now)), int(sum(m[0] for _, m in before))
     period = f"{s1} ~ {end}"
     md = render(lines, tn, tp, countries, search, period)
+    try:
+        pl = people_line(s1, end)
+        md = md.replace("\n- 나라별 방문", "\n" + pl + "\n- 나라별 방문", 1)
+    except Exception as e:
+        print("사람 방문 추정 실패:", type(e).__name__)
     md += "\n".join(growth_section(s1, end)) + "\n"
     os.makedirs(os.path.join(ROOT, "lab"), exist_ok=True)
     open(os.path.join(ROOT, "lab", "weekly_report.md"), "w", encoding="utf-8").write(md)

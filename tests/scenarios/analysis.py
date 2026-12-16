@@ -243,3 +243,9 @@ assert "딜사이트" in _k and "스마트투데이" not in _k and "Yahoo" in _k
 _k = _te.cited_news_only(_c, "<p>없음</p>")
 assert "<ul" not in _k and "JEPI" in _k, _k
 print("cited news ok")
+
+
+# 12-16) 성적표 사람 방문 추정: 운영자(wordpress.com 유입)·참여 0 봇은 빼고 참여 세션만
+from site_pages.weekly_report import people_rows
+assert people_rows([("my.wordpress.com", [23, 20]), ("(direct)", [25, 0]), ("bing", [1, 1]), ("google", [3, 2])]) == (3, 3)
+print("people rows ok")
