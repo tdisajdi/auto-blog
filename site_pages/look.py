@@ -12,6 +12,11 @@ TOOLS = {"price-check": "price_check", "company-facts": "company_facts", "div-da
 
 def main(spec):
     name, _, arg = (spec or "").partition(":")
+    if name == "suggest":     # 12-16 주간 회의: 구글·네이버 자동완성(검색 수요 확인) - suggest:커버드콜 ETF,코스닥150 ETF
+        import topic_engine as te
+        for q in [x.strip() for x in re.sub(r"[^0-9A-Za-z가-힣 ,]", "", arg).split(",") if x.strip()][:10]:
+            print(f"## {q}\n- 구글: {te._suggest_google(q)}\n- 네이버: {te._suggest_naver(q)}")
+        return 0
     if name not in TOOLS:
         print(f"모르는 도구: {name} (가능: {', '.join(TOOLS)})")
         return 1
