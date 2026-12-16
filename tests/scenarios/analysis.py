@@ -233,3 +233,13 @@ _h = _add_scenario_analysis({"360750.KS": {"yield": "10.00%", "cagr": 0.10, "cag
 assert _net(_h) <= _g, _h
 _h = _add_scenario_analysis({"498400.KS": {"yield": "20.00%", "cagr": 0.10, "cagr_years": 5.0, "name": "KODEX 200타겟위클리커버드콜"}}, ["498400.KS"])
 assert "과세 비중은 달마다 운용사 공지" in _h and abs(_net(_h) - _g) <= 1, _h
+
+# 12-16) 글 끝 뉴스 출처는 본문이 매체·제목을 말할 때만 남김(1530 안 쓴 기사 6건)
+import topic_engine as _te
+_c = _an.closing_html([{"title": "기사 제목 하나", "source": "딜사이트", "url": "https://x"},
+                       {"title": "다른 기사", "source": "스마트투데이", "url": "https://y"}], ["JEPI"])
+_k = _te.cited_news_only(_c, "<p>딜사이트 보도에 따르면</p>")
+assert "딜사이트" in _k and "스마트투데이" not in _k and "Yahoo" in _k, _k
+_k = _te.cited_news_only(_c, "<p>없음</p>")
+assert "<ul" not in _k and "JEPI" in _k, _k
+print("cited news ok")

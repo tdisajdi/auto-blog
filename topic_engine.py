@@ -249,6 +249,21 @@ def _assemble(html_text):
     return title, body, tags
 
 
+_NEWS_LI = re.compile(r'<li><a href="[^"]*" target="_blank" rel="noopener">([^<]*)</a> - ([^<]*)</li>')
+
+
+def cited_news_only(closing, body):
+    """12-16: 글 끝 출처 상자의 뉴스 줄은 본문이 그 매체·기사 제목을 말할 때만 남긴다
+    (1460·1499·1247·1530 네 번 - 안 쓴 기사 6건이 출처로 붙어 재검증·회장 patch로 지움). 자료 출처 줄·'직접 확인' 링크는 그대로."""
+    import html as _h
+    plain = re.sub(r"<[^>]+>", " ", body or "")
+    def keep(m):
+        src, title = _h.unescape(m.group(1)).strip(), _h.unescape(m.group(2)).strip()
+        return m.group(0) if (src and src in plain) or (title and title[:15] in plain) else ""
+    out = _NEWS_LI.sub(keep, closing or "")
+    return re.sub(r'<ul style="[^"]*"></ul>', "", out)
+
+
 def closing_block(source_note, news, extra_note=""):
     esc = html.escape
     items = "".join(f'<li><a href="{esc(n["url"])}" target="_blank" rel="noopener">{esc(n["source"])}</a> - {esc(n["title"])}</li>'
@@ -371,7 +386,7 @@ def produce_article(*, kind_label, title_seed, facts_text, rules, category_label
     if memo:
         body = _insert_operator_memo(body, memo)
     body, slots = _add_media(body, title, category_label, chart, visual_html)
-    body += closing_html
+    body += cited_news_only(closing_html, body)
 
     # 다시 쓰기: REPLACE_URL이 있으면 새 글 대신 그 글을 바꾼다(중복 검사 건너뜀 - 자기 자신과 비슷한 게 당연)
     replace_url = os.environ.get("REPLACE_URL", "").strip()
