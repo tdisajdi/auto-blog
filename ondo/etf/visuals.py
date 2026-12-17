@@ -133,6 +133,10 @@ def _add_risk_scenarios(etf_data_cache, principal=100_000_000):
     # ETF가 3개 미만이면 카드형 레이아웃으로 전환한다.
     risk_results_by_ticker = {}
     ticker_count = len(etf_data_cache)
+    # 12-17: 원화·달러 상장이 섞이면 본문(원화 환산 낙폭)과 숫자가 달라 보임(1558 IVV 본문 -21.0% vs 상자 -24.53%) - 달러 쪽에 기준을 적음
+    _kr = lambda t: t.endswith((".KS", ".KQ"))
+    _mixed = any(_kr(t) for t in etf_data_cache) and not all(_kr(t) for t in etf_data_cache)
+    _basis = lambda t: ", 달러 가격 기준" if _mixed and not _kr(t) else ""
 
     if ticker_count < 3:
         # 카드형 레이아웃 (1~2개 ETF일 때)
@@ -163,7 +167,7 @@ def _add_risk_scenarios(etf_data_cache, principal=100_000_000):
 <div style="padding:18px;border:1px solid #ddd;border-radius:8px;margin-bottom:12px;background:#fafafa;">
 <p style="margin:0 0 10px;font-weight:bold;color:#333;font-size:15px;">{ticker_clean}</p>
 <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px;">
-<div><span style="font-size:12px;color:#5c6575;">실제 최대낙폭(MDD)</span><br/><span style="font-size:17px;font-weight:bold;color:#2166ac;">{mdd_val*100:.2f}%</span></div>
+<div><span style="font-size:12px;color:#5c6575;">실제 최대낙폭(MDD{_basis(ticker)})</span><br/><span style="font-size:17px;font-weight:bold;color:#2166ac;">{mdd_val*100:.2f}%</span></div>
 <div><span style="font-size:12px;color:#5c6575;">최대 손실 금액</span><br/><span style="font-size:17px;font-weight:bold;color:#c0392b;">{int(loss_amount/10000):,}만원</span></div>
 <div><span style="font-size:12px;color:#5c6575;">잔여 자산</span><br/><span style="font-size:17px;font-weight:bold;color:#555;">{int(remaining/10000):,}만원</span></div>
 </div>
@@ -200,7 +204,7 @@ def _add_risk_scenarios(etf_data_cache, principal=100_000_000):
             if mdd_val == 0:
                 html += f'<span style="color:#666;">{_ZERO_MDD if mdd_ok else "MDD 데이터 없음"}</span>'
             else:
-                html += f'<span style="color:#2166ac;font-weight:bold;">실제 MDD: {mdd_val*100:.2f}%</span><br/>'
+                html += f'<span style="color:#2166ac;font-weight:bold;">실제 MDD{_basis(ticker)}: {mdd_val*100:.2f}%</span><br/>'
                 html += f'<span style="color:#2166ac;font-weight:bold;">최대 손실: {int(loss_amount/10000):,}만원</span><br/>'
                 html += f'<span style="color:#666;font-size:11px;">잔액: {int(remaining/10000):,}만원</span>'
             html += '</td>'
