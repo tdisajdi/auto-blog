@@ -585,6 +585,24 @@
     "ko": "George Inness의 작품 「Fleecy Clouds」(1881). 클리블랜드 미술관 소장 자료.",
     "en": "“Fleecy Clouds” (1881) by George Inness. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-160289.jpg",
+   "crop": [
+    0.0,
+    0.131,
+    1.0,
+    0.603
+   ],
+   "url": "https://clevelandart.org/art/1998.168",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 0.725,
+   "credit": "John Singer Sargent, Portrait of Lisa Colt Curtis (1898) · CC0",
+   "about": {
+    "ko": "John Singer Sargent의 작품 「Portrait of Lisa Colt Curtis」(1898). 클리블랜드 미술관 소장 자료.",
+    "en": "“Portrait of Lisa Colt Curtis” (1898) by John Singer Sargent. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
