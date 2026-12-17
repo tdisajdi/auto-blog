@@ -2,16 +2,19 @@
  {
   "old": "(about 5.0 years), VOO's price changed +58.6% (+9.7% a year on average) with a maximum drawdown of -24.5%. Over the same period QQQ's price changed +57.0% (+9.5% a year on average) with a maximum drawdown of -35.1%. These common-period figures were recalculated on matched dates, so they differ slightly from the \"past five years\" figures above (-25.41% and -35.54%).",
   "new": "(about 5.0 years), with dividends reinvested, VOO returned +58.6% (+9.7% a year on average) with a maximum drawdown of -24.5%. Over the same period QQQ returned +57.0% (+9.5% a year on average) with a maximum drawdown of -35.1%. These common-period figures were recalculated on matched dates with dividends reinvested, so they differ slightly from the price-only \"past five years\" figures above (-25.41% and -35.54%).",
-  "why": "한국어판 873과 같은 고침(같은 기간 숫자는 배당 재투자 기준 - 12-17 기준 확인, L34)"
+  "why": "한국어판 873과 같은 고침(같은 기간 숫자는 배당 재투자 기준 - 12-17 기준 확인, L34)",
+  "applied": true
  },
  {
   "old": "Calculating the price change for each year,",
   "new": "On the same basis (dividends reinvested), calculating the change for each year,",
-  "why": "같은 기준"
+  "why": "같은 기준",
+  "applied": true
  },
  {
   "old": "<td>2021–2026 five-year price change</td>",
   "new": "<td>2021–2026 five-year change (dividends reinvested)</td>",
-  "why": "표 이름표"
+  "why": "표 이름표",
+  "applied": true
  }
 ]
