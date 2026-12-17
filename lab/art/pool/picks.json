@@ -549,6 +549,24 @@
     "ko": "John Henry Twachtman의 작품 「Storm Clouds」(1880). 클리블랜드 미술관 소장 자료.",
     "en": "“Storm Clouds” (1880) by John Henry Twachtman. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/cma-133298.jpg",
+   "crop": [
+    0.0,
+    0.0,
+    0.684,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1955.670",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 0.733,
+   "credit": "George Inness, Montclair, New Jersey (c. 1878) · CC0",
+   "about": {
+    "ko": "George Inness의 작품 「Montclair, New Jersey」(c. 1878). 클리블랜드 미술관 소장 자료.",
+    "en": "“Montclair, New Jersey” (c. 1878) by George Inness. From the Cleveland Museum of Art."
+   }
   }
  ],
  "france": [
