@@ -26,3 +26,17 @@ jobs:
         run: python -m py_compile *.py
       - name: 시나리오 시험
         run: python -m pytest -q
+
+  # 12-17 자동 운영: 지부 PR(글·번역)은 기록 파일(lab/)만 바꿔야 함 - 회장 검토 ③을 코드로(다른 파일이 섞이면 빨간불)
+  branch-scope:
+    if: github.event_name == 'pull_request' && (startsWith(github.head_ref, 'claude/posting-') || startsWith(github.head_ref, 'claude/english-'))
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - name: 지부 PR이 lab/ 밖을 바꿨나
+        run: |
+          OUT=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -v '^lab/' || true)
+          if [ -n "$OUT" ]; then echo "❌ 지부 PR이 기록 파일 밖을 바꿈 - 회장이 직접 확인:"; echo "$OUT"; exit 1; fi
+          echo "✅ lab/ 안만 바뀜"
