@@ -45,7 +45,7 @@ def schedule_issues(items, now):
 
 
 def rec_issues(p, now):
-    if not p or p.get("taken"):
+    if not p or p.get("taken") or p.get("hold"):      # 12-17: 사용자가 텔레그램 '보류'
         return []
     out = []
     dc = p.get("data_check") or {}
