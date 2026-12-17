@@ -807,7 +807,9 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
     mdd_pct = float(mdd_val.replace('%','')) if '%' in mdd_val else None
     expense_ratio_float = float(expense_ratio.replace('%','')) if '%' in expense_ratio else None
     custom_score, custom_rationale = _compute_custom_attractiveness(mdd_pct, div_growth_pct, expense_ratio_float, hedge_cost)
-    
+    # 12-17 IVV: 야후 기간 종가가 비면 수익률이 nan → 작가 자료에 '+nan%'(못 잰 기간은 None)
+    returns = {k: (v if isinstance(v, (int, float)) and v == v else None) for k, v in returns.items()}
+
     result = {
         "name": short_name, "currency": currency,
         "yield": calculated_yield, "returns": returns, "mdd": mdd_val, "mdd_detail": mdd_detail,

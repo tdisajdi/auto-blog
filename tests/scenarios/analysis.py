@@ -249,3 +249,21 @@ print("cited news ok")
 from site_pages.weekly_report import people_rows
 assert people_rows([("my.wordpress.com", [23, 20]), ("(direct)", [25, 0]), ("bing", [1, 1]), ("google", [3, 2])]) == (3, 3)
 print("people rows ok")
+
+# 12-17) IVV vs 360750: 해외 상장 분류명은 지수 아님 → '지수 다름' 금지·같은 지수 줄 / 달러·원화 섞이면 원화 환산 / nan 숫자 없음
+from ondo.writing import analysis as _A
+_cache = {"IVV": {"listing": "해외 상장", "index": "Large Blend", "name": "iShares Core S&P 500 ETF", "description": "tracks the S&P 500", "expense_ratio": "0.03%"},
+          "360750.KS": {"listing": "국내 상장", "index": "S&P 500", "name": "TIGER 미국S&P500", "expense_ratio": "0.07%"}}
+_b = _A.compare_basics_block(["IVV", "360750.KS"], _cache)
+assert "기초지수가 다름" not in _b and "두 ETF 모두 'S&P 500'" in _b, _b
+assert _A._pct(float("nan")) is None
+import pandas as _pd, numpy as _np
+_ix = _pd.bdate_range("2024-01-01", periods=300)
+_usd = _pd.Series(_np.linspace(100, 110, 300), index=_ix)
+_krw = _pd.Series(_np.linspace(1000, 1210, 300), index=_ix)
+_fx = _pd.Series(_np.linspace(1000, 1100, 300), index=_ix)
+_s = _A.same_period_block(["IVV", "360750.KS"], {"IVV": _usd.copy(), "360750.KS": _krw, "KRW=X": _fx})
+assert "원화로 바꾼 값" in _s and "IVV: 이 기간 가격 변화 +21.0%" in _s, _s
+_s = _A.same_period_block(["IVV", "360750.KS"], {"IVV": _usd.copy(), "360750.KS": _krw, "KRW=X": None})
+assert "환율이 섞임" in _s and "구조(담은 것" not in _s, _s
+print("fx mix ok")
