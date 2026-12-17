@@ -57,7 +57,10 @@ def parse_facts(facts):
                    "yield": g(r"최근 배당수익률[^:\n]*: (\d+\.\d+%)"),
                    "chg5y": None}
     sp = re.search(r"\[같은 기간 비교[^\]]*\(약 (\d+\.\d)년\)[^\]]*\]\n((?:- [^\n]*\n?)+)", facts)
+    span = re.search(r"\[같은 기간 비교[^\]]*?(\d{4}-\d{2}-\d{2})~(\d{4}-\d{2}-\d{2})", facts)
     if sp and abs(float(sp.group(1)) - 5.0) < 0.15:            # 5년에 가까울 때만 '5년' 줄에 넣음
+        for t in tick:
+            tick[t]["span5y"] = list(span.groups()) if span else None
         for t, v in re.findall(r"- ([A-Z0-9.^=-]{1,12}): 이 기간 가격 변화 ([+-]?\d+\.\d)%", sp.group(2)):
             if t in tick:
                 tick[t]["chg5y"] = f"{_num(v):+.1f}%"
@@ -109,7 +112,7 @@ def price_rows(close):
             "mdd": f"{mdd:.2f}%", "as_of": f"{last_day:%Y-%m-%d}"}
 
 
-TOL = {"chg1y": 0.3, "chg5y": 1.0, "mdd": 0.3}    # 글 쓴 날 값과 '같은 계산'으로 볼 차이(%p). 5년은 같은 기간 비교의 시작일이 며칠 다름
+TOL = {"chg1y": 0.3, "chg5y": 0.3, "mdd": 0.3}    # 글 쓴 날 값과 '같은 계산'으로 볼 차이(%p). 5년은 글의 같은 기간 그대로 다시 잼
 
 
 def is_kr(t):
@@ -137,6 +140,13 @@ def match_basis(closes, wrote_date, wrote, declared):
     어느 기준으로도 안 맞으면 그 줄의 '글 쓴 날' 값은 안 보여 줌(다른 계산의 두 숫자를 나란히 두지 않음)."""
     out, drop = {}, []
     backs = {b: (price_rows(_cut(c, wrote_date)) or {}) for b, c in closes.items()}
+    if wrote.get("span5y"):              # 5년 값은 글의 '같은 기간'(정확한 시작~끝)으로 다시 잼
+        for b, c in closes.items():
+            a, z = _cut(c, wrote["span5y"][1]), None
+            idx = a.index.tz_localize(None) if getattr(a.index, "tz", None) else a.index
+            z = a[idx >= __import__("pandas").Timestamp(wrote["span5y"][0])]
+            if len(z) > 1:
+                backs[b]["chg5y"] = f"{(float(z.iloc[-1]) / float(z.iloc[0]) - 1) * 100:+.1f}%"
     for k in ("chg1y", "chg5y", "mdd"):
         wv = wrote.get(k)
         dflt = declared if declared in closes else next(iter(closes))
