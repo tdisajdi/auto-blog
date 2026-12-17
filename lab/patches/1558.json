@@ -44,6 +44,7 @@
  {
   "old": "실제 최대낙폭(MDD)</span><br/><span style=\"font-size:17px;font-weight:bold;color:#2166ac;\">-24.53%",
   "new": "실제 최대낙폭(MDD, 달러 가격 기준)</span><br/><span style=\"font-size:17px;font-weight:bold;color:#2166ac;\">-24.53%",
-  "why": "회장 12-17: 본문은 원화 환산 낙폭 -21.0%인데 위기 상자는 달러 가격 낙폭 -24.53% - 기준을 적어 숫자 어긋남으로 안 읽히게"
+  "why": "회장 12-17: 본문은 원화 환산 낙폭 -21.0%인데 위기 상자는 달러 가격 낙폭 -24.53% - 기준을 적어 숫자 어긋남으로 안 읽히게",
+  "applied": true
  }
 ]
