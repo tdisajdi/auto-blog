@@ -1,0 +1,37 @@
+/* S1 시안 ② 그림 카드 1200×675 (색은 :root 토큰만, 큰 제목 Galmuri11 / 영어 이름표 Silkscreen / 숫자 Pretendard) */
+#o-card { position: fixed; left: 0; top: 0; z-index: 99999; width: 1200px; height: 675px; box-sizing: border-box; overflow: hidden; font-family: var(--o-sans); color: var(--o-ink); display: flex; flex-direction: column; }
+#o-card h1 { font-family: Galmuri11, var(--o-sans); font-weight: 700; margin: 0; color: inherit; letter-spacing: 0; }
+#o-card table { width: 100%; border-collapse: collapse; font-variant-numeric: tabular-nums; }
+#o-card thead th { background: var(--o-navy); color: #fff; font-size: 18px; font-weight: 700; padding: 9px 14px; text-align: right; white-space: nowrap; }
+#o-card thead th:first-child { text-align: left; }
+#o-card tbody th { text-align: left; font-size: 20px; font-weight: 700; padding: 8px 14px; white-space: nowrap; }
+#o-card tbody th small { display: none; }
+#o-card td { text-align: right; font-size: 21px; font-weight: 600; padding: 8px 14px; border-bottom: 1px solid var(--o-line); white-space: nowrap; }
+#o-card tbody th { border-bottom: 1px solid var(--o-line); }
+#o-card tbody tr:nth-child(even) > * { background: var(--o-paper); }
+#o-card td.up { color: var(--o-hot); } #o-card td.dn { color: var(--o-cold); }
+#o-card .c-more { margin: 10px 0 0; font-size: 16px; color: var(--o-ink-3); }
+#o-card .c-band { display: flex; align-items: center; gap: 22px; background: var(--o-ink); color: var(--o-card); padding: 0 34px; height: 64px; flex: none; font-size: 19px; }
+#o-card .c-band b { font-family: var(--o-px); font-weight: 400; font-size: 19px; letter-spacing: .08em; color: var(--o-mild); }
+#o-card .c-band span + span::before { content: "·"; margin-right: 22px; opacity: .6; }
+/* A 종이: 바탕 종이색 + 잉크 테두리, 표 그대로 */
+#o-card.c-A { background: var(--o-card); border: 6px solid var(--o-ink); }
+#o-card.c-A .c-in { flex: 1; min-height: 0; padding: 26px 34px 12px; display: flex; flex-direction: column; }
+#o-card.c-A .c-head { margin: 0 0 16px; }
+#o-card.c-A .c-tag { display: inline-block; font-family: var(--o-px); font-size: 14px; letter-spacing: .14em; color: var(--o-card); background: var(--o-ink); padding: 4px 9px; margin: 0 0 12px; }
+#o-card.c-A h1 { font-size: 38px; line-height: 1.2; }
+#o-card.c-A .c-head p { margin: 8px 0 0; font-size: 18px; color: var(--o-ink-3); }
+#o-card.c-A table { border-top: 2px solid var(--o-ink); }
+/* B 온도판: 남색 머리 + 격자 종이 위 표 카드(픽셀 그림자) + 온도 5색 띠 */
+#o-card.c-B { background: var(--o-paper); }
+#o-card.c-B .c-top { background: var(--o-navy); color: #fff; padding: 20px 40px 18px; flex: none; }
+#o-card.c-B .c-logo { display: inline-flex; align-items: center; gap: 8px; font-family: var(--o-px); font-size: 14px; letter-spacing: .14em; color: var(--o-mild); margin: 0 0 10px; }
+#o-card.c-B .c-logo i { width: 12px; height: 12px; background: var(--o-hot); box-shadow: 0 -12px 0 var(--o-card), 0 -24px 0 var(--o-card); margin-top: 20px; }
+#o-card.c-B h1 { font-size: 36px; line-height: 1.2; color: #fff; }
+#o-card.c-B .c-top p { margin: 6px 0 0; font-size: 17px; color: var(--o-line); }
+#o-card.c-B .c-mid { flex: 1; min-height: 0; padding: 20px 40px 8px; background-image: linear-gradient(var(--o-line) 1px, transparent 1px), linear-gradient(90deg, var(--o-line) 1px, transparent 1px); background-size: 24px 24px; }
+#o-card.c-B .c-tcard { background: var(--o-card); border: 3px solid var(--o-ink); box-shadow: 8px 8px 0 var(--o-ink); }
+#o-card.c-B .c-more { background: var(--o-paper); display: inline-block; padding: 2px 6px; }
+#o-card.c-B .c-heat { display: flex; height: 8px; flex: none; } #o-card.c-B .c-heat i { flex: 1; }
+#o-card.c-B .c-heat i:nth-child(1) { background: var(--o-cold); } #o-card.c-B .c-heat i:nth-child(2) { background: var(--o-cool); } #o-card.c-B .c-heat i:nth-child(3) { background: var(--o-mild); }
+#o-card.c-B .c-heat i:nth-child(4) { background: var(--o-warm); } #o-card.c-B .c-heat i:nth-child(5) { background: var(--o-hot); }
