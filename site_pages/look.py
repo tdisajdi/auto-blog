@@ -17,6 +17,23 @@ def main(spec):
         for q in [x.strip() for x in re.sub(r"[^0-9A-Za-z가-힣 ,]", "", arg).split(",") if x.strip()][:10]:
             print(f"## {q}\n- 구글: {te._suggest_google(q)}\n- 네이버: {te._suggest_naver(q)}")
         return 0
+    if name == "krx":         # 12-17 깃허브에서 한국거래소(pykrx) 자료가 받아지나 - krx:360750,069500
+        import subprocess
+        subprocess.run([sys.executable, "-m", "pip", "install", "-q", "pykrx"], check=False)
+        from pykrx import stock
+        import datetime as _d
+        end = _d.date.today().strftime("%Y%m%d"); start = (_d.date.today() - _d.timedelta(days=20)).strftime("%Y%m%d")
+        for c in [x for x in re.sub(r"[^0-9,]", "", arg).split(",") if x][:5]:
+            for nm, fn in (("시세·NAV", lambda: stock.get_etf_ohlcv_by_date(start, end, c)),
+                           ("괴리율", lambda: stock.get_etf_price_deviation(start, end, c)),
+                           ("추적오차", lambda: stock.get_etf_tracking_error(start, end, c)),
+                           ("구성 종목", lambda: stock.get_etf_portfolio_deposit_file(c).head(5))):
+                try:
+                    df = fn()
+                    print(f"## {c} {nm}: {len(df)}줄\n{df.tail(3).to_string()[:600]}")
+                except Exception as e:
+                    print(f"## {c} {nm}: 실패 {type(e).__name__}: {str(e)[:150]}")
+        return 0
     if name == "gsc":         # 12-17 글·페이지별 구글 색인 판정 자세히 - gsc:all
         import gsc
         return gsc.inspect_all()
