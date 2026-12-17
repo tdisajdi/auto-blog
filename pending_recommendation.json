@@ -1,32 +1,40 @@
 {
-  "ticker": "IVV,360750.KS",
-  "label": "IVV(미국 대표지수) vs TIGER 미국S&P500(미국 대표지수)",
-  "article_type": "비교",
-  "reason": "최근 7편의 포스팅에서 다루지 않은 '미국 대표지수' 카테고리로 다양성 부합 기준을 충족하며, S&P 500이라는 핵심 자산에 대한 '저점 매수 전략'을 제시하여 독자들에게 장기적인 투자 가치를 제공할 수 있습니다. 181.6%에 달하는 구글 검색 관심도 폭증은 시장 참여자들의 높은 관심을 반증하므로, 현재 시점에서 가장 시의적절한 분석 대상입니다.",
+  "ticker": "TQQQ",
+  "label": "TQQQ(레버리지)",
+  "article_type": "단일 분석",
+  "reason": "최근 7편의 포스팅에서 다루지 않은 '레버리지' 카테고리에 정확히 부합하며, 전일 13.33%라는 기록적인 급등세는 독자들의 관심을 즉각적으로 사로잡을 강력한 시의성을 갖추고 있습니다. 고수익-고위험 상품의 변동성을 점검하는 과정을 통해 독자들에게 단순한 정보 전달을 넘어선 깊이 있는 투자 철학을 제시할 수 있다는 점이 선정 이유입니다.",
   "candidates": [
     {
-      "ticker": "476760.KS",
-      "signal_score": 12.12
-    },
-    {
-      "ticker": "IVV",
-      "signal_score": 8.84
-    },
-    {
       "ticker": "TQQQ",
-      "signal_score": 5.85
+      "signal_score": 13.33
     },
     {
-      "ticker": "SMH",
-      "signal_score": 5.54
+      "ticker": "381180.KS",
+      "signal_score": 10.48
+    },
+    {
+      "ticker": "423160.KS",
+      "signal_score": 9.37
+    },
+    {
+      "ticker": "476760.KS",
+      "signal_score": 7.36
+    },
+    {
+      "ticker": "XLK",
+      "signal_score": 5.71
     }
   ],
-  "created_at": "2026-12-16T22:33:43.400200",
+  "created_at": "2026-12-17T22:33:56.247882",
   "reminder_count": 0,
-  "message_id": 732,
+  "message_id": 743,
   "message_ids": [
-    732
+    743
   ],
-  "sent_at": "2026-12-16T22:33:43.981659",
-  "taken": "2026-12-17 지부 새글-IVVvsTIGER미국S&P500"
+  "sent_at": "2026-12-17T22:33:57.000335",
+  "data_check": {
+    "at": "2026-12-17T22:34Z",
+    "ok": true,
+    "issues": []
+  }
 }
