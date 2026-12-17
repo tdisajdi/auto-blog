@@ -322,21 +322,25 @@ def same_period_block(etf_list, closes=None):
     for t in tickers:
         c = df[t]
         tot = c.iloc[-1] / c.iloc[0] - 1
-        ann = (1 + tot) ** (1 / years) - 1 if tot > -1 else None
         mdd = (c / c.cummax() - 1).min()
-        lines.append(f"- {t}: 이 기간 가격 변화 {tot * 100:+.1f}%, 연평균 {ann * 100:+.1f}%, 이 기간 최대 낙폭 {mdd * 100:.1f}%"
-                     if ann is not None else f"- {t}: 이 기간 가격 변화 {tot * 100:+.1f}%, 이 기간 최대 낙폭 {mdd * 100:.1f}%")
-    wins, detail = {t: 0 for t in tickers}, []
+        # 12-17: 연평균 줄을 주면서 '쓰지 말라'고 하면 작가가 씀(1530·1558 재발 2번) - 아예 안 줌
+        lines.append(f"- {t}: 이 기간 가격 변화 {tot * 100:+.1f}%, 이 기간 최대 낙폭 {mdd * 100:.1f}%")
+    wins, detail, ties = {t: 0 for t in tickers}, [], 0
     for y in sorted(set(df.index.year)):
         sub = df[df.index.year == y]
         if len(sub) < 60:          # 너무 짧은 해(시작·끝 연도 일부)는 빼서 공정하게
             continue
         r = {t: sub[t].iloc[-1] / sub[t].iloc[0] - 1 for t in tickers}
-        wins[max(r, key=r.get)] += 1
+        top = sorted((round(v * 100, 1) for v in r.values()), reverse=True)
+        if top[0] == top[1]:       # 12-17: 15.8% 대 15.8%를 한쪽 승으로 셈(1558) - 소수 첫째 자리까지 같으면 비김
+            ties += 1
+        else:
+            wins[max(r, key=r.get)] += 1
         detail.append(f"{y}년 " + " / ".join(f"{t} {r[t] * 100:+.1f}%" for t in tickers))
     if detail:
         lines.append(f"- 해마다 비교(그 해 안의 가격 변화): " + "; ".join(detail) + " → "
-                     + ", ".join(f"{t}가 가장 많이 오른 해 {wins[t]}번" if len(tickers) > 2 else f"{t}가 더 오른 해 {wins[t]}번" for t in tickers))
+                     + ", ".join(f"{t}가 가장 많이 오른 해 {wins[t]}번" if len(tickers) > 2 else f"{t}가 더 오른 해 {wins[t]}번" for t in tickers)
+                     + (f", 비긴 해 {ties}번" if ties else ""))
     if len(tickers) > 2:
         wk = df.resample("W-FRI").last().pct_change().dropna()
         if len(wk) >= 30:

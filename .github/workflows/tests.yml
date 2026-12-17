@@ -37,6 +37,7 @@ jobs:
           fetch-depth: 0
       - name: 지부 PR이 lab/ 밖을 바꿨나
         run: |
-          OUT=$(git diff --name-only "origin/${{ github.base_ref }}...HEAD" | grep -v '^lab/' || true)
+          # 깃허브 실행이 남긴 상태 커밋(chore:)은 빼고 지부가 직접 만든 커밋만 본다
+          OUT=$(for c in $(git log --no-merges --format='%H %s' "origin/${{ github.base_ref }}..HEAD^2" 2>/dev/null | grep -v ' chore: ' | cut -d' ' -f1); do git diff-tree --no-commit-id --name-only -r "$c"; done | sort -u | grep -v '^lab/' || true)
           if [ -n "$OUT" ]; then echo "❌ 지부 PR이 기록 파일 밖을 바꿈 - 회장이 직접 확인:"; echo "$OUT"; exit 1; fi
           echo "✅ lab/ 안만 바뀜"

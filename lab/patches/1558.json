@@ -40,5 +40,10 @@
   "new": "세금과 계좌 조건은 매매차익 규모에 따라 내 손에 남는 돈을 가르는 변수입니다.",
   "why": "한 줄 정리: 환율은 두 ETF 공통이라 차이 요인이 아님, 숫자·권유 없이",
   "applied": true
+ },
+ {
+  "old": "실제 최대낙폭(MDD)</span><br/><span style=\"font-size:17px;font-weight:bold;color:#2166ac;\">-24.53%",
+  "new": "실제 최대낙폭(MDD, 달러 가격 기준)</span><br/><span style=\"font-size:17px;font-weight:bold;color:#2166ac;\">-24.53%",
+  "why": "회장 12-17: 본문은 원화 환산 낙폭 -21.0%인데 위기 상자는 달러 가격 낙폭 -24.53% - 기준을 적어 숫자 어긋남으로 안 읽히게"
  }
 ]

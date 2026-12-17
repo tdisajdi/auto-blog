@@ -267,3 +267,12 @@ assert "원화로 바꾼 값" in _s and "IVV: 이 기간 가격 변화 +21.0%" i
 _s = _A.same_period_block(["IVV", "360750.KS"], {"IVV": _usd.copy(), "360750.KS": _krw, "KRW=X": None})
 assert "환율이 섞임" in _s and "구조(담은 것" not in _s, _s
 print("fx mix ok")
+# 12-17 1558: 원화·달러 섞인 위기 상자는 달러 쪽 낙폭 기준을 적음, 같은 기간 비교엔 연평균 없음
+from ondo.etf import visuals as _vis
+_r = _vis._add_risk_scenarios({"IVV": {"mdd": "-24.53%"}, "360750.KS": {"mdd": "-19.63%"}})
+_r = _r[0] if isinstance(_r, tuple) else _r
+assert _r.count("달러 가격 기준") == 1, _r
+_r = _vis._add_risk_scenarios({"069500.KS": {"mdd": "-20%"}, "360750.KS": {"mdd": "-19%"}})
+assert "달러 가격 기준" not in (_r[0] if isinstance(_r, tuple) else _r)
+assert "연평균 +" not in _s and "연평균 -" not in _s, _s
+print("risk basis ok")
