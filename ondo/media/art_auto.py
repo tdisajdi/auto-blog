@@ -191,6 +191,8 @@ def find(country, log=None):
 
 def reject(rel):
     """회장이 본 표지가 이상하면: 그 그림을 picks에서 빼고 배정을 풀고 rejected.json에 남김(다시 안 받음)."""
+    # 12-17: 'lab/art/pool/usa/x.jpg'처럼 저장소 경로로 주면 기록('usa/x.jpg')과 안 맞아 배정이 안 풀림(117843·144732 두 번) - 앞 경로를 뗌
+    rel = rel.replace("\\", "/").split("lab/art/pool/")[-1].lstrip("./")
     picks = _load("picks.json", {})
     for c in picks:
         picks[c] = [a for a in picks[c] if a["file"] != rel]

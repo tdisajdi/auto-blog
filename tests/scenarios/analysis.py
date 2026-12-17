@@ -276,3 +276,8 @@ _r = _vis._add_risk_scenarios({"069500.KS": {"mdd": "-20%"}, "360750.KS": {"mdd"
 assert "달러 가격 기준" not in (_r[0] if isinstance(_r, tuple) else _r)
 assert "연평균 +" not in _s and "연평균 -" not in _s, _s
 print("risk basis ok")
+# 12-17: 표지 거절은 저장소 경로로 줘도 기록 경로와 맞춤
+import inspect as _insp
+from ondo.media import art_auto as _aa
+assert 'split("lab/art/pool/")' in _insp.getsource(_aa.reject)
+print("reject path ok")

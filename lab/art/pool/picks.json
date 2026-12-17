@@ -549,42 +549,6 @@
     "ko": "John Henry Twachtman의 작품 「Storm Clouds」(1880). 클리블랜드 미술관 소장 자료.",
     "en": "“Storm Clouds” (1880) by John Henry Twachtman. From the Cleveland Museum of Art."
    }
-  },
-  {
-   "file": "usa/cma-117843.jpg",
-   "crop": [
-    0.0,
-    0.247,
-    1.0,
-    1.0
-   ],
-   "url": "https://clevelandart.org/art/1938.45",
-   "license": "CC0 (Cleveland Museum of Art)",
-   "auto": true,
-   "score": 0.852,
-   "credit": "George Bellows, Boy in a Blue Coat (1915) · CC0",
-   "about": {
-    "ko": "George Bellows의 작품 「Boy in a Blue Coat」(1915). 클리블랜드 미술관 소장 자료.",
-    "en": "“Boy in a Blue Coat” (1915) by George Bellows. From the Cleveland Museum of Art."
-   }
-  },
-  {
-   "file": "usa/cma-144732.jpg",
-   "crop": [
-    0.0,
-    0.062,
-    1.0,
-    0.894
-   ],
-   "url": "https://clevelandart.org/art/1969.52",
-   "license": "CC0 (Cleveland Museum of Art)",
-   "auto": true,
-   "score": 0.807,
-   "credit": "Frederic Edwin Church, Storm in the Mountains (1847) · CC0",
-   "about": {
-    "ko": "Frederic Edwin Church의 작품 「Storm in the Mountains」(1847). 클리블랜드 미술관 소장 자료.",
-    "en": "“Storm in the Mountains” (1847) by Frederic Edwin Church. From the Cleveland Museum of Art."
-   }
   }
  ],
  "france": [
