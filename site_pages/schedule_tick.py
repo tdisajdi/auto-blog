@@ -145,10 +145,57 @@ def precheck_due(items, now, check=None):
     return changed
 
 
+def _ok_minute(t):
+    return t.minute not in (0, 1, 29, 30, 31, 59)
+
+
+def _next_ok(t, rng, ko=True):
+    """t 이후 규칙에 맞는 첫 시각: 한국어는 00~14Z(12~13Z 빼고), 영어는 12~13Z만 피함, 정각·30분 피함."""
+    for _ in range(24 * 7):
+        bad = (ko and not (0 <= t.hour < 14)) or t.hour in (12, 13)
+        if not bad and _ok_minute(t):
+            return t
+        if bad:
+            t = (t + dt.timedelta(hours=1)).replace(minute=rng.randint(3, 27) if rng.random() < .5 else rng.randint(33, 57))
+        else:
+            t = t + dt.timedelta(minutes=3)
+    return t
+
+
+def assign_slots(items, now, rng=None):
+    """12-17 자동 운영: 회장은 통과 글을 {"id", "kind"}만 넣고 시각은 코드가 고른다(규칙을 사람이 계산하다 틀리지 않게).
+    한국어: 앞 한국어(공개·예정)에서 5~8시간 무작위 간격, 하루(UTC) 최대 2편. 영어: 같은 글 한국어 뒤 3~6시간."""
+    import random
+    rng = rng or random.Random()
+    changed = False
+    for it in items:
+        if it.get("at") or it.get("done") or it.get("failed"):
+            continue
+        if it.get("kind") == "en":
+            ko = next((x for x in items if x.get("id") == it["id"] and x.get("kind") == "ko" and x.get("at")), None)
+            base = _t(ko.get("done") or ko["at"]) if ko else now
+            t = _next_ok(max(base, now) + dt.timedelta(minutes=rng.randint(180, 360)), rng, ko=False)
+        else:
+            kos = [_t(x.get("done") or x["at"]) for x in items if x.get("kind") == "ko" and x.get("at") and x is not it]
+            t = now + dt.timedelta(minutes=20)
+            if kos:
+                t = max(t, max(kos) + dt.timedelta(minutes=rng.randint(300, 480)))
+            for _ in range(30):
+                t = _next_ok(t, rng)
+                if sum(1 for k in kos if k.date() == t.date()) < DAY_MAX:
+                    break
+                t = (t + dt.timedelta(days=1)).replace(hour=0, minute=rng.randint(3, 57))
+        it["at"], it["auto_at"] = _z(t.replace(second=0, microsecond=0)), True
+        changed = True
+        print(f"자동 시각: {it['id']} {it['kind']} → {it['at']}")
+    return changed
+
+
 def run(data, now, status=_wp_status, publish=None, english=None, precheck=None):
     """한 번 처리. (바뀌었나, 출력 줄). publish/english/precheck는 시험에서 바꿔 끼움."""
     items = data.get("items") or []
-    changed = sync_done(items, status)
+    changed = assign_slots(items, now)
+    changed = sync_done(items, status) or changed
     if data.get("mode") == "live":
         changed = precheck_due(items, now, precheck) or changed
     it, notes = pick(items, now)

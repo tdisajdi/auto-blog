@@ -329,6 +329,18 @@ jobs:
           python etf_auto.py --discover-and-notify --if-due || { echo "⚠️ ETF 추천 보충 실패 - 승인 확인은 계속 진행"; echo "❌ ⚠️ ETF 추천 보충 실패 - 승인 확인은 계속 진행" >> "$GITHUB_STEP_SUMMARY"; }
           python topic_engine.py --discover --if-due || { echo "⚠️ 두 번째 글 추천 보충 실패 - 승인 확인은 계속 진행"; echo "❌ ⚠️ 두 번째 글 추천 보충 실패 - 승인 확인은 계속 진행" >> "$GITHUB_STEP_SUMMARY"; }
 
+      # 12-17 자동 운영: 새 아침 추천은 맡기기 전 자료 점검(dry, Gemini 없음), 매시 첫 tick에 운영 감시(회장 5시간 안전망 대신)
+      - name: 추천 자료 점검·운영 감시
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          python site_pages/data_gate.py || echo "❌ ⚠️ 추천 자료 점검 실패" >> "$GITHUB_STEP_SUMMARY"
+          if [ "$(date -u +%M)" -lt 10 ]; then python site_pages/ops_watch.py || echo "❌ ⚠️ 운영 감시 실패" >> "$GITHUB_STEP_SUMMARY"; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add pending_recommendation.json lab/ops_status.json 2>/dev/null || true
+          git diff --staged --quiet || (git commit -m "chore: 자동 운영 기록 ($(date -u +'%Y-%m-%d %H:%M UTC'))" -q && bash git_push_retry.sh) || true
+
       - name: 텔레그램 응답 확인
         id: check
         run: |
@@ -457,6 +469,10 @@ jobs:
         run: python etf_auto.py --sync-performance
       - name: 서치콘솔 사이트맵 다시 제출·색인 확인
         run: python site_pages/gsc.py || echo "❌ 서치콘솔 자동 실패" >> "$GITHUB_STEP_SUMMARY"
+      - name: 화요일 성적표·기록 정리 (12-17 자동 운영 - 회장이 손으로 돌리던 것)
+        run: |
+          python site_pages/weekly_report.py || echo "❌ ⚠️ 주간 성적표 실패" >> "$GITHUB_STEP_SUMMARY"
+          python site_pages/archive_logs.py 7 || echo "❌ ⚠️ 기록 정리 실패" >> "$GITHUB_STEP_SUMMARY"
       - name: 대형주 비율표 주간 갱신   # 12-03 사용자 '공개하고 자동갱신' - 월요일 종가로 숫자만 바꿈
         run: python site_pages/ratio_table.py publish || echo "❌ 비율표 갱신 실패" >> "$GITHUB_STEP_SUMMARY"
       - name: 연표·쌍둥이 비교표 주간 갱신   # 12-11 '지금 낙폭'·보수·거래대금이 낡지 않게(draft = 공개 페이지는 숫자만, 초안은 초안대로)
@@ -467,7 +483,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "github-actions[bot]@users.noreply.github.com"
-          git add search_performance.json lab/ratio_table.json lab/ratio_table.html lab/gsc_status.json lab/t8_timeline.json lab/t8_timeline.html lab/twin_table.json lab/twin_table.html 2>/dev/null || true
+          git add search_performance.json lab/ratio_table.json lab/ratio_table.html lab/gsc_status.json lab/t8_timeline.json lab/t8_timeline.html lab/twin_table.json lab/twin_table.html lab/weekly_report.md CHANGELOG.txt lab/THINKING.txt archive 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "ℹ️ 변경 없음"
           else
