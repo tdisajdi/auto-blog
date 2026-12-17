@@ -92,5 +92,37 @@ def main():
     return 1 if bad else 0
 
 
+def inspect_all():
+    """12-17 사용자 '목록 다 색인 요청했는데 안 됐잖아': 글·페이지마다 구글 판정을 자세히(구글이 고른 대표 주소, 마지막 크롤링,
+    크롤러 종류, 색인 허용 상태, 사이트맵·참조 주소) - '왜 안 넣나'를 추측이 아니라 판정으로 본다. site_pages=gsc:all"""
+    import requests
+    svc = _service()
+    if svc is None:
+        print("GSC 키 없음")
+        return 1
+    links = [p["link"] for p in _published_links()]
+    for kind in ("pages",):
+        r = requests.get(f"https://ondo99.com/wp-json/wp/v2/{kind}", params={"per_page": 100, "_fields": "link"}, timeout=60)
+        links += [x["link"] for x in (r.json() if r.status_code == 200 else [])]
+    links.append(SITE)
+    seen = {}
+    for u in dict.fromkeys(links):
+        try:
+            ir = svc.urlInspection().index().inspect(body={"inspectionUrl": u, "siteUrl": SITE}).execute()["inspectionResult"]["indexStatusResult"]
+        except Exception as e:
+            print(f"- {u} 오류 {type(e).__name__}: {str(e)[:100]}")
+            continue
+        st = ir.get("coverageState")
+        seen[st] = seen.get(st, 0) + 1
+        gc, uc = ir.get("googleCanonical"), ir.get("userCanonical")
+        print(f"- {u}\n    {st} | 크롤 {ir.get('lastCrawlTime')} {ir.get('crawledAs')} | 가져옴 {ir.get('pageFetchState')} | 색인허용 {ir.get('indexingState')}"
+              f" | 대표주소 {'같음' if gc in (None, uc) else '다름: 구글=' + str(gc) + ' 우리=' + str(uc)}"
+              f" | 사이트맵 {len(ir.get('sitemap') or [])} 참조 {len(ir.get('referringUrls') or [])}")
+    print("\n[요약] " + ", ".join(f"{k} {v}" for k, v in sorted(seen.items(), key=lambda x: -x[1])))
+    return 0
+
+
 if __name__ == "__main__":
+    if len(sys.argv) > 1 and sys.argv[1] == "all":
+        sys.exit(inspect_all())
     sys.exit(main())

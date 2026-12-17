@@ -17,6 +17,9 @@ def main(spec):
         for q in [x.strip() for x in re.sub(r"[^0-9A-Za-z가-힣 ,]", "", arg).split(",") if x.strip()][:10]:
             print(f"## {q}\n- 구글: {te._suggest_google(q)}\n- 네이버: {te._suggest_naver(q)}")
         return 0
+    if name == "gsc":         # 12-17 글·페이지별 구글 색인 판정 자세히 - gsc:all
+        import gsc
+        return gsc.inspect_all()
     if name not in TOOLS:
         print(f"모르는 도구: {name} (가능: {', '.join(TOOLS)})")
         return 1
