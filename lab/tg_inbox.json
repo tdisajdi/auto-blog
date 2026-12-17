@@ -4,7 +4,8 @@
    "at": "2026-12-17T02:21Z",
    "msg_id": 735,
    "text": "확인용 메시지",
-   "handled": false
+   "handled": true,
+   "reply": "받음 확인 답장(우편함 왕복 시험 성공)"
   }
  ]
 }
