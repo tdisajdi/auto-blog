@@ -3,7 +3,8 @@
 - 본문은 쓴 날 숫자 그대로 두고, 칸 안 숫자만 매일 아침 온도판 갱신 때 함께 계산한다.
 - 칸을 그릴 글 = lab/living.json "posts"(한국어 글번호 → 영어판 글번호 또는 null). 여기 없는 글(기록·시리즈·뉴스형)은 칸 없음.
 - '글 쓴 날' 값 = 그 글 공개본을 만든 실행 기록(lab/recheck/글번호.json의 log → logs/)의 사실 자료 그대로(본문 표와 같은 값).
-- '지금' 값 = 같은 기준(사실 자료 이름표의 '배당 제외' / '배당 재투자')으로 오늘 다시 잰 값. 기준이 섞이지 않게.
+- '지금' 값 = 줄마다 글 쓴 날 값을 다시 만들어 내는 기준(가격만 / 배당 재투자)을 찾아 그 기준으로 오늘 다시 잰 값(12-17: 873은 이름표와 실제 계산이 달랐음).
+  어느 기준으로도 안 맞으면 그 줄의 글 쓴 날 값은 안 보여 줌.
 - 못 잰 날은 status 'stale'(화면은 숫자를 감춤 - 12-12 자료 원칙). 마지막으로 잘 잰 값·날짜는 lab/living.json "last"에 남김.
 - 자료는 온도판 페이지 안 숨은 div(id="ondo-living-data")로 실어 보냄 - 글 화면이 이미 온도판 페이지를 읽으므로 요청이 늘지 않음.
 """
@@ -108,27 +109,60 @@ def price_rows(close):
             "mdd": f"{mdd:.2f}%", "as_of": f"{last_day:%Y-%m-%d}"}
 
 
-def fetch_close(t, basis):
-    if re.match(r"^[0-9A-Z]{6}(\.K[SQ])?$", t) and t[:1].isdigit():
-        import FinanceDataReader as fdr          # 국내: 글을 쓸 때와 같은 FDR(분배금 반영 수정주가 - 12-08 확인)
-        return fdr.DataReader(t.split(".")[0])["Close"]
+TOL = {"chg1y": 0.3, "chg5y": 1.0, "mdd": 0.3}    # 글 쓴 날 값과 '같은 계산'으로 볼 차이(%p). 5년은 같은 기간 비교의 시작일이 며칠 다름
+
+
+def is_kr(t):
+    return bool(re.match(r"^[0-9][0-9A-Z]{5}(\.K[SQ])?$", t))
+
+
+def fetch_closes(t):
+    """기준별 종가. 국내 = FDR(분배금 반영 수정주가 - 12-08 확인) 하나, 해외 = 야후 가격만·배당 재투자 둘."""
+    if is_kr(t):
+        import FinanceDataReader as fdr
+        return {"total": fdr.DataReader(t.split(".")[0])["Close"]}
     import yfinance as yf
-    h = yf.Ticker(t).history(period="6y", auto_adjust=(basis != "price"))
-    return h["Close"]
+    tk = yf.Ticker(t)
+    return {"price": tk.history(period="6y", auto_adjust=False)["Close"], "total": tk.history(period="6y", auto_adjust=True)["Close"]}
 
 
-def now_for(t, basis, wrote_date=None, wrote=None):
+def _cut(close, day):
+    import pandas as pd
+    idx = close.index.tz_localize(None) if getattr(close.index, "tz", None) else close.index
+    return close[idx <= pd.Timestamp(day)]
+
+
+def match_basis(closes, wrote_date, wrote, declared):
+    """줄마다 글 쓴 날 값을 다시 만들어 내는 기준을 고름(L34 - 12-17 873: 낙폭은 가격만, 5년은 배당 재투자로 맞음).
+    어느 기준으로도 안 맞으면 그 줄의 '글 쓴 날' 값은 안 보여 줌(다른 계산의 두 숫자를 나란히 두지 않음)."""
+    out, drop = {}, []
+    backs = {b: (price_rows(_cut(c, wrote_date)) or {}) for b, c in closes.items()}
+    for k in ("chg1y", "chg5y", "mdd"):
+        wv = wrote.get(k)
+        dflt = declared if declared in closes else next(iter(closes))
+        if not wv:
+            out[k] = dflt
+            continue
+        diffs = {b: abs(_num(backs[b][k].rstrip("%")) - _num(wv.rstrip("%"))) for b in closes if backs[b].get(k)}
+        best = min(diffs, key=diffs.get) if diffs else None
+        print(f"   기준 확인 {k}: 사실 자료 {wv} / 다시 잼 " + ", ".join(f"{b} {backs[b].get(k)}" for b in closes))
+        if best is not None and diffs[best] <= TOL[k]:
+            out[k] = best
+        else:
+            out[k] = dflt
+            drop.append(k)
+    return out, drop
+
+
+def now_for(t, closes, bases):
     from ondo.etf.data import get_etf_real_data
-    close = fetch_close(t, basis)
-    p = price_rows(close)
-    if not p:
-        raise ValueError("가격 자료 부족")
-    if wrote_date and wrote:             # 기준 확인(L34): 같은 계산을 글 쓴 날까지 자른 종가로 → 사실 자료 값과 나란히 기록에
-        import pandas as pd
-        cut = close[close.index.tz_localize(None) <= pd.Timestamp(wrote_date)] if getattr(close.index, "tz", None) else close[close.index <= pd.Timestamp(wrote_date)]
-        back = price_rows(cut) or {}
-        print(f"   기준 확인 {t}({basis}) 글 쓴 날 다시 잼 1년 {back.get('chg1y')}·5년 {back.get('chg5y')}·낙폭 {back.get('mdd')}"
-              f" / 사실 자료 {wrote.get('chg1y')}·{wrote.get('chg5y')}·{wrote.get('mdd')}")
+    p = {}
+    for k in ("chg1y", "chg5y", "mdd"):
+        r = price_rows(closes[bases[k]])
+        if not r:
+            raise ValueError("가격 자료 부족")
+        p[k] = r[k]
+        p["as_of"] = r["as_of"]
     d = get_etf_real_data(t, None, None) or {}
     fee = d.get("expense_ratio")
     p.update({"fee": fee if fee and fee.endswith("%") else None,
@@ -137,13 +171,15 @@ def now_for(t, basis, wrote_date=None, wrote=None):
     return p
 
 
-def payload(pid, wrote, now, updated, status):
+BASIS_TXT = {"price": ("배당 빼고 가격만", "price only, no dividends"), "total": ("배당 재투자", "dividends reinvested")}
+
+
+def payload(pid, wrote, now, updated, status, bases=None, drops=None):
     tk = list(wrote["tickers"])
-    basis = wrote["tickers"][tk[0]]["basis"] if tk else "total"
-    kr = all(t[:1].isdigit() for t in tk)
-    rows = []
+    bases, drops = bases or {}, drops or {}
+    rows, by = [], {}
     for k, ko, en, m, sign in ROWS:
-        w = [wrote["tickers"][t].get(k) for t in tk]
+        w = [None if k in drops.get(t, []) else wrote["tickers"][t].get(k) for t in tk]
         n = [(now.get(t) or {}).get(k) for t in tk]
         if not any(w) and not any(n):
             continue
@@ -154,12 +190,21 @@ def payload(pid, wrote, now, updated, status):
             r["sign"] = sign
         if k == "aum":
             r["nowEn"], r["wroteEn"] = [aum_en(x) for x in n], [aum_en(x) for x in w]
+        if k in ("chg1y", "chg5y", "mdd") and bases.get(k):
+            by.setdefault(bases[k], []).append((ko, en))
         rows.append(r)
-    src = ("FinanceDataReader(분배금 반영 수정주가)·네이버 증권", "FinanceDataReader (adjusted for distributions) · Naver Finance") if kr else \
-          (("Yahoo Finance(배당 빼고 가격만)", "Yahoo Finance (price only, no dividends)") if basis == "price"
-           else ("Yahoo Finance(배당 재투자 기준)", "Yahoo Finance (dividends reinvested)"))
+    if all(is_kr(t) for t in tk):
+        src = ("FinanceDataReader(분배금 반영 수정주가)", "FinanceDataReader (adjusted for distributions)")
+    elif len(by) <= 1:
+        b = next(iter(by), "total")
+        src = (f"Yahoo Finance({BASIS_TXT[b][0]})", f"Yahoo Finance ({BASIS_TXT[b][1]})")
+    else:                                 # 줄마다 기준이 다르면 줄 이름으로 밝힘
+        src = ("Yahoo Finance(" + ", ".join("·".join(x[0] for x in v) + " " + BASIS_TXT[b][0] for b, v in by.items()) + ")",
+               "Yahoo Finance (" + "; ".join(", ".join(x[1] for x in v) + ": " + BASIS_TXT[b][1] for b, v in by.items()) + ")")
+    fee_src = ("운용보수·순자산·배당: 네이버 증권", "Fee, net assets, dividends: Naver Finance") if all(is_kr(t) for t in tk) else \
+              ("운용보수·순자산·배당: Yahoo Finance", "Fee, net assets, dividends: Yahoo Finance")
     return {"post": pid, "wrote": wrote["date"], "updated": updated, "status": status, "tickers": tk,
-            "src": src[0], "srcEn": src[1], "rows": rows}
+            "src": src[0] + " · " + fee_src[0], "srcEn": src[1] + " · " + fee_src[1], "rows": rows}
 
 
 def collect(today):
@@ -170,28 +215,33 @@ def collect(today):
         wrote = wrote_for(pid)
         if not wrote or not wrote["tickers"] or not wrote["date"]:
             continue
-        now, ok = {}, True
+        now, ok, bases, drops = {}, True, {}, {}
         for t, w in wrote["tickers"].items():
             try:
-                key = (t, w["basis"])
-                if key not in cache:
-                    cache[key] = now_for(t, w["basis"], wrote["date"], w)
-                now[t] = cache[key]
+                if t not in cache:
+                    cache[t] = fetch_closes(t)
+                print(f"  {pid} {t}")
+                b, drops[t] = match_basis(cache[t], wrote["date"], w, w["basis"])
+                for k, v in b.items():
+                    bases.setdefault(k, v)
+                    if bases[k] != v and k not in drops[t]:   # 종목끼리 기준이 갈리면 그 종목의 글 쓴 날 값은 뺌
+                        drops[t].append(k)
+                now[t] = now_for(t, cache[t], {k: (bases[k] if bases[k] in cache[t] else v) for k, v in b.items()})
             except Exception as e:
                 print(f"ℹ️ 최신 숫자 {pid} {t}: 못 잼({type(e).__name__}: {str(e)[:80]})")
                 ok = False
         last = (conf.get("last") or {}).get(pid)
         if ok:
-            p = payload(pid, wrote, now, today, "ok")
-            conf.setdefault("last", {})[pid] = {"now": now, "updated": today}
+            p = payload(pid, wrote, now, today, "ok", bases, drops)
+            conf.setdefault("last", {})[pid] = {"now": now, "updated": today, "bases": bases, "drops": drops}
         elif last:
-            p = payload(pid, wrote, last["now"], last["updated"], "stale")
+            p = payload(pid, wrote, last["now"], last["updated"], "stale", last.get("bases"), last.get("drops"))
         else:
             p = payload(pid, wrote, {}, today, "stale")
         out[str(pid)] = p
         if en_id:
             out[str(en_id)] = p
-        print(f"최신 숫자 {pid}: {p['status']} · 줄 {len(p['rows'])}개 · 종목 {','.join(p['tickers'])}")
+        print(f"최신 숫자 {pid}: {p['status']} · 줄 {len(p['rows'])}개 · 기준 {bases} · 뺀 글 쓴 날 값 {drops}")
     with open(CONF, "w", encoding="utf-8") as f:
         json.dump(conf, f, ensure_ascii=False, indent=1)
     return out

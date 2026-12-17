@@ -43,11 +43,12 @@ def test_price_rows_and_short_history():
 
 def test_payload_rows_and_stale_div():
     w = living.wrote_for("873")
-    p = living.payload("873", w, {}, "2026-12-17", "stale")
+    p = living.payload("873", w, {}, "2026-12-17", "stale", {"chg1y": "price", "chg5y": "total", "mdd": "price"}, {"QQQ": ["chg1y"]})
     keys = [r["k"] for r in p["rows"]]
     assert keys == ["chg1y", "chg5y", "mdd", "fee", "aum", "yield"]
     assert [r["k"] for r in p["rows"] if r.get("m")] == ["chg1y", "mdd"]     # 휴대폰 첫 화면 2줄
-    assert p["src"].startswith("Yahoo Finance(배당 빼고")
+    assert p["src"].startswith("Yahoo Finance(가격 변화 1년·최대 낙폭(5년) 배당 빼고 가격만, 가격 변화 5년 배당 재투자)"), p["src"]
+    assert p["rows"][0]["wrote"] == ["+6.09%", None]          # 안 맞는 줄의 글 쓴 날 값은 뺌
     d = living.div({"873": p, "1036": p}, "2026-12-17")
     assert d.startswith('<div id="ondo-living-data" hidden data-json="') and "<" not in d[50:-6]
     assert json.loads(__import__("html").unescape(d.split('data-json="')[1].rsplit('"', 1)[0]))["posts"]["1036"]["post"] == "873"
@@ -61,3 +62,14 @@ def test_theme_reads_living_data_and_shares_board_fetch():
     assert ".o-ln-x" in css and ".o-ln-more" in css
     conf = json.load(open(living.CONF, encoding="utf-8"))
     assert conf["posts"] == {"873": 1036}
+
+
+def test_match_basis_picks_row_basis_and_drops_unmatched():
+    idx = pd.bdate_range("2020-01-01", "2026-12-16")
+    pr = pd.Series(np.linspace(100, 150, len(idx)), idx)
+    tot = pr * np.linspace(1, 1.1, len(idx))
+    bp = living.price_rows(living._cut(pr, "2026-11-21"))
+    bt = living.price_rows(living._cut(tot, "2026-11-21"))
+    b, d = living.match_basis({"price": pr, "total": tot}, "2026-11-21",
+                              {"chg1y": bp["chg1y"], "chg5y": bt["chg5y"], "mdd": "-50.00%"}, "price")
+    assert b == {"chg1y": "price", "chg5y": "total", "mdd": "price"} and d == ["mdd"]
