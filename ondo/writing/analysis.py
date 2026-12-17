@@ -123,7 +123,7 @@ _EMPTY = ("", None, "정보 없음", "N/A", "-", "기록 없음", "공식 홈페
 
 
 def _pct(v):
-    return f"{v:+.2f}%" if isinstance(v, (int, float)) else None
+    return f"{v:+.2f}%" if isinstance(v, (int, float)) and v == v else None   # 12-17: nan은 '+nan%'로 나갔음(IVV)
 
 
 def _num(s):
@@ -293,6 +293,22 @@ def same_period_block(etf_list, closes=None):
     tickers = [t for t in tickers if closes.get(t) is not None]
     if len(tickers) < 2:
         return ""
+    # 12-17 IVV vs 360750: 달러 상장(야후)과 원화 상장(FDR) 값을 그대로 견줘 5년 +61.7% vs +78.0% 격차에 환율이 섞였고
+    # '이 차이를 만든 구조를 풀이'하라는 지시가 거짓 원인을 쓰게 함 → 섞이면 달러 쪽을 원/달러 환율로 원화 환산, 못 하면 경고
+    kr = [t for t in tickers if t.endswith((".KS", ".KQ"))]
+    fx_note, fx_fail = "", False
+    if kr and len(kr) < len(tickers):
+        fx = closes.get("KRW=X") if "KRW=X" in closes else _closes("KRW=X")
+        if fx is not None:
+            for t in tickers:
+                if t not in kr:
+                    closes[t] = closes[t] * fx.reindex(closes[t].index).ffill()
+            fx_note = (" 해외 상장(" + ", ".join(t for t in tickers if t not in kr)
+                       + ")은 달러 가격에 그날 원/달러 환율을 곱해 원화로 바꾼 값(환율 변화 포함 - 같은 원화 기준).")
+        else:
+            fx_fail = True
+            fx_note = (" 주의: 해외 상장은 달러, 국내 상장은 원화 기준이라 두 숫자의 차이에 환율 변화가 섞여 있음 -"
+                       " 같은 기준처럼 견주거나 차이의 원인을 담은 것·전략·보수로 풀이하지 말 것.")
     df = pd.DataFrame({t: closes[t] for t in tickers}).dropna()
     if len(df) < 120 and len(tickers) > 2:
         return same_period_block(tickers[:2], closes)
@@ -302,7 +318,7 @@ def same_period_block(etf_list, closes=None):
     years = max((end - start).days / 365.25, 0.1)
     n_word = "두" if len(tickers) == 2 else f"{len(tickers)}개"
     lines = [f"[같은 기간 비교 - 코드 계산, {n_word} ETF 모두 자료가 있는 {start:%Y-%m-%d}~{end:%Y-%m-%d}(약 {years:.1f}년), 배당(분배금) 재투자 기준. "
-             "연평균(CAGR) 대신 이 숫자로 비교하세요]"]
+             "연평균(CAGR) 대신 이 숫자로 비교하세요." + fx_note + "]"]
     for t in tickers:
         c = df[t]
         tot = c.iloc[-1] / c.iloc[0] - 1
@@ -347,7 +363,8 @@ def same_period_block(etf_list, closes=None):
     ta, tb = (df[x].iloc[-1] / df[x].iloc[0] - 1 for x in (a, b))
     ma, mb = ((df[x] / df[x].cummax() - 1).min() for x in (a, b))
     lines.insert(1, f"[이 비교의 답 - 도입 첫 문단에 한 번] 같은 기간 가격 변화 {a} {ta * 100:+.1f}% vs {b} {tb * 100:+.1f}%, "
-                    f"최대 낙폭 {ma * 100:.1f}% vs {mb * 100:.1f}% - 기획 첫 섹션은 이 차이를 만든 구조(담은 것·전략·보수)를 풀이")
+                    f"최대 낙폭 {ma * 100:.1f}% vs {mb * 100:.1f}% - "
+                    + ("통화 기준이 달라 차이의 원인을 풀이하지 말 것(환율이 섞임)" if fx_fail else "기획 첫 섹션은 이 차이를 만든 구조(담은 것·전략·보수)를 풀이"))
     up, dn = (a, b) if ta >= tb else (b, a)
     # 12-13 1460: 덜 오른 쪽이 낙폭도 더 컸으면 맞바꿈이 없음 - '덜 받고 덜 내림' 조건문이 틀려 사실 검증이 오락가락(넣으면 '자료와 다름', 빼면 '누락')
     trade = (ma if dn == a else mb) > (mb if dn == a else ma)
@@ -402,7 +419,18 @@ def compare_basics_block(pair, cache):
         lines.append(f"- 운용보수의 실제 차이(코드 계산): 1,000만 원을 1년 두면 보수 {na} 약 {ca:,.0f}원, {nb} 약 {cb:,.0f}원 → 차이 약 {abs(ca - cb):,.0f}원"
                      f"(10년이면 약 {abs(ca - cb) * 10:,.0f}원, 수익 재투자 효과 제외)")
     ia, ib = da.get("index"), db.get("index")
-    if ia not in _EMPTY and ib not in _EMPTY and ia != ib:
+    # 12-17 IVV vs 360750: 해외 상장의 'index'는 야후 분류(Large Blend 등)라 지수가 아님 → '지수 다름' 거짓 줄.
+    # 해외 상장이 끼면 다름을 말하지 않고, 국내 쪽 지수 이름이 해외 쪽 이름·설명에 있으면 같은 지수라고 준다.
+    if "해외 상장" in (da.get("listing"), db.get("listing")):
+        def _n(x):
+            return re.sub(r"[^0-9a-z가-힣]", "", str(x or "").lower())
+        for (n1, d1), (n2, d2) in (((na, da), (nb, db)), ((nb, db), (na, da))):
+            if d1.get("listing") == "국내 상장" and d2.get("listing") == "해외 상장" and d1.get("index") not in _EMPTY:
+                key = _n(d1["index"])
+                if len(key) >= 4 and key in _n(f"{d2.get('name')} {d2.get('description')}"):
+                    lines.append(f"- 기초지수: 두 ETF 모두 '{d1['index']}'(국내 상장 {n1}의 기초지수, 해외 상장 {n2}의 운용사 설명에 같은 지수 이름)"
+                                 " - 차이는 지수가 아니라 상장 시장·통화·보수·세금")
+    elif ia not in _EMPTY and ib not in _EMPTY and ia != ib:
         lines.append(f"- 기초지수가 다름: {na}는 '{ia}', {nb}는 '{ib}' - 두 ETF가 '같은 지수'를 따른다고 쓰지 말 것")
     return "\n".join(lines) if len(lines) > 1 else ""
 
