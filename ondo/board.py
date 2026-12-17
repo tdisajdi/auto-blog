@@ -235,8 +235,14 @@ def build():
         print("ℹ️ 볼린저밴드 칸 건너뜀:", type(e).__name__, str(e)[:120])
     from ondo.config import kst_now
     now = kst_now()
-    return (cards, render(cards, f"{now:%Y-%m-%d %H:%M} (한국 시간)", extra=bko),
-            render(cards, f"{now:%Y-%m-%d %H:%M} KST", "en", extra=ben))
+    ln = ""
+    try:                                   # 12-17 S2 살아 있는 글 '최신 숫자' 칸 자료 - 실패해도 온도판은 그대로(글 화면은 칸을 안 그림)
+        from ondo import living
+        ln = living.div(living.collect(f"{now:%Y-%m-%d}"), f"{now:%Y-%m-%d}")
+    except Exception as e:
+        print("ℹ️ 최신 숫자 칸 자료 건너뜀:", type(e).__name__, str(e)[:120])
+    return (cards, render(cards, f"{now:%Y-%m-%d %H:%M} (한국 시간)", extra=bko) + ln,
+            render(cards, f"{now:%Y-%m-%d %H:%M} KST", "en", extra=ben) + ln)
 
 
 MARK = os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "lab", "board_refreshed.txt")
