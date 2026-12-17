@@ -70,9 +70,28 @@ def pr_issues(prs, now):
     return out
 
 
+_OPEN = None
+
+
+def _open_heads():
+    """열린 PR의 머리 브랜치(못 읽으면 빈 집합 - 그러면 claude/ PR 시험 실패는 건너뜀: 합친 브랜치가 대부분)."""
+    global _OPEN
+    if _OPEN is None:
+        prs = _gh("pulls?state=open&per_page=50") or []
+        _OPEN = {p.get("head", {}).get("ref") for p in prs if isinstance(p, dict)}
+    return _OPEN
+
+
 def run_issues(runs, now):
-    out = []
-    for r in (runs or {}).get("workflow_runs", []):
+    out, seen = [], set()
+    # 12-17: 같은 실행 종류·브랜치는 가장 최근 것만(이미 고쳐 다시 성공했거나 합쳐 끝난 브랜치의 옛 실패를 6시간 내내 알리지 않게)
+    for r in sorted((runs or {}).get("workflow_runs", []), key=lambda r: r.get("created_at", ""), reverse=True):
+        k = (r.get("name"), r.get("head_branch"), r.get("event"))
+        if k in seen:
+            continue
+        seen.add(k)
+        if r.get("event") == "pull_request" and str(r.get("head_branch", "")).startswith("claude/") and r.get("head_branch") not in _open_heads():
+            continue
         if r.get("conclusion") in ("failure", "cancelled", "timed_out") and now - _t(r["created_at"]) < dt.timedelta(hours=RUN_LOOKBACK_H):
             out.append(f"깃허브 실행 {r['conclusion']}: {r.get('name', '')[:30]} #{r['id']} ({r['created_at']})")
     return out

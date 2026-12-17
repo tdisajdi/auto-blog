@@ -43,3 +43,11 @@ def test_watch_rules():
                               {"conclusion": "failure", "name": "b", "id": 2, "created_at": "2026-12-16T08:00:00Z"},
                               {"conclusion": "success", "name": "c", "id": 3, "created_at": "2026-12-17T09:00:00Z"}]}
     assert len(ops_watch.run_issues(runs, now)) == 1
+    ops_watch._OPEN = {"claude/open"}
+    runs = {"workflow_runs": [
+        {"conclusion": "failure", "name": "t", "head_branch": "main", "event": "push", "id": 4, "created_at": "2026-12-17T08:00:00Z"},
+        {"conclusion": "success", "name": "t", "head_branch": "main", "event": "push", "id": 5, "created_at": "2026-12-17T09:00:00Z"},
+        {"conclusion": "failure", "name": "t", "head_branch": "claude/merged", "event": "pull_request", "id": 6, "created_at": "2026-12-17T08:00:00Z"},
+        {"conclusion": "failure", "name": "t", "head_branch": "claude/open", "event": "pull_request", "id": 7, "created_at": "2026-12-17T08:00:00Z"}]}
+    got = ops_watch.run_issues(runs, now)
+    assert len(got) == 1 and "#7" in got[0], got   # 다시 성공한 main·합친 브랜치의 옛 실패는 뺌
