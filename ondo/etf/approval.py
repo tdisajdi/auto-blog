@@ -403,6 +403,12 @@ def run_check_approval():
 
         parsed = _parse_topic_reply(text) if pending else None
         if not parsed:
+            # 12-17 우편함: 승인·메모·종목이 아닌 글은 버리지 않고 회장(Claude) 몫으로 남김 - 회장이 깨어나면 먼저 읽음
+            if not text.startswith("/"):
+                from ondo.etf import tg_mail
+                tg_mail.save_inbox(text, (update.get("message") or {}).get("message_id"))
+                _telegram_send_message("📮 회장(Claude)에게 전달했어요. 다음 확인 때(아침·낮·저녁) 읽고 여기로 답해요. 급하면 Claude 앱에서 말씀해 주세요.",
+                                       reply_to=(update.get("message") or {}).get("message_id"))
             continue
         topic, force = parsed
         recent = _recently_written_groups(topic)

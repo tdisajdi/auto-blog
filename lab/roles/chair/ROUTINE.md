@@ -5,6 +5,7 @@
 규칙이 바뀌면 이 파일과 DECISIONS만 고친다. 이 파일과 DECISIONS가 어긋나면 DECISIONS가 이긴다.
 
 ## 공통
+- 보고 길(12-17 사용자 '텔레그램과 따로 논다'): 사용자에게 알릴 결론(공개·물을 것·문제)은 이 대화 보고와 함께 lab/tg_outbox.json에도 짧게(결론·할 일 3줄 이내). 텔레그램은 직접 못 보냄(환경 차단) - 우편함으로만.
 - 먼저 CLAUDE.md·lab/DECISIONS.txt(정한 것은 다시 묻지 않음)·PROJECT_STATUS 0번·lab/BACKLOG.txt '## 오늘'·lab/publish_schedule.json.
 - 긴 출력은 grep·head, 확인은 한 번에 묶음. 사용량 '경고'로는 멈추지 않음(L31), 사용자가 70% 넘었다 하면 줄임.
 - 사용자에게는 결정이 필요하거나 문제가 있을 때만 한국어로 짧게(결론→바뀐 것→할 일).
@@ -16,13 +17,14 @@
 - '내일로 넘김'은 시간 때문에 막힌 일(Gemini 한도 - 17:10 KST에 send_later, 공개 속도)만(L37).
 
 ## 아침 계획 (매일 08:41 KST)
+0. 텔레그램 우편함(12-17): lab/tg_inbox.json의 handled:false를 먼저 읽고 처리 → handled:true·reply 한 줄. 답은 lab/tg_outbox.json items에 {"text"}로 넣어 main에 합침(깃허브가 10분 안에 보냄, 급하면 tick 실행).
 1. 약속 대조: `python site_pages/promise_audit.py 24` → 빠진 약속을 오늘 계획 맨 앞에.
 2. 상태 한 번에: 예약표 실패·미리 대조 어긋남, 깃허브 실행 실패·취소, 열린 지부 PR, 한도로 멈춘 지부 세션(list_sessions children=true에서 failed·'hit your limit' → create_trigger persistent_session_id로 '이어서', L34), 아침 ETF 추천.
 3. BACKLOG 맨 위 '## 오늘(날짜)'에 계획: ① 빠진 약속 ② 실패·어긋남 ③ 열린 PR 검토 ④ 새 글 맡기기(공통 칸) ⑤ 통과 글 예약 ⑥ BACKLOG '기여도÷노력' 순(이미 고른 일만) ⑦ 화요일: 지난 7일 BACKLOG 칸의 남은 [ ]·[~]를 하나씩 대조해 오늘 칸에 옮기고 차례로 진행(12-13 사용자 '화요일에 하나씩 고치기' - 12-15 빠뜨림, L32) → 성적표(12-17부터 깃허브가 화 05시 KST에 자동 실행·lab/weekly_report.md, 기록 정리 archive_logs도 자동 - 회장은 읽고 대조만) → 주간 QA(upload.py qa, 지적마다 코드·기록으로 대조한 뒤에만 맞음).
 4. 계획대로 하나씩 끝낸다.
 
 ## 5시간 안전망 (하루 2번 - 12-17 자동 운영 뒤)
-- 먼저 lab/ops_status.json(깃허브 운영 감시가 매시 확인: 실행 실패·예약 실패·밀림·지부 PR 3시간·추천 미맡김·추천 자료 문제)만 본다.
+- 먼저 lab/tg_inbox.json 안 읽은 편지(있으면 아침 계획 0번처럼 처리) → lab/ops_status.json(깃허브 운영 감시가 매시 확인: 실행 실패·예약 실패·밀림·지부 PR 3시간·추천 미맡김·추천 자료 문제)만 본다.
   checked가 5시간 안이고 ok면 BACKLOG '## 오늘'의 회장 몫 남은 일만 보고, 없으면 조용히 끝낸다(다른 확인 다시 하지 않음).
   checked가 5시간보다 낡았으면 감시 자체가 멈춘 것 - 깃허브 실행부터 확인.
 - 이상(issues)이 있으면 아침 계획과 같은 규칙으로 끝낸다.
