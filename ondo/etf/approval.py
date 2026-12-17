@@ -114,9 +114,10 @@ def _save_telegram_offset(offset):
     _save_json_file(TELEGRAM_OFFSET_FILE, {"offset": offset})
 
 
-REPLY_HELP_TEXT = (
-    "• 승인: [✅ 승인] 버튼 (누르면 10분 안에 '승인 확인' 답장이 와요)\n"
+REPLY_HELP_TEXT = (   # 12-17 사용자 '답장 안 해도 포스팅하게' - 승인 버튼 없앰(12-01부터 회장이 승인 없이 지부에 맡김)
+    "• 답장 안 해도 돼요: 회장이 오늘 이 주제로 글을 맡겨요\n"
     "• 다른 종목으로: 티커를 답장 (예: SPY 또는 SPY,360750)\n"
+    "• 오늘은 쓰지 않기: '보류' 답장 ('진행' 답장으로 풀기)\n"
     "• 운영자 메모(선택): '메모: 내용'으로 답장하면 글에 그대로 들어가요"
 )
 
@@ -151,7 +152,7 @@ def run_discover_and_notify():
                 f"이유: {pending['reason']}\n\n"
                 f"{REPLY_HELP_TEXT}\n"
                 f"(이 알림은 {REMINDER_MAX_DAYS}일까지 반복되고, 넘기면 새로 추천해드려요)",
-                with_approve_button=True,
+                with_approve_button=False,
             ))
             print(f"ℹ️ 기존 추천({pending['ticker']})이 아직 {REMINDER_MAX_DAYS}일 안이라 리마인드만 보냈습니다.")
             return
@@ -174,7 +175,7 @@ def run_discover_and_notify():
         _record_pending_message(_telegram_send_message(
             f"📌 오늘의 추천 주제\n\n글 종류: {article_type}\n주제: {_topic_label(topic)}\n이유: {why}\n\n"
             f"{REPLY_HELP_TEXT}\n({REMINDER_MAX_DAYS}일간 리마인드되고, 그 안에 응답 없으면 자동으로 새로 추천해드려요)",
-            with_approve_button=True,
+            with_approve_button=False,
         ))
         print(f"✅ 새 추천을 알림으로 보냈습니다: {topic} ({article_type})")
         return
@@ -196,7 +197,7 @@ def run_discover_and_notify():
             f"주제: {_topic_label(fallback['ticker'])}\n"
             f"사유: {fallback['reason']}\n\n"
             f"{REPLY_HELP_TEXT}",
-            with_approve_button=True,
+            with_approve_button=False,
         ))
         return
 
@@ -230,7 +231,7 @@ def run_discover_and_notify():
         f"검토한 후보군: {candidate_summary}\n\n"
         f"{REPLY_HELP_TEXT}\n"
         f"({REMINDER_MAX_DAYS}일간 리마인드되고, 그 안에 응답 없으면 자동으로 새로 추천해드려요)",
-        with_approve_button=True,
+        with_approve_button=False,
     ))
     print(f"✅ 새 추천을 알림으로 보냈습니다: {topic} ({article_type})")
 
@@ -373,7 +374,8 @@ def run_check_approval():
             # 안 그러면 어제 지나간 추천의 버튼을 눌러도 오늘 추천이 승인돼 버린다.
             cb_mid = (callback.get("message") or {}).get("message_id")
             if callback.get("data") == "approve" and pending and _is_current_message(pending, cb_mid):
-                confirmed_topic, override = pending["ticker"], False
+                # 12-17: 옛 추천 메시지의 버튼 - 깃허브가 따로 쓰지 않음(회장이 지부에 맡김, 두 번 쓰기 방지)
+                _telegram_send_message("👍 확인했어요. 답장 없이도 회장이 이 주제로 글을 맡겨요.", reply_to=cb_mid)
             elif callback.get("data") == "approve_topic" and pending2 and _is_current_message(pending2, cb_mid):
                 topic2_ok = True
             elif callback.get("data") in ("approve", "approve_topic"):
@@ -401,7 +403,19 @@ def run_check_approval():
             _telegram_send_message(f"📝 운영자 메모를 저장했어요({where}). 이 글에 그대로 실립니다:\n\"{memo}\"")
             continue
 
+        if pending and re.fullmatch(r"\s*(보류|진행)\s*", text):
+            hold = text.strip() == "보류"
+            if pending.get("taken"):
+                _telegram_send_message("이미 오늘 추천을 지부에 맡겨 쓰는 중이에요. 멈추려면 Claude 앱에서 말씀해 주세요.")
+            else:
+                pending["hold"], changed = hold, True
+                _telegram_send_message("⏸ 오늘 추천은 보류할게요('진행'으로 풀기)." if hold else "▶ 보류를 풀었어요. 회장이 이 주제로 맡겨요.")
+            continue
+
         parsed = _parse_topic_reply(text) if pending else None
+        if parsed and pending.get("taken"):
+            _telegram_send_message("이미 오늘 추천을 지부에 맡겨 쓰는 중이라 종목을 바꾸지 못했어요. 내일 추천부터 반영돼요.")
+            continue
         if not parsed:
             # 12-17 우편함: 승인·메모·종목이 아닌 글은 버리지 않고 회장(Claude) 몫으로 남김 - 회장이 깨어나면 먼저 읽음
             if not text.startswith("/"):
@@ -419,7 +433,12 @@ def run_check_approval():
                 f"같은 내용이 반복되면 애드센스 심사에 불리해요. 그래도 진행하려면 '강제 {topic.replace('.KS', '')}'로 답장해주세요."
             )
             continue
-        confirmed_topic, override = topic, True
+        # 12-17: 종목 답장도 깃허브가 바로 쓰지 않고 추천만 바꿈 → 자료 점검(data_gate) 뒤 회장이 지부에 맡김(품질 흐름 하나로)
+        pending.update({"ticker": topic, "label": _topic_label(topic), "article_type": "비교" if "," in topic else "단일 분석",
+                        "reason": "사용자가 텔레그램으로 직접 지정한 주제", "hold": False})
+        pending.pop("data_check", None)
+        changed = True
+        _telegram_send_message(f"🔁 추천을 '{_topic_label(topic)}'(으)로 바꿨어요. 자료 점검 뒤 회장이 지부에 맡겨요.")
 
     _save_telegram_offset(max_update_id + 1)
     if changed and not confirmed_topic:
