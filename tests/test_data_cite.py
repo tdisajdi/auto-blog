@@ -28,3 +28,18 @@ def test_page_template_and_hub():
     assert all(f"{s}/#o-cite-csv" in h for s in dh.CITE) and h.count('class="dh-cite"') == len(dh.CITE)
     slugs = {s for s, _, _ in dh.TABLES}
     assert dh.CITE <= slugs
+
+
+def test_patch_unknown_field_stops(monkeypatch, tmp_path):
+    """12-18 1595: 모르는 field(body)는 조용히 빠지지 않고 멈춤."""
+    import json, types, sys as _s
+    from site_pages import patch_post as pp
+    d = tmp_path / "lab" / "patches"; d.mkdir(parents=True)
+    (d / "9.json").write_text(json.dumps([{"old": "a", "new": "", "field": "body"}]), encoding="utf-8")
+    monkeypatch.setattr(pp, "ROOT", str(tmp_path))
+    class R:
+        ok = True
+        def json(self): return {"ID": 9, "status": "draft", "content": "a", "URL": "u", "title": "t"}
+    monkeypatch.setitem(_s.modules, "requests", types.SimpleNamespace(get=lambda *a, **k: R(), post=lambda *a, **k: (_ for _ in ()).throw(AssertionError("올리면 안 됨"))))
+    monkeypatch.setitem(_s.modules, "blog_engine", types.SimpleNamespace(WP_OAUTH_TOKEN="x", WP_SITE_ID="1"))
+    assert pp.main("9") == 1
