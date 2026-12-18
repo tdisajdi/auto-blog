@@ -1,0 +1,8 @@
+{
+ "post": "1595",
+ "status": "draft",
+ "model": "gemini-3.6-flash",
+ "log": "18-analysis-tqqq.json",
+ "issues": [],
+ "patch_applied": true
+}
