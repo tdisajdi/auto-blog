@@ -106,6 +106,10 @@ def main(slug):
     body_p = [p for p in patches if p.get("field", "content") == "content"]
     ex_p = [p for p in patches if p.get("field") == "excerpt"]
     ti_p = [p for p in patches if p.get("field") == "title"]          # 11-21: 제목도 고칠 수 있게(새 숫자 금지 같음)
+    bad = [p for p in patches if not p.get("applied") and p.get("field", "content") not in ("content", "excerpt", "title")]
+    if bad:   # 12-18 1595: field "body"가 어느 목록에도 안 들어가 조용히 빠졌는데 '고침 1곳'으로 보고됨 → 모르는 칸은 멈춤
+        print("고치지 않음: 모르는 field", sorted({p.get("field") for p in bad}), "- content·excerpt·title 중 하나")
+        return 1
     facts = _facts_for(str(j["ID"]))
     _fx = os.path.join(ROOT, "lab", "patches", f"{slug}.facts.txt")   # 12-08: 공시 대조로 바뀐 숫자(코드 실행 결과)를 고칠 때 넣을 수 있게
     if os.path.exists(_fx):
