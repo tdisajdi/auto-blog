@@ -113,7 +113,7 @@ def _fmt(v, f):
     return "-" if v is None else f.format(v)
 
 
-def _table(rows):
+def _table(rows, cite=""):
     head = "<tr><th>상품</th><th>총보수(연)</th><th>1,000만 원 1년 보수</th><th>순자산</th><th>하루 거래대금</th><th>괴리율</th><th>3개월 수익률</th></tr>"
     trs = []
     for x in rows:
@@ -121,7 +121,7 @@ def _table(rows):
         cells = [_fmt(x.get("fee"), "{:.4g}%"), _fmt(x.get("fee_won"), "{:,}원"), _won(x["marcap_won"]), _won(x["amount"]),
                  _fmt(x.get("gap"), "{:+.2f}%"), _fmt(x.get("r3m"), "{:+.2f}%")]
         trs.append(f'<tr><th>{html.escape(x["name"])}{tag}<br><small>{x["code"]}</small></th>' + "".join(f"<td>{v}</td>" for v in cells) + "</tr>")
-    return f'<div class="g-tablewrap"><table class="g-table"><thead>{head}</thead><tbody>{"".join(trs)}</tbody></table></div>'
+    return f'<div class="g-tablewrap"{cite}><table class="g-table"><thead>{head}</thead><tbody>{"".join(trs)}</tbody></table></div>'
 
 
 def build_html(c, group, label):
@@ -134,13 +134,17 @@ def build_html(c, group, label):
              + (f"총보수는 연 {min(fees):.4g}%에서 {max(fees):.4g}%까지이며, 1,000만 원을 1년 두면 보수 차이는 약 "
                 f"{round(10_000_000 * (max(fees) - min(fees)) / 100):,}원입니다. " if len(fees) >= 2 else "")
              + f"숫자는 {asof} 기준이며 매주 새로 바뀝니다.</p>")
+    iso = c["fetched"][:10]
+    def cite(h):   # S1 인용 줄(theme page.html) - sign 6 = 3개월 수익률 칸만 오르내림 색
+        nm = html.escape(label + " ETF 비교" + (" - " + h if h else ""))
+        return f' data-cite-name="{nm}" data-cite-date="{iso}" data-cite-src="KRX·네이버 증권" data-cite-sign="6"'
     parts = ['<div class="tw">', f'<p class="g-sub">{asof} 기준 · KRX·네이버 증권</p>', intro]
     if plain:
-        parts += ["<h2>환율 영향을 받는 상품(환노출)</h2>" if hedged else "<h2>비교표</h2>", _table(plain)]
+        parts += ["<h2>환율 영향을 받는 상품(환노출)</h2>" if hedged else "<h2>비교표</h2>", _table(plain, cite("환율 영향을 받는 상품" if hedged else ""))]
     if hedged:
         parts += ["<h2>환율 영향을 줄인 상품(환헤지, 이름에 H)</h2>",
                   "<p>환헤지 상품은 달러 가치가 오르거나 내릴 때의 영향을 줄이는 대신 헤지 비용이 들어, 위 표의 상품과 수익률이 다르게 나옵니다. 두 표의 숫자를 바로 견주지 마세요.</p>",
-                  _table(hedged)]
+                  _table(hedged, cite("환율 영향을 줄인 상품"))]
     parts.append('<div class="g-text"><h3>용어 풀이</h3><dl class="g-gloss">'
                  "<dt>총보수(연)</dt><dd>운용사·판매사·수탁사 보수를 합한 1년 비용 비율. 자산에서 매일 조금씩 빠지며, 이 비율 밖의 기타 비용·매매 비용은 들어 있지 않습니다.</dd>"
                  "<dt>괴리율</dt><dd>시장 가격이 ETF가 실제로 가진 자산 가치(NAV)보다 얼마나 높거나 낮은지. 0에 가까울수록 제값에 거래된다는 뜻이며, 해외 지수 상품은 시차 때문에 날마다 오르내릴 수 있습니다.</dd>"

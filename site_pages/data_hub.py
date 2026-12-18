@@ -23,6 +23,7 @@ TABLES = [("market-events-timeline", "세계 증시 폭락·급등 연표", "블
           ("us-dividend-dowjones-etf-compare", "미국 배당다우존스 ETF 비교표", "같은 미국 배당다우존스를 따르는 국내 상장 ETF의 총보수·거래대금·괴리율을 한 표로."),
           ("kospi200-etf-compare", "코스피200 ETF 비교표", "같은 코스피200을 따르는 국내 상장 ETF의 총보수·거래대금·괴리율을 한 표로."),
           ("tax-account-numbers", "세금·계좌 숫자", "해외 ETF 양도세 공제, ISA·연금계좌 한도처럼 법령 원문으로 확인한 숫자와 날짜.")]
+CITE = {"large-cap-ratio-table", "sp500-etf-compare", "nasdaq100-etf-compare", "us-dividend-dowjones-etf-compare", "kospi200-etf-compare"}  # 표에 data-cite가 있는 페이지
 CSS = """<style>
 .dh{color:var(--o-ink)}
 .dh-lead{font-size:16px;line-height:1.75;color:var(--o-ink-2);margin:0 0 26px;max-width:760px}
@@ -78,7 +79,10 @@ def render():
             mid = '<div class="dh-scale">' + "".join(f'<i style="background:{c}"></i>' for c in COL) + "</div>"
         cards.append(f'<a class="dh-card" href="{u}{slug}/"><div class="dh-top"><b>{name}</b><span>{tag}</span></div>'
                      f'<div class="dh-body"><p class="dh-q">{q}</p>{mid}<div class="dh-foot"><span>갱신 {when}</span><b>OPEN →</b></div></div></a>')
-    rows = "".join(f'<li><a href="{u}{slug}/"><strong>{name}</strong><span>{q}</span><i>→</i></a></li>' for slug, name, q in TABLES)
+    # S1(12-18 사용자): 인용 줄이 있는 표 페이지만 줄 아래 작은 'CSV 내려받기 · 인용하기'(누르면 그 페이지 인용 줄에서 바로 내려받기·복사)
+    cite = lambda slug: (f'<div class="dh-cite"><a href="{u}{slug}/#o-cite-csv">CSV 내려받기 ↓</a><a href="{u}{slug}/#o-cite">인용하기</a></div>'
+                         if slug in CITE else "")
+    rows = "".join(f'<li><a href="{u}{slug}/"><strong>{name}</strong><span>{q}</span><i>→</i></a>{cite(slug)}</li>' for slug, name, q in TABLES)
     return ('<!-- wp:html -->\n' + CSS + '<div class="dh" id="ondo-data">'
             '<p class="dh-lead">ondo가 공개된 가격·통계로 직접 계산해 정리한 숫자들입니다. 글 한 편이 하나의 질문에 답한다면, 여기 있는 페이지는 언제 와서 봐도 같은 기준으로 다시 잰 숫자를 보여 줍니다.</p>'
             '<div class="dh-h"><h2>매일 아침 바뀌는 것</h2><span>DAILY</span></div>'

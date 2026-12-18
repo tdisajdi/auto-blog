@@ -7,4 +7,62 @@
 <!-- wp:group {"className": "o-page", "layout": {"type": "default"}, "tagName": "main"} -->
 <main class="wp-block-group o-page"><!-- wp:post-content {"layout":{"type":"default"}} /--></main>
 <!-- /wp:group -->
+<!-- wp:html -->
+<script type="text/plain" id="o-cite-js">
+(function(){
+/* S1 인용 줄 (12-18 사용자 확인: 카드 A·저장소 안 만듦·/data/ 작은 링크). 표 상자에 data-cite-date 가 있을 때만 붙음(표를 만드는 코드가 넣음). */
+function run(){
+var boxes=[].slice.call(document.querySelectorAll('[data-cite-date]'));if(!boxes.length)return;
+var en=location.pathname.indexOf('/en/')===0,url=location.origin+location.pathname;
+var T=en?{csv:'Download CSV',cite:'Copy citation',card:'Image card',ok:'Copied',as:'as of',src:'Source',hint:'Paste this line under the numbers you use - the link keeps the source with them.',more:'more rows'}
+:{csv:'CSV 내려받기',cite:'인용 문구 복사',card:'그림 카드',ok:'복사했습니다',as:'기준',src:'자료',hint:'숫자를 옮겨 쓸 때 이 한 줄을 같이 붙여 주세요. 주소가 같이 가서 출처가 남습니다.',more:'외'};
+var slug=location.pathname.split('/').filter(Boolean).pop()||'ondo';
+function tx(c){var k=c.cloneNode(true);[].forEach.call(k.querySelectorAll('br'),function(b){b.replaceWith(' ');});return (k.textContent||'').replace(/\s+/g,' ').trim();}
+function cellCard(c){var k=c.cloneNode(true);[].forEach.call(k.querySelectorAll('small'),function(s){s.remove();});return (k.textContent||'').replace(/\s+/g,' ').trim();}
+function csvOf(tb){return '\ufeff'+[].map.call(tb.rows,function(r){return [].map.call(r.cells,function(c){var v=tx(c);return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;}).join(',');}).join('\r\n');}
+function save(blob,name){var a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){URL.revokeObjectURL(a.href);a.remove();},800);}
+function card(bx,tb,name,date,src,n){
+ var css=getComputedStyle(document.documentElement),v=function(k,d){return (css.getPropertyValue(k)||'').trim()||d;};
+ var C={card:v('--o-card','#fffdf7'),ink:v('--o-ink','#18202c'),ink3:v('--o-ink-3','#5c6575'),navy:v('--o-navy','#10203b'),paper:v('--o-paper','#f7f4ec'),line:v('--o-line','#e3dccb'),hot:v('--o-hot','#ec4a37'),cold:v('--o-cold','#3d6dff'),mild:v('--o-mild','#f4c44e'),sans:v('--o-sans','sans-serif'),px:v('--o-px','monospace')};
+ var W=1200,H=675,cv=document.createElement('canvas');cv.width=W*2;cv.height=H*2;var g=cv.getContext('2d');g.scale(2,2);
+ var rows=[].slice.call(tb.rows),head=rows.shift(),cells=function(r){return [].map.call(r.cells,cellCard);};
+ var cols=cells(head),body=rows.slice(0,6).map(cells),more=rows.length-body.length;
+ var sign=(bx.getAttribute('data-cite-sign')||'').split(',').filter(Boolean).map(Number);
+ g.fillStyle=C.card;g.fillRect(0,0,W,H);g.strokeStyle=C.ink;g.lineWidth=6;g.strokeRect(3,3,W-6,H-6);
+ var L=34,R=W-34,y=30;g.textBaseline='middle';
+ g.font='400 14px '+C.px;var tw=g.measureText('DATA').width+22;g.fillStyle=C.ink;g.fillRect(L,y,tw,26);g.fillStyle=C.card;g.fillText('DATA',L+11,y+14);
+ function fit(t,w){if(g.measureText(t).width<=w)return t;while(t.length>1&&g.measureText(t+'…').width>w)t=t.slice(0,-1);return t+'…';}
+ g.font='700 36px Galmuri11, '+C.sans;g.fillStyle=C.ink;g.fillText(fit(name,R-L),L,y+62);
+ g.font='500 18px '+C.sans;g.fillStyle=C.ink3;g.fillText(fit(en?(T.as+' '+date+' · '+T.src+' '+src):(date+' '+T.as+' · '+T.src+' '+src),R-L),L,y+100);
+ var f=21,ws;for(;f>=12;f--){g.font='700 '+f+'px '+C.sans;ws=cols.map(function(c,i){var m=g.measureText(c).width;body.forEach(function(r){m=Math.max(m,g.measureText(r[i]||'').width);});return m+f*1.3;});if(ws.reduce(function(a,b){return a+b;},0)<=R-L)break;}
+ var extra=(R-L-ws.reduce(function(a,b){return a+b;},0))/ws.length;ws=ws.map(function(w){return w+Math.max(0,extra);});
+ var ty=y+128,rh=Math.round(f*2.05),hh=Math.round(f*1.9),pad=f*0.65;
+ g.fillStyle=C.ink;g.fillRect(L,ty,R-L,2);ty+=2;g.fillStyle=C.navy;g.fillRect(L,ty,R-L,hh);
+ function row(vals,yy,h,hdr){var x=L;vals.forEach(function(t,i){var w=ws[i];g.font=(hdr?'700 ':(i?'600 ':'700 '))+(hdr?f-2:f)+'px '+C.sans;
+  g.fillStyle=hdr?'#fff':(!i?C.ink:(sign.indexOf(i)>=0&&/^[-−]\d/.test(t)?C.cold:(sign.indexOf(i)>=0&&/^\+\d/.test(t)?C.hot:C.ink)));
+  g.textAlign=i?'right':'left';g.fillText(t,i?x+w-pad:x+pad,yy+h/2+1);x+=w;});g.textAlign='left';}
+ row(cols,ty,hh,1);ty+=hh;
+ body.forEach(function(r,k){if(k%2){g.fillStyle=C.paper;g.fillRect(L,ty,R-L,rh);}row(r,ty,rh,0);g.fillStyle=C.line;g.fillRect(L,ty+rh-1,R-L,1);ty+=rh;});
+ if(more>0){g.font='500 16px '+C.sans;g.fillStyle=C.ink3;g.fillText(en?('+ '+more+' '+T.more+' at '+url.replace(/^https?:\/\//,'')):(T.more+' '+more+'개 · 전체 표 '+url.replace(/^https?:\/\//,'')),L,ty+22);}
+ var by=H-6-64;g.fillStyle=C.ink;g.fillRect(6,by,W-12,64);g.font='400 19px '+C.px;g.fillStyle=C.mild;g.fillText('ONDO99.COM/DATA',L,by+33);var bx2=L+g.measureText('ONDO99.COM/DATA').width+22;
+ g.font='500 19px '+C.sans;g.fillStyle=C.card;g.fillText('·  '+(en?T.as+' '+date:date+' '+T.as)+'  ·  '+T.src+' '+src,bx2,by+33);
+ cv.toBlob(function(b){if(b)save(b,slug+(n?'-'+(n+1):'')+'-'+date+'.png');},'image/png');}
+boxes.forEach(function(bx,k){
+ var tb=bx.querySelector('table');if(!tb)return;
+ var name=bx.getAttribute('data-cite-name')||document.title,date=bx.getAttribute('data-cite-date'),src=bx.getAttribute('data-cite-src')||'';
+ var line=en?'ondo99, \u201c'+name+'\u201d, '+T.as+' '+date+'. '+url:'ondo99, \u300c'+name+'\u300d, '+date+' '+T.as+', '+url;
+ var row=document.createElement('div');row.className='o-cite';row.id=k?'o-cite-'+(k+1):'o-cite';
+ row.innerHTML='<div class="o-cite-bar"><span class="o-cite-tag">CITE</span><button type="button" data-a="csv">'+T.csv+' <i aria-hidden="true">\u2193</i></button><button type="button" data-a="cite">'+T.cite+' <i aria-hidden="true">\u29c9</i></button><button type="button" data-a="card">'+T.card+' <i aria-hidden="true">\u2193</i></button><span class="o-cite-meta"></span></div><div class="o-cite-box" hidden><code></code><span class="o-cite-ok">\u2713 '+T.ok+'</span><p>'+T.hint+'</p></div>';
+ row.querySelector('.o-cite-meta').textContent=(en?T.as+' '+date:date+' '+T.as)+' \u00b7 '+T.src+' '+src;row.querySelector('code').textContent=line;
+ bx.parentNode.insertBefore(row,bx.nextSibling);
+ row.querySelector('[data-a=csv]').onclick=function(){save(new Blob([csvOf(tb)],{type:'text/csv;charset=utf-8'}),slug+(k?'-'+(k+1):'')+'-'+date+'.csv');};
+ row.querySelector('[data-a=cite]').onclick=function(){row.querySelector('.o-cite-box').hidden=false;try{navigator.clipboard.writeText(line).catch(function(){});}catch(e){}};
+ row.querySelector('[data-a=card]').onclick=function(){var go=function(){card(bx,tb,name,date,src,k);};try{Promise.all(['700 36px Galmuri11','400 19px Silkscreen','700 21px Pretendard'].map(function(s){return document.fonts.load(s);})).then(go,go);}catch(e){go();}};
+});
+var h=location.hash;if(h==='#o-cite'||h==='#o-cite-csv'){var r=document.getElementById('o-cite');if(r){r.scrollIntoView({block:'center'});if(h==='#o-cite-csv')r.querySelector('[data-a=csv]').click();else r.querySelector('[data-a=cite]').click();}}
+window.ONDO_CITE=1;}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',run);else run();})();
+</script>
+<script>(function(){var s=document.getElementById('o-cite-js');if(s){var t=s.textContent.replace(/&#038;/g,'&').replace(/&amp;/g,'&').replace(/&lt;/g,'<').replace(/&gt;/g,'>');(new Function(t))();}})();</script>
+<!-- /wp:html -->
 <!-- wp:template-part {"slug":"footer","theme":"bute","tagName":"footer"} /-->
