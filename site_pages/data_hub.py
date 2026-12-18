@@ -44,12 +44,12 @@ CSS = """<style>
 .dh-foot b{font-family:Silkscreen,var(--o-px),monospace;font-weight:400;font-size:12px;letter-spacing:.1em;color:var(--o-ink)}
 .dh-list{list-style:none;margin:0;padding:0;border-top:2px solid var(--o-ink)}
 .dh-list li{border-bottom:1px dashed var(--o-line)}
-.dh-list a{display:grid;grid-template-columns:240px 1fr 24px;gap:16px;align-items:center;padding:14px 4px;color:var(--o-ink);text-decoration:none}
-.dh-list a:hover{background:#fffdf7}
+.dh-list li>a{display:grid;grid-template-columns:240px 1fr 24px;gap:16px;align-items:center;padding:14px 4px;color:var(--o-ink);text-decoration:none}
+.dh-list li>a:hover{background:#fffdf7}
 .dh-list strong{font-size:16px;font-weight:800}.dh-list span{font-size:14.5px;line-height:1.6;color:var(--o-ink-2)}
 .dh-list i{font-style:normal;font-family:Galmuri11,monospace;font-weight:700;text-align:right}
 .dh-note{font-size:13px;color:var(--o-ink-2);margin:22px 0 0;line-height:1.7}
-@media(max-width:600px){.dh-list a{grid-template-columns:1fr 18px;gap:4px 10px}.dh-list span{grid-column:1}.dh-list i{grid-row:1/3;grid-column:2}}
+@media(max-width:600px){.dh-list li>a{grid-template-columns:1fr 18px;gap:4px 10px}.dh-list span{grid-column:1}.dh-list i{grid-row:1/3;grid-column:2}}
 </style>"""
 
 
