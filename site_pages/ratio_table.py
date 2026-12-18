@@ -112,6 +112,10 @@ def _table(rows, mk, links):
     if len(body[0]) < len(head):
         head.remove("PER")
     t = charts.table_html(title, head, body, note)
+    # S1 인용 줄(theme page.html): 표 상자에 이름·기준일·자료·오르내림 색 칸(주가 변화만)
+    sign = ",".join(str(i) for i, h in enumerate(head) if h.endswith("년 주가"))
+    t = t.replace('<div class="ondo-calc"', f'<div class="ondo-calc" data-cite-name="{html.escape(title.split(" (")[0])} 실적·PER 비교" '
+                  f'data-cite-date="{html.escape(asof)}" data-cite-src="Yahoo Finance · 계산 ondo" data-cite-sign="{sign}"', 1) if asof else t
     # 회사 이름 → 그 회사 글(표는 escape된 글자라 이름 칸만 바꿈)
     for r in rs:
         if r["ko"] in links:

@@ -923,3 +923,27 @@ html body .o-ln.is-stale .o-ln-t td { color: var(--o-ink-3) !important; }
   .o-ln .o-ln-more { display: block; }
 }
 
+
+/* S1 인용 줄 - 표 아래 CSV·인용 문구·그림 카드 (12-18 사용자 확인) */
+.o-cite { margin: -6px 0 28px; font-family: var(--o-sans); }
+.o-cite-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 8px; padding: 8px 0 0; }
+.o-cite-tag { font-family: var(--o-px); font-size: 10.5px; letter-spacing: .12em; color: var(--o-card); background: var(--o-ink); padding: 3px 7px; }
+.o-cite-bar button, .o-cite-bar a { font: 700 13px/1 var(--o-sans); color: var(--o-ink) !important; background: var(--o-card); border: 1.5px solid var(--o-ink); padding: 7px 10px; cursor: pointer; text-decoration: none !important; box-shadow: 2px 2px 0 var(--o-ink); }
+.o-cite-bar button:hover, .o-cite-bar a:hover { transform: translate(-1px,-1px); box-shadow: 3px 3px 0 var(--o-ink); }
+.o-cite-bar i { font-style: normal; margin-left: 3px; }
+.o-cite-meta { margin-left: auto; font-size: 12.5px; color: var(--o-ink-3); }
+.o-cite-box { margin: 10px 0 0; background: var(--o-card); border: 1.5px dashed var(--o-ink-3); padding: 10px 12px; }
+.o-cite-box code { display: block; font: 500 13.5px/1.6 var(--o-sans); color: var(--o-ink); background: none; padding: 0; word-break: break-all; user-select: all; }
+.o-cite-ok { display: inline-block; margin: 6px 0 0; font-size: 12.5px; font-weight: 700; color: var(--o-ink); background: var(--o-mild); padding: 2px 6px; }
+.o-cite-box p { margin: 6px 0 0 !important; font-size: 12.5px !important; line-height: 1.6; color: var(--o-ink-3); }
+/* /data/ 목록 줄 아래 작은 링크(줄 전체가 링크라 그 밖에 둠) */
+.dh-list li { position: relative; }
+.dh-cite { display: flex; gap: 12px; padding: 0 4px 12px 260px; margin-top: -6px; font-size: 12.5px; }
+.dh-cite a { color: var(--o-ink-2) !important; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 620px) {
+  .o-cite-bar { gap: 6px; }
+  .o-cite-tag { display: none; }   /* 휴대폰: 이름표 빼고 버튼 셋을 한 줄에 */
+  .o-cite-bar button, .o-cite-bar a { flex: 1 1 0; text-align: center; font-size: 12.5px; padding: 8px 4px; white-space: nowrap; }
+  .o-cite-meta { margin-left: 0; flex-basis: 100%; font-size: 12px; }
+  .dh-cite { padding: 0 4px 12px; margin-top: -4px; }
+}
