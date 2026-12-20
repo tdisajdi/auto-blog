@@ -22,17 +22,18 @@
     }
   ],
   "created_at": "2026-12-18T22:33:29.904034",
-  "reminder_count": 1,
-  "message_id": 752,
+  "reminder_count": 2,
+  "message_id": 757,
   "message_ids": [
     749,
-    752
+    752,
+    757
   ],
-  "sent_at": "2026-12-19T22:31:41.715550",
+  "sent_at": "2026-12-20T22:31:29.518991",
   "data_check": {
     "at": "2026-12-18T22:33Z",
     "ok": true,
     "issues": []
   },
-  "last_reminded_at": "2026-12-19T22:31:41.033447"
+  "last_reminded_at": "2026-12-20T22:31:28.925989"
 }
