@@ -55,6 +55,7 @@
 - lab/roles/posting/BRIEF.md § 1. 할 일과 안 할 일
 - lab/roles/posting/BRIEF.md § 2. 도구
 - lab/roles/posting/BRIEF.md § 3. 작업 순서
+- lab/roles/posting/BRIEF.md § 3-b. 상록 글 보강
 - lab/roles/posting/BRIEF.md § 4. 점검표 A
 - lab/roles/posting/BRIEF.md § 5. 점검표 B
 - lab/roles/posting/BRIEF.md § 6. 오류를 찾았을 때
