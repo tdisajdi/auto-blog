@@ -7,7 +7,7 @@ import sys
 from datetime import date, timedelta
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-PAGES = ["https://ondo99.com/2026/12/06/india-etf-usd-krw-returns/", "https://ondo99.com/category/etf/", "https://ondo99.com/", "https://ondo99.com/about-ondo/", "https://ondo99.com/ondo-board/",
+PAGES = ["https://ondo99.com/2026/11/20/mdd-etf-guide/", "https://ondo99.com/2026/12/06/india-etf-usd-krw-returns/", "https://ondo99.com/category/etf/", "https://ondo99.com/", "https://ondo99.com/about-ondo/", "https://ondo99.com/ondo-board/",
          "https://ondo99.com/2026/12/11/" , "https://ondo99.com/market-events-timeline/", "https://ondo99.com/en/",
          "https://ondo99.com/sitemap_index.xml", "https://ondo99.com/post-sitemap.xml"]
 UA = {"User-Agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124 Safari/537.36"}
@@ -37,7 +37,27 @@ def head_info(url):
             f"   loc 수 {v['loc']} 첫 loc {v['loc1']} | 글 링크(서로 다른 주소) {v['posts']}개 | nofollow {v['nofollow']}")
 
 
+BOTS = {"Googlebot": "Mozilla/5.0 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+        "Googlebot폰": "Mozilla/5.0 (Linux; Android 6.0.1; Nexus 5X Build/MMB29P) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/124.0 Mobile Safari/537.36 (compatible; Googlebot/2.1; +http://www.google.com/bot.html)",
+        "AdsBot": "AdsBot-Google (+http://www.google.com/adsbot.html)", "Mediapartners": "Mediapartners-Google",
+        "Chrome": UA["User-Agent"], "기본": "python-requests"}
+
+
+def ua_check():
+    """12-21 색인 0 진단: 이 작업 환경에서 Googlebot 이름이 403 - 사이트가 막는지 깃허브에서 다시 잰다."""
+    import requests
+    print("\n== 봇 이름별 응답(사이트가 구글 봇을 막는지) ==")
+    for u in (PAGES[0], "https://ondo99.com/", "https://ondo99.com/robots.txt", "https://ondo99.com/post-sitemap.xml"):
+        for k, ua in BOTS.items():
+            try:
+                r = requests.get(u, headers={"User-Agent": ua}, timeout=40)
+                print(f"  {k:12s} {r.status_code} 길이 {len(r.text)} 서버 {r.headers.get('server', '-')} {u}")
+            except Exception as e:
+                print(f"  {k:12s} 못 받음 {type(e).__name__} {u}")
+
+
 def main():
+    ua_check()
     import gsc
     svc = gsc._service()
     if svc:
@@ -53,6 +73,12 @@ def main():
             except Exception as e:
                 print(f"검색 실적 {dims} 실패 {type(e).__name__}: {str(e)[:200]}")
         print("\n== URL 검사 ==")
+        try:
+            print("\n== 사이트맵(구글이 받은 것) ==")
+            for m in svc.sitemaps().list(siteUrl=gsc.SITE).execute().get("sitemap", []):
+                print(f"  {m.get('path')} 받음 {m.get('lastDownloaded')} 경고 {m.get('warnings')} 오류 {m.get('errors')} 보류 {m.get('isPending')} 내용 {m.get('contents')}")
+        except Exception as e:
+            print("사이트맵 목록 실패", type(e).__name__, str(e)[:150])
         for u in PAGES[:6]:
             try:
                 ir = svc.urlInspection().index().inspect(body={"inspectionUrl": u, "siteUrl": gsc.SITE}).execute()["inspectionResult"]
