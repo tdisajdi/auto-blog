@@ -3,6 +3,13 @@
  "status": "publish",
  "model": "gemini-3.6-flash",
  "log": "20-guide-mdd-risk-2.json",
- "issues": [],
+ "issues": [
+  {
+   "severity": "치명",
+   "quote": "2026-12-21 기준 5년 최고가 대비 TLT는 -46.6%, QQQ는 -11.0%, SCHD는 -5.7%입니다.",
+   "problem": "자료에 없는 2026-12-21 기준 수치(-46.6%, -11.0%, -5.7% 및 TLT 최대 낙폭 -48.5%)를 임의로 지어내어 작성했습니다.",
+   "fix": "자료에 명시된 지금 가격의 5년 최고가 대비 수치(TLT -47.9%, QQQ -15.1%, SCHD -5.6%) 및 TLT 최대 낙폭(-50.0%)을 기준으로 수정해야 합니다."
+  }
+ ],
  "patch_applied": true
 }
