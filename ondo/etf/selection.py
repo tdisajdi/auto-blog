@@ -267,12 +267,14 @@ _REGION_RULES = [   # (지역, 이름·묶음 낱말) - 위에서부터 먼저 �
     ("US", r"미국|S&P|나스닥|NASDAQ|다우|러셀|US\b"),
     ("KR", r"코스피|코스닥|국고채|KOSPI|KRX|(^|\s)200(TR)?$|한국"),
 ]
-_US_THEMES = {"미국 대표지수", "배당", "커버드콜", "채권", "섹터", "레버리지"}
+_US_THEMES = {"미국 대표지수", "배당", "커버드콜", "채권", "섹터", "레버리지", "기술·반도체", "에너지", "바이오·헬스케어"}
 
 
 def _region(ticker):
     """ETF가 담는 지역(US/EM/JP/CN/IN/DEV/KR). 모르면 None(막지 않음). 원자재는 지역 없음."""
     m = _etf_meta(ticker)
+    if m.get("region"):
+        return m["region"]   # 12-21 글로벌 테마 ETF(ICLN·URA·LIT)는 미국으로 보지 않음
     text = f"{m.get('name') or ''} {m.get('group') or ''}"
     for reg, pat in _REGION_RULES:
         if re.search(pat, text, flags=re.IGNORECASE):
