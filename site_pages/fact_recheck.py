@@ -57,6 +57,9 @@ def main(pid):
         print("기록(logs) 없음 - 사실 자료를 몰라 검증 못 함(lab/patches/<번호>.facts.txt를 만들면 그걸로 검증)")
         return 1
     facts = with_data_date(d.get("facts") or "", d.get("started_at"))
+    if f != alt and os.path.exists(alt):   # 12-22 756: 상록 보강 새 자료(기준일 붙은 dry 줄)를 실행 기록 자료 뒤에 - 없으면 새 숫자가 '자료에 없음' 치명
+        facts += "\n\n[보강 때 더한 자료 - 숫자마다 문장에 기준일이 있음]\n" + open(alt, encoding="utf-8").read()
+        print(f"ℹ️ {os.path.basename(alt)}도 함께 대조")
     html = f"<h1>{j['title']}</h1>" + strip_system(j["content"])
     text = desk.review_text(html)
     common = desk.prompt("review_common", today=desk._today(), text=text)
