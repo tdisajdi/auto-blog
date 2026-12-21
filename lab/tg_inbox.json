@@ -4,7 +4,8 @@
    "at": "2026-12-20T05:11Z",
    "msg_id": 754,
    "text": ".",
-   "handled": false
+   "handled": true,
+   "reply": "(점 하나 - 답 없음)"
   },
   {
    "at": "2026-12-17T02:21Z",
