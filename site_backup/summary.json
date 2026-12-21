@@ -2,12 +2,12 @@
  "categories.json": "ok",
  "menus.json": "ok",
  "pages": {
-  "draft": 8,
-  "publish": 21
+  "draft": 6,
+  "publish": 23
  },
  "posts": {
-  "draft": 8,
-  "publish": 46
+  "draft": 6,
+  "publish": 55
  },
  "templates/template-parts.json": "ok",
  "templates/templates.json": "ok"
