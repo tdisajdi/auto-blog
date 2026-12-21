@@ -1,82 +1,20 @@
 [
  {
-  "old": "자신의 버팀목 수준에 맞는 ETF를 골라야 주가가 바닥일 때 손절하지 않고 긴 투자 기간을 이겨낼 수 있습니다.",
-  "new": "얼마나 떨어질 수 있는지를 미리 알면, 하락장에서 계속 들고 갈 수 있을지 스스로 가늠해 볼 수 있습니다.",
-  "why": "사람 읽기 11-20: '골라야 … 이겨낼 수 있다' 권유·장담"
+  "old": "<li><a href=\"#국내-계좌로-해외-etf를-살-수-있을까\">",
+  "new": "<li><a href=\"#낙폭별로-되찾는-데-필요한-상승률은-얼마일까\">낙폭별로 되찾는 데 필요한 상승률은 얼마일까?</a></li><li><a href=\"#지금-이-etf들은-5년-고점에서-얼마나-내려와-있을까\">지금 이 ETF들은 5년 고점에서 얼마나 내려와 있을까?</a></li><li><a href=\"#내-투자금으로-계산하면-최저-평가액은-얼마일까\">내 투자금으로 계산하면 최저 평가액은 얼마일까?</a></li><li><a href=\"#국내-계좌로-해외-etf를-살-수-있을까\">",
+  "why": "목차에 더한 섹션 3개 추가",
+  "applied": true
  },
  {
-  "old": "가장 변동성이 컸던 TLT",
-  "new": "최대 낙폭이 가장 컸던 TLT",
-  "why": "낙폭이 크다 ≠ 변동성이 크다(자료는 낙폭만)"
+  "old": "<h3 id=\"국내-계좌로-해외-etf를-살-수-있을까\">국내 계좌로 해외 ETF를 살 수 있을까?</h3>",
+  "new": "<h3 id=\"낙폭별로-되찾는-데-필요한-상승률은-얼마일까\">낙폭별로 되찾는 데 필요한 상승률은 얼마일까?</h3> <strong>낙폭이 -10%면 +11.1%만 올라도 되찾지만, -50%가 되면 +100.0%가 필요합니다.</strong> <p>떨어진 비율과 되찾는 데 필요한 상승률은 같은 숫자가 아닙니다. 줄어든 뒤의 평가액이 기준이 되기 때문에, 낙폭이 깊어질수록 필요한 상승률은 낙폭보다 훨씬 빠르게 커집니다.</p> <div style=\"margin:24px 0;overflow-x:auto;\"><p style=\"font-weight:700;margin:0 0 8px;\">낙폭별 원래 가격을 되찾는 데 필요한 상승률</p><table style=\"width:100%;border-collapse:collapse;font-size:14px;\"><tr><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">최대 낙폭</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">되찾는 데 필요한 상승률</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">이 5년 자료에서 같은 낙폭이었던 ETF</th></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-10%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+11.1%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-18.9%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+23.3%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">SCHD</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-20%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+25.0%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-30%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+42.9%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-35.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+55.0%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">QQQ</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-40%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+66.7%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-48.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+94.2%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">TLT</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-50%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+100.0%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-</td></tr></table><p style=\"font-size:12px;color:#8a96b0;margin-top:6px;\">2026-12-21 기준 최근 5년 자료(Yahoo Finance 일별 종가, 배당 제외 가격 기준, 달러 기준)로 ondo가 계산했고, 낙폭 -10%·-20%·-30%·-40%·-50% 행은 같은 계산식을 적용한 예시입니다.</p></div><p>이 표에서 SCHD는 +23.3%, QQQ는 +55.0%만 오르면 됐지만 실제 회복에는 SCHD 656일, QQQ 350일이 걸렸습니다. 필요한 상승률이 더 작았던 SCHD가 가격을 되찾는 데는 더 오래 걸렸다는 뜻이어서, 낙폭의 크기와 회복에 걸린 시간은 서로 다르게 움직였습니다. 2022년 1월부터 10월까지의 하락 구간이 시장 전체에서 어떤 모습이었는지는 <a href=\"https://ondo99.com/market-events-timeline/\">세계 증시 폭락·급등 연표</a>에서 같은 기간을 찾아 비교해 볼 수 있습니다.</p> <div style=\"width:100%; height:1px; background-color:#ddd; margin:40px 0;\"></div><h3 id=\"지금-이-etf들은-5년-고점에서-얼마나-내려와-있을까\">지금 이 ETF들은 5년 고점에서 얼마나 내려와 있을까?</h3> <strong>2026-12-21 기준 5년 최고가 대비 TLT는 -46.6%, QQQ는 -11.0%, SCHD는 -5.7%입니다.</strong> <div style=\"margin:24px 0;overflow-x:auto;\"><p style=\"font-weight:700;margin:0 0 8px;\">2026-12-21 기준 5년 최고가 대비 위치</p><table style=\"width:100%;border-collapse:collapse;font-size:14px;\"><tr><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">ETF</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">5년 최대 낙폭</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">지금 5년 최고가 대비</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">고점까지 필요한 상승률</th></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">TLT</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-48.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-46.6%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+87.3%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">QQQ</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-35.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-11.0%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+12.4%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">SCHD</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-18.9%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-5.7%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+6.0%</td></tr></table><p style=\"font-size:12px;color:#8a96b0;margin-top:6px;\">Yahoo Finance 일별 종가(배당 제외 가격 기준), 최근 5년, 달러 기준, ondo 계산(2026-12-21 기준).</p></div><p>TLT의 지금 위치(-46.6%)는 5년 최대 낙폭(-48.5%)과 1.9%p 차이입니다. TLT의 가장 낮은 날은 2026-10-05였고, 그 뒤로도 고점 가격과는 여전히 크게 떨어져 있습니다. 반대로 QQQ는 최대 낙폭 -35.5% 구간에서 -11.0% 위치까지 올라와 있어, 같은 5년 안에서도 시점에 따라 위치가 크게 달라집니다.</p> <p>같은 ETF라도 어느 날 기준으로 보느냐에 따라 숫자가 달라집니다. 이 글 위쪽 표의 TLT 최대 낙폭 -50.0%는 글을 쓴 날 기준이고, 2026-12-21 기준 같은 계산은 5년 구간이 움직이며 TLT 고점이 2021-12-22로 바뀌어 -48.5%, 하락 기간은 1,748일이 됩니다. 최대 낙폭 숫자는 '몇 년 구간, 어느 날 기준인지'가 함께 있어야 다른 글의 숫자와 비교가 맞습니다.</p> <div style=\"width:100%; height:1px; background-color:#ddd; margin:40px 0;\"></div><h3 id=\"내-투자금으로-계산하면-최저-평가액은-얼마일까\">내 투자금으로 계산하면 최저 평가액은 얼마일까?</h3> <strong>같은 낙폭을 3,000만 원에 적용하면 TLT는 1,545만 원, QQQ는 1,935만 원, SCHD는 2,433만 원까지 내려간 셈입니다.</strong> <p>위 1,000만 원 예시는 최대 낙폭 비율을 내 투자금에 그대로 곱하면 됩니다. 투자금 × (1 − 최대 낙폭)이 고점에 넣었다고 가정했을 때의 가장 낮은 평가액입니다.</p> <div style=\"margin:24px 0;overflow-x:auto;\"><p style=\"font-weight:700;margin:0 0 8px;\">투자금별 5년 최대 낙폭 때의 평가액(고점에 넣었다고 가정)</p><table style=\"width:100%;border-collapse:collapse;font-size:14px;\"><tr><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">투자금</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">TLT(-48.5%)</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">QQQ(-35.5%)</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">SCHD(-18.9%)</th></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">1,000만 원</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">515만 원</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">645만 원</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">811만 원</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">3,000만 원</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">1,545만 원</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">1,935만 원</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2,433만 원</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">5,000만 원</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2,575만 원</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">3,225만 원</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">4,055만 원</td></tr></table><p style=\"font-size:12px;color:#8a96b0;margin-top:6px;\">2026-12-21 기준 최근 5년 최대 낙폭을 1,000만 원 예시에 곱한 값이며, 과거 자료로 계산한 값일 뿐 앞으로도 같다는 보장은 없습니다.</p></div><p>거꾸로 계산하는 방법도 있습니다. 줄어드는 금액을 500만 원까지만 견딜 수 있다고 가정하면, 500만 원을 최대 낙폭으로 나눈 금액이 그 낙폭이 나와도 500만 원만 줄어드는 투자금입니다. 이 5년 자료로는 TLT 약 1,031만 원, QQQ 약 1,408만 원, SCHD 약 2,645만 원입니다. 5,000만 원을 넣었다면 같은 낙폭에서 TLT는 2,425만 원, QQQ는 1,775만 원, SCHD는 945만 원이 줄어든 셈입니다.</p> <p>이 계산은 해외 상장 ETF 기준이고 환율 변화는 들어 있지 않습니다. 국내 계좌에서 같은 지수를 따르는 국내 상장 ETF를 볼 때는 <a href=\"https://ondo99.com/nasdaq100-etf-compare/\">나스닥100 ETF 비교</a>나 <a href=\"https://ondo99.com/us-dividend-dowjones-etf-compare/\">미국배당다우존스 ETF 비교</a>에서 보수와 거래대금을 함께 확인할 수 있고, 총보수가 10년 동안 쌓이는 차이는 <a href=\"https://ondo99.com/2026/11/19/etf-total-expense-ratio-difference-10-years/\">ETF 총보수 차이 10년 비교</a>에서 따로 다뤘습니다.</p> <div style=\"width:100%; height:1px; background-color:#ddd; margin:40px 0;\"></div><h3 id=\"국내-계좌로-해외-etf를-살-수-있을까\">국내 계좌로 해외 ETF를 살 수 있을까?</h3>",
+  "why": "상록 보강 3-b: 빠진 질문 3개(필요 상승률·지금 위치·내 투자금) 섹션 추가",
+  "applied": true
  },
  {
-  "old": "평가액이 500만 원으로 원금이 반토막 났습니다. 주식형 ETF뿐만 아니라 채권형 ETF도 만기 구조에 따라 고점 대비 평가액이 크게 낮아질 수 있음을 보여줍니다.",
-  "new": "평가액이 500만 원으로 절반이 됐습니다. 주식형 ETF뿐 아니라 채권형 ETF도 고점 대비 평가액이 크게 낮아질 수 있다는 것을 보여 줍니다.",
-  "why": "'반토막' 자극적 표현, '만기 구조에 따라'는 자료에 없는 원인 설명"
- },
- {
-  "old": "1년이 채 되지 않는 시간 동안 하락세가 마무리되어 상대적으로 견디기 수월했습니다.",
-  "new": "세 ETF 가운데 하락 기간이 가장 짧았습니다.",
-  "why": "'견디기 수월했다'는 판단(자료는 날수만)"
- },
- {
-  "old": " 손실을 입은 후 원래 평가액으로 돌아오는 회복 기간은 종목의 기초 자산 특성에 따라 크게 갈립니다.",
-  "new": " 같은 기간에도 종목마다 회복에 걸린 시간은 크게 달랐습니다.",
-  "why": "'기초 자산 특성에 따라' 자료에 없는 원인 단정"
- },
- {
-  "old": "과거에 겪었던 손실 폭과 회복까지 걸린 날짜를 확인해야 투자 중도 포기를 막을 수 있습니다.",
-  "new": "과거에 겪었던 손실 폭과 회복까지 걸린 날짜를 함께 보면 판단에 도움이 됩니다.",
-  "why": "'막을 수 있다' 장담"
- },
- {
-  "old": "본인의 심리적 한계선 안에 있는지 확인해야 합니다.",
-  "new": "본인이 감당할 수 있는 범위 안에 있는지 확인해 볼 수 있습니다.",
-  "why": "'~해야 합니다' 명령조(교열 규칙)"
- },
- {
-  "old": "견딜 수 있는 수치인지 따져봐야 합니다.",
-  "new": "견딜 수 있는 길이인지 따져 볼 수 있습니다.",
-  "why": "명령조"
- },
- {
-  "old": "감당 가능한지 체크하는 것이 좋습니다.",
-  "new": "감당 가능한지 살펴볼 수 있습니다.",
-  "why": "권유조 통일"
- },
- {
-  "old": "중도 포기 없이 버틸 수 있는 ETF를 골라낼 수 있습니다.",
-  "new": "내가 버틸 수 있는 ETF인지 미리 가늠할 수 있습니다.",
-  "why": "'골라낼 수 있다' 장담"
- },
- {
-  "old": " 과거 자료로 계산한 값일 뿐 앞으로도 같다는 보장은 없음.",
-  "new": "",
-  "why": "복사된 상투 문장(바닥글에 이미 있음)"
- },
- {
-  "old": "<p>해외 상장 ETF는 ISA·연금저축·IRP 계좌로 직접 살 수 없습니다. 자산 하락 폭을 확인하고 해외에 상장된 QQQ, SCHD, TLT를 직접 매수하려 할 때 계좌 선택에 유의해야 합니다.</p>",
-  "new": "<p>QQQ·SCHD·TLT 같은 해외 상장 ETF는 ISA·연금저축·IRP 계좌로 직접 살 수 없고, 이 계좌의 세제 혜택은 같은 지수를 따르는 국내 상장 ETF로 받을 수 있습니다(계좌별 한도와 날짜: <a href=\"https://ondo99.com/tax-account-numbers/\">세금·계좌 숫자와 날짜</a>, 세금 차이: <a href=\"https://ondo99.com/2026/11/19/overseas-vs-domestic-etf-tax/\">해외 상장 vs 국내 상장 ETF 세금 비교 가이드</a>).</p>",
-  "why": "계좌 제한 한 문장 + 세금·계좌 페이지·세금 가이드 연결, '유의해야' 당위 삭제"
- },
- {
-  "old": " <p>ISA나 연금저축 같은 절세 계좌의 혜택을 활용하고 싶다면 국내 상장 ETF를 선택하는 방법이 있습니다. 해외 상장 ETF가 가진 지수 및 성과를 동일하게 추종하는 국내 상장 ETF를 매수하면 해당 절세 계좌에서 거래가 가능합니다. 세금은 해외 상장 vs 국내 상장 ETF 세금 비교 가이드에서 다룹니다.</p>",
-  "new": "",
-  "why": "앞 문장 되풀이 삭제(링크는 앞 문장으로)"
- },
- {
-  "old": "<p>최대 낙폭과 하락·회복 기간을 함께 살피면 자산이 깎이는 과정에서 자신이 버틸 수 있는 투자 상품인지 미리 가늠할 수 있습니다. 수치상의 수익률만 보고 진입하기보다 과거에 겪었던 손실 폭과 회복까지 걸린 날짜를 함께 보면 판단에 도움이 됩니다.</p> <p>앞으로 새로운 ETF나 투자 상품의 하락 위험을 점검할 때는 자료의 실제 수치를 기준으로 세 가지 요소를 스스로 살펴볼 수 있습니다. 첫째, 최고점 대비 최저점 비율인 최대 낙폭이 SCHD의 -18.9%나 QQQ의 -35.5%처럼 본인이 감당할 수 있는 범위 안에 있는지 확인해 볼 수 있습니다. 둘째, 바닥까지 떨어지는 하락 기간이 SCHD의 262일이나 TLT의 1,767일처럼 견딜 수 있는 길이인지 따져 볼 수 있습니다. 셋째, 이전 고점을 다시 되찾는 회복 기간이 QQQ의 350일이나 SCHD의 656일처럼 감당 가능한지 살펴볼 수 있습니다.</p>",
-  "new": "<p>같은 5년이라도 세 ETF는 얼마나 깊게, 얼마나 오래 떨어졌는지가 크게 달랐습니다. 그래서 이 숫자로 달라지는 것은 '수익률이 얼마였나'보다 '이만큼 깊게, 이만큼 오래 떨어져도 들고 있을 수 있나'를 먼저 묻게 된다는 점입니다.</p>",
-  "why": "정리 첫째·둘째·셋째 목록(본문 숫자 되풀이) → '무엇이 달라지나' 두 문장"
- },
- {
-  "old": "<p>👉 함께 보면 좋은 글: 해외 상장 ETF vs 국내 상장 ETF 세금 비교 가이드</p>",
-  "new": "<p>👉 함께 보면 좋은 글: <a href=\"https://ondo99.com/2026/11/19/overseas-vs-domestic-etf-tax/\">해외 상장 ETF vs 국내 상장 ETF 세금 비교 가이드</a></p>",
-  "why": "글 언급에 링크"
- },
- {
-  "old": "<p>얼마나 떨어질 수 있는지를 미리 알면,",
-  "new": "<p>이 5년만 보면 장기 국채 ETF인 TLT의 낙폭이 기술주 중심 QQQ보다 더 컸습니다. 얼마나 떨어질 수 있는지를 미리 알면,",
-  "why": "자기 숫자에서 나온 뜻밖의 결과 한 문장(도입부)"
+  "old": "2026-12-21 기준 최근 5년 최대 낙폭을 1,000만 원 예시에 곱한 값이며, 과거 자료로 계산한 값일 뿐 앞으로도 같다는 보장은 없습니다.",
+  "new": "2026-12-21 기준 최근 5년 최대 낙폭을 1,000만 원 예시에 곱한 값이며, 5년이라는 한 구간에서 나온 낙폭이라 구간이 달라지면 숫자도 달라집니다.",
+  "why": "R25: 공통 주의 문구 대신 이 글만의 한계(5년 한 구간) 한 문장",
+  "applied": true
  }
 ]
