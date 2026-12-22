@@ -15,3 +15,13 @@ def test_price_only_common_window():
     assert "2024-01-02~2025-01-02" in out[0]
     assert "+20.0%, 최대 낙폭 -40.0%" in out[1] and "2024 -40.0%, 2025 +100.0%" in out[1]
     assert "+50.0%, 최대 낙폭 -50.0%" in out[2]
+
+
+def test_missing_dividends_found():
+    """12-23 466930: 2025-05 뒤 분배금이 우리 종가에 반영되지 않음 → 분배락일 앞뒤 비율이 그대로면 빠진 것."""
+    ix = pd.to_datetime(["2024-01-02", "2024-06-03", "2025-06-02", "2026-06-01"])
+    raw = pd.Series([100.0, 98.0, 110.0, 120.0], index=ix)
+    f = pd.Series([98.0, 98.0, 110.0, 120.0], index=ix)      # 첫 분배금(2원)만 반영
+    dv = pd.Series([2.0, 3.0], index=ix[[1, 3]])
+    m = kr_adjust.missing_dividends(f, raw, dv)
+    assert [(str(d), v) for d, v, _ in m] == [("2026-06-01", 3.0)], m

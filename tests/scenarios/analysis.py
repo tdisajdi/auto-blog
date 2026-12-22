@@ -263,7 +263,7 @@ _usd = _pd.Series(_np.linspace(100, 110, 300), index=_ix)
 _krw = _pd.Series(_np.linspace(1000, 1210, 300), index=_ix)
 _fx = _pd.Series(_np.linspace(1000, 1100, 300), index=_ix)
 _s = _A.same_period_block(["IVV", "360750.KS"], {"IVV": _usd.copy(), "360750.KS": _krw, "KRW=X": _fx})
-assert "원화로 바꾼 값" in _s and "IVV: 이 기간 가격 변화 +21.0%" in _s, _s
+assert "원화로 바꾼 값" in _s and "IVV: 이 기간 수익률(분배금 재투자) +21.0%" in _s, _s
 _s = _A.same_period_block(["IVV", "360750.KS"], {"IVV": _usd.copy(), "360750.KS": _krw, "KRW=X": None})
 assert "환율이 섞임" in _s and "구조(담은 것" not in _s, _s
 print("fx mix ok")
