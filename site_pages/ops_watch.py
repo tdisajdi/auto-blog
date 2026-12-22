@@ -14,6 +14,7 @@ import sys
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 OUT = os.path.join(ROOT, "lab", "ops_status.json")
 PR_STALE_H = 3          # 지부 PR이 이만큼 합쳐지지 않으면 놓친 보고로 봄
+NEW_POST_DAYS = (2, 4, 6)   # 12-22: 새 글은 수·금·일(한국 요일, 월=0) - 다른 날 추천은 안 맡기는 것이 정상
 REC_STALE_H = 4         # 아침 추천을 이만큼 지부에 안 맡기면 알림
 RUN_LOOKBACK_H = 6
 
@@ -54,7 +55,7 @@ def rec_issues(p, now):
     try:
         made = dt.datetime.fromisoformat(p["created_at"])
         made = made if made.tzinfo else made.replace(tzinfo=dt.timezone.utc)   # 기록은 깃허브(UTC) 시각
-        if now - made > dt.timedelta(hours=REC_STALE_H):
+        if (made + dt.timedelta(hours=9)).weekday() in NEW_POST_DAYS and now - made > dt.timedelta(hours=REC_STALE_H):
             out.append(f"아침 추천을 {REC_STALE_H}시간 넘게 지부에 안 맡김: {p.get('label') or p.get('ticker')}")
     except (KeyError, ValueError):
         pass
@@ -83,9 +84,15 @@ def _open_heads():
 
 
 def run_issues(runs, now):
-    out, seen = [], set()
+    out, seen, passed = [], set(), set()
     # 12-17: 같은 실행 종류·브랜치는 가장 최근 것만(이미 고쳐 다시 성공했거나 합쳐 끝난 브랜치의 옛 실패를 6시간 내내 알리지 않게)
     for r in sorted((runs or {}).get("workflow_runs", []), key=lambda r: r.get("created_at", ""), reverse=True):
+        # 12-22: 합쳐 끝난 claude/ 브랜치의 push 실패는 '뒤에 같은 시험이 성공'했을 때만 지움(main은 시험을 안 돌리므로 그 전엔 진짜 신호)
+        if r.get("conclusion") == "success":
+            passed.add(r.get("name"))
+        elif (r.get("event") == "push" and str(r.get("head_branch", "")).startswith("claude/")
+              and r.get("name") in passed and r.get("head_branch") not in _open_heads()):
+            continue
         k = (r.get("name"), r.get("head_branch"), r.get("event"))
         if k in seen:
             continue

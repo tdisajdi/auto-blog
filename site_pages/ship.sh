@@ -7,9 +7,12 @@ B=$(git branch --show-current)
 [ "$B" = "main" ] && { echo "❌ main에서 바로 하지 않음"; exit 1; }
 [ -n "$(git diff --name-only --diff-filter=U)" ] && { echo "❌ 충돌 표시가 남음(L38)"; exit 1; }
 [ -n "$(git status --porcelain)" ] && { echo "❌ 커밋 안 한 변경이 있음"; git status --short; exit 1; }
-LOG=$(mktemp)
-if ! python -m pytest -q tests > "$LOG" 2>&1; then echo "❌ 시험 실패 - 합치지 않음"; tail -25 "$LOG"; exit 1; fi
-tail -1 "$LOG"
+LOG=$(mktemp); LOG2=$(mktemp)   # 12-22: 시나리오 시험과 나머지를 동시에(둘 다 통과해야 합침)
+python -m pytest -q tests/test_scenarios.py > "$LOG" 2>&1 & P=$!
+python -m pytest -q tests --ignore=tests/test_scenarios.py > "$LOG2" 2>&1; R2=$?
+wait $P; R1=$?
+if [ $R1 -ne 0 ] || [ $R2 -ne 0 ]; then echo "❌ 시험 실패 - 합치지 않음"; tail -25 "$LOG" "$LOG2"; exit 1; fi
+tail -qn1 "$LOG" "$LOG2"
 for i in 1 2 3 4; do git push -q -u origin "$B" && break; sleep $((i * 2)); done
 FOOT=$'\n\n🤖 Generated with [Claude Code](https://claude.com/claude-code)\n\nhttps://claude.ai/code/session_01EZ4surRXJoqFNCJ5XjkjWG'
 n=$(gh api repos/tdisajdi/auto-blog/pulls -X POST -f title="$1" -f head="$B" -f base=main -f body="${2:-$1}$FOOT" --jq .number) || exit 1
