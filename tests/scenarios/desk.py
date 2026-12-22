@@ -538,4 +538,9 @@ _n["c"] = 0; llm._post = _post_429; llm._day_limited.clear()
 r = llm.call("x", step="ov", models=["strong-a"])
 assert r.text is None and r.limited and _n["c"] == len(llm.keys.gemini_keys()), _n
 llm._post = _saved; llm._excluded.clear(); llm._day_limited.clear()
+# 과부하에 한도(429)가 섞이면 기다렸다 다시(전부 429면 위처럼 안 기다림)
+llm._post = lambda url, payload, key: (_n.__setitem__("c", _n["c"] + 1), R(429, body="rate") if _n["c"] == 1 else R(503, body="high demand"))[1]
+_n["c"] = 0
+assert llm.call("x", step="ov", models=["strong-a"]).text is None and _n["c"] == 2 * _k, _n
+llm._post = _saved; llm._excluded.clear(); llm._day_limited.clear()
 print("overload retry ok")
