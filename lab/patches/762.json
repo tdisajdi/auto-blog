@@ -16,5 +16,10 @@
   "new": "이 계좌로는 같은 지수를 담은 국내 상장 ETF를 사는 길이 있습니다. 계좌마다 다른 납입 한도와 적용일은 <a href=\"https://ondo99.com/tax-account-numbers/\">세금·계좌 숫자와 날짜</a>에서, 국내 상품의 총보수와 거래대금은 <a href=\"https://ondo99.com/sp500-etf-compare/\">S&amp;P500 ETF 비교표</a>와 <a href=\"https://ondo99.com/nasdaq100-etf-compare/\">나스닥100 ETF 비교표</a>에서 볼 수 있고, 그 밖의 계산 자료는 <a href=\"https://ondo99.com/data/\">ondo 데이터 모음</a>에 있습니다.</p>",
   "why": "본문 내부 링크",
   "applied": true
+ },
+ {
+  "old": "고점에서 바닥까지의 낙폭으로 버틸 수 있는지를 따지는 방법은 <a href=\"https://ondo99.com/2026/11/20/mdd-etf-guide/\">최대 낙폭(MDD) 글</a>에서 다뤘습니다.",
+  "new": "최대 낙폭(MDD, 가장 높았던 값에서 가장 낮았던 값까지 떨어진 비율)으로 버틸 수 있는지를 따지는 방법은 <a href=\"https://ondo99.com/2026/11/20/mdd-etf-guide/\">따로 정리한 글</a>에서 다뤘습니다.",
+  "why": "사실 재검증 중요: MDD 첫 등장에 뜻풀이"
  }
 ]
