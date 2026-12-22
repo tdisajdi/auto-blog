@@ -107,7 +107,7 @@ def call(prompt, *, step, log=None, tier="fast", json_out=False, thinking=0, sta
 def _one_pass(prompt, step, log, models, all_keys, json_out, thinking, start_key, max_tokens, first_model):
     """모델·키를 한 바퀴 돈다 → (Result, 과부하(5xx·시간 초과)만 봤나)."""
     saw_limit = saw_truncated = False
-    only_overload, tried = True, False
+    only_overload, saw_5xx = True, False
     for model in models:
         if model in _dead_models:
             continue
@@ -141,8 +141,9 @@ def _one_pass(prompt, step, log, models, all_keys, json_out, thinking, start_key
             except Exception as e:
                 status, reason = "error", f"{type(e).__name__}: {str(e)[:120]}"
             sec = time.time() - t0
-            tried = True
-            if status != "ok" and not (status.startswith("5") or status == "timeout"):
+            if status.startswith("5") or status == "timeout":
+                saw_5xx = True
+            elif status not in ("ok", "429"):   # 12-22: 과부하에 429가 몇 개 섞여도 기다림(12-21 385720은 429 때문에 안 기다리고 포기). 429만 있으면 안 기다림
                 only_overload = False
             if log:
                 log.call(step, model, key_no, status, reason, sec, len(text or ""))
@@ -178,7 +179,7 @@ def _one_pass(prompt, step, log, models, all_keys, json_out, thinking, start_key
             if status == "400":
                 break                              # 요청 형식을 이 모델이 안 받음 → 다음 모델
             # 5xx·timeout·빈 답 → 다음 키
-    return Result(limited=saw_limit, truncated=saw_truncated), only_overload and tried
+    return Result(limited=saw_limit, truncated=saw_truncated), only_overload and saw_5xx
 
 
 def parse_json(text):
