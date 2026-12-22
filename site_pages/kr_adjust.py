@@ -2,9 +2,49 @@
 야후 원주가(auto_adjust=False)·배당 반영(auto_adjust=True)과 같은 날끼리 비교. site_pages=kr-adjust:498400,069500"""
 
 
+def missing_dividends(f, raw, divs, tol=0.002):
+    """우리 종가(f)와 원주가(raw)의 비율이 분배락일 앞뒤로 안 바뀌면 그 분배금이 우리 자료에 빠진 것 → [(날짜, 금액, 주가 대비 %)] (12-23 466930)."""
+    import pandas as pd
+    df = pd.DataFrame({"f": f, "r": raw}).dropna()
+    q, out = df["f"] / df["r"], []
+    for d, v in divs.items():
+        a, b = q[q.index < d], q[q.index >= d]
+        if v <= 0 or a.empty or b.empty:
+            continue
+        w = v / df["r"][q.index < d].iloc[-1]
+        if w > tol and b.iloc[0] / a.iloc[-1] - 1 < w / 2:
+            out.append((d.date(), v, w * 100))
+    return out
+
+
+def audit(codes):
+    """공개 글에 나온 국내 ETF: 같은 시작일로 우리 자료·야후 재투자·가격만 비교 + 우리 자료에 빠진 분배금. site_pages=kr-adjust:audit,코드들"""
+    import FinanceDataReader as fdr
+    import pandas as pd
+    import yfinance as yf
+    for c in codes:
+        try:
+            t = yf.Ticker(f"{c}.KS")
+            raw, adj, dv = t.history(period="5y", auto_adjust=False)["Close"], t.history(period="5y")["Close"], t.dividends
+            for x in (raw, adj, dv):
+                x.index = x.index.tz_localize(None).normalize()
+            f = fdr.DataReader(c)["Close"]
+            df = pd.DataFrame({"우리": f, "야후재투자": adj, "가격만": raw}).dropna()
+            tot = (df.iloc[-1] / df.iloc[0] - 1) * 100
+            miss = missing_dividends(f, raw, dv[dv.index >= df.index[0]])
+            print(f"[{c}] {df.index[0].date()}~ " + " · ".join(f"{k} {v:+.1f}%" for k, v in tot.items())
+                  + f" · 분배 {len(dv[dv.index >= df.index[0]])}번 중 빠짐 {len(miss)}: "
+                  + ", ".join(f"{d} {v:,.0f}원({w:.2f}%)" for d, v, w in miss[-6:]))
+        except Exception as e:
+            print(f"[{c}] 확인 못 함: {type(e).__name__} {str(e)[:80]}")
+    return 0
+
+
 def main(codes):
     import FinanceDataReader as fdr
     import yfinance as yf
+    if codes and codes[0] == "audit":
+        return audit(codes[1:])
     for c in codes:
         f = fdr.DataReader(c)["Close"]
         raw = yf.Ticker(f"{c}.KS").history(period="5y", auto_adjust=False)["Close"]

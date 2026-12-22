@@ -61,7 +61,7 @@ def parse_facts(facts):
     if sp and abs(float(sp.group(1)) - 5.0) < 0.15:            # 5년에 가까울 때만 '5년' 줄에 넣음
         for t in tick:
             tick[t]["span5y"] = list(span.groups()) if span else None
-        for t, v in re.findall(r"- ([A-Z0-9.^=-]{1,12}): 이 기간 가격 변화 ([+-]?\d+\.\d)%", sp.group(2)):
+        for t, v in re.findall(r"- ([A-Z0-9.^=-]{1,12}): 이 기간 (?:가격 변화|수익률\(분배금 재투자\)) ([+-]?\d+\.\d)%", sp.group(2)):
             if t in tick:
                 tick[t]["chg5y"] = f"{_num(v):+.1f}%"
     return {"date": date, "tickers": tick}

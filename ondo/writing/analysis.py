@@ -324,13 +324,15 @@ def same_period_block(etf_list, closes=None):
         tot = c.iloc[-1] / c.iloc[0] - 1
         mdd = (c / c.cummax() - 1).min()
         # 12-17: 연평균 줄을 주면서 '쓰지 말라'고 하면 작가가 씀(1530·1558 재발 2번) - 아예 안 줌
-        lines.append(f"- {t}: 이 기간 가격 변화 {tot * 100:+.1f}%, 이 기간 최대 낙폭 {mdd * 100:.1f}%")
+        lines.append(f"- {t}: 이 기간 수익률(분배금 재투자) {tot * 100:+.1f}%, 이 기간 최대 낙폭 {mdd * 100:.1f}%")
     wins, detail, ties = {t: 0 for t in tickers}, [], 0
     for y in sorted(set(df.index.year)):
         sub = df[df.index.year == y]
         if len(sub) < 60:          # 너무 짧은 해(시작·끝 연도 일부)는 빼서 공정하게
             continue
-        r = {t: sub[t].iloc[-1] / sub[t].iloc[0] - 1 for t in tickers}
+        prev = df[df.index.year < y]      # 12-23: 그 해 첫 거래일이 아니라 전년도 말 종가부터(첫날 움직임이 빠져 네이버·운용사 숫자와 어긋났음)
+        base = prev.iloc[-1] if len(prev) else sub.iloc[0]
+        r = {t: sub[t].iloc[-1] / base[t] - 1 for t in tickers}
         top = sorted((round(v * 100, 1) for v in r.values()), reverse=True)
         if top[0] == top[1]:       # 12-17: 15.8% 대 15.8%를 한쪽 승으로 셈(1558) - 소수 첫째 자리까지 같으면 비김
             ties += 1
@@ -338,7 +340,7 @@ def same_period_block(etf_list, closes=None):
             wins[max(r, key=r.get)] += 1
         detail.append(f"{y}년 " + " / ".join(f"{t} {r[t] * 100:+.1f}%" for t in tickers))
     if detail:
-        lines.append(f"- 해마다 비교(그 해 안의 가격 변화): " + "; ".join(detail) + " → "
+        lines.append(f"- 해마다 비교(그 해 수익률, 전년도 말 대비·분배금 재투자): " + "; ".join(detail) + " → "
                      + ", ".join(f"{t}가 가장 많이 오른 해 {wins[t]}번" if len(tickers) > 2 else f"{t}가 더 오른 해 {wins[t]}번" for t in tickers)
                      + (f", 비긴 해 {ties}번" if ties else ""))
     if len(tickers) > 2:
@@ -359,14 +361,14 @@ def same_period_block(etf_list, closes=None):
         # 상관계수는 '같은 방향'만 본다 - 1.5배·2배로 움직이는 상품도 1.00이 나와서(시험에서 발견) 흔들림 크기 비율도 본다
         vol_ratio = float(wk[a].std() / wk[b].std()) if wk[b].std() else 0
         if corr >= TWIN_CORR and gap < TWIN_GAP and 1 / TWIN_VOL <= vol_ratio <= TWIN_VOL:
-            lines.append(f"- {TWIN_MARK}: 같은 기간 가격 변화 차이 {gap:.1f}%p, 상관계수 {corr:.2f} → 두 ETF는 거의 같이 움직였다. "
+            lines.append(f"- {TWIN_MARK}: 같은 기간 수익률(분배금 재투자) 차이 {gap:.1f}%p, 상관계수 {corr:.2f} → 두 ETF는 거의 같이 움직였다. "
                          "이런 경우 수익률·낙폭의 작은 차이보다 보수·분배금 같은 비용 차이가 실제 차이가 될 수 있다(자료에 값이 있는 항목만 비교).")
             return "\n".join(lines)
     # 12-08 1247: 판단 기준 ↔ 정리 되풀이 진동 4번째(854·884·884·1247) - 나라 글(7a20a3f)처럼 머리 숫자와 판단 기준 줄을 코드가 준다.
     # 판단 기준은 도입 숫자를 다시 쓰지 않고 두 숫자의 '차이'로만(884 4차: 같은 숫자면 lint 되풀이 ↔ 사실 검증 누락 진동)
     ta, tb = (df[x].iloc[-1] / df[x].iloc[0] - 1 for x in (a, b))
     ma, mb = ((df[x] / df[x].cummax() - 1).min() for x in (a, b))
-    lines.insert(1, f"[이 비교의 답 - 도입 첫 문단에 한 번] 같은 기간 가격 변화 {a} {ta * 100:+.1f}% vs {b} {tb * 100:+.1f}%, "
+    lines.insert(1, f"[이 비교의 답 - 도입 첫 문단에 한 번] 같은 기간 수익률(분배금 재투자) {a} {ta * 100:+.1f}% vs {b} {tb * 100:+.1f}%, "
                     f"최대 낙폭 {ma * 100:.1f}% vs {mb * 100:.1f}% - "
                     + ("통화 기준이 달라 차이의 원인을 풀이하지 말 것(환율이 섞임)" if fx_fail else "기획 첫 섹션은 이 차이를 만든 구조(담은 것·전략·보수)를 풀이"))
     up, dn = (a, b) if ta >= tb else (b, a)
@@ -539,7 +541,7 @@ MUST_ANSWER = {
                    "'정리가 본문 숫자 되풀이'와 부딪힘 - 자료에 [판단 기준] 줄이 있으면 그 줄의 차이 숫자로 같은 문단에)"],
     # 거의 같이 움직이는 두 상품(같은 지수의 다른 운용사 등) - '어느 쪽이 낫나' 틀 대신 '얼마나 같고 무엇이 다른가'(11-08)
     "comparison_twin": ["두 ETF는 각각 무엇에 투자하나",
-                        "같은 기간 가격 변화 차이와 상관계수로 본 두 ETF가 얼마나 비슷한가(숫자로)",
+                        "같은 기간 수익률 차이와 상관계수로 본 두 ETF가 얼마나 비슷한가(숫자로)",
                         "자료에 있는 비용 차이(보수의 실제 원화 차이 등) - 자료에 값이 없는 항목은 쓰지 말 것",
                         # 11-08 재시험: 이 질문 때문에 기획이 '계좌와 세금' 섹션을 만들고 자료에 없는 해외 ETF 세율(22%)을 씀 → 한 문장으로
                         "한국 투자자 기준 세금·계좌·환율 - 두 상품이 같으면 '두 ETF는 세금·계좌·환율 조건이 같습니다'처럼 존댓말 한 문장만(세금 섹션을 따로 만들지 말 것)",

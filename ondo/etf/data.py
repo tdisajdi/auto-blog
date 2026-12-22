@@ -897,7 +897,7 @@ _FOREIGN_ASSET_WORDS = ("미국", "S&P", "나스닥", "NASDAQ", "다우", "글�
 
 # 12-02: '반도체TOP'이 낱말 목록에 있어 국내 반도체 ETF(KODEX AI반도체TOP2플러스 등)가 해외 자산·해외지수 세금으로 나감(1136).
 # 이름만 보지 않고 기초지수 이름도 보고, 국내 지수 산출 회사(FnGuide·NICE·KRX·코스피·코스닥) 지수이고 해외 낱말이 없으면 국내 자산.
-_KR_INDEX_WORDS = ("FnGuide", "NICE", "KRX", "코스피", "KOSPI", "코스닥", "KOSDAQ", "에프앤가이드", "KEDI", "iSelect")
+_KR_INDEX_WORDS = ("FnGuide", "MKF", "NICE", "KRX", "코스피", "KOSPI", "코스닥", "KOSDAQ", "에프앤가이드", "KEDI", "iSelect")
 
 
 def _fx_exposure_label(is_kr, name, index_name=None):
