@@ -26,11 +26,32 @@ def audit(codes):
     return 0
 
 
+def returns_at(close, day):
+    """글 기준일의 기간별 수익률: 옛 방식(거래일 수) / 달력 방식 / 연평균(옛·달력). 12-23 공개 글 다시 재기용."""
+    import pandas as pd
+    from ondo import kr_prices
+    c = close[close.index <= pd.Timestamp(day)].dropna()
+    old = {n: (c.iloc[-1] / c.iloc[-d - 1] - 1) * 100 if len(c) > d else None for n, d in (("1개월", 20), ("3개월", 60), ("6개월", 120), ("1년", 250))}
+    new = {n: kr_prices.change(c, m) for n, m in (("1개월", 1), ("3개월", 3), ("6개월", 6), ("1년", 12))}
+    o5, n5 = c.tail(1250), kr_prices.last_years(c)
+    yrs = max((n5.index[-1] - n5.index[0]).days / 365.25, 0.01)
+    old["연평균"] = ((o5.iloc[-1] / o5.iloc[0]) ** (250 / len(o5)) - 1) * 100 if len(o5) >= 250 else None
+    new["연평균"] = ((n5.iloc[-1] / n5.iloc[0]) ** (1 / yrs) - 1) * 100 if yrs >= 0.98 else None
+    return str(c.index[-1].date()), old, new
+
+
 def main(codes):
     import FinanceDataReader as fdr
     import yfinance as yf
     if codes and codes[0] == "audit":
         return audit(codes[1:])
+    if codes and codes[0] == "returns":      # kr-adjust:returns,395160@2026-12-01,...
+        from ondo import kr_prices
+        for x in codes[1:]:
+            c, day = x.split("@")
+            d, old, new = returns_at(kr_prices.load(c)["Close"], day)
+            print(f"[{c}] {d} " + " · ".join(f"{k} {'-' if old[k] is None else f'{old[k]:+.2f}'} → {'-' if new[k] is None else f'{new[k]:+.2f}'}" for k in old))
+        return 0
     for c in codes:
         f = fdr.DataReader(c)["Close"]
         raw = yf.Ticker(f"{c}.KS").history(period="5y", auto_adjust=False)["Close"]
