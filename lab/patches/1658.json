@@ -107,5 +107,62 @@
   "new": "<p><strong>한 줄 정리:</strong> 1년 수익률이 플러스여도 2026년 6월 고점은 아직 되찾지 못한 ETF입니다.</p>",
   "why": "한 줄 정리 숫자 2개(R22)",
   "applied": true
+ },
+ {
+  "old": "TIME 코스피액티브(385720), -50.90% 낙폭 뒤 얼마나 회복했을까?",
+  "new": "TIME 코스피액티브(385720), 5년 동안 코스피 ETF보다 더 올랐을까?",
+  "why": "액티브 ETF를 찾는 사람의 첫 질문 = 지수보다 나았나(회장 검토)",
+  "field": "title"
+ },
+ {
+  "old": "TIME 코스피액티브(385720)의 1년 수익률은 +27.15%, 최대 낙폭은 -50.90%를 기록하고 있습니다. 국내 상장된 ETF로 코스피지수를 기초지수로 삼아 약 2,350억 원의 순자산 규모로 운용됩니다.",
+  "new": "TIME 코스피액티브(385720)와 KODEX 코스피(226490)를 같은 5년으로 비교했습니다. 분배금을 다시 투자한 기준으로 +79.4%와 +94.5%였고, 해마다 나눠 보면 TIME이 앞선 해는 한 번이었습니다.",
+  "why": "요약문도 새 제목에 맞춤",
+  "field": "excerpt"
+ },
+ {
+  "old": "decimal;\"><li><a href=\"#이-etf의-기간별-수익률과-낙폭은\">",
+  "new": "decimal;\"><li><a href=\"#같은-5년-코스피-etf보다-더-올랐을까\">같은 5년, 코스피 ETF보다 더 올랐을까?</a></li><li><a href=\"#이-etf의-기간별-수익률과-낙폭은\">",
+  "why": "목차에 새 섹션"
+ },
+ {
+  "old": "어떤 종목에 담고 보수와 배당은 얼마인가?</a></li>",
+  "new": "어떤 종목을 담고 보수와 배당은 얼마인가?</a></li>",
+  "why": "조사 오류"
+ },
+ {
+  "old": "어떤 종목에 담고 보수와 배당은 얼마인가?</h3>",
+  "new": "어떤 종목을 담고 보수와 배당은 얼마인가?</h3>",
+  "why": "조사 오류"
+ },
+ {
+  "old": "<p>TIME 코스피액티브(385720)는 2026년 12월 22일 기준 1년 수익률이 +27.15%이지만, 지금 가격은 2026년 6월 22일 고점보다 -46.85% 낮습니다. 바닥에서 일부만 되돌린 상태입니다.</p>",
+  "new": "<p>TIME 코스피액티브(385720)는 2021년 12월 22일부터 2026년 12월 22일까지 5년 동안 +79.4% 올랐습니다. 같은 코스피지수를 기초지수로 하는 KODEX 코스피(226490)는 분배금을 다시 투자한 기준으로 +94.5%였습니다. 이 5년에는 운용사가 종목을 고르는 액티브 ETF가 지수형 ETF보다 덜 올랐습니다.</p>",
+  "why": "제목 질문의 답을 첫 문단에"
+ },
+ {
+  "old": "<div style=\"width:100%; height:1px; background-color:#ddd; margin:40px 0;\"></div><h3 id=\"이-etf의-기간별-수익률과-낙폭은\">",
+  "new": "<div style=\"width:100%; height:1px; background-color:#ddd; margin:40px 0;\"></div><h3 id=\"같은-5년-코스피-etf보다-더-올랐을까\">같은 5년, 코스피 ETF보다 더 올랐을까?</h3> <p><strong>해마다 나눠 보면 TIME 코스피액티브가 앞선 해는 2024년 한 번입니다.</strong> 코스피가 내린 2024년에는 덜 떨어졌고, 역시 내린 2022년에는 더 떨어졌습니다. 하락하는 해에 늘 덜 빠진 것은 아닙니다.</p> <div style=\"overflow-x:auto;margin:18px 0;\"><table style=\"width:100%;border-collapse:collapse;font-size:14px;\"><tr style=\"background:#f5f5f5;\"><th style=\"border:1px solid #ddd;padding:8px;\">기간</th><th style=\"border:1px solid #ddd;padding:8px;\">TIME 코스피액티브</th><th style=\"border:1px solid #ddd;padding:8px;\">KODEX 코스피</th></tr><tr><td style=\"border:1px solid #ddd;padding:8px;\">2022년</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">-27.1%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">-22.5%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;\">2023년</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">+15.9%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">+20.2%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;\">2024년</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">-1.8%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">-7.4%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;\">2025년</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">+71.2%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">+79.4%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;\">2026년(12월 22일까지)</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">+22.8%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">+24.6%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;\"><strong>5년 전체</strong></td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\"><strong>+79.4%</strong></td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\"><strong>+94.5%</strong></td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;\">5년 최대 낙폭</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">-50.9%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:right;\">-48.0%</td></tr></table></div> <p style=\"font-size:13px;color:#555;\">2021년 12월 22일~2026년 12월 22일, 분배금을 다시 투자한 기준. Yahoo Finance 가격으로 ondo가 계산했고 세금과 거래 비용은 뺐습니다.</p> <p>분배금을 빼고 가격만 비교하면 결과가 다르게 보입니다. 5년 동안 가격은 TIME 코스피액티브가 +79.4%, KODEX 코스피가 +77.8% 올라 거의 같습니다. KODEX 코스피는 분배금을 나눠 줬고(Yahoo Finance 기록 13번), TIME 코스피액티브는 분배금 기록이 없습니다. 두 ETF의 차이는 가격 그래프에 보이지 않는 분배금에서 벌어졌습니다.</p> <p>1,000만 원을 5년 전에 넣었다면 TIME 코스피액티브는 약 1,794만 원, KODEX 코스피는 약 1,945만 원입니다. 액티브 ETF를 지수형과 견줄 때는 가격 그래프 대신 분배금을 다시 투자한 수익률끼리, 같은 시작일로 비교하면 됩니다.</p> <div style=\"width:100%; height:1px; background-color:#ddd; margin:40px 0;\"></div><h3 id=\"이-etf의-기간별-수익률과-낙폭은\">",
+  "why": "빠진 질문(지수보다 나았나) 섹션과 표 - 검색 첫 쪽 글에 없는 우리 계산"
+ },
+ {
+  "old": "분배금은 계산에 쓴 Yahoo Finance 자료에 지급 기록이 없어 5년 시뮬레이션에서 약 0원으로 잡혔습니다. 실제로 지급되는지는 이 자료만으로는 확인되지 않습니다.</p>",
+  "new": "KODEX 코스피의 운용보수는 연 0.15%라 1,000만 원을 1년 두면 약 15,000원, TIME 코스피액티브는 약 80,000원입니다. 분배금은 Yahoo Finance에 지급 기록이 없고 네이버 금융의 최근 1년 분배율도 0.0%입니다.</p>",
+  "why": "두 자료로 확인한 사실로 바꿈, 보수 비교"
+ },
+ {
+  "old": "🔍 섹터 분석 및 거시경제 전망",
+  "new": "🔍 투자 영역과 보유 종목",
+  "why": "카드 제목(전망 아님)"
+ },
+ {
+  "old": "<p>같은 ETF라도 1년 구간에서는 올랐고 올해 고점에서 보면 크게 내려와 있습니다. 어느 시점에 샀는지에 따라 결과가 갈린다는 뜻입니다.</p>",
+  "new": "<p>지난 5년에는 더 높은 보수를 내고 종목 고르기를 맡긴 쪽이 지수형보다 덜 올랐습니다. 앞으로도 그럴지는 이 숫자로 알 수 없고, 다음 해 성과도 같은 기준으로 비교하면 됩니다.</p>",
+  "why": "새 제목의 답"
+ },
+ {
+  "old": "1년 수익률이 플러스여도 2026년 6월 고점은 아직 되찾지 못한 ETF입니다.</p>",
+  "new": "가격은 코스피 ETF와 비슷하게 올랐지만, 분배금까지 넣으면 지수형이 앞섰습니다.</p>",
+  "why": "새 제목의 답"
  }
 ]
