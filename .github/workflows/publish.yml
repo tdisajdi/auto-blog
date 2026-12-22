@@ -560,7 +560,8 @@ jobs:
     if: github.event_name == 'workflow_dispatch' && github.event.inputs.tick != 'true' && github.event.inputs.site_pages != 'weekly-sync' && github.event.inputs.site_pages != 'health-report'
     runs-on: ubuntu-latest
     concurrency: {group: blog-publish-state, cancel-in-progress: false}
-    timeout-minutes: 45
+    timeout-minutes: 60
+    env: {OVERLOAD_WAITS: '60,180,420'}   # 12-22 Gemini 과부하 때 글 쓰기가 60초 만에 포기하지 않게
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5

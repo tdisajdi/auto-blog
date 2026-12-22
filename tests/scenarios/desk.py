@@ -9,7 +9,7 @@ from ondo import keys
 from ondo.writing import llm, desk
 from ondo.checks import lint, numbers, editlog
 llm.PAUSE_AFTER_OK = 0
-llm.OVERLOAD_WAIT = 0
+llm.OVERLOAD_WAITS = [0]
 sent = []
 be._telegram_send_message = lambda text, *a, **k: sent.append(text) or 1
 
@@ -523,6 +523,14 @@ def _post_ov2(url, payload, key):
 llm._post = _post_ov2
 r = llm.call("x", step="ov", models=["strong-a"])
 assert r.text == "ok-text", r
+# 12-22: 기다림을 여러 번 주면 그만큼 다시, 쉬는 시간 합이 한도를 넘으면 멈춤
+_k = len(llm.keys.gemini_keys())
+llm._post = lambda url, payload, key: (_n.__setitem__("c", _n["c"] + 1), R(503, body="high demand"))[1]
+_n["c"] = 0; llm.OVERLOAD_WAITS = [0, 0, 0]
+assert llm.call("x", step="ov", models=["strong-a"]).text is None and _n["c"] == 4 * _k, _n
+_n["c"] = 0; llm.OVERLOAD_WAITS = [llm.OVERLOAD_BUDGET + 1]
+assert llm.call("x", step="ov", models=["strong-a"]).text is None and _n["c"] == _k, _n
+llm.OVERLOAD_WAITS = [0]
 def _post_429(url, payload, key):
     _n["c"] += 1
     return R(429, body="rate")
