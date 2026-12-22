@@ -35,3 +35,13 @@ def test_change_uses_calendar():
     c = pd.Series(range(1, len(ix) + 1), index=ix, dtype=float)
     assert abs(kr_prices.change(c, 12) - (c.iloc[-1] / c["2025-12-22"] - 1) * 100) < 1e-9
     assert kr_prices.change(c.iloc[-30:], 12) is None
+
+
+def test_returns_at_old_vs_calendar():
+    ix = pd.bdate_range("2021-01-01", "2026-12-22")
+    c = pd.Series(range(100, 100 + len(ix)), index=ix, dtype=float)
+    d, old, new = kr_adjust.returns_at(c, "2026-12-05")          # 토요일 → 금요일
+    assert d == "2026-12-04"
+    e = c[:"2026-12-04"]
+    assert abs(old["1년"] - (e.iloc[-1] / e.iloc[-251] - 1) * 100) < 1e-9
+    assert abs(new["1년"] - (e.iloc[-1] / c["2025-12-04"] - 1) * 100) < 1e-9 and new["연평균"] > 0
