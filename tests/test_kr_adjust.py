@@ -6,6 +6,7 @@ import pandas as pd
 
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(__file__))), "site_pages"))
 import kr_adjust  # noqa: E402
+from ondo import kr_prices  # noqa: E402
 
 
 def test_price_only_common_window():
@@ -23,5 +24,14 @@ def test_missing_dividends_found():
     raw = pd.Series([100.0, 98.0, 110.0, 120.0], index=ix)
     f = pd.Series([98.0, 98.0, 110.0, 120.0], index=ix)      # 첫 분배금(2원)만 반영
     dv = pd.Series([2.0, 3.0], index=ix[[1, 3]])
-    m = kr_adjust.missing_dividends(f, raw, dv)
+    m = kr_prices.missing_dividends(f, raw, dv)
     assert [(str(d), v) for d, v, _ in m] == [("2026-06-01", 3.0)], m
+    g = kr_prices.fill_dividends(f, raw, dv)
+    assert abs(g.iloc[2] - 110 * (1 - 3 / 110)) < 1e-9 and g.iloc[3] == 120 and f.iloc[2] == 110
+
+
+def test_change_uses_calendar():
+    ix = pd.bdate_range("2024-01-01", "2026-12-22")
+    c = pd.Series(range(1, len(ix) + 1), index=ix, dtype=float)
+    assert abs(kr_prices.change(c, 12) - (c.iloc[-1] / c["2025-12-22"] - 1) * 100) < 1e-9
+    assert kr_prices.change(c.iloc[-30:], 12) is None

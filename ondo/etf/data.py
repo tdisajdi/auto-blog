@@ -1,6 +1,7 @@
 """ETF 자료: 시세·배당·낙폭·거시 지표·뉴스·세금/보수 계산·지난 분석 찾기.
 (2026-11-09 etf_auto.py에서 나눔 - 동작은 그대로)"""
 from ondo.etf.universe import *  # noqa: F401,F403 - 아래 층의 이름을 그대로 씀
+from ondo import kr_prices
 NEWS_CACHE_TTL = 60 * 60  # 1시간 캐시
 
 def get_tistory_rss_links(blog_url):
@@ -580,37 +581,31 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
         
         # 1. 가격 및 수익률 (FinanceDataReader)
         try:
-            df = fdr.DataReader(raw_code)
+            df = kr_prices.load(raw_code)
             if not df.empty:
                 current_price = float(df['Close'].iloc[-1])
                 
-                def get_ret(days):
-                    if len(df) > days:
-                        start_p = float(df['Close'].iloc[-(days+1)])
-                        return ((current_price - start_p) / start_p) * 100
-                    return None   # 12-02: 상장이 기간보다 짧으면 못 잼(0.0이면 '1년 +0.00%'로 나감 - 1136 0182R0)
-                    
-                returns["1개월"] = get_ret(20)
-                returns["3개월"] = get_ret(60)
-                returns["6개월"] = get_ret(120)
-                returns["1년"] = get_ret(250)
-                
-                df_5y = df.tail(250 * 5)
+                # 12-02: 상장이 기간보다 짧으면 None(0.0이면 '1년 +0.00%'로 나감 - 1136 0182R0)
+                for _name, _m in (("1개월", 1), ("3개월", 3), ("6개월", 6), ("1년", 12)):
+                    returns[_name] = kr_prices.change(df['Close'], _m)
+
+                df_5y = kr_prices.last_years(df)
+                span_5y = (df_5y.index[-1] - df_5y.index[0]).days / 365.25
                 if len(df_5y) > 20:   # 12-03 0273T0: 상장 이틀치로 낙폭 '0.00%'가 나감 → 한 달 미만이면 '정보 없음'
                     roll_max = df_5y['Close'].cummax()
                     mdd_val = f"{(df_5y['Close'] / roll_max - 1.0).min() * 100:.2f}%"
                     mdd_detail = _drawdown_detail(df_5y['Close'])
                     
-                    if len(df_5y) >= 250:   # 1년 미만을 연율로 늘리면 숫자가 부풀어 오름
+                    if span_5y >= 0.98:   # 1년 미만을 연율로 늘리면 숫자가 부풀어 오름
                         start_price_5y = float(df_5y['Close'].iloc[0])
-                        years_span = len(df_5y) / 250.0
+                        years_span = span_5y
                         total_return_5y = (current_price - start_price_5y) / start_price_5y
                         final_amount = 10000000 * (1 + total_return_5y)
                         simulated_result = f"{_window_label(years_span)} 1,000만 원 투자 시 현재 가치 약 {int(final_amount/10000):,}만 원"
                         # 실제 보유 기간(연 단위)을 반영한 CAGR 계산. 상장한 지 얼마 안 된
                         # ETF(예: 2년치 데이터만 있는 경우)에 5년 CAGR을 적용하면 왜곡되므로,
                         # 실제 데이터 기간(years_held)을 반영해 계산한다.
-                        years_held = len(df_5y) / 250.0
+                        years_held = span_5y
                         if years_held > 0 and (1 + total_return_5y) > 0:
                             cagr = (1 + total_return_5y) ** (1 / years_held) - 1
                             cagr_years = years_held

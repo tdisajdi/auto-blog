@@ -265,9 +265,9 @@ def _closes(ticker):
     """5년 일별 종가(시간대 없이 날짜만). 실패하면 None."""
     try:
         if ticker.endswith(".KS"):
-            import FinanceDataReader as fdr
+            from ondo import kr_prices
             from datetime import datetime, timedelta
-            c = fdr.DataReader(ticker[:-3], (datetime.now() - timedelta(days=365 * 5 + 10)).strftime("%Y-%m-%d"))["Close"]
+            c = kr_prices.load(ticker[:-3], (datetime.now() - timedelta(days=365 * 5 + 10)).strftime("%Y-%m-%d"))["Close"]
         else:
             import yfinance as yf
             c = yf.Ticker(ticker).history(period="5y")["Close"]

@@ -122,8 +122,8 @@ def is_kr(t):
 def fetch_closes(t):
     """기준별 종가. 국내 = FDR(분배금 반영 수정주가 - 12-08 확인) 하나, 해외 = 야후 가격만·배당 재투자 둘."""
     if is_kr(t):
-        import FinanceDataReader as fdr
-        return {"total": fdr.DataReader(t.split(".")[0])["Close"]}
+        from ondo import kr_prices
+        return {"total": kr_prices.load(t.split(".")[0])["Close"]}
     import yfinance as yf
     tk = yf.Ticker(t)
     return {"price": tk.history(period="6y", auto_adjust=False)["Close"], "total": tk.history(period="6y", auto_adjust=True)["Close"]}
