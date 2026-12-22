@@ -91,7 +91,7 @@ def _add_scenario_analysis(etf_data_cache, title_tickers):
 </tr>
 <tr>
 <td style="border:1px solid #ddd;padding:10px;">그중 배당(지금 배당률로 5년, 세전·참고)</td>
-<td style="border:1px solid #ddd;padding:10px;text-align:right;">약 {int(total_5y_dividend/10000):,}만원</td>
+<td style="border:1px solid #ddd;padding:10px;text-align:right;">{f"약 {int(total_5y_dividend/10000):,}만원" if yield_pct else "자료에 지급 기록 없음"}</td>
 </tr>
 <tr>
 <td style="border:1px solid #ddd;padding:10px;">{div_tax_label}</td>
@@ -231,7 +231,7 @@ def _add_risk_scenarios(etf_data_cache, principal=100_000_000):
 
 def _add_sector_deep_analysis(etf_data_cache, macro_data):
     """심화 섹터 분석 (팩트 기반)"""
-    html = '<h3 style="margin-top:30px;">🔍 섹터 분석 및 거시경제 전망</h3>'
+    html = '<h3 style="margin-top:30px;">🔍 투자 영역과 보유 종목</h3>'
     primary_etf = list(etf_data_cache.values())[0]
     ticker = primary_etf.get('ticker', list(etf_data_cache.keys())[0]).replace(".KS", "").replace(".US", "")
     real_sector = primary_etf.get('sector', '종합 / 판단 불가')
@@ -241,8 +241,12 @@ def _add_sector_deep_analysis(etf_data_cache, macro_data):
     
     # 11-11: '거시경제 연계 대응 전략 - 전망: 긍정적/보수적 접근 필요'는 환율·금리로 만든 전망(투자 판단)이고, '국채 금리는 밸류에이션에
     # 영향' 같은 일반론을 작가가 따라 씀(재개 시험 ② VOO) → 사실만: 투자 영역 + 환노출 여부. 10년물 금리는 금리 글에만(11-10).
-    html += f'''
-<p style="color:#555;">{ticker} ETF의 투자 영역: <strong>{real_sector} / {real_industry}</strong></p>
+    # 12-22 1658: 국내 주식 ETF에 '정보 없음 / 정보 없음'과 해외 ETF 환율 안내가 나감 → 값이 있을 때만, 환율 영향이 있을 때만
+    known = [x for x in (real_sector, real_industry) if x and "정보 없음" not in str(x) and "판단 불가" not in str(x)]
+    if known:
+        html += f'<p style="color:#555;">{ticker} ETF의 투자 영역: <strong>{" / ".join(dict.fromkeys(known))}</strong></p>'
+    if not str(primary_etf.get("fx_exposure") or "").startswith("없음"):
+        html += f'''
 <div style="margin:20px 0;padding:15px;border:1px solid #e9ecef;border-radius:8px;background:#f8f9fa;">
 <h4 style="margin:0 0 10px 0;color:#333;">🌍 환율 노출</h4>
 <p style="margin:0;font-size:13px;">현재 원/달러 환율 <strong>{usd_krw:,.0f}원</strong>. 달러로 거래되는 해외 상장 ETF(환노출)는 환율 변화가 원화로 본 수익률에 그대로 반영됩니다.</p>
