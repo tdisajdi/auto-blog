@@ -23,7 +23,11 @@ DEFAULT_STRONG = ["gemini-3.6-flash", "gemini-3.5-flash"]
 DEFAULT_FAST = ["gemini-3.5-flash-lite", "gemini-3.1-flash-lite"]
 TIMEOUT = 240
 PAUSE_AFTER_OK = 3            # 같은 키를 연달아 두드리지 않도록 잠깐 쉼
-OVERLOAD_WAIT = 60            # 12-16: 모든 키·모델이 과부하(5xx·시간 초과)뿐이면 이만큼 쉬고 한 번 더(12-15 466940 2번·1247 재검증이 503으로 실행째 버려짐)
+# 모든 키·모델이 과부하(5xx·시간 초과)뿐이면 이만큼 쉬고 다시(12-16: 60초 한 번 → 12-22: 385720이 이틀 연속 503으로 버려져 글 쓰기 실행은
+# publish.yml이 "60,180,420"을 줌 - 다른 실행은 제한 시간이 짧아 60초 한 번 그대로)
+OVERLOAD_WAITS = [int(x) for x in os.environ.get("OVERLOAD_WAITS", "").split(",") if x.strip().isdigit()] or [60]
+OVERLOAD_BUDGET = 900         # 한 실행에서 과부하로 쉬는 시간 합의 한도(초) - 단계마다 쉬다가 실행 제한 60분을 넘지 않게
+_waited = 0
 
 _excluded = set()             # 이번 실행 동안 뺀 키(403·잘못된 키)
 _dead_models = set()          # 이번 실행 동안 없는 모델(404)
@@ -83,18 +87,20 @@ def call(prompt, *, step, log=None, tier="fast", json_out=False, thinking=0, sta
     models = models or models_for(tier)
     first_model = models[0] if models else ""
     saw_limit = saw_truncated = False
-    for attempt in range(2):
+    global _waited
+    for wait in OVERLOAD_WAITS + [None]:
         res, only_overload = _one_pass(prompt, step, log, models, all_keys, json_out, thinking, start_key,
                                        max_tokens, first_model)
         if res.text is not None:
             return res
         saw_limit, saw_truncated = saw_limit or res.limited, saw_truncated or res.truncated
-        if attempt or not only_overload:
+        if wait is None or not only_overload or _waited + wait > OVERLOAD_BUDGET:
             break
-        print(f"⏳ [{step}] 모든 키가 과부하 - {OVERLOAD_WAIT}초 뒤 한 번 더")
+        print(f"⏳ [{step}] 모든 키가 과부하 - {wait}초 뒤 한 번 더")
         if log:
-            log.step("과부하 다시", for_step=step, wait=OVERLOAD_WAIT)
-        time.sleep(OVERLOAD_WAIT)
+            log.step("과부하 다시", for_step=step, wait=wait)
+        _waited += wait
+        time.sleep(wait)
     return Result(limited=saw_limit, truncated=saw_truncated)
 
 
