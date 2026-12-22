@@ -36,6 +36,10 @@ def test_watch_rules():
     rec = {"ticker": "IVV", "created_at": "2026-12-17T03:00:00", "data_check": {"ok": False, "issues": ["nan"]}}
     assert len(ops_watch.rec_issues(rec, now)) == 2
     assert ops_watch.rec_issues(dict(rec, taken="x"), now) == []
+    tue = dict(rec, created_at="2026-12-21T22:34:00", data_check={"ok": True})     # 한국 화요일 아침 추천 - 새 글 없는 날
+    assert ops_watch.rec_issues(tue, dt.datetime(2026, 12, 22, 5, 0, tzinfo=dt.timezone.utc)) == []
+    wed = dict(tue, created_at="2026-12-22T22:34:00")
+    assert len(ops_watch.rec_issues(wed, dt.datetime(2026, 12, 23, 5, 0, tzinfo=dt.timezone.utc))) == 1
     prs = [{"number": 9, "head": {"ref": "claude/posting-x"}, "created_at": "2026-12-17T05:00:00Z"},
            {"number": 8, "head": {"ref": "claude/fix"}, "created_at": "2026-12-17T01:00:00Z"}]
     assert ops_watch.pr_issues(prs, now) == ["지부 PR #9 3시간 넘게 열림(claude/posting-x)"]
@@ -44,6 +48,10 @@ def test_watch_rules():
                               {"conclusion": "success", "name": "c", "id": 3, "created_at": "2026-12-17T09:00:00Z"}]}
     assert len(ops_watch.run_issues(runs, now)) == 1
     ops_watch._OPEN = {"claude/open"}
+    red = {"conclusion": "failure", "name": "t", "head_branch": "claude/merged", "event": "push", "id": 8, "created_at": "2026-12-17T08:00:00Z"}
+    green = {"conclusion": "success", "name": "t", "head_branch": "claude/next", "event": "push", "id": 9, "created_at": "2026-12-17T09:00:00Z"}
+    assert len(ops_watch.run_issues({"workflow_runs": [red]}, now)) == 1      # 시험 실패인 채 합친 것은 알림(L33)
+    assert ops_watch.run_issues({"workflow_runs": [red, green]}, now) == []   # 뒤에 같은 시험이 성공하면 지움
     runs = {"workflow_runs": [
         {"conclusion": "failure", "name": "t", "head_branch": "main", "event": "push", "id": 4, "created_at": "2026-12-17T08:00:00Z"},
         {"conclusion": "success", "name": "t", "head_branch": "main", "event": "push", "id": 5, "created_at": "2026-12-17T09:00:00Z"},

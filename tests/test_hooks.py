@@ -32,3 +32,20 @@ def test_thinking_check():
     assert needs_debate(long + " 반대 측: 무늬가 방해 - 확인 결과 문제 없음") == ["받는 사람", "다른 방식"]
     assert not needs_debate(long + " 반대 측: 확인 결과 문제 없음. 받는 사람: 검색자가 누름. 다른 방식: 새 글로 - 버림")
     assert not needs_debate("반영 확인했습니다. 추천안대로 올렸습니다.")
+
+
+def test_merge_guard_blocks_direct_merge():
+    """L33 재발 2: ship.sh를 안 거치고 바로 합치는 명령은 막고, 조회·ship.sh는 통과."""
+    import json as _j
+    import os as _o
+    import subprocess as _s
+    hook = _o.path.join(_o.path.dirname(_o.path.dirname(_o.path.abspath(__file__))), ".claude", "hooks", "merge_guard.py")
+
+    def rc(cmd):
+        return _s.run(["python3", hook], input=_j.dumps({"tool_input": {"command": cmd}}), text=True, capture_output=True).returncode
+    assert rc("gh api -X PUT repos/a/b/pulls/$n/merge -f merge_method=squash") == 2
+    assert rc("gh api repos/a/b/pulls/12/ccr/auto_merge -X PUT") == 2
+    assert rc("gh pr merge 12") == 2
+    assert rc("gh api repos/a/b/pulls/12/merge") == 0
+    assert rc("site_pages/ship.sh '제목' '본문'") == 0
+    assert rc("bash site_pages/merge_pr.sh 12 abc") == 0
