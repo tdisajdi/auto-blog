@@ -4,1003 +4,874 @@
    {
     "code": "360750",
     "name": "TIGER 미국S&P500",
-    "price": 23805.0,
-    "nav": 23890.0,
-    "r3m": -9.8641,
-    "amount": 55757000000.0,
-    "marcap": 205532.0,
-    "fee": 0.007,
-    "index": "S&P 500"
+    "price": 24230.0,
+    "nav": null,
+    "r3m": -7.7951,
+    "amount": 0.0,
+    "marcap": 209699.0
    },
    {
     "code": "379800",
     "name": "KODEX 미국S&P500",
-    "price": 21580.0,
-    "nav": 21657.0,
-    "r3m": -9.9189,
-    "amount": 32501000000.0,
-    "marcap": 102937.0,
-    "fee": 0.006,
-    "index": "S&P 500 Total Return Index"
+    "price": 21960.0,
+    "nav": null,
+    "r3m": -7.8162,
+    "amount": 0.0,
+    "marcap": 104936.0
    },
    {
     "code": "360200",
     "name": "ACE 미국S&P500",
-    "price": 24070.0,
-    "nav": 24155.0,
-    "r3m": -9.8849,
-    "amount": 1187000000.0,
-    "marcap": 37405.0,
-    "fee": 0.005,
-    "index": "S&P 500"
+    "price": 24490.0,
+    "nav": null,
+    "r3m": -7.8753,
+    "amount": 0.0,
+    "marcap": 38204.0
    },
    {
     "code": "379780",
     "name": "RISE 미국S&P500",
-    "price": 20800.0,
-    "nav": 20875.0,
-    "r3m": -9.8795,
-    "amount": 317000000.0,
-    "marcap": 14997.0,
-    "fee": 0.005,
-    "index": "S&P 500"
+    "price": 21165.0,
+    "nav": null,
+    "r3m": -7.8762,
+    "amount": 0.0,
+    "marcap": 15345.0
    },
    {
     "code": "438080",
     "name": "ACE 미국S&P500미국채혼합50액티브",
-    "price": 13275.0,
-    "nav": 13257.0,
-    "r3m": -5.7184,
-    "amount": 577000000.0,
-    "marcap": 12266.0,
-    "fee": 0.15,
-    "index": "S&P 500 and Short-Term Treasury 50/50 Blend Index"
+    "price": 13365.0,
+    "nav": null,
+    "r3m": -4.9769,
+    "amount": 0.0,
+    "marcap": 12363.0
    },
    {
     "code": "449180",
     "name": "KODEX 미국S&P500(H)",
-    "price": 15955.0,
-    "nav": 16012.0,
-    "r3m": -7.6873,
-    "amount": 1043000000.0,
-    "marcap": 10817.0,
-    "fee": 0.01,
-    "index": "S&P 500"
+    "price": 16300.0,
+    "nav": null,
+    "r3m": -4.7632,
+    "amount": 0.0,
+    "marcap": 11100.0
    },
    {
     "code": "448290",
     "name": "TIGER 미국S&P500(H)",
-    "price": 16510.0,
-    "nav": 16572.0,
-    "r3m": -7.9257,
-    "amount": 230000000.0,
-    "marcap": 5506.0,
-    "fee": 0.07,
-    "index": "S&P 500"
+    "price": 16870.0,
+    "nav": null,
+    "r3m": -4.9319,
+    "amount": 0.0,
+    "marcap": 5626.0
    },
    {
     "code": "426020",
     "name": "TIME 미국S&P500액티브",
-    "price": 27655.0,
-    "nav": 27849.0,
-    "r3m": -14.4454,
-    "amount": 79000000.0,
-    "marcap": 3556.0
+    "price": 28250.0,
+    "nav": null,
+    "r3m": -12.4439,
+    "amount": 0.0,
+    "marcap": 3639.0
    },
    {
     "code": "0026S0",
     "name": "1Q 미국S&P500",
-    "price": 11615.0,
-    "nav": 11652.0,
-    "r3m": -9.9463,
-    "amount": 348000000.0,
-    "marcap": 3287.0,
-    "fee": 0.005,
-    "index": "S&P 500"
+    "price": 11815.0,
+    "nav": null,
+    "r3m": -7.8864,
+    "amount": 0.0,
+    "marcap": 3355.0
    },
    {
     "code": "0052S0",
     "name": "1Q 미국S&P500미국채혼합50액티브",
-    "price": 10800.0,
-    "nav": 10814.0,
-    "r3m": -5.9626,
-    "amount": 999000000.0,
-    "marcap": 3154.0,
-    "fee": 0.15,
-    "index": "S&P 500 and Short-Term Treasury 50/50 Blend Index"
+    "price": 10865.0,
+    "nav": null,
+    "r3m": -5.3167,
+    "amount": 0.0,
+    "marcap": 3162.0
    },
    {
     "code": "433330",
     "name": "SOL 미국S&P500",
-    "price": 19890.0,
-    "nav": 19956.0,
-    "r3m": -9.8911,
-    "amount": 117000000.0,
-    "marcap": 2964.0,
-    "fee": 0.05,
-    "index": "S&P 500"
+    "price": 20235.0,
+    "nav": null,
+    "r3m": -7.7851,
+    "amount": 0.0,
+    "marcap": 3076.0
    },
    {
     "code": "429000",
     "name": "TIGER 미국S&P500배당귀족",
-    "price": 13085.0,
-    "nav": 13020.0,
-    "r3m": -0.2713,
-    "amount": 132000000.0,
-    "marcap": 2002.0,
-    "fee": 0.25,
-    "index": "S&P 500 Dividend Aristocrats 지수 (Price Return)"
+    "price": 13025.0,
+    "nav": null,
+    "r3m": 0.6123,
+    "amount": 0.0,
+    "marcap": 2019.0
    },
    {
     "code": "219480",
     "name": "KODEX 미국S&P500선물(H)",
-    "price": 30785.0,
-    "nav": 30760.0,
-    "r3m": -8.1783,
-    "amount": 276000000.0,
-    "marcap": 1401.0,
-    "fee": 0.05,
-    "index": "S&P 500 Futures Total Return Index"
+    "price": 31440.0,
+    "nav": null,
+    "r3m": -5.0438,
+    "amount": 0.0,
+    "marcap": 1431.0
    },
    {
     "code": "0057H0",
     "name": "PLUS 미국S&P500미국채혼합50액티브",
-    "price": 10955.0,
-    "nav": 10944.0,
-    "r3m": -6.0837,
-    "amount": 48000000.0,
-    "marcap": 1347.0
+    "price": 10975.0,
+    "nav": null,
+    "r3m": -5.7047,
+    "amount": 0.0,
+    "marcap": 1350.0
    },
    {
     "code": "0041E0",
     "name": "KODEX 미국S&P500액티브",
-    "price": 13840.0,
-    "nav": 13953.0,
-    "r3m": -15.1021,
-    "amount": 89000000.0,
-    "marcap": 1246.0
+    "price": 14190.0,
+    "nav": null,
+    "r3m": -12.9128,
+    "amount": 0.0,
+    "marcap": 1263.0
    },
    {
     "code": "463680",
     "name": "KODEX 미국S&P500테크놀로지",
-    "price": 18915.0,
-    "nav": 19114.0,
-    "r3m": -17.0683,
-    "amount": 28000000.0,
-    "marcap": 1097.0
+    "price": 19420.0,
+    "nav": null,
+    "r3m": -14.6906,
+    "amount": 0.0,
+    "marcap": 1126.0
    },
    {
     "code": "488500",
     "name": "TIGER 미국S&P500동일가중",
-    "price": 11975.0,
-    "nav": 11963.0,
-    "r3m": -3.9996,
-    "amount": 799000000.0,
-    "marcap": 1078.0,
-    "fee": 0.2,
-    "index": "S&P 500 Equal Weight Index(PR)"
+    "price": 12065.0,
+    "nav": null,
+    "r3m": -2.3438,
+    "amount": 0.0,
+    "marcap": 1086.0
    },
    {
     "code": "399110",
     "name": "SOL 미국S&P500ESG",
-    "price": 18095.0,
-    "nav": 18134.0,
-    "r3m": -13.5044,
-    "amount": 16000000.0,
-    "marcap": 1031.0
+    "price": 18420.0,
+    "nav": null,
+    "r3m": -11.3102,
+    "amount": 0.0,
+    "marcap": 1050.0
    },
    {
     "code": "0137V0",
     "name": "KIWOOM 미국S&P500모멘텀",
-    "price": 9600.0,
-    "nav": 9660.0,
-    "r3m": -15.5355,
-    "amount": 38000000.0,
-    "marcap": 994.0
+    "price": 9715.0,
+    "nav": null,
+    "r3m": -16.2777,
+    "amount": 0.0,
+    "marcap": 1006.0
    },
    {
     "code": "429760",
     "name": "PLUS 미국S&P500",
-    "price": 17700.0,
-    "nav": 17760.0,
-    "r3m": -10.1139,
-    "amount": 6000000.0,
-    "marcap": 920.0
+    "price": 17995.0,
+    "nav": null,
+    "r3m": -8.0912,
+    "amount": 0.0,
+    "marcap": 936.0
    },
    {
     "code": "143850",
     "name": "TIGER 미국S&P500선물(H)",
-    "price": 71545.0,
-    "nav": 71527.0,
-    "r3m": -8.5425,
-    "amount": 27000000.0,
-    "marcap": 841.0
+    "price": 72990.0,
+    "nav": null,
+    "r3m": -5.5513,
+    "amount": 0.0,
+    "marcap": 858.0
    },
    {
     "code": "444490",
     "name": "WON 미국S&P500",
-    "price": 18125.0,
-    "nav": 18229.0,
-    "r3m": -9.8472,
-    "amount": 112000000.0,
-    "marcap": 834.0,
-    "fee": 0.05,
-    "index": "S&P 500"
+    "price": 18475.0,
+    "nav": null,
+    "r3m": -7.7895,
+    "amount": 0.0,
+    "marcap": 841.0
    },
    {
     "code": "269540",
     "name": "PLUS 미국S&P500(H)",
-    "price": 27965.0,
-    "nav": 28065.0,
-    "r3m": -7.889,
-    "amount": 1000000.0,
-    "marcap": 811.0
+    "price": 28575.0,
+    "nav": null,
+    "r3m": -5.0034,
+    "amount": 0.0,
+    "marcap": 829.0
    },
    {
     "code": "453330",
     "name": "RISE 미국S&P500(H)",
-    "price": 16880.0,
-    "nav": 16944.0,
-    "r3m": -7.859,
-    "amount": 23000000.0,
-    "marcap": 793.0
+    "price": 17245.0,
+    "nav": null,
+    "r3m": -4.9048,
+    "amount": 0.0,
+    "marcap": 828.0
    },
    {
     "code": "449770",
     "name": "KIWOOM 미국S&P500",
-    "price": 19060.0,
-    "nav": 19110.0,
-    "r3m": -9.8765,
-    "amount": 8000000.0,
-    "marcap": 762.0
+    "price": 19385.0,
+    "nav": null,
+    "r3m": -7.8164,
+    "amount": 0.0,
+    "marcap": 775.0
    },
    {
     "code": "0080X0",
     "name": "SOL 미국S&P500미국채혼합50",
-    "price": 10205.0,
-    "nav": 10223.0,
-    "r3m": -5.3749,
-    "amount": 57000000.0,
-    "marcap": 755.0
-   },
-   {
-    "code": "453640",
-    "name": "KODEX 미국S&P500헬스케어",
-    "price": 14320.0,
-    "nav": 14341.0,
-    "r3m": 2.3823,
-    "amount": 161000000.0,
-    "marcap": 687.0,
-    "fee": 0.25,
-    "index": "S&P Health Care Select Sector Index(Price Return)"
+    "price": 10280.0,
+    "nav": null,
+    "r3m": -4.9295,
+    "amount": 0.0,
+    "marcap": 750.0
    },
    {
     "code": "0238P0",
     "name": "TIGER 미국S&P500미국채혼합50",
-    "price": 9715.0,
-    "nav": 9647.0,
-    "r3m": -5.7396,
-    "amount": 28000000.0,
-    "marcap": 555.0
-   },
-   {
-    "code": "218420",
-    "name": "KODEX 미국S&P500에너지(합성)",
-    "price": 18260.0,
-    "nav": 18292.0,
-    "r3m": -12.9603,
-    "amount": 49000000.0,
-    "marcap": 446.0
-   },
-   {
-    "code": "453650",
-    "name": "KODEX 미국S&P500금융",
-    "price": 17700.0,
-    "nav": 17736.0,
-    "r3m": -7.1588,
-    "amount": 145000000.0,
-    "marcap": 425.0,
-    "fee": 0.25,
-    "index": "S&P Financial Select Sector Index(Price Return)"
+    "price": 9695.0,
+    "nav": null,
+    "r3m": -5.6394,
+    "amount": 0.0,
+    "marcap": 554.0
    },
    {
     "code": "200030",
     "name": "KODEX 미국S&P500산업재(합성)",
-    "price": 37490.0,
-    "nav": 37690.0,
-    "r3m": -7.2786,
-    "amount": 15000000.0,
-    "marcap": 423.0
+    "price": 38160.0,
+    "nav": null,
+    "r3m": -6.1947,
+    "amount": 0.0,
+    "marcap": 430.0
+   },
+   {
+    "code": "453650",
+    "name": "KODEX 미국S&P500금융",
+    "price": 17865.0,
+    "nav": null,
+    "r3m": -5.5153,
+    "amount": 0.0,
+    "marcap": 429.0
    },
    {
     "code": "449780",
     "name": "KIWOOM 미국S&P500(H)",
-    "price": 17285.0,
-    "nav": 17341.0,
-    "r3m": -8.1142,
-    "amount": 5000000.0,
-    "marcap": 328.0
+    "price": 17660.0,
+    "nav": null,
+    "r3m": -5.2831,
+    "amount": 0.0,
+    "marcap": 336.0
    },
    {
     "code": "494410",
     "name": "PLUS 미국S&P500성장주",
-    "price": 12485.0,
-    "nav": 12543.0,
-    "r3m": -13.7086,
-    "amount": 2000000.0,
-    "marcap": 325.0
+    "price": 12810.0,
+    "nav": null,
+    "r3m": -11.2231,
+    "amount": 0.0,
+    "marcap": 333.0
    },
    {
     "code": "0137W0",
     "name": "KIWOOM 미국S&P500&GOLD",
-    "price": 9340.0,
-    "nav": 9353.0,
-    "r3m": -10.2557,
-    "amount": 6000000.0,
-    "marcap": 243.0
+    "price": 9450.0,
+    "nav": null,
+    "r3m": -9.0849,
+    "amount": 0.0,
+    "marcap": 246.0
    },
    {
     "code": "483570",
     "name": "KCGI 미국S&P500 TOP10",
-    "price": 13655.0,
-    "nav": 13738.0,
-    "r3m": -15.0095,
+    "price": 14075.0,
+    "nav": null,
+    "r3m": -12.36,
     "amount": 0.0,
-    "marcap": 212.0
+    "marcap": 218.0
    },
    {
     "code": "0026E0",
     "name": "KODEX 미국S&P500버퍼3월액티브",
-    "price": 11115.0,
-    "nav": 11167.0,
-    "r3m": -5.6007,
+    "price": 11255.0,
+    "nav": null,
+    "r3m": -4.6187,
     "amount": 0.0,
-    "marcap": 206.0
+    "marcap": 208.0
    },
    {
     "code": "453630",
     "name": "KODEX 미국S&P500필수소비재",
-    "price": 12450.0,
-    "nav": 12434.0,
-    "r3m": 2.6348,
-    "amount": 151000000.0,
-    "marcap": 162.0,
-    "fee": 0.25,
-    "index": "S&P Consumer Staples Select Sector Index(Price Return)"
+    "price": 12510.0,
+    "nav": null,
+    "r3m": 3.5949,
+    "amount": 0.0,
+    "marcap": 163.0
    },
    {
     "code": "432840",
     "name": "HANARO 미국S&P500",
-    "price": 17905.0,
-    "nav": 17945.0,
-    "r3m": -10.1641,
-    "amount": 4000000.0,
-    "marcap": 143.0
+    "price": 18200.0,
+    "nav": null,
+    "r3m": -8.1,
+    "amount": 0.0,
+    "marcap": 146.0
    },
    {
     "code": "0127T0",
     "name": "KIWOOM 미국S&P500&배당다우존스비중전환",
-    "price": 10140.0,
-    "nav": 10170.0,
-    "r3m": -8.0158,
+    "price": 10295.0,
+    "nav": null,
+    "r3m": -6.3552,
     "amount": 0.0,
-    "marcap": 122.0
+    "marcap": 124.0
    },
    {
     "code": "0219Z0",
     "name": "HANARO 미국S&P500액티브",
-    "price": 9220.0,
-    "nav": 9248.0,
-    "r3m": -13.3494,
+    "price": 9420.0,
+    "nav": null,
+    "r3m": -10.5838,
     "amount": 0.0,
-    "marcap": 120.0
+    "marcap": 122.0
    },
    {
     "code": "0127V0",
     "name": "KIWOOM 미국S&P500 TOP10&배당다우비중전환",
-    "price": 9535.0,
-    "nav": 9581.0,
-    "r3m": -12.0397,
+    "price": 9755.0,
+    "nav": null,
+    "r3m": -10.0859,
     "amount": 0.0,
-    "marcap": 119.0
+    "marcap": 122.0
    },
    {
     "code": "453660",
     "name": "KODEX 미국S&P500경기소비재",
-    "price": 16595.0,
-    "nav": 16670.0,
-    "r3m": 0.7594,
+    "price": 16845.0,
+    "nav": null,
+    "r3m": 1.7804,
     "amount": 0.0,
-    "marcap": 116.0
+    "marcap": 118.0
    },
    {
     "code": "463640",
     "name": "KODEX 미국S&P500유틸리티",
-    "price": 13195.0,
-    "nav": 13206.0,
-    "r3m": -0.3832,
-    "amount": 1000000.0,
-    "marcap": 99.0
+    "price": 13275.0,
+    "nav": null,
+    "r3m": 0.753,
+    "amount": 0.0,
+    "marcap": 100.0
    },
    {
     "code": "0068M0",
     "name": "KODEX 미국S&P500버퍼6월액티브",
-    "price": 10830.0,
-    "nav": 10841.0,
-    "r3m": -6.8788,
+    "price": 10965.0,
+    "nav": null,
+    "r3m": -6.6014,
     "amount": 0.0,
-    "marcap": 97.0
+    "marcap": 99.0
    },
    {
     "code": "463690",
     "name": "KODEX 미국S&P500커뮤니케이션",
-    "price": 17110.0,
-    "nav": 17172.0,
-    "r3m": -5.8432,
-    "amount": 1000000.0,
-    "marcap": 94.0
+    "price": 17600.0,
+    "nav": null,
+    "r3m": -0.5698,
+    "amount": 0.0,
+    "marcap": 97.0
    },
    {
     "code": "0005C0",
     "name": "RISE 미국S&P500엔화노출(합성 H)",
-    "price": 9915.0,
-    "nav": 9913.0,
-    "r3m": -14.7578,
+    "price": 10000.0,
+    "nav": null,
+    "r3m": -12.2808,
     "amount": 0.0,
-    "marcap": 64.0
+    "marcap": 65.0
    },
    {
     "code": "499150",
     "name": "SOL 미국S&P500엔화노출(H)",
-    "price": 9530.0,
-    "nav": 9567.0,
-    "r3m": -14.1137,
+    "price": 9685.0,
+    "nav": null,
+    "r3m": -11.0161,
     "amount": 0.0,
-    "marcap": 38.0
+    "marcap": 39.0
    }
   ],
   "나스닥100": [
    {
     "code": "133690",
     "name": "TIGER 미국나스닥100",
-    "price": 160880.0,
-    "nav": 162286.0,
-    "r3m": -11.1059,
-    "amount": 30596000000.0,
-    "marcap": 114627.0,
-    "fee": 0.007,
-    "index": "NASDAQ 100"
+    "price": 165150.0,
+    "nav": null,
+    "r3m": -9.4137,
+    "amount": 0.0,
+    "marcap": 117851.0
    },
    {
     "code": "379810",
     "name": "KODEX 미국나스닥100",
-    "price": 24030.0,
-    "nav": 24241.0,
-    "r3m": -11.0565,
-    "amount": 24919000000.0,
-    "marcap": 95495.0,
-    "fee": 0.006,
-    "index": "NASDAQ-100 Total Return Index"
+    "price": 24665.0,
+    "nav": null,
+    "r3m": -9.3785,
+    "amount": 0.0,
+    "marcap": 98216.0
    },
    {
     "code": "367380",
     "name": "ACE 미국나스닥100",
-    "price": 27665.0,
-    "nav": 27909.0,
-    "r3m": -11.1083,
-    "amount": 1446000000.0,
-    "marcap": 33087.0,
-    "fee": 0.006,
-    "index": "NASDAQ 100"
+    "price": 28385.0,
+    "nav": null,
+    "r3m": -9.411,
+    "amount": 0.0,
+    "marcap": 33948.0
    },
    {
     "code": "426030",
     "name": "TIME 미국나스닥100액티브",
-    "price": 36435.0,
-    "nav": 36853.0,
-    "r3m": -21.7849,
-    "amount": 4973000000.0,
-    "marcap": 20593.0,
-    "fee": 0.8,
-    "index": "NASDAQ 100"
+    "price": 38010.0,
+    "nav": null,
+    "r3m": -20.73,
+    "amount": 0.0,
+    "marcap": 21445.0
    },
    {
     "code": "368590",
     "name": "RISE 미국나스닥100",
-    "price": 26835.0,
-    "nav": 27064.0,
-    "r3m": -11.0863,
-    "amount": 462000000.0,
-    "marcap": 15269.0,
-    "fee": 0.006,
-    "index": "NASDAQ 100"
+    "price": 27520.0,
+    "nav": null,
+    "r3m": -9.489,
+    "amount": 0.0,
+    "marcap": 15659.0
    },
    {
     "code": "438100",
     "name": "ACE 미국나스닥100미국채혼합50액티브",
-    "price": 14255.0,
-    "nav": 14276.0,
-    "r3m": -6.2211,
-    "amount": 634000000.0,
-    "marcap": 9223.0,
-    "fee": 0.15,
-    "index": "NASDAQ-100 US T-Bills 50/50 Index"
+    "price": 14395.0,
+    "nav": null,
+    "r3m": -5.9765,
+    "amount": 0.0,
+    "marcap": 9328.0
    },
    {
     "code": "449190",
     "name": "KODEX 미국나스닥100(H)",
-    "price": 20360.0,
-    "nav": 20528.0,
-    "r3m": -9.0476,
-    "amount": 892000000.0,
-    "marcap": 5507.0,
-    "fee": 0.01,
-    "index": "NASDAQ 100"
+    "price": 20965.0,
+    "nav": null,
+    "r3m": -6.5313,
+    "amount": 0.0,
+    "marcap": 5713.0
    },
    {
     "code": "0019K0",
     "name": "TIME 미국나스닥100채권혼합50액티브",
-    "price": 12045.0,
-    "nav": 12088.0,
-    "r3m": -9.6775,
-    "amount": 1077000000.0,
-    "marcap": 5312.0,
-    "fee": 0.25,
-    "index": "FnGuide 미국나스닥100 단기채권혼합 지수"
+    "price": 12305.0,
+    "nav": null,
+    "r3m": -8.479,
+    "amount": 0.0,
+    "marcap": 5427.0
    },
    {
     "code": "435420",
     "name": "TIGER 미국나스닥100채권혼합50",
-    "price": 13505.0,
-    "nav": 13549.0,
-    "r3m": -3.7684,
-    "amount": 1688000000.0,
-    "marcap": 5233.0,
-    "fee": 0.25,
-    "index": "FnGuide 나스닥100 채권혼합50 지수(총수익 지수)"
+    "price": 13685.0,
+    "nav": null,
+    "r3m": -2.6998,
+    "amount": 0.0,
+    "marcap": 5337.0
    },
    {
     "code": "448300",
     "name": "TIGER 미국나스닥100(H)",
-    "price": 20990.0,
-    "nav": 21158.0,
-    "r3m": -9.2056,
-    "amount": 303000000.0,
-    "marcap": 4324.0,
-    "fee": 0.007,
-    "index": "NASDAQ 100"
+    "price": 21615.0,
+    "nav": null,
+    "r3m": -6.5699,
+    "amount": 0.0,
+    "marcap": 4377.0
    },
    {
     "code": "0111P0",
     "name": "1Q 미국나스닥100미국채혼합50액티브",
-    "price": 10025.0,
-    "nav": 10076.0,
-    "r3m": -6.5865,
-    "amount": 237000000.0,
-    "marcap": 3028.0,
-    "fee": 0.05,
-    "index": "Nasdaq-100 US T-Bills 0-6 Month 50/50 Index"
+    "price": 10140.0,
+    "nav": null,
+    "r3m": -5.9478,
+    "amount": 0.0,
+    "marcap": 3052.0
    },
    {
     "code": "0069M0",
     "name": "1Q 미국나스닥100",
-    "price": 12020.0,
-    "nav": 12118.0,
-    "r3m": -11.1811,
-    "amount": 87000000.0,
-    "marcap": 1935.0
+    "price": 12320.0,
+    "nav": null,
+    "r3m": -9.5908,
+    "amount": 0.0,
+    "marcap": 1947.0
    },
    {
     "code": "0261H0",
     "name": "KODEX 미국나스닥100미국채혼합50",
-    "price": 9905.0,
-    "nav": 9960.0,
+    "price": 10010.0,
+    "nav": null,
     "r3m": null,
-    "amount": 590000000.0,
-    "marcap": 1456.0,
-    "fee": 0.25,
-    "index": "Nasdaq-100 US T-Bills 1-3 Month 50/50 Index (USD)"
+    "amount": 0.0,
+    "marcap": 1411.0
    },
    {
     "code": "476030",
     "name": "SOL 미국나스닥100",
-    "price": 15255.0,
-    "nav": 15381.0,
-    "r3m": -11.084,
-    "amount": 31000000.0,
-    "marcap": 1312.0
+    "price": 15650.0,
+    "nav": null,
+    "r3m": -9.4302,
+    "amount": 0.0,
+    "marcap": 1354.0
    },
    {
     "code": "304940",
     "name": "KODEX 미국나스닥100선물(H)",
-    "price": 29680.0,
-    "nav": 29928.0,
-    "r3m": -9.3082,
-    "amount": 41000000.0,
-    "marcap": 1009.0
+    "price": 30585.0,
+    "nav": null,
+    "r3m": -6.682,
+    "amount": 0.0,
+    "marcap": 1040.0
    },
    {
     "code": "453080",
     "name": "KIWOOM 미국나스닥100(H)",
-    "price": 20950.0,
-    "nav": 21118.0,
-    "r3m": -9.2722,
-    "amount": 2000000.0,
-    "marcap": 964.0
+    "price": 21550.0,
+    "nav": null,
+    "r3m": -6.971,
+    "amount": 0.0,
+    "marcap": 991.0
    },
    {
     "code": "0089B0",
     "name": "PLUS 미국나스닥100미국채혼합50",
-    "price": 10490.0,
-    "nav": 10524.0,
-    "r3m": -6.4148,
-    "amount": 25000000.0,
-    "marcap": 325.0
+    "price": 10585.0,
+    "nav": null,
+    "r3m": -6.0726,
+    "amount": 0.0,
+    "marcap": 328.0
    }
   ],
   "미국 배당다우존스": [
    {
     "code": "458730",
     "name": "TIGER 미국배당다우존스",
-    "price": 14380.0,
-    "nav": 14349.0,
-    "r3m": -3.5947,
-    "amount": 4571000000.0,
-    "marcap": 45117.0,
-    "fee": 0.01,
-    "index": "Dow Jones U.S. Dividend 100 Price Return Index"
+    "price": 14465.0,
+    "nav": null,
+    "r3m": -1.2644,
+    "amount": 0.0,
+    "marcap": 45456.0
    },
    {
     "code": "446720",
     "name": "SOL 미국배당다우존스",
-    "price": 13170.0,
-    "nav": 13147.0,
-    "r3m": -3.5513,
-    "amount": 672000000.0,
-    "marcap": 10338.0,
-    "fee": 0.01,
-    "index": "Dow Jones U.S. Dividend 100 Price Return Index"
+    "price": 13230.0,
+    "nav": null,
+    "r3m": -1.5263,
+    "amount": 0.0,
+    "marcap": 10372.0
    },
    {
     "code": "402970",
     "name": "ACE 미국배당다우존스",
-    "price": 14590.0,
-    "nav": 14559.0,
-    "r3m": -3.4687,
-    "amount": 609000000.0,
-    "marcap": 9717.0,
-    "fee": 0.01,
-    "index": "Dow Jones U.S. Dividend 100 Price Return Index"
+    "price": 14675.0,
+    "nav": null,
+    "r3m": -1.4039,
+    "amount": 0.0,
+    "marcap": 9774.0
    },
    {
     "code": "489250",
     "name": "KODEX 미국배당다우존스",
-    "price": 12375.0,
-    "nav": 12352.0,
-    "r3m": -3.5023,
-    "amount": 419000000.0,
-    "marcap": 6113.0,
-    "fee": 0.01,
-    "index": "Dow Jones U.S. Dividend 100 Price Return Index"
+    "price": 12455.0,
+    "nav": null,
+    "r3m": -1.2627,
+    "amount": 0.0,
+    "marcap": 6140.0
    },
    {
     "code": "0052D0",
     "name": "TIGER 코리아배당다우존스",
-    "price": 13805.0,
-    "nav": 13820.0,
-    "r3m": -10.0573,
-    "amount": 133000000.0,
-    "marcap": 3037.0,
-    "fee": 0.25,
-    "index": "Dow Jones Korea Dividend 30 지수 (Price Return)"
+    "price": 14060.0,
+    "nav": null,
+    "r3m": -7.6791,
+    "amount": 0.0,
+    "marcap": 3079.0
    },
    {
     "code": "452360",
     "name": "SOL 미국배당다우존스(H)",
-    "price": 13235.0,
-    "nav": 13196.0,
-    "r3m": -1.4189,
-    "amount": 197000000.0,
-    "marcap": 2250.0,
-    "fee": 0.05,
-    "index": "Dow Jones U.S. Dividend 100 Price Return Index"
+    "price": 13385.0,
+    "nav": null,
+    "r3m": 2.1992,
+    "amount": 0.0,
+    "marcap": 2275.0
    },
    {
     "code": "0254S0",
     "name": "KODEX 미국배당다우존스액티브",
-    "price": 9875.0,
-    "nav": 9862.0,
+    "price": 9910.0,
+    "nav": null,
     "r3m": null,
-    "amount": 24000000.0,
-    "marcap": 948.0
+    "amount": 0.0,
+    "marcap": 941.0
    },
    {
     "code": "0115C0",
     "name": "RISE 미국고배당다우존스TOP10",
-    "price": 10975.0,
-    "nav": 10929.0,
-    "r3m": 0.5492,
+    "price": 10880.0,
+    "nav": null,
+    "r3m": 1.1988,
     "amount": 0.0,
-    "marcap": 302.0
+    "marcap": 299.0
    },
    {
     "code": "493420",
     "name": "SOL 미국배당다우존스2호",
-    "price": 12170.0,
-    "nav": 12140.0,
-    "r3m": -3.5206,
-    "amount": 2000000.0,
-    "marcap": 243.0
+    "price": 12210.0,
+    "nav": null,
+    "r3m": -1.6064,
+    "amount": 0.0,
+    "marcap": 244.0
    },
    {
     "code": "487950",
     "name": "KODEX 대만테크고배당다우존스",
-    "price": 10675.0,
-    "nav": 10526.0,
-    "r3m": -18.0641,
-    "amount": 246000000.0,
-    "marcap": 160.0,
-    "fee": 0.45,
-    "index": "Dow Jones Taiwan Technology Dividend 30 Index(TWD)(PR)"
+    "price": 10930.0,
+    "nav": null,
+    "r3m": -16.4229,
+    "amount": 0.0,
+    "marcap": 164.0
    }
   ],
   "코스피200": [
    {
     "code": "069500",
     "name": "KODEX 200",
-    "price": 80410.0,
-    "nav": 80476.0,
-    "r3m": -24.4135,
-    "amount": 254232000000.0,
-    "marcap": 210634.0,
-    "fee": 0.15,
-    "index": "코스피 200"
+    "price": 82410.0,
+    "nav": null,
+    "r3m": -26.1178,
+    "amount": 0.0,
+    "marcap": 215008.0
    },
    {
     "code": "102110",
     "name": "TIGER 200",
-    "price": 80170.0,
-    "nav": 80232.0,
-    "r3m": -24.3722,
-    "amount": 76818000000.0,
-    "marcap": 84619.0,
-    "fee": 0.05,
-    "index": "코스피 200"
+    "price": 82195.0,
+    "nav": null,
+    "r3m": -26.0165,
+    "amount": 0.0,
+    "marcap": 87003.0
    },
    {
     "code": "278530",
     "name": "KODEX 200TR",
-    "price": 29180.0,
-    "nav": 29189.0,
-    "r3m": -24.497,
-    "amount": 3433000000.0,
-    "marcap": 57995.0,
-    "fee": 0.05,
-    "index": "코스피 200 TR지수"
+    "price": 29885.0,
+    "nav": null,
+    "r3m": -26.0822,
+    "amount": 0.0,
+    "marcap": 59396.0
    },
    {
     "code": "148020",
     "name": "RISE 200",
-    "price": 80600.0,
-    "nav": 80698.0,
-    "r3m": -24.5337,
-    "amount": 22581000000.0,
-    "marcap": 33248.0,
-    "fee": 0.017,
-    "index": "코스피 200"
-   },
-   {
-    "code": "105190",
-    "name": "ACE 200",
-    "price": 80545.0,
-    "nav": 80650.0,
-    "r3m": -24.4536,
-    "amount": 1167000000.0,
-    "marcap": 12968.0,
-    "fee": 0.017,
-    "index": "코스피 200"
+    "price": 82620.0,
+    "nav": null,
+    "r3m": -26.1262,
+    "amount": 0.0,
+    "marcap": 33957.0
    },
    {
     "code": "294400",
     "name": "KIWOOM 200TR",
-    "price": 105805.0,
-    "nav": 105812.0,
-    "r3m": -24.4439,
-    "amount": 106000000.0,
-    "marcap": 12961.0,
-    "fee": 0.01,
-    "index": "코스피 200 TR지수"
+    "price": 108445.0,
+    "nav": null,
+    "r3m": -26.0695,
+    "amount": 0.0,
+    "marcap": 13339.0
+   },
+   {
+    "code": "105190",
+    "name": "ACE 200",
+    "price": 82550.0,
+    "nav": null,
+    "r3m": -26.1264,
+    "amount": 0.0,
+    "marcap": 13043.0
    },
    {
     "code": "152100",
     "name": "PLUS 200",
-    "price": 81250.0,
-    "nav": 81240.0,
-    "r3m": -24.45,
-    "amount": 4099000000.0,
-    "marcap": 11253.0,
-    "fee": 0.017,
-    "index": "코스피 200"
+    "price": 83195.0,
+    "nav": null,
+    "r3m": -26.1069,
+    "amount": 0.0,
+    "marcap": 11439.0
    },
    {
     "code": "295040",
     "name": "SOL 200TR",
-    "price": 30255.0,
-    "nav": 30242.0,
-    "r3m": -24.4108,
-    "amount": 776000000.0,
-    "marcap": 7942.0,
-    "fee": 0.05,
-    "index": "코스피 200 TR지수"
+    "price": 30970.0,
+    "nav": null,
+    "r3m": -26.086,
+    "amount": 0.0,
+    "marcap": 8083.0
    },
    {
     "code": "069660",
     "name": "KIWOOM 200",
-    "price": 80210.0,
-    "nav": 80027.0,
-    "r3m": -24.3712,
-    "amount": 23000000.0,
-    "marcap": 6096.0
-   },
-   {
-    "code": "361580",
-    "name": "RISE 200TR",
-    "price": 45790.0,
-    "nav": 45791.0,
-    "r3m": -24.4563,
-    "amount": 777000000.0,
-    "marcap": 3823.0,
-    "fee": 0.012,
-    "index": "코스피 200 TR지수"
+    "price": 81930.0,
+    "nav": null,
+    "r3m": -26.0529,
+    "amount": 0.0,
+    "marcap": 6145.0
    },
    {
     "code": "293180",
     "name": "HANARO 200",
-    "price": 80795.0,
-    "nav": 80900.0,
-    "r3m": -24.1982,
-    "amount": 329000000.0,
-    "marcap": 3636.0,
-    "fee": 0.036,
-    "index": "코스피 200"
+    "price": 82885.0,
+    "nav": null,
+    "r3m": -25.8476,
+    "amount": 0.0,
+    "marcap": 4476.0
+   },
+   {
+    "code": "361580",
+    "name": "RISE 200TR",
+    "price": 46950.0,
+    "nav": null,
+    "r3m": -26.0397,
+    "amount": 0.0,
+    "marcap": 3920.0
    },
    {
     "code": "310960",
     "name": "TIGER 200TR",
-    "price": 47095.0,
-    "nav": 47070.0,
-    "r3m": -24.4506,
-    "amount": 53000000.0,
-    "marcap": 2590.0
+    "price": 48200.0,
+    "nav": null,
+    "r3m": -26.1133,
+    "amount": 0.0,
+    "marcap": 2651.0
    },
    {
     "code": "332930",
     "name": "HANARO 200TR",
-    "price": 105935.0,
-    "nav": 105876.0,
-    "r3m": -24.2794,
-    "amount": 765000000.0,
-    "marcap": 1324.0,
-    "fee": 0.03,
-    "index": "코스피 200 TR지수"
+    "price": 108655.0,
+    "nav": null,
+    "r3m": -25.8176,
+    "amount": 0.0,
+    "marcap": 1358.0
    },
    {
     "code": "332500",
     "name": "ACE 200TR",
-    "price": 54310.0,
-    "nav": 54218.0,
-    "r3m": -24.4443,
-    "amount": 247000000.0,
-    "marcap": 1249.0,
-    "fee": 0.01,
-    "index": "코스피 200 TR지수"
+    "price": 55690.0,
+    "nav": null,
+    "r3m": -25.8801,
+    "amount": 0.0,
+    "marcap": 1281.0
    },
    {
     "code": "152870",
     "name": "파워 200",
-    "price": 80710.0,
-    "nav": 80831.0,
-    "r3m": -24.3033,
-    "amount": 144000000.0,
-    "marcap": 1130.0,
-    "fee": 0.145,
-    "index": "코스피 200"
+    "price": 82800.0,
+    "nav": null,
+    "r3m": -25.9974,
+    "amount": 0.0,
+    "marcap": 1201.0
    },
    {
     "code": "448100",
     "name": "WON 200",
-    "price": 82675.0,
-    "nav": 82604.0,
-    "r3m": -24.4976,
-    "amount": 174000000.0,
-    "marcap": 847.0,
-    "fee": 0.05,
-    "index": "코스피 200"
+    "price": 84665.0,
+    "nav": null,
+    "r3m": -26.0571,
+    "amount": 0.0,
+    "marcap": 868.0
    },
    {
     "code": "0007N0",
     "name": "아이엠에셋 200",
-    "price": 80300.0,
-    "nav": 80405.0,
-    "r3m": -24.5635,
-    "amount": 1000000.0,
-    "marcap": 602.0
+    "price": 82375.0,
+    "nav": null,
+    "r3m": -26.1396,
+    "amount": 0.0,
+    "marcap": 618.0
    },
    {
     "code": "0098Z0",
     "name": "FOCUS 200",
-    "price": 68845.0,
-    "nav": 68652.0,
-    "r3m": -23.709,
+    "price": 70455.0,
+    "nav": null,
+    "r3m": -25.2923,
     "amount": 0.0,
-    "marcap": 482.0
+    "marcap": 493.0
    },
    {
     "code": "491220",
     "name": "PLUS 200TR",
-    "price": 95835.0,
-    "nav": 95770.0,
-    "r3m": -24.1972,
-    "amount": 12000000.0,
-    "marcap": 431.0
+    "price": 97715.0,
+    "nav": null,
+    "r3m": -26.0436,
+    "amount": 4000000.0,
+    "marcap": 440.0
    },
    {
     "code": "0112X0",
     "name": "마이티 200TR",
-    "price": 30270.0,
-    "nav": 30294.0,
-    "r3m": -24.2039,
+    "price": 31190.0,
+    "nav": null,
+    "r3m": -26.0375,
     "amount": 0.0,
-    "marcap": 348.0
+    "marcap": 359.0
    },
    {
     "code": "472840",
     "name": "IBK 200",
-    "price": 80085.0,
-    "nav": 80070.0,
-    "r3m": -24.2108,
-    "amount": 1000000.0,
-    "marcap": 300.0
+    "price": 82165.0,
+    "nav": null,
+    "r3m": -25.7255,
+    "amount": 0.0,
+    "marcap": 308.0
    },
    {
     "code": "491700",
     "name": "HK 200",
-    "price": 81045.0,
-    "nav": 81279.0,
-    "r3m": -24.4547,
+    "price": 83265.0,
+    "nav": null,
+    "r3m": -25.9571,
     "amount": 0.0,
-    "marcap": 284.0
-   },
-   {
-    "code": "145850",
-    "name": "TREX 펀더멘탈 200",
-    "price": 94215.0,
-    "nav": 94321.0,
-    "r3m": -18.8274,
-    "amount": 0.0,
-    "marcap": 236.0
+    "marcap": 291.0
    },
    {
     "code": "0192S0",
     "name": "SOL 코스피200채권혼합50",
-    "price": 8255.0,
-    "nav": 8256.0,
-    "r3m": -11.4253,
-    "amount": 112000000.0,
-    "marcap": 223.0,
-    "fee": 0.15,
-    "index": "코스피 200 KTB 혼합지수"
+    "price": 8345.0,
+    "nav": null,
+    "r3m": -12.5907,
+    "amount": 0.0,
+    "marcap": 225.0
    },
    {
     "code": "108590",
-    "name": "TREX 200",
-    "price": 80130.0,
-    "nav": 80102.0,
-    "r3m": -24.3796,
+    "name": "SKY 200",
+    "price": 82160.0,
+    "nav": null,
+    "r3m": -26.0075,
     "amount": 0.0,
-    "marcap": 160.0
+    "marcap": 164.0
    }
   ]
  },
- "fetched": "2026-12-18 00:37 UTC"
+ "fetched": "2026-12-22 00:00 UTC"
 }

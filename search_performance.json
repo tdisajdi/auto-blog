@@ -1,12 +1,12 @@
 {
-  "synced_at": "2026-12-15T14:57:33.042303",
+  "synced_at": "2026-12-21T23:53:25.051190",
   "period_days": 28,
   "by_url": {
     "https://ondo99.com/": {
       "clicks": 0,
-      "impressions": 5,
+      "impressions": 3,
       "ctr": 0,
-      "position": 1.8
+      "position": 1.3
     }
   }
 }

@@ -1,17 +1,17 @@
 {
- "checked": "2026-12-15T15:02Z",
+ "checked": "2026-12-21T23:59Z",
  "indexed": 0,
- "total": 49,
+ "total": 55,
  "sitemaps": {
   "post-sitemap.xml": {
-   "downloaded": "2026-12-15T14:57:35.350Z",
+   "downloaded": "2026-12-21T23:53:31.202Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
-   "urls": 51
+   "urls": 57
   },
   "sitemap_index.xml": {
-   "downloaded": "2026-12-15T14:57:37.401Z",
+   "downloaded": "2026-12-21T23:53:29.523Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
@@ -19,6 +19,54 @@
   }
  },
  "posts": {
+  "1614": {
+   "url": "https://ondo99.com/en/2026/12/18/tqqq-max-drawdown-81-26-recovery-time-return-tax/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1595": {
+   "url": "https://ondo99.com/2026/12/18/tqqq-analysis-return-mdd-tax/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1558": {
+   "url": "https://ondo99.com/2026/12/17/ivv-tiger-sp500-comparison/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1530": {
+   "url": "https://ondo99.com/2026/12/17/etf-compare-498410-jepi/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1247": {
+   "url": "https://ondo99.com/2026/12/16/kodex-200-target-weekly-covered-call-analysis/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1538": {
+   "url": "https://ondo99.com/en/2026/12/16/sk-hynix-company-overview-revenue-drawdown-dividends/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
   "1509": {
    "url": "https://ondo99.com/2026/12/15/taiwan-stock-etf-market-guide/",
    "verdict": "NEUTRAL",
@@ -46,7 +94,7 @@
   "1475": {
    "url": "https://ondo99.com/en/2026/12/13/fear-greed-index-24-vix-23-2-etf-indicators/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -54,7 +102,7 @@
   "1363": {
    "url": "https://ondo99.com/2026/12/13/market-sentiment-etf-strategy/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -62,7 +110,7 @@
   "1345": {
    "url": "https://ondo99.com/en/2026/12/11/us-10-year-yield-4-9-bond-etf-growth-etf-reaction/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -70,7 +118,7 @@
   "1325": {
    "url": "https://ondo99.com/2026/12/11/interest-rate-change-bond-growth-etf/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -102,7 +150,7 @@
   "1264": {
    "url": "https://ondo99.com/en/2026/12/08/korean-semiconductor-etfs-395160-0182r0-475300-compared/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -158,7 +206,7 @@
   "1136": {
    "url": "https://ondo99.com/2026/12/02/etf-comparison-395160-0182r0-475300/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -318,7 +366,7 @@
   "900": {
    "url": "https://ondo99.com/en/2026/11/22/dividend-growth-vs-yield-dividend-etf/",
    "verdict": "NEUTRAL",
-   "state": "Discovered - currently not indexed",
+   "state": "URL is unknown to Google",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -342,10 +390,10 @@
   "768": {
    "url": "https://ondo99.com/2026/11/21/apple-company-overview-revenue-mdd-dividend-etf/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
-   "last_crawl": null,
-   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
-   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+   "state": "Crawled - currently not indexed",
+   "last_crawl": "2026-12-17T00:48:28Z",
+   "fetch": "SUCCESSFUL",
+   "robots": "ALLOWED"
   },
   "781": {
    "url": "https://ondo99.com/en/2026/11/21/lump-sum-vs-dca-real-prices-2021-2026/",
