@@ -3,13 +3,6 @@
  "status": "publish",
  "model": "gemini-3.6-flash",
  "log": "20-guide-dca-vs-lump.json",
- "issues": [
-  {
-   "severity": "중요",
-   "quote": "고점에서 바닥까지의 낙폭으로 버틸 수 있는지를 따지는 방법은 최대 낙폭(MDD) 글[링크]에서 다뤘습니다.",
-   "problem": "용어 풀이가 지정된 '최대 낙폭(MDD)'이 본문에 처음 나타났으나 자료의 용어 풀이대로 괄호나 문장으로 뜻을 설명하지 않았습니다.",
-   "fix": "'최대 낙폭(MDD, 가장 높았던 값에서 가장 낮았던 값까지 떨어진 비율)'과 같이 용어가 처음 등장할 때 의미를 풀어서 써주세요."
-  }
- ],
+ "issues": [],
  "patch_applied": true
 }
