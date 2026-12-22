@@ -1183,6 +1183,24 @@
     "ko": "Shin Yun-bok의 작품 「Hyewon-Hyugidappung」(Unknown date). 위키미디어 공용 자료.",
     "en": "“Hyewon-Hyugidappung” (Unknown date) by Shin Yun-bok. From Wikimedia Commons."
    }
+  },
+  {
+   "file": "korea/cma-157107.jpg",
+   "crop": [
+    0.472,
+    0.0,
+    1.0,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1993.239",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.233,
+   "credit": "작자 미상, Hunting Scene (1800s) · CC0",
+   "about": {
+    "ko": "작자 미상의 작품 「Hunting Scene」(1800s). 클리블랜드 미술관 소장 자료.",
+    "en": "“Hunting Scene” (1800s) by 작자 미상. From the Cleveland Museum of Art."
+   }
   }
  ],
  "japan": [
