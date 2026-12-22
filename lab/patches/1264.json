@@ -1,0 +1,7 @@
+[
+ {
+  "old": "the price of 395160 changed by +0.1%",
+  "new": "395160 returned +0.1% with distributions reinvested",
+  "why": "12-22 주간 QA: 이 기간 숫자는 분배금 재투자 계산인데 '가격 변화'라고 적힘(L34) - 숫자는 그대로"
+ }
+]
