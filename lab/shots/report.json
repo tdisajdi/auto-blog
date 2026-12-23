@@ -1,13 +1,18 @@
 {
  "home-desk": {
   "overflow": 0,
-  "lowContrast": [],
+  "lowContrast": [
+   [
+    "코스피",
+    4.3
+   ]
+  ],
   "card": [
    [
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_25703261.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_69725286.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -30,22 +35,22 @@
    [
     "DIV.wp-block-post-date",
     31,
-    "2.17188px",
+    "0px",
     ""
    ],
    [
     "li-top",
-    1433,
+    1576,
     "0px"
    ],
    [
     "li-top",
-    1433,
+    1576,
     "0px"
    ],
    [
     "li-top",
-    1433,
+    1576,
     "0px"
    ]
   ]
@@ -58,7 +63,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_25703261.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_69725286.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -81,7 +86,7 @@
    [
     "DIV.wp-block-post-date",
     34,
-    "2.17188px",
+    "0px",
     ""
    ],
    [
@@ -109,7 +114,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_25703261.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_69725286.png?resize=1024%2C576&ssl=1 | true | 999 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -132,7 +137,7 @@
    [
     "DIV.wp-block-post-date",
     34,
-    "2.17188px",
+    "0px",
     ""
    ],
    [
@@ -168,7 +173,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_25703261.png?w=1200&ssl=1 | true | 1200 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_69725286.png?w=1200&ssl=1 | true | 1200 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -191,7 +196,7 @@
    [
     "DIV.wp-block-post-date",
     31,
-    "2.17188px",
+    "0px",
     ""
    ],
    [
@@ -231,7 +236,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65355231.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_97230375.png?resize=1024%2C576&ssl=1 | true | 919 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -247,29 +252,29 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    120,
+    96,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "0px",
+    "23.9219px",
     ""
    ],
    [
     "li-top",
-    1365,
+    1308,
     "0px"
    ],
    [
     "li-top",
-    1365,
+    1308,
     "0px"
    ],
    [
     "li-top",
-    1365,
+    1308,
     "0px"
    ]
   ]
@@ -291,7 +296,7 @@
     "FIGURE.wp-block-post-featured-image",
     273,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65355231.png?w=1200&ssl=1 | true | 1200 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_97230375.png?w=1200&ssl=1 | true | 1200 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -307,14 +312,14 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    120,
+    96,
     "0px",
     ""
    ],
    [
     "DIV.wp-block-post-date",
     31,
-    "0px",
+    "23.9219px",
     ""
    ],
    [
@@ -396,19 +401,19 @@
   "overflow": 0,
   "lowContrast": [
    [
-    "−10.6%",
+    "−6.0%",
     4.3
    ],
    [
-    "−18.9%",
+    "−14.8%",
     4.3
    ],
    [
-    "−43.7%",
+    "−42.7%",
     4.3
    ],
    [
-    "−6.1%",
+    "−4.9%",
     4.3
    ],
    [
@@ -516,13 +521,18 @@
  },
  "home-mobile": {
   "overflow": 0,
-  "lowContrast": [],
+  "lowContrast": [
+   [
+    "코스피",
+    4.3
+   ]
+  ],
   "card": [
    [
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_25703261.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_69725286.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -538,7 +548,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    120,
     "0px",
     ""
    ],
@@ -550,17 +560,17 @@
    ],
    [
     "li-top",
-    1775,
+    1672,
     "0px"
    ],
    [
     "li-top",
-    2294,
+    2215,
     "0px"
    ],
    [
     "li-top",
-    2840,
+    2759,
     "0px"
    ]
   ]
@@ -573,7 +583,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_25703261.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_69725286.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -589,7 +599,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    120,
     "0px",
     ""
    ],
@@ -606,12 +616,12 @@
    ],
    [
     "li-top",
-    1045,
+    1069,
     "0px"
    ],
    [
     "li-top",
-    1597,
+    1619,
     "0px"
    ]
   ]
@@ -624,7 +634,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_25703261.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_69725286.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -640,7 +650,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    120,
     "0px",
     ""
    ],
@@ -657,12 +667,12 @@
    ],
    [
     "li-top",
-    1073,
+    1097,
     "0px"
    ],
    [
     "li-top",
-    1625,
+    1647,
     "0px"
    ]
   ]
@@ -683,7 +693,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_25703261.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_69725286.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -699,7 +709,7 @@
    ],
    [
     "DIV.wp-block-post-excerpt",
-    96,
+    120,
     "0px",
     ""
    ],
@@ -716,12 +726,12 @@
    ],
    [
     "li-top",
-    912,
+    936,
     "0px"
    ],
    [
     "li-top",
-    1458,
+    1479,
     "0px"
    ]
   ]
@@ -746,7 +756,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65355231.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_97230375.png?resize=1024%2C576&ssl=1 | true | 853 | lazy"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -756,7 +766,7 @@
    ],
    [
     "H3.wp-block-post-title",
-    78,
+    104,
     "6px",
     ""
    ],
@@ -774,17 +784,17 @@
    ],
    [
     "li-top",
-    1575,
+    1255,
     "0px"
    ],
    [
     "li-top",
-    2144,
+    1851,
     "0px"
    ],
    [
     "li-top",
-    2714,
+    2420,
     "0px"
    ]
   ]
@@ -806,7 +816,7 @@
     "FIGURE.wp-block-post-featured-image",
     254,
     "0px",
-    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_65355231.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
+    "https://i0.wp.com/ondo99.com/wp-content/uploads/2026/12/cover_art_97230375.png?resize=1024%2C576&ssl=1 | true | 390 | auto"
    ],
    [
     "DIV.taxonomy-category.wp-block-post-terms",
@@ -816,7 +826,7 @@
    ],
    [
     "H3.wp-block-post-title",
-    78,
+    104,
     "6px",
     ""
    ],
@@ -839,12 +849,12 @@
    ],
    [
     "li-top",
-    935,
+    961,
     "0px"
    ],
    [
     "li-top",
-    1504,
+    1530,
     "0px"
    ]
   ]
@@ -911,19 +921,19 @@
   "overflow": 0,
   "lowContrast": [
    [
-    "−10.6%",
+    "−6.0%",
     4.3
    ],
    [
-    "−18.9%",
+    "−14.8%",
     4.3
    ],
    [
-    "−43.7%",
+    "−42.7%",
     4.3
    ],
    [
-    "−6.1%",
+    "−4.9%",
     4.3
    ],
    [
