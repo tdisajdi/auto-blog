@@ -1,7 +1,7 @@
 {
  "post": "852",
  "status": "publish",
- "model": "gemini-3.6-flash",
+ "model": "gemini-3.5-flash",
  "log": "22-guide-tax-accounts-2.json",
  "issues": [],
  "patch_applied": true
