@@ -45,10 +45,10 @@ def main(codes):
     import yfinance as yf
     if codes and codes[0] == "audit":
         return audit(codes[1:])
-    if codes and codes[0] == "returns":      # kr-adjust:returns,395160@2026-12-01,...
+    if codes and codes[0] == "returns":      # kr-adjust:returns,395160=2026-12-01,...
         from ondo import kr_prices
         for x in codes[1:]:
-            c, day = x.split("@")
+            c, day = x.split("=")
             d, old, new = returns_at(kr_prices.load(c)["Close"], day)
             print(f"[{c}] {d} " + " · ".join(f"{k} {'-' if old[k] is None else f'{old[k]:+.2f}'} → {'-' if new[k] is None else f'{new[k]:+.2f}'}" for k in old))
         return 0

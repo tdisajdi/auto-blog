@@ -45,3 +45,12 @@ def test_returns_at_old_vs_calendar():
     e = c[:"2026-12-04"]
     assert abs(old["1년"] - (e.iloc[-1] / e.iloc[-251] - 1) * 100) < 1e-9
     assert abs(new["1년"] - (e.iloc[-1] / c["2025-12-04"] - 1) * 100) < 1e-9 and new["연평균"] > 0
+
+
+def test_returns_route_args(monkeypatch, capsys):
+    """12-23: '@'가 look.py 글자 거르기에서 빠져 실행이 실패 → 실제 입력 길로 시험."""
+    import look
+    ix = pd.bdate_range("2021-01-01", "2026-12-22")
+    monkeypatch.setattr(kr_prices, "load", lambda c, start=None: pd.DataFrame({"Close": range(100, 100 + len(ix))}, index=ix))
+    assert look.main("kr-adjust:returns,395160=2026-12-01") == 0
+    assert "[395160] 2026-12-01 1개월" in capsys.readouterr().out
