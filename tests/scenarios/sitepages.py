@@ -83,6 +83,8 @@ class SR:
     def post(s, url, data=None, **k): s.posted.append(data); return R(200, {"ID": 353, "status": s.st})
 sr = SR("publish"); ok, msg = up.refresh_page({"slug": "ondo-board", "html": "<p>새 숫자</p>"}, sr)
 assert ok and sr.posted == [{"content": "<p>새 숫자</p>"}], (msg, sr.posted)
+sr = SR("publish"); ok, msg = up.refresh_page({"slug": "sp500-etf-compare", "title": "새 제목", "html": "x", "retitle": True}, sr)   # 12-23 비교표 제목
+assert ok and sr.posted == [{"content": "x", "title": "새 제목"}], (msg, sr.posted)
 sr = SR(None); ok, msg = up.refresh_page({"slug": "ondo-board", "html": "x"}, sr)
 assert not ok and sr.posted == [], msg
 print("board refresh ok")

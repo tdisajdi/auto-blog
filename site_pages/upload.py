@@ -33,7 +33,7 @@ def load_pages(include_en=False):
 
 def refresh_page(page, session=None):
     """이미 있는 페이지의 본문만 새로 바꾼다(공개 여부·제목·주소는 그대로). 없으면 아무것도 안 함.
-    온도판(ondo-board) 매일 숫자 갱신 전용(11-12) - 공개 페이지라도 본문 숫자만 바뀜."""
+    온도판(ondo-board) 매일 숫자 갱신 전용(11-12) - 공개 페이지라도 본문 숫자만 바뀜. retitle이 있으면 제목도(12-23 비교표)."""
     if _amp_in_script(page.get("html")):
         return False, f"{page['slug']}: 스크립트에 & 글자 - 워드프레스가 &#038;로 바꿔 깨짐(12-11 연표)"
     import requests
@@ -45,7 +45,8 @@ def refresh_page(page, session=None):
     if r.status_code != 200 or (r.json() or {}).get("type") != "page":
         return False, f"{page['slug']}: 페이지가 없어 갱신 안 함"
     j = r.json()
-    r2 = s.post(base + str(j["ID"]), headers=h, data={"content": page["html"], **({"excerpt": page["excerpt"]} if page.get("excerpt") else {})}, timeout=60)
+    r2 = s.post(base + str(j["ID"]), headers=h, data={"content": page["html"], **({"excerpt": page["excerpt"]} if page.get("excerpt") else {}),
+                                                        **({"title": page["title"]} if page.get("retitle") else {})}, timeout=60)
     if r2.status_code != 200:
         return False, f"{page['slug']}: 갱신 실패 {r2.status_code} {r2.text[:160]}"
     after = (r2.json() or {}).get("status")
