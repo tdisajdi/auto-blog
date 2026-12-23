@@ -28,3 +28,14 @@ def test_no_dividend_record():
     assert "자료에 지급 기록 없음" in f({"385720.KS": dict(base)}, [])
     h = f({"385720.KS": dict(base, **{"yield": "2.00%"})}, [])
     assert "자료에 지급 기록 없음" not in h and "약 100만원" in h
+
+
+def test_holdings_named_for_each_etf():
+    """12-23 1698: 비교 글에서 보유 종목 표가 첫 ETF 것만 이름 없이 나와 세 ETF 것처럼 쓰임 → ETF마다 이름과 함께."""
+    f = _func("_add_sector_deep_analysis")
+    h = [{"symbol": "005380", "name": "현대차", "weight": 15.56}]
+    g = [{"symbol": "000270", "name": "기아", "weight": 24.9}]
+    out = f({"091180.KS": {"name": "KODEX 자동차", "fx_exposure": "없음", "top_holdings": h},
+             "138540.KS": {"name": "TIGER 현대차그룹플러스", "fx_exposure": "없음", "top_holdings": g}}, {"usd_krw": "1,341원"})
+    assert "KODEX 자동차(091180) 상위 5대" in out and "TIGER 현대차그룹플러스(138540) 상위 5대" in out
+    assert out.index("현대차</strong>") < out.index("138540") < out.index("기아</strong>")

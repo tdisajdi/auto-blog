@@ -79,6 +79,7 @@ def _clean_artist(a):
 def describe(c):
     """박물관 정보만으로 credit·about(지어낸 묘사 없음)."""
     artist = _clean_artist(c.get("artist"))
+    artist_en = "an unknown artist" if artist == "작자 미상" else artist   # 12-23: 영어 설명에 '작자 미상'이 섞였음
     title = re.sub(r"\s+", " ", str(c.get("title") or "Untitled")).strip()[:90]
     date = re.sub(r"\s+", " ", str(c.get("date") or "")).strip()[:30]
     if re.match(r"(before|after|by)\b", date, re.I):   # 박물관 정리 연도('before 1956' = 소장 등록)라 제작 연도로 오해됨 → 뺌
@@ -93,7 +94,7 @@ def describe(c):
         "credit": f"{artist}, {title} {when} · {short}".replace("  ", " "),
         "about": {"ko": f"{artist}의 작품 「{title}」{when}. {where[0]} 소장 자료." if where[0] != "위키미디어 공용"
                   else f"{artist}의 작품 「{title}」{when}. 위키미디어 공용 자료.",
-                  "en": f"“{title}” {when} by {artist}. From {where[1]}.".replace("  ", " ")},
+                  "en": f"“{title}” {when} by {artist_en}. From {where[1]}.".replace("  ", " ")},
     }
 
 
