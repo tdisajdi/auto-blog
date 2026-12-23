@@ -27,6 +27,7 @@ POOL = os.path.join(ROOT, "lab", "art", "pool")
 BAN = re.compile(r"\b(nude|nudes|naked|nudity|bather|bathers|bathing|odalisque|venus|leda|susanna|"
                  r"battle|war|warrior|massacre|martyr|martyrdom|execution|executed|murder|slaughter|decapitat\w*|"
                  r"behead\w*|severed|corpse|dead|death|dying|suicide|torture|wounded|blood|killing|combat|fight\w*|"
+                 r"dano\w*|portraits?|"   # 12-23: 단오풍정(목욕 장면) 두 장이 후보에 있었음, 초상은 정사각으로 자르면 머리가 잘림(소년 초상 12-13·스님 12-23)
                  r"boxing|boxer\w*|prize ?fight\w*|stag at sharkey\w*)\b", re.I)
 MIN_SCORE = 0.7          # art_pool.score 점수(채도/60 + 꽉 참). 12-01: 사람이 고른 그림 최저 0.75 → 0.9는 너무 높아 미국 새 그림 0장
 MAX_DOWNLOADS = 14       # 한 번 찾을 때 받아 볼 그림 수 한도(시간·예의)
