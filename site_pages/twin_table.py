@@ -180,7 +180,8 @@ def main(mode="preview"):
         out.append(f"<!-- {slug} -->\n{h}")
         if mode in ("draft", "publish"):
             from site_pages.upload import upsert_page, refresh_page
-            page = {"slug": slug, "title": f"{label} ETF 비교: 국내 상장 {len(rows)}개 총보수·거래대금·괴리율", "html": h}
+            # 12-23: 개수를 제목에 넣으면 매주 표만 바뀌어 어긋남(S&P500 제목 12개·본문 9개) → 제목엔 개수 없음
+            page = {"slug": slug, "title": f"{label} ETF 비교: 국내 상장 ETF 총보수·거래대금·괴리율", "html": h, "retitle": True}
             ok, msg = upsert_page(page, mode)
             if not ok and "이미 있어 건드리지 않음" in msg:
                 ok, msg = refresh_page(page)
