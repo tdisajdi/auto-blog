@@ -38,14 +38,25 @@ def _md(d):
     return d[5:]
 
 
+def _when(days, now=None):
+    """[(이름, 날짜)] → '12-22 종가'. 시장마다 마지막 거래일이 다르면 따로 적고, 한국 장이 안 끝난 오늘 값은 '장중'(손으로 낮에 갱신할 때)."""
+    if not days:
+        return ""
+    now = now or datetime.now(timezone(timedelta(hours=9)))
+    lab = lambda d: _md(d) + (" 장중" if d == f"{now:%Y-%m-%d}" and (now.hour, now.minute) < (15, 40) else " 종가")
+    if len({d for _, d in days}) == 1:
+        return lab(days[0][1])
+    return " · ".join(f"{e(n)} {lab(d)}" for n, d in days)
+
+
 def temps(heat, today):
     """[(이름, 온도, 말)], 날짜 - 체온계 자료(lab/heat.json)의 코스피·S&P 500."""
     d = heat.get("data") or heat
     w = {x["t"]: x for x in d.get("world", [])}
     out = [(nm, w[t]["temp"], w[t]["date"]) for t, nm in (("^KS11", "코스피"), ("^GSPC", "S&P 500")) if t in w]
     if len(out) < 2 or not all(_fresh(x[2], today, CLOSE_DAYS) for x in out):
-        return [], ""
-    return [(n, t, WORD[min(4, int(t // 20))]) for n, t, _ in out], max(x[2] for x in out)
+        return [], []
+    return [(n, t, WORD[min(4, int(t // 20))]) for n, t, _ in out], [(x[0], x[2]) for x in out]
 
 
 def drops(heat, t8, today):
@@ -54,10 +65,10 @@ def drops(heat, t8, today):
     for t, k, nm in (("^KS11", "kospi", "코스피"), ("^GSPC", "spx", "S&P 500")):
         days, n = (det.get(t) or {}).get("days") or [], now.get(k)
         if not days or not n or not _fresh(days[-1][0], today, CLOSE_DAYS):
-            return [], ""
+            return [], []
         top = max([(n["high"], n["high_date"])] + [(x[2], x[0]) for x in days])
         out.append((nm, round((days[-1][2] / top[0] - 1) * 100, 1), top[1], days[-1][0]))
-    return [x[:3] for x in out], max(x[3] for x in out)
+    return [x[:3] for x in out], [(x[0], x[3]) for x in out]
 
 
 def board(items, today):
@@ -115,7 +126,7 @@ def _row(name, q, url="", num="", links=(), cls=""):
     return f'<li{" class=" + chr(34) + cls + chr(34) if cls else ""}>{nm}<span class="hd-rq">{e(q)}</span>{lk}{em}{go}</li>'
 
 
-def render(items=None, today=None, heat=None):
+def render(items=None, today=None, heat=None, now=None):
     """items: 온도판 자료. None이면 온도판 숫자 없이."""
     from site_pages import data_hub as dh
     if today is None:
@@ -136,9 +147,9 @@ def render(items=None, today=None, heat=None):
         ko_b = _bars([("원/달러", f"{fx[0]:,.1f}원", fx[1]), ("미국 10년물", f"{tn[0]:.3f}%", tn[1]), ("금", f"{au[0]:,.0f}달러", au[1])])
         en_b = _bars([("USD/KRW", f"{fx[0]:,.1f}", fx[1]), ("US 10Y", f"{tn[0]:.3f}%", tn[1]), ("Gold", f"${au[0]:,.0f}", au[1])])
     t = f"{today:%m-%d}"
-    big = [_card("/market-heat-index/", "시장 체온계", "HEAT", "코스피·S&P 500은 지금 과열일까, 얼어붙었을까?", chips, f"{_md(tp_d)} 종가"),
+    big = [_card("/market-heat-index/", "시장 체온계", "HEAT", "코스피·S&P 500은 지금 과열일까, 얼어붙었을까?", chips, _when(tp_d, now)),
            _card("/ondo-board/", "온도판", "BOARD", "환율·금리·금은 지난 1년 범위 중 어디쯤인가?", ko_b, f"{t} 아침"),
-           _card("/market-events-timeline/", "증시 폭락·급등 연표", "TIMELINE", "큰 폭락 뒤 되찾는 데 얼마나 걸렸나?", dds, f"{_md(dd_d)} 종가")]
+           _card("/market-events-timeline/", "증시 폭락·급등 연표", "TIMELINE", "큰 폭락 뒤 되찾는 데 얼마나 걸렸나?", dds, _when(dd_d, now))]
     rows = [_row("증시 폭락·급등 연표", "큰 폭락 뒤 되찾는 데 얼마나 걸렸나", "/market-events-timeline/",
                  f"코스피 고점 대비 {neg(dd[0][1])}" if dd else "", cls="hd-monly"),
             _row("같은 지수 ETF 비교표", "보수·괴리율·거래대금을 한 표로", num=f.get("twin", ""), links=[(a, f"/{s}-etf-compare/") for a, s in TWINS]),
