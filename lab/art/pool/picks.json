@@ -1201,6 +1201,24 @@
     "ko": "작자 미상의 작품 「Hunting Scene」(1800s). 클리블랜드 미술관 소장 자료.",
     "en": "“Hunting Scene” (1800s) by an unknown artist. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "korea/cma-155431.jpg",
+   "crop": [
+    0.0,
+    0.283,
+    1.0,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/1990.16",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.208,
+   "credit": "작자 미상, Portrait of the Great Master Yeongwoldang Eungjin (1700s) · CC0",
+   "about": {
+    "ko": "작자 미상의 작품 「Portrait of the Great Master Yeongwoldang Eungjin」(1700s). 클리블랜드 미술관 소장 자료.",
+    "en": "“Portrait of the Great Master Yeongwoldang Eungjin” (1700s) by an unknown artist. From the Cleveland Museum of Art."
+   }
   }
  ],
  "japan": [
