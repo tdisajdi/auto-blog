@@ -188,7 +188,7 @@ def ticker_facts(ticker, d, ea, today_label):
              _line("상품 분류(기초지수·이름으로 본 것)", "초단기 금리 연동(파킹형). 담는 자산(채권·예금 종류, 만기)과 금리 반영 방식은 이 자료에 없음"
                    if re.search(r"CD.{0,3}금리|KOFR|SOFR|머니마켓|MMF|단기금리|초단기", f"{d.get('name') or ''} {d.get('index') or ''}", re.I) else None),
              _line("순자산(규모)", d.get("aum_str")),
-             _line(f"기간별 수익률({today_label} 기준, 배당(분배금) 재투자 기준)", rets or None),
+             _line(f"기간별 수익률({d.get('price_date') or today_label} 기준, 배당(분배금) 재투자 기준)", rets or None),
              _line(cagr_label(d), f"{cagr * 100:.1f}%" if isinstance(cagr, (int, float)) else None),
              _line(f"최대 낙폭({_mdd_window(d)}, 고점 대비 가장 크게 떨어진 정도)", d.get("mdd")),
              _line("최대 낙폭의 경과(코드 계산 - 장기 보유 판단 기준)", _mdd_story(d.get("mdd_detail"))),

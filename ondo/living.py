@@ -47,7 +47,7 @@ def parse_facts(facts):
     for i in range(1, len(blocks) - 1, 2):
         t, b = blocks[i], blocks[i + 1].split("\n\n[")[0]
         g = lambda p: (re.search(p, b) or [None, None])[1]
-        ret = re.search(r"기간별 가격 수익률\(([^)]*)\)[^\n]*?1년 ([+-]?\d+\.\d+)%", b)
+        ret = re.search(r"기간별 (?:가격 )?수익률\(([^)]*)\)[^\n]*?1년 ([+-]?\d+\.\d+)%", b)
         aum = g(r"순자산\(규모\): (?:약 )?([^\n(]+)")
         tick[t] = {"basis": "price" if (ret and "배당 제외" in ret.group(1)) else "total",
                    "chg1y": f"{_num(ret.group(2)):+.2f}%" if ret else None,

@@ -560,6 +560,7 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
     div_cycle = "정보 없음"
     expense_ratio = "N/A"
     kr_index = None
+    price_date = None
     kr_info = {}
     calculated_div_growth = None
     top_holdings = []
@@ -584,7 +585,8 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
             df = kr_prices.load(raw_code)
             if not df.empty:
                 current_price = float(df['Close'].iloc[-1])
-                
+                price_date = f"{df.index[-1]:%Y년 %m월 %d일}"   # 12-23: 글 쓴 날이 아니라 실제 종가 날짜를 자료에 적음
+
                 # 12-02: 상장이 기간보다 짧으면 None(0.0이면 '1년 +0.00%'로 나감 - 1136 0182R0)
                 for _name, _m in (("1개월", 1), ("3개월", 3), ("6개월", 6), ("1년", 12)):
                     returns[_name] = kr_prices.change(df['Close'], _m)
@@ -807,7 +809,7 @@ def get_etf_real_data(ticker_symbol, driver, macro_data):
 
     result = {
         "name": short_name, "currency": currency,
-        "yield": calculated_yield, "returns": returns, "mdd": mdd_val, "mdd_detail": mdd_detail,
+        "yield": calculated_yield, "returns": returns, "price_date": price_date, "mdd": mdd_val, "mdd_detail": mdd_detail,
         "div_cycle": div_cycle, "expense_ratio": expense_ratio,
         "top_holdings": top_holdings,
         "earnings_info": earnings_info,
