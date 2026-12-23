@@ -3,6 +3,13 @@
  "status": "draft",
  "model": "gemini-3.6-flash",
  "log": "23-comparison-091180-138540-466930-2.json",
- "issues": [],
+ "issues": [
+  {
+   "severity": "사소",
+   "quote": "TIGER 현대차그룹플러스의 연 운용보수는 0.15%로, 0.45%인 다른 두 ETF보다 0.30%p 낮습니다.",
+   "problem": "'운용보수' 용어가 본문에 처음 나왔으나 지정된 용어 풀이가 누락되어 있습니다.",
+   "fix": "운용보수 뒤에 괄호로 'ETF 운용사가 매년 자산에서 떼어 가는 비용(자산 대비 %)'이라는 용어 풀이를 덧붙이세요."
+  }
+ ],
  "patch_applied": true
 }
