@@ -39,6 +39,14 @@ def test_stale_or_missing_hides_numbers_only():
         assert h.count("is-nonum") == 4 and "시장 체온계" in h and "ONDO Board" in h
 
 
+def test_date_label():
+    from datetime import datetime
+    a, b = datetime(2026, 12, 23, 14, 0), datetime(2026, 12, 23, 15, 45)
+    assert hd._when([("코스피", "2026-12-22"), ("S&P 500", "2026-12-22")], a) == "12-22 종가"
+    mix = [("코스피", "2026-12-23"), ("S&P 500", "2026-12-22")]
+    assert hd._when(mix, a) == "코스피 12-23 장중 · S&amp;P 500 12-22 종가" and hd._when(mix, b).startswith("코스피 12-23 종가")
+
+
 def test_links_every_data_page():
     from site_pages import data_hub as dh
     h = hd.render(None, DAY, {})
