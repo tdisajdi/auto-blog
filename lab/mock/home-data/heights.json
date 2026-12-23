@@ -1,0 +1,72 @@
+{
+ "now-ko-pc": {
+  "latest": 1313,
+  "data": null,
+  "dataH": null,
+  "ov": 0,
+  "H": 3131
+ },
+ "A-ko-pc": {
+  "latest": 1868,
+  "data": 1138,
+  "dataH": 730,
+  "ov": 0,
+  "H": 3685
+ },
+ "B-ko-pc": {
+  "latest": 1455,
+  "data": 725,
+  "dataH": 730,
+  "ov": 0,
+  "H": 3685
+ },
+ "B-en-pc": {
+  "latest": 1187,
+  "data": 725,
+  "dataH": 462,
+  "ov": 0,
+  "H": 3384
+ },
+ "C-ko-pc": {
+  "latest": 1351,
+  "data": null,
+  "dataH": null,
+  "ov": 0,
+  "H": 3169
+ },
+ "now-ko-m": {
+  "latest": 1625,
+  "data": null,
+  "dataH": null,
+  "ov": 0,
+  "H": 5891
+ },
+ "A-ko-m": {
+  "latest": 1999,
+  "data": 1150,
+  "dataH": 849,
+  "ov": 0,
+  "H": 6264
+ },
+ "B-ko-m": {
+  "latest": 1520,
+  "data": 672,
+  "dataH": 849,
+  "ov": 0,
+  "H": 6264
+ },
+ "B-en-m": {
+  "latest": 1072,
+  "data": 696,
+  "dataH": 376,
+  "ov": 0,
+  "H": 5807
+ },
+ "C-ko-m": {
+  "latest": 1663,
+  "data": null,
+  "dataH": null,
+  "ov": 0,
+  "H": 5929
+ }
+}
