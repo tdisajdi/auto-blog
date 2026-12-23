@@ -1203,21 +1203,19 @@
    }
   },
   {
-   "file": "korea/cma-155431.jpg",
+   "file": "korea/commons-2802809.jpg",
    "crop": [
     0.0,
-    0.283,
-    1.0,
+    0.0,
+    0.84,
     1.0
    ],
-   "url": "https://clevelandart.org/art/1990.16",
-   "license": "CC0 (Cleveland Museum of Art)",
-   "auto": true,
-   "score": 1.208,
-   "credit": "작자 미상, Portrait of the Great Master Yeongwoldang Eungjin (1700s) · CC0",
+   "credit": "신윤복, 문종심사 (조선 후기) · 퍼블릭 도메인",
+   "url": "https://commons.wikimedia.org/wiki/File:Hyewon-Munjong.simsa.jpg",
+   "license": "public domain (Wikimedia Commons)",
    "about": {
-    "ko": "작자 미상의 작품 「Portrait of the Great Master Yeongwoldang Eungjin」(1700s). 클리블랜드 미술관 소장 자료.",
-    "en": "“Portrait of the Great Master Yeongwoldang Eungjin” (1700s) by an unknown artist. From the Cleveland Museum of Art."
+    "ko": "조선 후기 화가 신윤복의 그림 '문종심사'. 말을 탄 여인이 숲길을 지나가는 장면.",
+    "en": "'Munjong simsa' by late Joseon painter Shin Yun-bok: a woman on horseback on a wooded path."
    }
   }
  ],
