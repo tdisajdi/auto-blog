@@ -93,7 +93,7 @@ def render():
             '</div>\n<!-- /wp:html -->')
 
 
-def main(mode="preview"):
+def main(mode="preview", items=None):
     if mode != "preview" and not os.path.exists(os.path.join(ROOT, "lab", "heat.json")):   # 체온 숫자(따로 실행할 때)
         sys.path.insert(0, ROOT)
         from ondo import heat_page
@@ -110,6 +110,13 @@ def main(mode="preview"):
         ok, m2 = upload.refresh_page(pg)
         msg += " / " + m2
     print(("✅ " if ok else "❌ ") + msg)
+    if mode == "refresh":      # 12-23 첫 화면 '직접 재는 숫자'도 같은 숫자로(실패해도 이 페이지 갱신은 그대로)
+        try:
+            sys.path.insert(0, ROOT)
+            from site_pages import home_data
+            home_data.refresh(items)
+        except Exception as ex:
+            print("❌ 첫 화면 자료 묶음 건너뜀:", type(ex).__name__, str(ex)[:160])
     return 0 if ok else 1
 
 

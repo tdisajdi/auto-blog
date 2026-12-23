@@ -169,6 +169,9 @@ def glossary_json():
 def fill(content):
     from site_pages import mascot   # 11-24 바닥글 위 걷는 캐릭터·404 캐릭터
     content = content.replace("{{MASCOT_STRIP}}", mascot.strip_html()).replace("{{MASCOT_404}}", mascot.not_found_html())
+    if "{{HOME_DATA}}" in content:      # 12-23 첫 화면 자료 묶음(매일 바뀌는 동기화 블록)
+        from site_pages import home_data
+        content = content.replace("{{HOME_DATA}}", home_data.slot())
     content = content.replace("{{ICON_JS}}", icon_js()).replace("{{GLOSSARY_JSON}}", glossary_json())
     return hide_empty(board_links(content.replace("{{THERMO_INK}}", svg(True)).replace("{{THERMO}}", svg())))
 
