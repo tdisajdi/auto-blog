@@ -93,7 +93,7 @@ def describe(c):
         "credit": f"{artist}, {title} {when} · {short}".replace("  ", " "),
         "about": {"ko": f"{artist}의 작품 「{title}」{when}. {where[0]} 소장 자료." if where[0] != "위키미디어 공용"
                   else f"{artist}의 작품 「{title}」{when}. 위키미디어 공용 자료.",
-                  "en": f"“{title}” {when} by {artist}. From {where[1]}.".replace("  ", " ")},
+                  "en": f"“{title}” {when} by {"an unknown artist" if artist == "작자 미상" else artist}. From {where[1]}.".replace("  ", " ")},
     }
 
 

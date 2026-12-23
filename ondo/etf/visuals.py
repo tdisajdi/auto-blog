@@ -254,9 +254,13 @@ def _add_sector_deep_analysis(etf_data_cache, macro_data):
 '''
 
     # 스크래핑한 실제 Top 5 표 삽입 (데이터가 있을 때만 노출)
-    top_holdings = primary_etf.get('top_holdings', [])
-    if top_holdings:
-        html += '<h4 style="margin:25px 0 10px 0; font-size:15px; color:#212529;">📦 상위 5대 보유 종목 (Top 5 Holdings)</h4>'
+    # 12-23 1698: 비교 글인데 첫 ETF 표만 이름 없이 나와, 작가가 세 ETF 모두의 보유 종목으로 씀 → ETF마다 이름을 붙여 모두
+    held = [(t, d) for t, d in etf_data_cache.items() if d.get('top_holdings')]
+    for t, d in held:
+        code = str(d.get('ticker') or t).replace(".KS", "").replace(".KQ", "").replace(".US", "")
+        name_ko = d.get('name') or ''
+        whose = f'{name_ko}({code}) ' if name_ko and name_ko != code else f'{code} '
+        html += f'<h4 style="margin:25px 0 10px 0; font-size:15px; color:#212529;">📦 {whose}상위 5대 보유 종목</h4>'
         html += '<div style="margin:10px 0; overflow-x:auto;">'
         html += '<table style="width:100%; border-collapse:collapse; font-size:13px; text-align:left; border:1px solid #dee2e6;">'
         html += '<tr style="background:#f1f3f5; border-bottom:2px solid #dee2e6;">'
@@ -264,20 +268,17 @@ def _add_sector_deep_analysis(etf_data_cache, macro_data):
         html += '<th style="padding:10px; border-right:1px solid #dee2e6;">종목명 (티커)</th>'
         html += '<th style="padding:10px; text-align:right;">비중</th>'
         html += '</tr>'
-        
-        for i, holding in enumerate(top_holdings[:5], 1):
+        for i, holding in enumerate(d['top_holdings'][:5], 1):
             symbol = holding.get("symbol", "")
             name = holding.get("name", "")
             weight = holding.get("weight", 0)
-            
             html += '<tr style="border-bottom:1px solid #e9ecef;">'
             html += f'<td style="padding:10px; border-right:1px solid #e9ecef; text-align:center; color:#868e96;">{i}</td>'
             html += f'<td style="padding:10px; border-right:1px solid #e9ecef;"><strong>{name}</strong> <span style="color:#666; font-size:11px;">({symbol})</span></td>'
             html += f'<td style="padding:10px; text-align:right; font-weight:bold; color:#1f3c88;">{weight:.2f}%</td>'
             html += '</tr>'
-            
         html += '</table></div><br>'
-    
+
     div_stability = primary_etf.get('dividend_stability_desc', '')
     if div_stability: html += f'<div style="margin:15px 0;padding:10px;background:#e8f5e8;border-left:4px solid #28a745;border-radius:4px;"><strong>💰 배당 안정성:</strong> {div_stability}</div>'
     
