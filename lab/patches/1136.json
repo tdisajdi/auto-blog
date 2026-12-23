@@ -123,72 +123,86 @@
  {
   "old": "1년 가격 수익률은 395160(KODEX AI반도체TOP2플러스)이 +87.22%, 475300(SOL 반도체전공정)이 +55.38%였습니다.",
   "new": "분배금을 다시 투자한 기준으로 1년 수익률은 395160(KODEX AI반도체TOP2플러스)이 +74.02%, 475300(SOL 반도체전공정)이 +40.59%였습니다.",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  },
  {
   "old": "최근 1년 가격 수익률과",
   "new": "최근 1년 수익률과",
-  "why": "12-23: 분배금 재투자 계산인데 '가격 변화'라고 적힘(L34) - 숫자는 그대로"
+  "why": "12-23: 분배금 재투자 계산인데 '가격 변화'라고 적힘(L34) - 숫자는 그대로",
+  "applied": true
  },
  {
   "old": "2026년 12월 02일 기준",
   "new": "2026년 12월 1일 기준",
   "why": "요약문 기준일도 자료 기준일로(본문은 12-02에 고침)",
-  "field": "excerpt"
+  "field": "excerpt",
+  "applied": true
  },
  {
   "old": "<td>-10.71%</td>",
   "new": "<td>-13.12%</td>",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  },
  {
   "old": "<td>-22.70%</td>",
   "new": "<td>-26.25%</td>",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  },
  {
   "old": "<td>-35.56%</td>",
   "new": "<td>-46.24%</td>",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  },
  {
   "old": "<td>+87.22%</td>",
   "new": "<td>+74.02%</td>",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  },
  {
   "old": "<td>-10.53%</td>",
   "new": "<td>-13.09%</td>",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  },
  {
   "old": "<td>-23.47%</td>",
   "new": "<td>-26.63%</td>",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  },
  {
   "old": "<td>-40.47%</td>",
   "new": "<td>-50.34%</td>",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  },
  {
   "old": "<td>-4.21%</td>",
   "new": "<td>-9.79%</td>",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  },
  {
   "old": "<td>-21.87%</td>",
   "new": "<td>-22.15%</td>",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  },
  {
   "old": "<td>-23.61%</td>",
   "new": "<td>-25.15%</td>",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  },
  {
   "old": "<td>+55.38%</td>",
   "new": "<td>+40.59%</td>",
-  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)"
+  "why": "12-23: 국내 ETF 기간 수익률을 거래일 수가 아니라 달력으로 다시 잼(kr-adjust:returns, 글 기준일 그대로)",
+  "applied": true
  }
 ]
