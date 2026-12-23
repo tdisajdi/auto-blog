@@ -1,0 +1,821 @@
+{
+ "article_type": "comparison",
+ "topic_id": "091180,138540,466930",
+ "title_seed": "KODEX 자동차(091180), TIGER 현대차그룹플러스(138540), SOL 자동차TOP3플러스(466930) 비교: 수익·낙폭·보수·세금을 같은 기준으로 보기",
+ "category": "etf",
+ "started_at": "2026-12-23T17:14:09",
+ "mode": "sections",
+ "calls": [
+  {
+   "step": "기획",
+   "model": "gemini-3.5-flash-lite",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.9,
+   "chars": 0
+  },
+  {
+   "step": "기획",
+   "model": "gemini-3.5-flash-lite",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 1.6,
+   "chars": 0
+  },
+  {
+   "step": "기획",
+   "model": "gemini-3.5-flash-lite",
+   "key": 4,
+   "status": "ok",
+   "reason": "",
+   "sec": 4.5,
+   "chars": 2734
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 3.5,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.8,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 7.1,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 4.4,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 6,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 3.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 4.5,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 8,
+   "status": "403",
+   "reason": "{   \"error\": {     \"code\": 403,     \"message\": \"The Gemini API free tier is not available for this project. To use the Gemini API, please set up billing to upgr",
+   "sec": 0.1,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 3.1,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.6-flash",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 7.1,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.5-flash",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 2.9,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.5-flash",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 12.8,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.5-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.8,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.5-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.6,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.5-flash",
+   "key": 6,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 10.6,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.5-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 5.9,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.5-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 4.4,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(한 번에)",
+   "model": "gemini-3.5-flash",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 8.9,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 7.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 6,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.2,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.7,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 6,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 1.4,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 6,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.4,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.4,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 6,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.2,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.6,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 23.0,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 6,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.4,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.5,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.4,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 6,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.5,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 6,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.4,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.5,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.6-flash",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 1,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 3,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 4,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 5,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 2.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 6,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 7,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 9,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 0.3,
+   "chars": 0
+  },
+  {
+   "step": "쓰기(도입)",
+   "model": "gemini-3.5-flash",
+   "key": 10,
+   "status": "503",
+   "reason": "{   \"error\": {     \"code\": 503,     \"message\": \"This model is currently experiencing high demand. Spikes in demand are usually temporary. Please try again later",
+   "sec": 12.1,
+   "chars": 0
+  }
+ ],
+ "steps": [
+  {
+   "step": "기획",
+   "at": "17:14:20",
+   "title": "KODEX 자동차·TIGER 현대차그룹플러스·SOL 자동차TOP3플러스 비교",
+   "sections": [
+    "세 자동차 ETF는 각각 무엇에 투자하고 성과는 어땠을까?",
+    "수익과 낙폭은 어떻게 달랐으며 위기 때 얼마나 떨어졌을까?",
+    "운용보수와 배당 차이 및 세금·계좌 조건은 어떻게 될까?"
+   ],
+   "visuals": [
+    "basic→섹션1",
+    "risk→섹션2",
+    "backtest→섹션3"
+   ],
+   "model": "gemini-3.5-flash-lite",
+   "angle": "두 선택지(또는 두 시기)를 나란히 놓고, 어떤 조건에"
+  },
+  {
+   "step": "쓰기 방식",
+   "at": "17:15:42",
+   "mode": "sections",
+   "reason": "한 번에 쓰기 실패: 답이 없음"
+  },
+  {
+   "step": "과부하 다시",
+   "at": "17:15:55",
+   "for_step": "쓰기(도입)",
+   "wait": 60
+  },
+  {
+   "step": "과부하 다시",
+   "at": "17:17:00",
+   "for_step": "쓰기(도입)",
+   "wait": 180
+  },
+  {
+   "step": "과부하 다시",
+   "at": "17:20:29",
+   "for_step": "쓰기(도입)",
+   "wait": 420
+  },
+  {
+   "step": "쓰기 실패",
+   "at": "17:27:48",
+   "part": "도입",
+   "reason": "답이 없음"
+  }
+ ],
+ "result": {
+  "reason": "섹션별 쓰기 실패(도입: 답이 없음)",
+  "status": "failed"
+ },
+ "facts": "[사실 자료 - 종목 데이터. 항목 이름표의 기간·단위·기준을 그대로 지켜서 쓰세요]\n\n[091180 - KODEX 자동차]\n- 상장: 국내 상장\n- 기초지수(운용사 공시 이름 그대로 - 지수의 운용 방식은 이 자료에 없음): KRX 자동차\n- 운용보수(연): 0.45%\n- 순자산(규모): 약 3,509억 원\n- 기간별 수익률(2026년 12월 23일 기준, 배당(분배금) 재투자 기준): 1개월 +28.28%, 3개월 +3.78%, 6개월 -15.19%, 1년 +8.65%\n- 최대 낙폭(최근 5년, 고점 대비 가장 크게 떨어진 정도): -50.87%\n- 최대 낙폭의 경과(코드 계산 - 장기 보유 판단 기준): 2026-06-01 고점에서 2026-11-23 바닥까지 -50.87%(약 175일 동안 하락), 아직 그 고점 가격을 되찾지 못함(지금 고점 대비 -36.98%). 배당(분배금) 재투자 기준(수정주가)\n- 최근 배당수익률(최근 1년 배당 ÷ 현재 가격): 3.18%\n- 환율 영향: 없음 (국내 상장, 국내 자산)\n- 계좌(이 글의 주제가 아니면 빠져도 누락 아님): 국내 상장 ETF라 ISA·연금저축·IRP 계좌로도 살 수 있음\n- 배당 세금 예시(코드 계산): 투자금 1억 원 × 배당수익률 3.18% = 연 배당 약 318만 원 → 세금 약 49만 원(배당소득세 15.4%)\n- 매매차익 세금: 국내 주식형 ETF라 매매차익은 비과세, 분배금(배당)만 배당소득세 15.4%\n- 금융소득종합과세: 이자·배당 등 금융소득이 한 해 2,000만 원을 넘으면 넘는 부분은 다른 소득과 합쳐 과세\n\n[138540 - TIGER 현대차그룹플러스]\n- 상장: 국내 상장\n- 기초지수(운용사 공시 이름 그대로 - 지수의 운용 방식은 이 자료에 없음): MKF 현대차그룹+ FW\n- 운용보수(연): 0.15%\n- 순자산(규모): 약 5,508억 원\n- 기간별 수익률(2026년 12월 23일 기준, 배당(분배금) 재투자 기준): 1개월 +29.14%, 3개월 -3.24%, 6개월 -18.72%, 1년 +9.25%\n- 최대 낙폭(최근 5년, 고점 대비 가장 크게 떨어진 정도): -53.86%\n- 최대 낙폭의 경과(코드 계산 - 장기 보유 판단 기준): 2026-06-01 고점에서 2026-11-23 바닥까지 -53.86%(약 175일 동안 하락), 아직 그 고점 가격을 되찾지 못함(지금 고점 대비 -40.41%). 배당(분배금) 재투자 기준(수정주가)\n- 최근 배당수익률(최근 1년 배당 ÷ 현재 가격): 2.42%\n- 환율 영향: 없음 (국내 상장, 국내 자산)\n- 계좌(이 글의 주제가 아니면 빠져도 누락 아님): 국내 상장 ETF라 ISA·연금저축·IRP 계좌로도 살 수 있음\n- 배당 세금 예시(코드 계산): 투자금 1억 원 × 배당수익률 2.42% = 연 배당 약 242만 원 → 세금 약 37만 원(배당소득세 15.4%)\n- 매매차익 세금: 국내 주식형 ETF라 매매차익은 비과세, 분배금(배당)만 배당소득세 15.4%\n- 금융소득종합과세: 이자·배당 등 금융소득이 한 해 2,000만 원을 넘으면 넘는 부분은 다른 소득과 합쳐 과세\n\n[466930 - SOL 자동차TOP3플러스]\n- 상장: 국내 상장\n- 기초지수(운용사 공시 이름 그대로 - 지수의 운용 방식은 이 자료에 없음): FnGuide 자동차TOP3플러스지수(PR)\n- 운용보수(연): 0.45%\n- 순자산(규모): 약 1,271억 원\n- 기간별 수익률(2026년 12월 23일 기준, 배당(분배금) 재투자 기준): 1개월 +30.03%, 3개월 -7.30%, 6개월 -28.55%, 1년 +47.68%\n- 최대 낙폭(상장 이후 약 3.2년, 고점 대비 가장 크게 떨어진 정도): -60.84%\n- 최대 낙폭의 경과(코드 계산 - 장기 보유 판단 기준): 2026-06-01 고점에서 2026-11-23 바닥까지 -60.84%(약 175일 동안 하락), 아직 그 고점 가격을 되찾지 못함(지금 고점 대비 -49.08%). 배당(분배금) 재투자 기준(수정주가)\n- 최근 배당수익률(최근 1년 배당 ÷ 현재 가격): 1.82%\n- 환율 영향: 없음 (국내 상장, 국내 자산)\n- 계좌(이 글의 주제가 아니면 빠져도 누락 아님): 국내 상장 ETF라 ISA·연금저축·IRP 계좌로도 살 수 있음\n- 배당 세금 예시(코드 계산): 투자금 1억 원 × 배당수익률 1.82% = 연 배당 약 182만 원 → 세금 약 28만 원(배당소득세 15.4%)\n- 매매차익 세금: 국내 주식형 ETF라 매매차익은 비과세, 분배금(배당)만 배당소득세 15.4%\n- 금융소득종합과세: 이자·배당 등 금융소득이 한 해 2,000만 원을 넘으면 넘는 부분은 다른 소득과 합쳐 과세\n\n[같은 기간 비교 - 코드 계산, 3개 ETF 모두 자료가 있는 2023-10-05~2026-12-23(약 3.2년), 배당(분배금) 재투자 기준. 연평균(CAGR) 대신 이 숫자로 비교하세요.]\n- 091180.KS: 이 기간 수익률(분배금 재투자) +55.2%, 이 기간 최대 낙폭 -50.9%\n- 138540.KS: 이 기간 수익률(분배금 재투자) +105.8%, 이 기간 최대 낙폭 -53.9%\n- 466930.KS: 이 기간 수익률(분배금 재투자) +137.5%, 이 기간 최대 낙폭 -60.8%\n- 해마다 비교(그 해 수익률, 전년도 말 대비·분배금 재투자): 2024년 091180.KS -6.1% / 138540.KS +7.0% / 466930.KS +0.3%; 2025년 091180.KS +43.4% / 138540.KS +65.7% / 466930.KS +51.0%; 2026년 091180.KS +7.0% / 138540.KS +7.8% / 466930.KS +44.0% → 091180.KS가 가장 많이 오른 해 0번, 138540.KS가 가장 많이 오른 해 2번, 466930.KS가 가장 많이 오른 해 1번\n- 주간 수익률 상관계수(-1~+1, 1에 가까우면 거의 같이 움직임): 091180.KS·138540.KS 0.95, 091180.KS·466930.KS 0.92, 138540.KS·466930.KS 0.91\n\n[두 ETF의 기본 차이 - 코드 계산]\n- 운용보수의 실제 차이(코드 계산): 1,000만 원을 1년 두면 보수 091180 약 45,000원, 138540 약 15,000원 → 차이 약 30,000원(10년이면 약 300,000원, 수익 재투자 효과 제외)\n- 기초지수가 다름: 091180는 'KRX 자동차', 138540는 'MKF 현대차그룹+ FW' - 두 ETF가 '같은 지수'를 따른다고 쓰지 말 것\n\n[시각 자료에 담긴 숫자 - 기획이 고른 자료는 본문에 그대로 들어가니, 그 자료를 해석할 때 이 숫자를 쓰세요]\n- basic: DATA KODEX 자동차 가격 전체 보기 KODEX 자동차 가격 · 자료: Yahoo Finance DATA TIGER 현대차그룹플러스 가격 전체 보기 TIGER 현대차그룹플러스 가격 · 자료: Yahoo Finance DATA SOL 자동차TOP3플러스 가격 전체 보기 SOL 자동차TOP3플러스 가격 · 자료: Yahoo Finance\n- backtest: 📊 KODEX 자동차 투자 시뮬레이션: 거치식 vs 적립식 거치식 적립식(DCA) ※ 최근 5년 실제 가격 데이터를 기반으로, 10,000,000₩을 처음에 한 번에 투자(거치식)했을 때와 매달 나누어 투자(적립식)했을 때의 평가금액 변화를 비교한 시뮬레이션입니다. 배당(분배금)은 재투자한 것으로 계산했고(수정주가), 세금·환율 변동은 반영되지 않았습니다. 📊 TIGER 현대차그룹플러스 투자 시뮬레이션: 거치식 vs 적립식 거치식 적립식(DCA) ※ 최근 5년 실제 가격 데이터를 기반으로, 10,000,000₩을 처음에 한 번에 투자(거치식)했을 때와 매달 나누어 투자(적립식)했을 때의 평가금액 변화를 비교한 시뮬레이션입니다. 배당(분배금)은 재투자한 것으로 계산했고(수정주가), 세금·환율 변동은 반영되지 않았습니다. 📊 SOL 자동차TOP3플러스 투자 시뮬레이션: 거치식 vs 적립식 거치식 적립식(DCA) ※ 상장 이후 약 3.1년 실제 가격 데이터를 기반으로, 10,000,000₩을 처음에 한 번에 투자(거치식)했을 때와 매달 나누어 투자(적립식)했을 때의 평가금액 변화를 비교한 시뮬레이션입니다. 배당(분배금)은 재투자한 것으로 계산했고(수정주가), 세금·환율 변동은 반영되지 않았습니다.\n- risk: ⚠️ 위기 시나리오: 최악의 경우 내 계좌는? 각 ETF의 과거 실제 최대 낙폭(MDD)을 기준으로, 1억 원에 적용한 손실 규모입니다. 091180 138540 466930 실제 MDD: -50.87% 최대 손실: -5,086만원 잔액: 4,913만원 실제 MDD: -53.86% 최대 손실: -5,386만원 잔액: 4,614만원 실제 MDD: -60.84% 최대 손실: -6,084만원 잔액: 3,915만원 ※ 가정이 아니라 해당 ETF의 최근 5년(상장 5년이 안 된 상품은 상장 이후) 실제 최대 낙폭(MDD)을 1억 원에 적용한 값입니다. 과거 낙폭이 앞으로의 최대 손실을 뜻하지는 않습니다.\n- tax: 이익 규모별로 해외 상장·국내 상장·ISA·연금저축의 세금이 어떻게 달라지는지는 해외 상장 vs 국내 상장 ETF 세금 비교 에 계산해 두었습니다.\n- calendar: 📅 KODEX 자동차 최근 3개월 손익 캘린더 보기 (클릭) ※ 실제 과거 종가 기준 일별 등락률입니다(예측 아님). 빨강=상승, 파랑=하락 (국내 증시 표기 관행). 📅 TIGER 현대차그룹플러스 최근 3개월 손익 캘린더 보기 (클릭) ※ 실제 과거 종가 기준 일별 등락률입니다(예측 아님). 빨강=상승, 파랑=하락 (국내 증시 표기 관행). 📅 SOL 자동차TOP3플러스 최근 3개월 손익 캘린더 보기 (클릭) ※ 실제 과거 종가 기준 일별 등락률입니다(예측 아님). 빨강=상승, 파랑=하락 (국내 증시 표기 관행).\n- sector: 🔍 투자 영역과 보유 종목 📦 상위 5대 보유 종목 (Top 5 Holdings) 순위 종목명 (티커) 비중 1 현대모비스 (012330) 20.19% 2 기아 (000270) 17.76% 3 한국타이어앤테크놀로지 (161390) 15.67% 4 현대차 (005380) 15.56% 5 HL만도 (204320) 4.94% 📎 참고 자료 💼 총 순자산(AUM) 현재 091180.KS의 총 순자산(AUM)은 약 3,509억 원 입니다.\n- scenario: 💡 투자 시나리오별 수익/손실 분석 091180 - 실제 데이터 기반 연평균성장률(CAGR 6.4%) 기준: 1,000만원 5년 보유 시뮬레이션 ※ 이 CAGR은 최근 5년 자료 (배당(분배금) 재투자 기준)으로 계산한 값으로, 앞서 본 최근 1년 수익률과는 기준 기간이 다릅니다 . 과거 수익률을 5년 동안 똑같이 이어 간다고 가정한 계산일 뿐, 앞으로의 수익을 뜻하지 않습니다. 항목 예상 금액 초기 투자 1,000만원 5년 후 평가액(배당 재투자 포함) 약 1,365만원 그중 배당(지금 배당률로 5년, 세전·참고) 약 159만원 배당소득세(15.4%) -24만원 5년 후 총 순수익 약 341만원 ※ 위 시나리오는 이 ETF의 실제 과거 가격 데이터로 계산한 연평균성장률(CAGR)을 그대로 5년간 유지된다고 가정한 예시이며, 미래 수익을 보장하지 않습니다. 실제 데이터 확보 기간이 5년 미만인 경우, 확보된 기간의 CAGR을 사용했습니다. 세금은 배당에 대한 것만 반영했고, 매도 차익 세금(일반계좌 15.4%, 국내 주식형 ETF는 비과세)은 빠져 있습니다. 138540 - 실제 데이터 기반 연평균성장률(CAGR 15.5%) 기준: 1,000만원 5년 보유 시뮬레이션 ※ 이 CAGR은 최근 5년 자료 (배당(분배금) 재투자 기준)으로 계산한 값으로, 앞서 본 최근 1년 수익률과는 기준 기간이 다릅니다 . 과거 수익률을 5년 동안 똑같\n- macro: ※ 변동성·환율은 최근 실제 데이터 대비 백분위, 인플레이션은 최신 CPI 전년동월대비, 밸류에이션은 참고 밴드 기반 근사치입니다. 종합 온도는 변동성 30%+밸류에이션 30%+환율 20%+인플레이션 20% 가중 평균이며, 자체 산출 방식으로 투자 판단의 근거가 아닌 참고용입니다.\n[용어 풀이 - 이 말이 본문에 처음 나올 때 괄호나 한 문장으로 쉽게 풀어 주세요. 뜻은 아래 그대로(다르게 설명하지 말 것). 본문에 안 쓰는 말은 풀지 않아도 됩니다]\n- 운용보수: ETF 운용사가 매년 자산에서 떼어 가는 비용(자산 대비 %)\n- 분배금: ETF가 투자자에게 나눠 주는 돈. 주식의 배당과 비슷하다\n- 최대 낙폭(MDD): 가장 높았던 값에서 가장 낮았던 값까지 떨어진 비율. 그 기간 중 가장 크게 잃었을 때의 크기\n- 연평균 수익률(CAGR): 여러 해의 수익을 '매년 같은 비율로 불어났다'고 보고 1년치로 환산한 값\n- 상관계수: 두 숫자가 같이 움직인 정도(-1~+1). +1에 가까우면 같은 방향, -1에 가까우면 반대 방향, 0 근처면 거의 무관\n",
+ "minutes": 13.6
+}
