@@ -27,10 +27,19 @@ def fill_dividends(close, raw, divs):
     return out
 
 
+def closed_only(df, now=None):
+    """장이 안 끝난 오늘 줄은 뺀다(한국 15:40 전). 12-23 1247: 장중 가격이 '그날 기준'으로 적혀 1개월이 -2.02%(종가 +4.21%)로 나감."""
+    import pandas as pd
+    now = now or pd.Timestamp.now(tz="Asia/Seoul").tz_localize(None)
+    if df is None or df.empty or (now.hour, now.minute) >= (15, 40):
+        return df
+    return df[df.index < now.normalize()]
+
+
 def load(code, start=None):
-    """FDR 일별 가격표에서 Close만 빠진 분배금을 채워 돌려준다."""
+    """FDR 일별 가격표에서 Close만 빠진 분배금을 채워 돌려준다(끝난 날 종가까지만)."""
     import FinanceDataReader as fdr
-    df = fdr.DataReader(code, start) if start else fdr.DataReader(code)
+    df = closed_only(fdr.DataReader(code, start) if start else fdr.DataReader(code))
     if df is None or df.empty:
         return df
     try:

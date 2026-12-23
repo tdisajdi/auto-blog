@@ -54,3 +54,20 @@ def test_returns_route_args(monkeypatch, capsys):
     monkeypatch.setattr(kr_prices, "load", lambda c, start=None: pd.DataFrame({"Close": range(100, 100 + len(ix))}, index=ix))
     assert look.main("kr-adjust:returns,395160=2026-12-01") == 0
     assert "[395160] 2026-12-01 1개월" in capsys.readouterr().out
+
+
+def test_open_market_row_dropped_and_dated():
+    """12-23 1247: 장중 가격이 그날 기준으로 나감 → 장이 끝난 날까지만, 자료에는 그 종가 날짜."""
+    ix = pd.to_datetime(["2026-12-07", "2026-12-08"])
+    df = pd.DataFrame({"Close": [100.0, 97.0]}, index=ix)
+    assert len(kr_prices.closed_only(df, pd.Timestamp("2026-12-08 11:00"))) == 1
+    assert len(kr_prices.closed_only(df, pd.Timestamp("2026-12-08 15:40"))) == 2
+    assert len(kr_prices.closed_only(df, pd.Timestamp("2026-12-09 08:00"))) == 2
+
+
+def test_living_reads_both_return_labels():
+    from ondo import living
+    for label in ("기간별 가격 수익률", "기간별 수익률"):
+        f = f"자료\n[498400 - KODEX]\n- {label}(2026년 12월 07일 기준, 배당(분배금) 재투자 기준): 1개월 +4.21%, 1년 +31.05%\n"
+        out = living.parse_facts(f)
+        assert "+31.05%" in str(out)
