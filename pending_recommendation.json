@@ -26,15 +26,17 @@
     }
   ],
   "created_at": "2026-12-23T22:34:05.052609",
-  "reminder_count": 0,
-  "message_id": 782,
+  "reminder_count": 1,
+  "message_id": 786,
   "message_ids": [
-    782
+    782,
+    786
   ],
-  "sent_at": "2026-12-23T22:34:05.644897",
+  "sent_at": "2026-12-24T22:31:29.241034",
   "data_check": {
     "at": "2026-12-23T22:34Z",
     "ok": true,
     "issues": []
-  }
+  },
+  "last_reminded_at": "2026-12-24T22:31:28.760444"
 }
