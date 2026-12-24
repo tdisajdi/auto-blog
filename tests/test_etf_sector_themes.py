@@ -34,3 +34,14 @@ def test_us_sector_themes():
     assert u["ICLN"]["region"] == "GL"
     sel = (ROOT / "ondo/etf/selection.py").read_text(encoding="utf-8")
     assert '"바이오·헬스케어"' in sel and 'm.get("region")' in sel
+
+
+def test_recommendation_shows_question_not_pitch():
+    """12-24 사용자 지적: 추천 '이유'(매력적인 투자 기회 등)가 실제 글과 다름 → 글이 답할 질문을 보이고, 없으면 이유로."""
+    src = (ROOT / "ondo/etf/approval.py").read_text(encoding="utf-8")
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "_why_line")
+    ns = {}
+    exec(compile(ast.Module([fn], []), "approval", "exec"), ns)
+    assert ns["_why_line"]({"question": "5년 낙폭은?", "reason": "투자 기회"}) == "이 글이 답할 질문: 5년 낙폭은?"
+    assert ns["_why_line"]({"question": None, "reason": "신호 1위"}) == "이유: 신호 1위"
+    assert src.count("{_why_line(") == 2
