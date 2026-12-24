@@ -466,8 +466,11 @@ def _build_judge_prompt(candidate_arguments, performance_summary=None, diversity
 - (성과 데이터가 주어졌다면) 과거 반응도 참고하되, 그것만으로 결정하지 말고 다른 기준과 종합할 것
 - (다양성 경고가 주어졌다면) 특별한 이유가 없다면 편중을 완화하는 방향을 고려할 것
 
+[question 쓰는 법] 이 종목을 검색한 사람이 궁금해할 것을 수익률·낙폭·보수·담은 종목·세금 같은 자료로 답할 수 있는 질문 한 문장으로.
+사고파는 시점이나 투자 기회, 전망을 묻는 질문은 쓰지 않습니다.
+
 반드시 JSON 형식으로만 답하세요:
-{{"selected_ticker": "선정된 티커", "reason": "선정 이유(2~4문장)", "rejected_summary": "나머지 후보들을 왜 탈락시켰는지 간단히"}}
+{{"selected_ticker": "선정된 티커", "question": "이 글이 답할 질문", "reason": "선정 이유(2~4문장)", "rejected_summary": "나머지 후보들을 왜 탈락시켰는지 간단히"}}
 """
 
 
@@ -518,6 +521,7 @@ def debate_and_select(candidates):
                 return {
                     "ticker": selected,
                     "reason": judge_parsed.get("reason", ""),
+                    "question": str(judge_parsed.get("question") or "").strip(),
                     "rejected_summary": judge_parsed.get("rejected_summary", ""),
                     "candidates": candidates,
                 }

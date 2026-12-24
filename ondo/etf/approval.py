@@ -149,7 +149,7 @@ def run_discover_and_notify():
                 f"⏰ 아직 승인 안 하신 추천이 있어요 ({age_days}일째)\n\n"
                 f"글 종류: {pending.get('article_type', '단일 분석')}\n"
                 f"주제: {pending.get('label') or _topic_label(pending['ticker'])}\n"
-                f"이유: {pending['reason']}\n\n"
+                f"{_why_line(pending)}\n\n"
                 f"{REPLY_HELP_TEXT}\n"
                 f"(이 알림은 {REMINDER_MAX_DAYS}일까지 반복되고, 넘기면 새로 추천해드려요)",
                 with_approve_button=False,
@@ -217,6 +217,7 @@ def run_discover_and_notify():
         "label": _topic_label(topic),
         "article_type": article_type,
         "reason": decision["reason"],
+        "question": decision.get("question", ""),
         "candidates": [{"ticker": c["ticker"], "signal_score": c["signal_score"]} for c in candidates],
         "created_at": datetime.now().isoformat(),
         "reminder_count": 0,
@@ -227,13 +228,20 @@ def run_discover_and_notify():
         f"📌 오늘의 추천 주제\n\n"
         f"글 종류: {article_type}\n"
         f"주제: {_topic_label(topic)}\n"
-        f"이유: {decision['reason']}\n\n"
+        f"{_why_line(decision)}\n\n"
         f"검토한 후보군: {candidate_summary}\n\n"
         f"{REPLY_HELP_TEXT}\n"
         f"({REMINDER_MAX_DAYS}일간 리마인드되고, 그 안에 응답 없으면 자동으로 새로 추천해드려요)",
         with_approve_button=False,
     ))
     print(f"✅ 새 추천을 알림으로 보냈습니다: {topic} ({article_type})")
+
+
+def _why_line(item):
+    """추천 알림 한 줄. 12-24: '이유'(매력적인 투자 기회 등)가 실제 글과 달라 보인다는 사용자 지적 → 글이 답할 질문을 보인다.
+    질문이 없으면(폴백·옛 추천) 이유로."""
+    q = (item.get("question") or "").strip()
+    return f"이 글이 답할 질문: {q}" if q else f"이유: {item.get('reason', '')}"
 
 
 MAX_OPERATOR_MEMO_CHARS = 300
