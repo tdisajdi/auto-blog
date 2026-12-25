@@ -1235,6 +1235,24 @@
     "ko": "조선 후기 화가 신윤복의 그림 '문종심사'. 말을 탄 여인이 숲길을 지나가는 장면.",
     "en": "'Munjong simsa' by late Joseon painter Shin Yun-bok: a woman on horseback on a wooded path."
    }
+  },
+  {
+   "file": "korea/commons-2802595.jpg",
+   "crop": [
+    0.188,
+    0.0,
+    0.972,
+    1.0
+   ],
+   "url": "https://commons.wikimedia.org/wiki/File:Hyewon-Imha.tuho.jpg",
+   "license": "public domain (Wikimedia Commons)",
+   "auto": true,
+   "score": 1.077,
+   "credit": "Shin Yunbok or Hyewon, his pen name, Hyewon-Imha.tuho (presumed after 1805) · Public domain",
+   "about": {
+    "ko": "Shin Yunbok or Hyewon, his pen name의 작품 「Hyewon-Imha.tuho」(presumed after 1805). 위키미디어 공용 자료.",
+    "en": "“Hyewon-Imha.tuho” (presumed after 1805) by Shin Yunbok or Hyewon, his pen name. From Wikimedia Commons."
+   }
   }
  ],
  "japan": [
