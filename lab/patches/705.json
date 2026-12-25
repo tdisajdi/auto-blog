@@ -107,5 +107,25 @@
   "new": "10년 뒤 격차는 약 16만 원입니다. 보수가 거의 같은 국내 S&P500 ETF 4종의 실제 5년 결과도 비교했습니다.",
   "why": "요약문에 새 내용",
   "applied": true
+ },
+ {
+  "old": "<table> <tr><th>미국 상장(달러)</th><th>총보수</th><th>5년 수익률</th><th>1,000만 원이면</th></tr> <tr><td>VOO</td><td>0.03%</td><td>+66.3%</td><td>1,663만 원</td></tr> <tr><td>IVV</td><td>0.03%</td><td>+66.2%</td><td>1,662만 원</td></tr> <tr><td>SPY</td><td>0.09%</td><td>+65.8%</td><td>1,658만 원</td></tr> </table>",
+  "new": "<table> <tr><th>미국(달러)</th><th>총보수</th><th>5년 수익률</th><th>5년 뒤 금액</th></tr> <tr><td>VOO</td><td>0.03%</td><td>+66.3%</td><td>1,663만</td></tr> <tr><td>IVV</td><td>0.03%</td><td>+66.2%</td><td>1,662만</td></tr> <tr><td>SPY</td><td>0.09%</td><td>+65.8%</td><td>1,658만</td></tr> </table>",
+  "why": "휴대폰에서 금액 칸이 잘림 - 이름·머리글 줄임"
+ },
+ {
+  "old": "<table> <tr><th>국내 상장(원화)</th><th>총보수</th><th>5년 수익률</th><th>1,000만 원이면</th></tr> <tr><td>KODEX 미국S&amp;P500</td><td>0.0062%</td><td>+85.7%</td><td>1,857만 원</td></tr> <tr><td>ACE 미국S&amp;P500</td><td>0.0047%</td><td>+83.8%</td><td>1,838만 원</td></tr> <tr><td>RISE 미국S&amp;P500</td><td>0.0047%</td><td>+83.8%</td><td>1,838만 원</td></tr> <tr><td>TIGER 미국S&amp;P500</td><td>0.0068%</td><td>+83.2%</td><td>1,832만 원</td></tr> </table>",
+  "new": "<table> <tr><th>국내(원화)</th><th>총보수</th><th>5년 수익률</th><th>5년 뒤 금액</th></tr> <tr><td>KODEX</td><td>0.0062%</td><td>+85.7%</td><td>1,857만</td></tr> <tr><td>ACE</td><td>0.0047%</td><td>+83.8%</td><td>1,838만</td></tr> <tr><td>RISE</td><td>0.0047%</td><td>+83.8%</td><td>1,838만</td></tr> <tr><td>TIGER</td><td>0.0068%</td><td>+83.2%</td><td>1,832만</td></tr> </table>",
+  "why": "휴대폰에서 금액 칸이 잘림 - 이름·머리글 줄임"
+ },
+ {
+  "old": "세금과 매매 비용은 뺀 실제 수익률입니다.",
+  "new": "세금과 매매 비용은 뺀 실제 수익률입니다. 금액은 1,000만 원을 처음에 한 번에 넣었을 때의 값(원)입니다.",
+  "why": "줄인 머리글 설명"
+ },
+ {
+  "old": "국내 4종은 지금 보수가",
+  "new": "이름이 모두 '미국S&amp;P500'인 국내 4종은 지금 보수가",
+  "why": "표에서 뺀 상품 이름"
  }
 ]
