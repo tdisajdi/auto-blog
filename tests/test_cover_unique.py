@@ -24,6 +24,10 @@ def test_pick_art_never_reuses(tmp_path, monkeypatch):
     assert cover.pick_art("usa", "글 0")["file"] == got[0]   # 같은 열쇠는 늘 같은 그림
     assert cover.pick_art("usa", "새 글") is None   # 다 쓰이면 겹치지 않고 멈춤
     assert cover.country_for("SK하이닉스는 어떤 회사인가") == "korea"
+    # 12-25 1727: 한국 테마 ETF 글이 미국 그림으로 감
+    assert cover.country_for("원자력 ETF 4종, 두산에너빌리티 주식보다 덜 떨어졌을까?") == "korea"
+    assert cover.country_for("원자력 ETF 비교", ["KODEX원자력SMR"]) == "korea"
+    assert cover.country_for("IVV, TIGER 미국S&P500 비교") == "usa"
 
 
 def test_auto_find_used_when_country_empty(tmp_path, monkeypatch):
