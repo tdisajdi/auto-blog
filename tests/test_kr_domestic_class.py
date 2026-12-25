@@ -43,6 +43,14 @@ def test_tax_lines():
     assert "매매차익" not in ticker_facts("1.KS", unknown, EA, "12월 2일")
 
 
+def test_account_note_by_type():
+    """12-25 1739: 선물형 ETF를 'IRP 가능'으로 줌."""
+    from ondo.writing.analysis import kr_account_note as n
+    assert "IRP(퇴직연금)에서는 살 수 없음" in n({"name": "KODEX 골드선물(H)"})
+    assert "연금저축·IRP에서는 살 수 없음" in n({"name": "KODEX 200선물인버스2X"})
+    assert n({"name": "ACE KRX금현물"}).endswith("IRP 계좌로도 살 수 있음")
+
+
 def test_find_key():
     _find_key = _pick("ondo/etf/universe.py", {"_find_key"})._find_key
     assert _find_key({"a": [{"b": {"etfKeyIndicator": {"dividendYieldTtm": 0.57}}}]}, "etfKeyIndicator") == {"dividendYieldTtm": 0.57}
