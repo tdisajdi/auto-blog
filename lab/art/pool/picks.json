@@ -603,6 +603,24 @@
     "ko": "Martin Johnson Heade의 작품 「High Tide on the Marshes」(1872). 클리블랜드 미술관 소장 자료.",
     "en": "“High Tide on the Marshes” (1872) by Martin Johnson Heade. From the Cleveland Museum of Art."
    }
+  },
+  {
+   "file": "usa/aic-44018.jpg",
+   "crop": [
+    0.195,
+    0.0,
+    0.805,
+    1.0
+   ],
+   "url": "https://www.artic.edu/artworks/44018",
+   "license": "CC0 (Art Institute of Chicago)",
+   "auto": true,
+   "score": 0.716,
+   "credit": "Winslow Homer, Croquet Scene (1866) · CC0",
+   "about": {
+    "ko": "Winslow Homer의 작품 「Croquet Scene」(1866). 시카고 미술관 소장 자료.",
+    "en": "“Croquet Scene” (1866) by Winslow Homer. From the Art Institute of Chicago."
+   }
   }
  ],
  "france": [
