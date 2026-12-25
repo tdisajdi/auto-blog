@@ -175,7 +175,7 @@ def country_for(title, tags=(), category="etf"):
         return "germany"
     if re.search(r"유럽|프랑스|Europe|France|euro\b", t, re.I):
         return "france"
-    if (category in ("society", "population-society") or re.search(r"\b\d{6}\b|코스피|코스닥|삼성|한국|국내 상장|CD금리|KOFR|파킹형|하이닉스|현대차|현대자동차|기아|LG|카카오|네이버|셀트리온|포스코|KOSPI|Samsung|Hynix|Hyundai|Korea", t)) \
+    if (category in ("society", "population-society") or re.search(r"\b\d{6}\b|코스피|코스닥|삼성|한국|국내 상장|CD금리|KOFR|파킹형|하이닉스|현대차|현대자동차|기아|두산|한화|LG|카카오|네이버|셀트리온|포스코|KODEX|TIGER|HANARO|KOSPI|Samsung|Hynix|Hyundai|Korea", t)) \
             and not re.search(r"해외 상장|미국|S&P|나스닥|Overseas|US-listed", t):
         return "korea"
     return "usa"
