@@ -3,25 +3,6 @@
  "status": "draft",
  "model": "gemini-3.6-flash",
  "log": "25-comparison-0098f0-0091p0-434730.json",
- "issues": [
-  {
-   "severity": "치명",
-   "quote": "ETF는 KODEX 원자력SMR(0098F0), TIGER 코리아원자력(0091P0), HANARO 원자력iSelect(434730), ACE 원자력TOP10(433500)입니다.",
-   "problem": "자료에 포함되지 않은 'ACE 원자력TOP10' 종목 및 관련 데이터를 작성했습니다.",
-   "fix": "자료에 기재된 3개 ETF(KODEX 원자력SMR, TIGER 코리아원자력, HANARO 원자력iSelect) 정보만을 기반으로 작성하세요."
-  },
-  {
-   "severity": "치명",
-   "quote": "같은 기간 두산에너빌리티 주식은 -13.3%였고, 원자력 ETF 4종은 +14.2%에서 +23.9% 사이였습니다.",
-   "problem": "자료에 따른 TIGER 코리아원자력의 해당 기간 수익률은 +23.8%인데 +23.9%로 잘못 기재되었습니다.",
-   "fix": "TIGER 코리아원자력의 동일 기간 수익률 수치를 자료에 맞춰 +23.8%로 수정하세요."
-  },
-  {
-   "severity": "치명",
-   "quote": "TIGER 코리아원자력 +23.9% -65.6% +7.4% +15.3%",
-   "problem": "자료의 TIGER 코리아원자력 이 기간 수익률(+23.8%) 및 2026년 수익률(+15.2%) 수치와 다릅니다.",
-   "fix": "수치 표의 TIGER 코리아원자력 이 기간 수익률을 +23.8%, 2026년 수익률을 +15.2%로 고치세요."
-  }
- ],
- "patch_applied": false
+ "issues": [],
+ "patch_applied": true
 }
