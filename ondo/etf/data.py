@@ -471,11 +471,12 @@ def _build_advanced_sections(etf_data_cache):
     """신규 3종 고급 기능 HTML 조립 (데이터 있을 때만 노출)"""
     html = ""
     primary_etf = list(etf_data_cache.values())[0]
-    ticker = list(etf_data_cache.keys())[0]
 
     earnings = primary_etf.get('earnings_info', [])
     yield_gap = primary_etf.get('yield_gap')
-    aum = primary_etf.get('aum_str')
+    # 12-25 1727: 비교 글인데 첫 ETF 순자산만 나옴 → ETF마다 이름을 붙여 모두
+    aum = [(str(d.get('name') or code).strip(), code, d['aum_str'])
+           for code, d in ((str(t).replace('.US', '').replace('.KS', ''), d) for t, d in etf_data_cache.items()) if d.get('aum_str')]
 
     if not (earnings or yield_gap or aum):
         return html
@@ -499,10 +500,11 @@ def _build_advanced_sections(etf_data_cache):
         '''
 
     if aum:
+        lines = "<br>".join(f"{n}{'' if n == c else f'({c})'}: <strong>{v}</strong>" for n, c, v in aum)
         html += f'''
             <div style="padding:15px; background:#f0f8ff; border-left:4px solid #3498db; border-radius:4px;">
                 <h4 style="margin:0 0 5px 0; color:#333;">💼 총 순자산(AUM)</h4>
-                <p style="margin:0; font-size:13px; color:#555;">현재 {ticker.replace('.US','')}의 총 순자산(AUM)은 <strong>{aum}</strong>입니다.</p>
+                <p style="margin:0; font-size:13px; color:#555;">{lines}</p>
             </div>
         '''
 

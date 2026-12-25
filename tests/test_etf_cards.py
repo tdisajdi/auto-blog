@@ -39,3 +39,13 @@ def test_holdings_named_for_each_etf():
              "138540.KS": {"name": "TIGER 현대차그룹플러스", "fx_exposure": "없음", "top_holdings": g}}, {"usd_krw": "1,341원"})
     assert "KODEX 자동차(091180) 상위 5대" in out and "TIGER 현대차그룹플러스(138540) 상위 5대" in out
     assert out.index("현대차</strong>") < out.index("138540") < out.index("기아</strong>")
+
+
+def test_aum_named_for_each_etf():
+    """12-25 1727: 비교 글의 순자산 칸이 첫 ETF 것만 나왔다."""
+    src = open(os.path.join(ROOT, "ondo/etf/data.py"), encoding="utf-8").read()
+    fn = next(n for n in ast.parse(src).body if isinstance(n, ast.FunctionDef) and n.name == "_build_advanced_sections")
+    env = {}
+    exec(compile(ast.Module([fn], []), "data", "exec"), env)
+    out = env["_build_advanced_sections"]({"0098F0.KS": {"name": "KODEX 원자력SMR", "aum_str": "약 1억 원"}, "SPY": {"aum_str": "약 2억 달러"}})
+    assert "KODEX 원자력SMR(0098F0): <strong>약 1억 원" in out and "SPY: <strong>약 2억 달러" in out
