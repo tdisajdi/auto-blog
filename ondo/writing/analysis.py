@@ -167,6 +167,16 @@ def kr_equity_tax_free(d):
     return not any(w.lower() in n.lower() for w in _KR_NON_EQUITY_WORDS)
 
 
+def kr_account_note(d):
+    """12-25 1739: 선물형(골드선물 등)도 'IRP 가능'으로 줘 틀린 사실이 초안에 들어감. 퇴직연금은 파생상품 위험평가액 40% 초과 상품 불가."""
+    t = f"{d.get('name') or ''} {d.get('index') or ''}"
+    if re.search(r"레버리지|인버스|2X|leverage|inverse", t, re.I):
+        return "국내 상장 ETF지만 레버리지·인버스라 연금저축·IRP에서는 살 수 없음(ISA는 가능)"
+    if "선물" in (d.get("name") or ""):
+        return "국내 상장 선물형 ETF라 ISA·연금저축에서는 살 수 있지만 IRP(퇴직연금)에서는 살 수 없음"
+    return "국내 상장 ETF라 ISA·연금저축·IRP 계좌로도 살 수 있음"
+
+
 def ticker_facts(ticker, d, ea, today_label):
     code = ticker.replace(".KS", "")
     overseas = ea._is_overseas_listed(d)
@@ -206,7 +216,7 @@ def ticker_facts(ticker, d, ea, today_label):
              _line("1,000만 원을 한 번에 넣었다면(배당(분배금) 재투자 기준)", d.get("simulated_result")),
              _line("환율 영향", d.get("fx_exposure")),
              # 11-25: 계좌 사실을 '꼭 넣을 내용'으로 줘서 모든 글에 같은 문단 + 검토가 빼면 '누락' 지적(823) → 선택으로 밝힘(원칙 L1·L13)
-             _line("계좌(이 글의 주제가 아니면 빠져도 누락 아님)", ea.OVERSEAS_ACCOUNT_NOTE if overseas else "국내 상장 ETF라 ISA·연금저축·IRP 계좌로도 살 수 있음"),
+             _line("계좌(이 글의 주제가 아니면 빠져도 누락 아님)", ea.OVERSEAS_ACCOUNT_NOTE if overseas else kr_account_note(d)),
              ]
     # 세금: 코드가 직접 계산(가정을 이름표에 붙인다)
     y = _num(d.get("yield"))

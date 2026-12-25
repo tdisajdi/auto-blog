@@ -22,3 +22,7 @@
 [계좌 확인 - 지부 검색(2026-12-25): 비즈워치 2021-12-13(https://news.bizwatch.co.kr/article/market/2021/12/13/0002), 미래에셋 TIGER ETF 연금 안내표(https://investments.miraeasset.com/tigeretf/ko/pension/commodities-investment-currencies/list.do)]
 - 선물에 투자하는 금 ETF(골드선물)는 퇴직연금(IRP·DC)에서 살 수 없고 연금저축에서는 살 수 있음(파생상품 위험평가액이 40%를 넘는 상품은 퇴직연금 투자 불가). KRX 금현물 ETF는 퇴직연금에서도 살 수 있음.
 - 위 작가 자료의 '132030 … IRP 계좌로도 살 수 있음' 줄은 이 확인과 다름 - 확인 쪽을 따름.
+
+[세금 확인 - 회장 검색(2026-12-25): KB의 생각 금 ETF 안내(https://kbthink.com/investment/issues/gold-etf.html) 등]
+- 국내 상장 금 ETF(KODEX 골드선물(H)·ACE KRX금현물)는 매매차익·분배금에 배당소득세 15.4%(다른 이자·배당과 합산). KRX 금시장 직접 거래의 비과세는 ETF에는 해당 없음.
+- 해외 상장 GLD는 한 해 이익에서 250만 원을 뺀 뒤 양도소득세 22%.
