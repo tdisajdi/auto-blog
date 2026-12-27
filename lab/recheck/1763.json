@@ -4,5 +4,5 @@
  "model": "gemini-3.6-flash",
  "log": "27-analysis-139260.json",
  "issues": [],
- "patch_applied": false
+ "patch_applied": true
 }
