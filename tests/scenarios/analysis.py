@@ -275,6 +275,9 @@ assert _r.count("달러 가격 기준") == 1, _r
 _r = _vis._add_risk_scenarios({"069500.KS": {"mdd": "-20%"}, "360750.KS": {"mdd": "-19%"}})
 assert "달러 가격 기준" not in (_r[0] if isinstance(_r, tuple) else _r)
 assert "연평균 +" not in _s and "연평균 -" not in _s, _s
+_r = _vis._add_risk_scenarios({"132030.KS": {"mdd": "-38.80%"}, "411060.KS": {"mdd": "-44.13%"}, "GLD": {"mdd": "-20%"}})
+_r = _r[0] if isinstance(_r, tuple) else _r
+assert _r.count("<tr") == 4 and "min-width" not in _r and _r.count("달러 가격 기준") == 1, _r   # 12-27 1739: 셋이면 한 줄에 하나
 print("risk basis ok")
 # 12-17: 표지 거절은 저장소 경로로 줘도 기록 경로와 맞춤
 import inspect as _insp
