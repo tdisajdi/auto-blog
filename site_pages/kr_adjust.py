@@ -40,9 +40,81 @@ def returns_at(close, day):
     return str(c.index[-1].date()), old, new
 
 
+def hedge_table(hedged, usd, fx, plain=None):
+    """환헤지 ETF(원화)·같은 자산의 미국 ETF(달러)·원/달러 → 같은 날짜로 맞춘 표와 요약 줄.
+    한국 장은 미국보다 먼저 끝나므로 한국 날짜 d에는 미국의 d 앞 종가를 씀. 헤지 차이 = (1+환헤지)/(1+달러)-1."""
+    import pandas as pd
+    us = usd.dropna()
+    us = us[~us.index.duplicated()]
+    prev = pd.Series(us.values, index=us.index + pd.Timedelta(days=1))
+    idx = hedged.dropna().index
+    df = pd.DataFrame({"환헤지": hedged, "달러": prev.reindex(idx, method="ffill"), "환율": fx.dropna().reindex(idx, method="ffill")}).dropna()
+    df["원화환산"] = df["달러"] * df["환율"]
+    if plain is not None:
+        df["환노출ETF"] = plain.reindex(df.index)
+    return df
+
+
+def hedge_lines(df, name):
+    import pandas as pd
+    cols = [c for c in ("달러", "원화환산", "환헤지", "환노출ETF", "환율") if c in df]
+    pc = lambda a, b: (b / a - 1) * 100
+
+    def line(tag, a, b):
+        yrs = max((b.name - a.name).days / 365.25, 0.01)
+        gap = ((1 + pc(a["환헤지"], b["환헤지"]) / 100) / (1 + pc(a["달러"], b["달러"]) / 100) - 1) * 100
+        per = f" (연 {((1 + gap / 100) ** (1 / yrs) - 1) * 100:+.2f}%)" if yrs > 1.1 else ""
+        return f"  {tag} {a.name.date()}~{b.name.date()}: " + ", ".join(f"{c} {pc(a[c], b[c]):+.1f}%" for c in cols if a[c] == a[c]) + f", 헤지 차이 {gap:+.2f}%{per}"
+    out = [f"[hedge] {name}"]
+    last = df.iloc[-1]
+    for y in (10, 5, 3, 1):
+        cut = df[df.index <= last.name - pd.DateOffset(years=y)]
+        if len(cut):
+            out.append(line(f"{y}년", cut.iloc[-1], last))
+    out.append(line("전체", df.iloc[0], last))
+    for y, g in df.groupby(df.index.year):
+        before = df[df.index.year < y]
+        if len(before):
+            out.append(line(str(y), before.iloc[-1], g.iloc[-1]))
+    for y in (1, 3, 5):      # 어느 날 샀든 y년 뒤 환헤지가 나았던 비율
+        n = df[["환헤지", "원화환산"]]
+        end = n.reindex(n.index + pd.DateOffset(years=y), method="ffill")
+        ok = (n.index + pd.DateOffset(years=y)) <= last.name
+        a, b = n[ok], end[ok]
+        if len(a):
+            w = (b["환헤지"].values / a["환헤지"].values) > (b["원화환산"].values / a["원화환산"].values)
+            out.append(f"  {y}년 보유 {len(a):,}개 시작일 중 환헤지가 나은 비율 {w.mean() * 100:.1f}%")
+    for c in cols:
+        d = df[c].dropna()
+        out.append(f"  최대 낙폭 전체 {c} {(d / d.cummax() - 1).min() * 100:.1f}%" + f" · 5년 {(lambda x: (x / x.cummax() - 1).min() * 100)(d[d.index > last.name - pd.DateOffset(years=5)]):.1f}%")
+    return out
+
+
+def hedge(pairs):
+    """site_pages=kr-adjust:hedge,143850=SPY=360750,132030=GLD (환헤지=미국=환노출 국내)"""
+    import yfinance as yf
+    from ondo import kr_prices
+
+    def us(t):
+        c = yf.Ticker(t).history(period="max", auto_adjust=True)["Close"].dropna()
+        c.index = c.index.tz_localize(None).normalize()
+        return c
+    fx = us("KRW=X")
+    for p in pairs:
+        h, u, *n = p.split("=")
+        try:
+            df = hedge_table(kr_prices.load(h, "2010-01-01")["Close"], us(u), fx, kr_prices.load(n[0], "2010-01-01")["Close"] if n else None)
+            print("\n".join(hedge_lines(df, p)))
+        except Exception as e:
+            print(f"[hedge] {p} 확인 못 함: {type(e).__name__} {str(e)[:80]}")
+    return 0
+
+
 def main(codes):
     import FinanceDataReader as fdr
     import yfinance as yf
+    if codes and codes[0] == "hedge":
+        return hedge(codes[1:])
     if codes and codes[0] == "audit":
         return audit(codes[1:])
     if codes and codes[0] == "returns":      # kr-adjust:returns,395160=2026-12-01,...
