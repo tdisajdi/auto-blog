@@ -1,194 +1,30 @@
 [
  {
-  "url": "https://www.bing.com/search?q=site%3Aetfshopping.com",
-  "final": "https://www.bing.com/search?q=site%3Aetfshopping.com&rdr=1&rdrig=D7B471B4667C4950BE77A6CFA3F25111",
-  "meta": {
-   "og:description": "Bing은 지능적인 검색 기능은 사용자가 원하는 정보를 빠르게 검색하고 보상을 제공합니다.",
-   "og:site_name": "Bing",
-   "og:title": "site:etfshopping.com - Bing",
-   "og:url": "https://www.bing.com/search?q=site%3Aetfshopping.com&rdr=1&rdrig=D7B471B4667C4950BE77A6CFA3F25111",
-   "og:image": "http://www.bing.com/sa/simg/facebook_sharing_5.png",
-   "og:type": "website",
-   "og:image:width": "600",
-   "og:image:height": "315"
-  },
-  "text": "콘텐츠로 건너뛰기\n접근성 피드백\nRewards\nAI 모드전체웹이미지동영상지도뉴스\n더 보기\n다음에 대한 결과가 없음 site:etfshopping.com\n철자를 확인하거나 다른 키워드를 입력하세요\n개인 정보 보호\n사용 약관",
+  "url": "https://m.stock.naver.com/api/stock/498400/integration",
+  "final": "https://m.stock.naver.com/api/stock/498400/integration",
+  "meta": {},
+  "text": "{\"stockEndType\":\"etf\",\"itemCode\":\"498400\",\"reutersCode\":\"498400\",\"stockName\":\"KODEX 200타겟위클리커버드콜\",\"totalInfos\":[{\"code\":\"lastClosePrice\",\"key\":\"전일\",\"value\":\"14,770\"},{\"code\":\"openPrice\",\"key\":\"시가\",\"value\":\"14,475\",\"compareToPreviousPrice\":{\"code\":\"5\",\"text\":\"하락\",\"name\":\"FALLING\"}},{\"code\":\"highPrice\",\"key\":\"고가\",\"value\":\"14,840\",\"compareToPreviousPrice\":{\"code\":\"2\",\"text\":\"상승\",\"name\":\"RISING\"}},{\"code\":\"lowPrice\",\"key\":\"저가\",\"value\":\"14,425\",\"compareToPreviousPrice\":{\"code\":\"5\",\"text\":\"하락\",\"name\":\"FALLING\"}},{\"code\":\"accumulatedTradingVolume\",\"key\":\"거래량\",\"value\":\"2,267,117\"},{\"code\":\"accumulatedTradingValue\",\"key\":\"대금\",\"value\":\"333억\"},{\"code\":\"highPriceOf52WeeksAdjusted\",\"key\":\"52주 최고\",\"value\":\"27,070\"},{\"code\":\"highPriceOf52Weeks\",\"key\":\"원주가 기준\",\"value\":\"29,220\"},{\"code\":\"lowPriceOf52WeeksAdjusted\",\"key\":\"52주 최저\",\"value\":\"10,958\"},{\"code\":\"lowPriceOf52Weeks\",\"key\":\"원주가 기준\",\"value\":\"12,885\"},{\"code\":\"oneMonthEarnRate\",\"key\":\"최근 1개월 수익률\",\"value\":\"+2.53%\",\"compareToPreviousPrice\":{\"code\":\"2\",\"text\":\"상승\",\"name\":\"RISING\"}},{\"code\":\"threeMonthEarnRate\",\"key\":\"최근 3개월 수익률\",\"value\":\"-25.73%\",\"compareToPreviousPrice\":{\"code\":\"5\",\"text\":\"하락\",\"name\":\"FALLING\"}},{\"code\":\"sixMonthEarnRate\",\"key\":\"최근 6개월 수익률\",\"value\":\"-37.30%\",\"compareToPreviousPrice\":{\"code\":\"5\",\"text\":\"하락\",\"name\":\"FALLING\"}},{\"code\":\"oneYearEarnRate\",\"key\":\"최근 1년 수익률\",\"value\":\"+30.65%\",\"compareToPreviousPrice\":{\"code\":\"2\",\"text\":\"상승\",\"name\":\"RISING\"}},{\"code\":\"nav\",\"key\":\"NAV\",\"value\":\"14,714.95\"},{\"code\":\"fundPay\",\"key\":\"펀드보수\",\"value\":\"0.39%\"},{\"code\":\"etfBaseIdx\",\"key\":\"기초지수\",\"value\":\"코스피 200 타겟 15% 위클리 커버드콜 지수\"},{\"code\":\"issueName\",\"key\":\"운용사\",\"value\":\"삼성자산운용(ETF)\"}],\"iconInfos\":[{\"code\":\"isDividend\",\"value\":\"Y\"}],\"description\":\"이 투자신탁은 한국거래소에서 산출하는 코스피 200 타겟 위클리 커버드콜 지수를 기초지수로 하여 1좌당 순자산가치의 변동률이 기초지수의 변동률과 유사하도록 투자신탁재산을 운용할 계획입니다.<br>※ 그러나 상기의 투자목적이 반드시 달성된다는 보장은 없으며, 집합투자업자, 신탁업자, 판매회사 등 이 투자신탁과 관련된 어떠한 당사자도 투자원금의 보장 또는 투자목적의 달성을 보장하지 아니합니다.\",\"etfKeyIndicator\":{\"issuerName\":\"삼성자산운용(ETF)\",\"marketValue\":\"5조 423억\",\"dividendYieldTtm\":22.38,\"totalNav\":\"5조 563억\",\"nav\":\"14,775.99\",\"deviationSign\":\"-\",\"deviationRate\":0.04,\"totalFee\":0.3900,\"returnRate1m\":2.53,\"returnRate3m\":-25.73,\"returnRate1y\":30.65},\"dealTrendInfos\":[{\"itemCode\":\"498400\",\"bizdate\":\"20261207\",\"foreignerPureBuyQuant\":\"+1,890\",\"foreignerHoldRatio\":\"0.54%\",\"organPureBuyQuant\":\"-1,215,744\",\"individualPureBuyQuant\":\"+1,211,840\",\"closePrice\":\"14,770\",\"compareToPreviousClosePrice\":\"-140\",\"compareToPreviousPrice\":{\"code\":\"5\",\"text\":\"하락\",\"name\":\"FALLING\"},\"accumulatedTradingVolume\":\"7,430,688\"},{\"itemCode\":\"498400\",\"bizdate\":\"20261204\",\"foreignerPureBuyQuant\":\"-41,341\",\"foreignerHoldRatio\":\"0.55%\",\"organPureBuyQuant\":\"-1,531,697\",\"individualPureBuyQuant\":\"+1,435,915\",\"closePrice\":\"14,910\",\"compareToPreviousClosePrice\":\"-740\",\"compareToPreviousPrice\":{\"code\":\"5\",\"text\":\"하락\",\"name\":\"FALLING\"},\"accumulatedTradingVolume\":\"14,230,111\"},{\"itemCode\":\"498400\",\"bizdate\":\"20261203\",\"foreignerPureBuyQuant\":\"-8,572\",\"foreignerHoldRatio\":\"0.56%\",\"organPureBuyQuant\":\"-298,630\",\"individualPureBuyQuant\":\"+280,217\",\"closePrice\":\"15,650\",\"compareToPreviousClosePrice\":\"460\",\"compareToPreviousPrice\":{\"code\":\"2\",\"text\":\"상승\",\"name\":\"RISING\"},\"accumulatedTradingVolume\":\"7,215,058\"},{\"itemCode\":\"498400\",\"bizdate\":\"20261202\",\"foreignerPureBuyQuant\":\"-38,347\",\"foreignerHoldRatio\":\"0.56%\",\"organPureBuyQuant\":\"-550,973\",\"individualPureBuyQuant\":\"+661,793\",\"closePrice\":\"15,190\",\"compareToPreviousClosePrice\":\"190\",\"compareToPreviousPrice\":{\"code\":\"2\",\"text\":\"상승\",\"name\":\"RISING\"},\"accumulatedTradingVolume\":\"6,630,712\"},{\"itemCode\":\"498400\",\"bizdate\":\"20261201\",\"foreignerPureBuyQuant\":\"-57,617\",\"foreignerHoldRatio\":\"0.57%\",\"organPureBuyQuant\":\"-141,100\",\"individualPureBuyQuant\":\"+107,320\",\"closePrice\":\"15,000\",\"compareToPreviousClosePrice\":\"310\",\"compareToPreviousPrice\":{\"code\":\"2\",\"text\":\"상승\",\"name\":\"RISING\"},\"accumulatedTradingVolume\":\"8,018,293\"}],\"researches\":[],\"industryCode\":\"25\",\"industryCompareInfo\":[{\"stockType\":\"domestic\",\"stockEndType\":\"stock\",\"itemCode\":\"069500\",\"reutersCode\":\"069500\",\"stockName\":\"KODEX 200\",\"sosok\":\"0\",\"closePrice\":\"81,560\",\"compareToPreviousClosePrice\":\"-200\",\"compareToPreviousPrice\":{\"code\":\"5\",\"text\":\"하락\",\"name\":\"FALLING\"},\"fluctuationsRatio\":\"-0.24\",\"accumulatedTradingVolume\":\"-\",\"accumulatedTradingValue\":\"-\",\"marketValue\":\"20,826,346\",\"nav\":\"0\",\"threeMonthEarningRate\":\"0\",\"stockExchangeType\":{\"code\":\"KS\",\"zoneId\":\"Asia/Seoul\",\"nationType\":\"KOR\",\"delayTime\":0,\"startTime\":\"0900\",\"endTime\":\"1530\",\"closePriceSendTime\":\"1630\",\"nameKor\":\"코스피\",\"nameEng\":\"KOSPI\",\"name\":\"KOSPI\",\"stockType\":\"domestic\",\"nationCode\":\"KOR\",\"nationName\":\"대한민국\"},\"endUrl\":\"https://m.stock.naver.com/domestic/stock/069500\",\"newPcUrl\":\"https://stock.naver.com/domestic/stock/069500\"},{\"stockType\":\"domestic\",\"stockEndType\":\"stock\",\"itemCode\":\"360750\",\"reutersCode\":\"360750\",\"stockName\":\"TIGER 미국S&P500\",\"sosok\":\"0\",\"closePrice\":\"23,505\",\"compareToPreviousClosePrice\":\"-195\",\"compareToPreviousPrice\":{\"code\":\"5\",\"text\":\"하락\",\"name\":\"FALLING\"},\"fluctuationsRatio\":\"-0.82\",\"accumulatedTradingVolume\":\"-\",\"accumulatedTradingValue\":\"-\",\"marketValue\":\"20,089,723\",\"nav\":\"0\",\"threeMonthEarningRate\":\"0\",\"stockExchangeType\":{\"code\":\"KS\",\"zoneId\":\"Asia/Seoul\",\"nationType\":\"KOR\",\"delayTime\":0,\"startTime\":\"0900\",\"endTime\":\"1530\",\"closePriceSendTime\":\"1630\",\"nameKor\":\"코스피\",\"nameEng\":\"KOSPI\",\"name\":\"KOSPI\",\"stockType\":\"domestic\",\"nationCode\":\"KOR\",\"nationName\":\"대한민국\"},\"endUrl\":\"https://m.stock.naver.com/domestic/stock/360750\",\"newPcUrl\":\"https://stock.naver.com/domestic/stock/360750\"},{\"stockType\":\"domestic\",\"stockEndType\":\"stock\",\"itemCode\":\"488770\",\"reutersCode\":\"488770\",\"stockName\":\"KODEX 머니마켓액티브\",\"sosok\":\"0\",\"closePrice\":\"106,430\",\"compareToPreviousClosePrice\":\"10\",\"compareToPreviousPrice\":{\"code\":\"2\",\"text\":\"상승\",\"name\":\"RISING\"},\"fluctuationsRatio\":\"0.01\",\"accumulatedTradingVolume\":\"-\",\"accumulatedTradingValue\":\"-\",\"marketValue\":\"12,528,620\",\"nav\":\"0\",\"threeMonthEarningRate\":\"0\",\"stockExchangeType\":{\"code\":\"KS\",\"zoneId\":\"Asia/S",
   "images": []
  },
  {
-  "url": "https://search.naver.com/search.naver?where=web&query=site%3Aetfshopping.com",
-  "final": "https://m.search.naver.com/search.naver?where=m&query=site%3Aetfshopping.com&ssc=tab.m.all",
-  "meta": {
-   "og:title": "site:etfshopping.com : 네이버 검색",
-   "og:image": "https://ssl.pstatic.net/sstatic/search/favicon/og_200x200_240820.png",
-   "og:description": "'site:etfshopping.com'의 네이버 검색 결과입니다.",
-   "description": "'site:etfshopping.com'의 네이버 검색 결과입니다."
-  },
-  "text": "본문 바로가기\nNaver\n이전페이지\n입력 내용 삭제\n음성검색\n검색\nAInew\n블로그\n카페\n클립\n이미지\n지식iN\n동영상\n쇼핑\n뉴스\n어학사전\n지도\n인플루언서\n검색옵션\nETF쇼핑\netfshopping.com\nETF쇼핑 - 투자도 쇼핑처럼\n포트폴리오\n배당금 가계부\nETF 검색\n커뮤니티\nETF 순위\nETF 비교\n국내·미국 ETF의 수익률·배당금·구성종목을 비교하고, 배당주 포트폴리오와 배당금 가계부를 한 화면에서 관리하세요. 국내주식·미국주식·일본주식 정보와 주간 ETF 랭킹, 배당 일정도 함께 볼 수 있습니다.\nETF쇼핑\netfshopping.com›공모주 청약\n공모주 청약 일정 - 수요예측 경쟁률·확정공모가 한눈에\n12월 공모주 청약 일정과 수요예측 경쟁률, 확정공모가를 달력 하나로 봅니다. 금융감독원 전자공시(증권신고서)에서 모아 매일 갱신하며, 날짜를 누르면 그날 청약·수요예측·상장하는 종목이 모두 나옵니다.\n비엔케이제4호스팩 공모주\n태석광학 공모주\n이나인페이 공모주\n씨아이에스케미칼 공모주\n범한메카텍 공모주\n피지티 공모주\nETF쇼핑\netfshopping.com›ETF 추천\nETF 추천 TOP - 국내 상장 + 미국 직투 31개 테마별 비교\n테마별 ETF 추천 - 국내 상장 미국 직투 31개 카테고리 ; 투자 목적별로 ETF를 찾을 수 있도록 21개의 국내 거래소(KOSPI·KOSDAQ) 상장 ETF 카테고리와 10개의 미국 거래소 직투 ETF 카테고리로 나누어 정리했습니다. 각 카테고리는 수익률·배당률·수수료·순자산 기준으로 정렬된 TOP 목록과 운영자 추천 종목, 비교 체크포인트, 자주 묻는 질문을 함께 제공합니다. 국내 ETF는 ISA·연금저......\n월배당 ETF\n고배당 ETF\n미국 ETF\n커버드콜 ETF\n반도체 ETF\n채권 ETF\nTDF ETF\n채권혼합 ETF\nIRP 안전자산 ETF\n머니마켓 ETF\nETF쇼핑\n2일 전\netfshopping.com›treemap\n코스피 히트맵 - 코스피200·코스닥150 시가총액·등락률\n코스피200 200개 종목 중 74개가 상승 (평균 -0.19%). 정보기술 섹터가 평균 2.57%로 상승 주도, 생활소비재 섹터는 평균 -1.54%.\nETF쇼핑\netfshopping.com›ETF 검색\nETF 검색 - 국내·미국 ETF 전종목 비교\n🏢 발행사 ; 삼성자산운용 : KODEX, 미래에셋자산운용 : TIGER, KB자산운용 : RISE, 한국투자신탁운용 : ACE, 신한자산운용 : SOL, 한화자산운용 : PLUS, 하나자산운용 : 1Q, 키움투자자산운용 : KIWOOM, NH-Amundi : HANARO\nETF쇼핑\n5일 전\netfshopping.com›etf\nACE 미국배당다우존스 주가·수익률 차트\nACE 미국배당다우존스는 2021년 상장한 국내 최초의 한국판 SCHD ETF입니다. 구조를 뜯어보면 이렇습니다. ① 원조 한국판 SCHD: 다우존스 미국 배당 100 지수를 따르는 국내 상품 가운데 가장 먼저 상장했습니다. ② 배당 성장 기업 선별: 10년 연속 배당 기업 중 현금흐름과 배당 성장률이 좋은 곳을 고릅니다. ③ 환노출 투자: 달러 자산을 그대로 보유해 배당과 환율 효과가 함께 반영.....\nETF쇼핑\n2일 전\netfshopping.com›us-etf\n미국 투자 ETF 추천·비교 - 수수료 순자산 수익률 기준\n미국 투자 ETF 추천 (수수료 순자산 수익률 기준 비교) ; 미국 시장(S&P500, 나스닥 등)에 투자하는 국내 상장 ETF를 순자산 기준으로 정리했습니다. 미국 투자 ETF의 현재가·1개월/1년 수익률·배당률·총보수·순자산을 한눈에 비교할 수 있습니다. 종목명을 클릭하면 상세 페이지에서 실시간 가격·구성종목·세금 계산기까지 확인할 수 있습니다.\nTIGER 미국S&P500\nTIGER 미국나스닥100\nKODEX 미국S&P500\nKODEX 미국나스닥100\nTIGER 미국필라델피아반도체나스닥\nTIGER 미국배당다우존스\nACE 미국S&P500\nTIGER 미국테크TOP10 INDXX\nACE 미국나스닥100\nTIGER 미국나스닥100타겟데일리커버드콜\nETF쇼핑\n2일 전\netfshopping.com›earnings\n국내주식 실적발표 일정 - 실적 캘린더와 컨센서스\n국내 주식의 실적발표 예정일과 증권사 컨센서스, 발표가 끝난 분기의 실제 실적을 날짜별로 정리했습니다. 다음 발표는 2027년 1월 14일 에스원 등 112종입니다. 최근 업데이트 2026.12.25\n에스원 실적발표 (2027년 1월 14일 예상)\n삼성바이오로직스 실적발표 (2027년 1월 20일 예상)\n삼성전기 실적발표 (2027년 1월 21일 예상)\nLG이노텍 실적발표 (2027년 1월 25일 예상)\n녹십자 실적발표 (2027년 1월 25일 예상)\nS-Oil 실적발표 (2027년 1월 25일 예상)\nSK하이닉스 실적발표 (2027년 1월 27일 예상)\n삼성전자 실적발표 (2027년 1월 27일 예상)\n삼성물산 실적발표 (2027년 1월 27일 예상)\n기아 실적발표 (2027년 1월 27일 예상)\nETF쇼핑\n5일 전\netfshopping.com›KODEX 200\nKODEX 200 주가·수익률 차트\nKODEX 200 ETF는 삼성자산운용이 2002년 10월 상장한 국내 최초의 ETF로, 코스피200 지수를 추종하는 국내 대표 시장지수 상품입니다. 국내 유가증권시장 시가총액 상위 200개 종목에 한 번에 분산 투자할 수 있어, 한국 증시 전체에 투자하는 가장 기본적인 수단으로 꼽힙니다. 이 ETF의 핵심 포인트는 세 가지입니다. ① 한국 시장 그 자체: KODEX 200 구성종목은 삼성전자와 SK하이닉스 등 ......\nETF쇼핑\n5일 전\netfshopping.com›etf\nTIGER 미국S&P500 주가·수익률 차트\nTIGER 미국S&P500 ETF는 미래에셋자산운용이 2020년 8월 상장한 상품으로, 미국 시가총액 상위 500개 대형주로 구성된 S&P500 지수 를 추종하는 대표 미국 주식형 ETF입니다. 애플, 마이크로소프트, 엔비디아 등 미국 대표 우량 기업에 한 번에 분산 투자할 수 있으며, 환헤지를 하지 않는 환노출(UH) 구조 라 원달러 환율 변동이 수익률에 반영됩니다. 이 ETF의 핵심 포인트는 세 가지입니다. ....\nETF쇼핑\n5일 전\netfshopping.com›etf\nTIGER SK하이닉스단일종목레버리지 주가·수익률 차트\nTIGER SK하이닉스단일종목레버리지는 SK하이닉스의 하루 등락을 두 배로 따르는 미래에셋자산운용의 ETF입니다. 투자 전에 볼 점은 이렇습니다. ① 단일종목 2배 상품: 한 종목에 하루 두 배로 노출되는 구조라 변동 폭이 매우 큽니다. ② 같은 날 경쟁 상품: KODEX의 같은 구조 상품과 함께 2026년 5월 상장했습니다. ③ 배수 재설정 효과: 상승과 하락이 번갈아 나타나면 누적 수익이 두....\nETF쇼핑\n5일 전\netfshopping.com›etf\nKODEX 200타겟위클리커버드콜 주가·수익률 차트\nKODEX 200타겟위클리커버드콜은 코스피200 주식에 매주 콜옵션 매도를 더해 분배금을 만드는 ETF입니다. 상품 구조를 살펴보면 이렇습니다. ① 연 15% 프리미엄 목표: 옵션 매도 비율을 조절해 연 15% 수준의 프리미엄을 확보하도록 설계된 지수를 따릅니다. ② 위클리 옵션 활용: 만기가 짧은 주간 옵션을 매도해 프리미엄을 더 자주 받는 구조입니다. ③ 상승 일부 포기: 지수가 급등......\nETF쇼핑\n2일 전\netfshopping.com›nps-portfolio\n국민연금 포트폴리오 - 수익률·자산군 비중·보유 종목\n국민연금 포트폴리오 분석 - 연도별 수익률·자산군 비중·보유 종목 ; 국내 최대 규모 연기금인 국민연금이 운용하는 약 1,657조원 기금의 2000년 이후 연도별 운용수익률·수익금과 자산군별 비중, 보유 중인 국내·해외 주식 종목 약 4,500개 를 시각화했습니다. 국내 5% 이상 대량보유·임원·주요주주 종목의 DART 보고일 기준 최신 변동과 미국 SEC 13F 분기 보유 변동까지 한눈에 확인....\nETF쇼핑\n6일 전\netfshopping.com›stock\nSK하이닉스 주가·종목정보 - 정보기술 실적·재무제표\nSK하이닉스는 D램・낸드플래시를 생산하는 글로벌 메모리 반도체 전문기업으로, AI 서버용 고대역폭메모리(HBM) 시장을 주도하고 있습니다. 이 종목의 특징입니다. ① HBM 시장 선도: 엔비디아 등 AI 반도체 기업에 HBM을 공급하며 AI 인프라 투자 확대의 핵심 수혜주로 꼽힙니다. ② 메모리 단일 사업 구조: 삼성전자와 달리 메모리 반도체에 사업이 집중돼, D램・낸드 가격 사이클에 .....\nETF쇼핑\n6일 전\netfshopping.com›stock\n삼성전자 주가·종목정보 - 정보기술 실적·재무제표\n삼성전자는 메모리・시스템반도체부터 스마트폰, 가전까지 아우르는 국내 최대 종합 전자기업입니다. 글로벌 D램・낸드플래시 시장 1위 지위를 바탕으로 파운드리 사업도 함께 확대하고 있습니다. 이 종목의 특징입니다. ① 메모리 시장 지배력: D램・낸드플래시 세계 1위 생산능력을 바탕으로 반도체 업황 사이클에 실적이 크게 연동됩니다. ② 사업 다각화: 반도체 외에도 스......\nETF쇼핑\n5일 전\netfshopping.com›etf\nKODEX 미국휴머노이드로봇 주가·수익률 차트\nKODEX 미국휴머노이드로봇은 미국 휴머노이드 로봇 관련 기업에 투자하는 삼성자산운용의 ETF입니다. 상품 구조를 살펴보면 이렇습니다. ① 미국 휴머노이드 기업: 로봇을 개발하는 빅테크와 AI 칩, 부품 기업을 함께 담습니다. ② iSelect 지수: iSelect 미국 휴머노이드 로봇 지수를 따르는 패시브 상품입니다. ③ 빅테크 참여 확대: 대형 기술 기업들의 휴머노이드 개발 경쟁이 투자 ......\nETF쇼핑\n5일 전\netfshopping.com›RISE 미국S&P500\nRISE 미국S&P500 주가·수익률 차트\nRISE 미국S&P500은 KB자산운용이 2021년 상장한 미국 대형주 지수 ETF입니다. 상품 구조를 살펴보면 이렇습니다. ① 미국 경제 전반 분산: 업종별 대표 기업 500곳에 시가총액 비중대로 투자합니다. ② 원화로 미국 투자: 해외 계좌나 환전 없이 국내 계좌에서 미국 대표 지수를 담을 수 있습니다. ③ 과세 방식 유의: 해외 주식형이라 매매차익에 배당소득세가 붙고, 연금계좌에서는 과......\nETF쇼핑\n5일 전\netfshopping.com›etf\nTIGER 미국3개지수액티브 주가·수익률 차트\nTIGER 미국3개지수액티브는 S&P500, 나스닥100, 미국배당다우존스 세 지수에 한 번에 투자하는 미래에셋자산운용의 ETF입니다. 구조를 뜯어보면 이렇습니다. ① 4대4대2 비중: S&P500과 나스닥100에 각각 40%, 미국배당다우존스에 20%를 나눠 투자해 대형주와 성장주, 배당주를 한 상품으로 가져갑니다. ② ETF에 투자하는 ETF: 국내 상장 TIGER ETF 3종에 자산의 80%를, 미국 상장 VOO와 QQQM에 나머.....\nETF쇼핑\n5일 전\netfshopping.com›etf\nTIGER 리츠부동산인프라 주가·수익률 차트\nTIGER 리츠부동산인프라는 국내 상장 리츠와 인프라 펀드에 투자하는 미래에셋자산운용의 ETF입니다. 투자 전에 볼 점은 이렇습니다. ① 리츠와 인프라 혼합: 오피스와 물류, 리테일 리츠에 도로·발전 인프라 펀드를 함께 담습니다. ② 임대 수익 기반 분배: 편입 자산의 임대료와 운영 수익이 분배금의 원천이 됩니다. ③ 금리에 민감: 차입 비중이 큰 리츠 특성상 금리 하락기에 ......\nETF쇼핑\n5일 전\netfshopping.com›etf\nRISE 대형고배당10TR 주가·수익률 차트\nRISE 대형고배당10TR은 국내 대형 고배당주 10곳에 배당 재투자 방식으로 투자하는 KB자산운용의 ETF입니다. 상품 구조를 살펴보면 이렇습니다. ① 대형 고배당 10종목: 시가총액이 크고 배당수익률이 높은 국내 기업 10곳으로 압축합니다. ② 분배 없는 TR: 받은 배당을 나눠주지 않고 기준가에 반영해 재투자합니다. ③ 과세 시점 이연: 분배금이 없어 배당소득세를 매도 시점까지 미.....\n이전페이지\n1 2 3 4 5\n다음페이지\n가폰트작게보기\n가폰트크게보기\n공유하기\n맨위로\n로그인 전체서비스 PC버전\n이용약관 개인정보처리방침 검색 고객센터\nNAVER",
-  "images": [
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fipo%2F%25EB%25B9%2584%25EC%2597%2594%25EC%25BC%2580%25EC%259D%25B4%25EC%25A0%259C4%25ED%2598%25B8%25EC%258A%25A4%25ED%258C%25A9%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "비엔케이제4호스팩 공모주의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fipo%2F%25ED%2583%259C%25EC%2584%259D%25EA%25B4%2591%25ED%2595%2599%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "태석광학 공모주의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fipo%2F%25EC%259D%25B4%25EB%2582%2598%25EC%259D%25B8%25ED%258E%2598%25EC%259D%25B4%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "이나인페이 공모주의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fipo%2F%25EC%2594%25A8%25EC%2595%2584%25EC%259D%25B4%25EC%2597%2590%25EC%258A%25A4%25EC%25BC%2580%25EB%25AF%25B8%25EC%25B9%25BC%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "씨아이에스케미칼 공모주의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fipo%2F%25EB%25B2%2594%25ED%2595%259C%25EB%25A9%2594%25EC%25B9%25B4%25ED%2585%258D%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "범한메카텍 공모주의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fipo%2F%25ED%2594%25BC%25EC%25A7%2580%25ED%258B%25B0%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "피지티 공모주의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fbest%2Fmonthly-dividend-etf%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "월배당 ETF의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fbest%2Fhigh-dividend-etf%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "고배당 ETF의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fbest%2Fus-etf%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "미국 ETF의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fbest%2Fcovered-call-etf%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "커버드콜 ETF의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fbest%2Fsemiconductor-etf%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "반도체 ETF의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fetfshopping.com%2Fbest%2Fbond-etf%2Fopengraph-image&type=fff208_208_ar",
-    208,
-    "채권 ETF의 이미지"
-   ]
-  ]
- },
- {
-  "url": "https://www.bing.com/search?q=site%3Astock.vuedot.co.kr",
-  "final": "https://www.bing.com/search?q=site%3Astock.vuedot.co.kr&rdr=1&rdrig=82BCB333A61941608E3649330D79B65C",
-  "meta": {
-   "og:description": "Bing은 지능적인 검색 기능은 사용자가 원하는 정보를 빠르게 검색하고 보상을 제공합니다.",
-   "og:site_name": "Bing",
-   "og:title": "site:stock.vuedot.co.kr - Bing",
-   "og:url": "https://www.bing.com/search?q=site%3Astock.vuedot.co.kr&rdr=1&rdrig=82BCB333A61941608E3649330D79B65C",
-   "og:image": "http://www.bing.com/sa/simg/facebook_sharing_5.png",
-   "og:type": "website",
-   "og:image:width": "600",
-   "og:image:height": "315"
-  },
-  "text": "콘텐츠로 건너뛰기\n접근성 피드백\nRewards\nAI 모드전체웹이미지동영상지도뉴스\n더 보기\n274,000결과\nbing.com\nhttps://www.bing.com\nSearch - Microsoft Bing\n\nSearch with Microsoft Bing and use the power of AI to find information, explore webpages, images, videos, maps, and more. A smart …자세히 읽기\n\n \nbing.com\nhttps://www.bing.com › RelatedSearch\nBing\n\nBing\n\nbing.com\nhttps://www.bing.com › version\nBing\n\nBing ... Versions\n\nmicrosoft.com\nhttps://support.microsoft.com › en-us › bing › past...\nPast Versions of How Bing Delivers Search Results\n\nThis page lists the archived versions of How Bing Delivers Search Results, newest first. Select a version to view its content as it was …자세히 읽기\n\nmicrosoft.com\nhttps://learn.microsoft.com › en-us › microsoftsearch › ...\nGuidance for retiring Microsoft Search in Bing for your organization\n\n2026년 12월 16일 · Even though Microsoft Search in Bing is retired, Microsoft Copilot Search is now available to quickly find relevant …자세히 읽기\n\nwordplays.com\nhttps://www.wordplays.com › crossword-solver › bing-related-search-version\nbing related search version Crossword Clue - Wordplays.com\n\nEnter the crossword clue and click \"Find\" to search for answers to crossword puzzle clues. Crossword answers are sorted by relevance …자세히 읽기\n\nmicrosoft.com\nhttps://microsoftedge.microsoft.com › addons › search › ...\nMicrosoft Edge Add-ons\n\nMake Microsoft Edge your own with extensions that help you personalize the browser and be more productive.\n\nseroundtable.com\nhttps://www.seroundtable.com\nBing Search Testing Related Searches Based On Your Browsing\n\n2026년 10월 15일 · Bing is testing showing \"Related searches based on your browsing\" similar to how Google is/was showing this a few …자세히 읽기\n\nmicrosoft.com\nhttps://www.microsoft.com › en-us › download › details.aspx\nMake Bing Your Search Engine - microsoft.com\n\n2024년 7월 15일 · This installer makes Bing your default search engine. The installation applies to Internet Explorer, Firefox, Chrome and …자세히 읽기\n\nmicrosoft.com\nhttps://support.microsoft.com › en-us › bing › how-bing-delivers-search-results\nHow Bing delivers search results Dec 2026 | Microsoft Support\n\nTo improve the search experience for users and deliver more relevant content, Bing might remove such search results, or adjust Bing …자세히 읽기\n\n1\n2\n3\n개인 정보 보호\n사용 약관",
+  "url": "https://m.stock.naver.com/api/stock/498400/etfAnalysis",
+  "final": "https://m.stock.naver.com/api/stock/498400/etfAnalysis",
+  "meta": {},
+  "text": "{\"itemCode\":\"498400\",\"itemName\":\"KODEX 200타겟위클리커버드콜\",\"etfSummary\":\"이 투자신탁은 한국거래소에서 산출하는 코스피 200 타겟 위클리 커버드콜 지수를 기초지수로 하여 1좌당 순자산가치의 변동률이 기초지수의 변동률과 유사하도록 투자신탁재산을 운용할 계획입니다.<br>※ 그러나 상기의 투자목적이 반드시 달성된다는 보장은 없으며, 집합투자업자, 신탁업자, 판매회사 등 이 투자신탁과 관련된 어떠한 당사자도 투자원금의 보장 또는 투자목적의 달성을 보장하지 아니합니다.\",\"listedDate\":\"20241203\",\"issuerName\":\"삼성자산운용(ETF)\",\"etfBaseIndex\":\"코스피 200 타겟 15% 위클리 커버드콜 지수\",\"marketValue\":\"5조 423억\",\"totalNav\":\"5조 563억\",\"nav\":14775.99,\"etfChaseEarningRateSymbol\":\"+\",\"etfChaseEarningRate\":1.000000,\"deviationSign\":\"-\",\"deviationRate\":0.04,\"totalFee\":0.3900,\"chaseErrorRate\":1.42,\"taxationTypeCode\":\"2\",\"themeReturns\":{\"themeId\":189,\"themeLargeCode\":\"0609\",\"themeLargeCodeDesc\":\"배당\",\"themeMiddleCode\":\"0609002\",\"themeMiddleCodeDesc\":\"월배당\",\"todayChangeRate\":0.13,\"returnRate1d\":-0.19,\"returnRate1w\":-0.74,\"returnRate1m\":-1.64,\"returnRate3m\":-8.74,\"returnRate6m\":-14.49,\"returnRateYtd\":1.25,\"returnRate1y\":0.77,\"returnRate3y\":11.42,\"returnRate5y\":6.51,\"returnRate10y\":7.23},\"returnPerformanceReferenceDate\":\"2026.12.07\",\"returnPerformanceList\":[{\"periodTypeCode\":\"D1\",\"value\":-0.94},{\"periodTypeCode\":\"W1\",\"value\":0.54},{\"periodTypeCode\":\"M1\",\"value\":2.53},{\"periodTypeCode\":\"M3\",\"value\":-25.73},{\"periodTypeCode\":\"M6\",\"value\":-37.30},{\"periodTypeCode\":\"YTD\",\"value\":26.38},{\"periodTypeCode\":\"Y1\",\"value\":30.65}],\"navPerformanceReferenceDate\":\"2026.12.07\",\"navPerformanceList\":[{\"periodTypeCode\":\"D1\",\"value\":-0.66},{\"periodTypeCode\":\"W1\",\"value\":-0.43},{\"periodTypeCode\":\"M1\",\"value\":2.73},{\"periodTypeCode\":\"M3\",\"value\":-26.13},{\"periodTypeCode\":\"M6\",\"value\":-36.90},{\"periodTypeCode\":\"YTD\",\"value\":26.46},{\"periodTypeCode\":\"Y1\",\"value\":30.70}],\"cumulativeNetInflowList\":{\"referenceDate\":\"2026.12.07\",\"cumulativeNetInflow1d\":\"29.6억\",\"cumulativeNetInflow1w\":\"45.7억\",\"cumulativeNetInflow1m\":\"2,689억\",\"cumulativeNetInflow3m\":\"9,195억\",\"cumulativeNetInflow6m\":\"1조 7,699억\",\"cumulativeNetInflowYtd\":\"3조 6,418억\",\"cumulativeNetInflow1y\":\"3조 8,892억\"},\"assetPortfolioTotalWeight\":99.12,\"assetPortfolioList\":[{\"detailTypeCode\":\"EQUITY\",\"weight\":98.91},{\"detailTypeCode\":\"CASH\",\"weight\":0.07},{\"detailTypeCode\":\"OTHERS\",\"weight\":0.00},{\"detailTypeCode\":\"BOND\",\"weight\":0.00},{\"detailTypeCode\":\"DERIVATIVES\",\"weight\":-0.14}],\"countryPortfolioTotalWeight\":98.84,\"countryPortfolioList\":[{\"detailTypeCode\":\"KR\",\"weight\":98.84},{\"detailTypeCode\":\"US\",\"weight\":0.00},{\"detailTypeCode\":\"MISC\",\"weight\":0.00},{\"detailTypeCode\":\"JP\",\"weight\":0.00},{\"detailTypeCode\":\"HK\",\"weight\":0.00},{\"detailTypeCode\":\"CN\",\"weight\":0.00}],\"sectorPortfolioTotalWeight\":98.84,\"sectorPortfolioList\":[{\"detailTypeCode\":\"IT\",\"weight\":52.25},{\"detailTypeCode\":\"UNCLASSIFIED\",\"weight\":14.66},{\"detailTypeCode\":\"INDUSTRIALS\",\"weight\":11.78},{\"detailTypeCode\":\"FINANCIALS\",\"weight\":7.56},{\"detailTypeCode\":\"CONSUMER_DISCRETIONARY\",\"weight\":4.12},{\"detailTypeCode\":\"COMMUNICATION\",\"weight\":2.23},{\"detailTypeCode\":\"HEALTHCARE\",\"weight\":2.05},{\"detailTypeCode\":\"MATERIALS\",\"weight\":1.80},{\"detailTypeCode\":\"CONSUMER_STAPLES\",\"weight\":1.55},{\"detailTypeCode\":\"ENERGY\",\"weight\":0.55},{\"detailTypeCode\":\"UTILITIES\",\"weight\":0.29},{\"detailTypeCode\":\"REAL_ESTATE\",\"weight\":0.00}],\"etfTop10MajorConstituentAssets\":[{\"seq\":1,\"itemCode\":\"005930\",\"itemName\":\"삼성전자\",\"stockCount\":\"2,169\",\"etfWeight\":\"27.23%\"},{\"seq\":2,\"itemCode\":\"000660\",\"itemName\":\"SK하이닉스\",\"stockCount\":\"256\",\"etfWeight\":\"21.38%\"},{\"seq\":3,\"itemCode\":\"069500\",\"itemName\":\"KODEX 200\",\"stockCount\":\"2,643\",\"etfWeight\":\"14.63%\"},{\"seq\":4,\"itemCode\":\"402340\",\"itemName\":\"SK스퀘어\",\"stockCount\":\"43\",\"etfWeight\":\"2.23%\"},{\"seq\":5,\"itemCode\":\"009150\",\"itemName\":\"삼성전기\",\"stockCount\":\"26\",\"etfWeight\":\"1.69%\"},{\"seq\":6,\"itemCode\":\"105560\",\"itemName\":\"KB금융\",\"stockCount\":\"142\",\"etfWeight\":\"1.43%\"},{\"seq\":7,\"itemCode\":\"005380\",\"itemName\":\"현대차\",\"stockCount\":\"63\",\"etfWeight\":\"1.14%\"},{\"seq\":8,\"itemCode\":\"055550\",\"itemName\":\"신한지주\",\"stockCount\":\"187\",\"etfWeight\":\"1.12%\"},{\"seq\":9,\"itemCode\":\"068270\",\"itemName\":\"셀트리온\",\"stockCount\":\"73\",\"etfWeight\":\"1.07%\"},{\"seq\":10,\"itemCode\":\"086790\",\"itemName\":\"하나금융지주\",\"stockCount\":\"115\",\"etfWeight\":\"0.96%\"}],\"dividend\":{\"dividendYieldTtm\":22.38,\"dividendPerShareTtm\":3305,\"dividendCountThisYear\":11,\"dividendMonthThisYear\":\"1,2,3,4,5,6,7,8,9,10,11\"},\"marketValueRaw\":\"5042317000000\"}",
   "images": []
  },
  {
-  "url": "https://search.naver.com/search.naver?where=web&query=site%3Astock.vuedot.co.kr",
-  "final": "https://m.search.naver.com/search.naver?where=m&query=site%3Astock.vuedot.co.kr&ssc=tab.m.all",
-  "meta": {
-   "og:title": "site:stock.vuedot.co.kr : 네이버 검색",
-   "og:image": "https://ssl.pstatic.net/sstatic/search/favicon/og_200x200_240820.png",
-   "og:description": "'site:stock.vuedot.co.kr'의 네이버 검색 결과입니다.",
-   "description": "'site:stock.vuedot.co.kr'의 네이버 검색 결과입니다."
-  },
-  "text": "본문 바로가기\nNaver\n이전페이지\n입력 내용 삭제\n음성검색\n검색\nAInew\n블로그\n카페\n클립\n이미지\n지식iN\n동영상\n쇼핑\n뉴스\n어학사전\n지도\n인플루언서\n검색옵션\nVUEDOT\n2일 전\nstock.vuedot.co.kr›ipo\n2026년 12월 공모주 일정\n12월 공모주 청약은 9건(스팩 2건 포함)입니다. 다음 청약은 태석광학(2027년 1월 18일(월)~19일(화), 신한투자증권·대신증권, 증권신고서 기준 예정)입니다. 다음 상장은 피지티(12월 29일(화))입니다.\nVUEDOT\n2주 전\nstock.vuedot.co.kr›블로그\n상대강도(Relative Strength, RS)\n. 개요 ; 상대강도(Relative Strength, RS)는 한 종목의 주가 흐름을 시장이나 다른 종목과 비교한 값이다. 같은 기간에 시장보다 많이 오른 종목일수록 상대강도가 높다. 예를 들어 1년 동안 시장이 10% 오를 때 30% 오른 종목은 시장보다 강했다. 시장이 20% 내릴 때 5%만 내린 종목도 상대강도는 높다. 상대강도는 얼마나 올랐는지가 아니라 다른 종목보다 얼마나 강했는지를 본다. 윌리엄 ....\nVUEDOT\nstock.vuedot.co.kr›sepa\n국내 SEPA 스크리너\n국내 RS 스크리너 종목을 트렌드 템플릿 8조건과 DART 공시 기준 실적 조건으로 S~D 등급으로 나눈다. 모두 충족하면 S 등급이다.\nVUEDOT\nstock.vuedot.co.kr›chart-game\n주식 차트 게임 - VUEDOT\n이 차트, 지금 사시겠어요? ; 종목명과 날짜는 가려져 있습니다. 턴마다 일봉 하나가 열리고, 게임이 끝나면 어떤 종목의 어느 구간이었는지 공개합니다. 순위전은 보유만 했을 때보다 더 번 수익(%p)의 평균으로 순위를 겨룹니다 · 연습 게임 기록은 이 브라우저에만 저장됩니다\nVUEDOT\nstock.vuedot.co.kr\nVUEDOT — See wide. Pick the dot.\n일정\n종목 찾기\n섹터·테마\n시가총액\n차트 게임\n시장\nVUEDOT은 RS 상대강도·CAN SLIM·미너비니 SEPA·단계전환 스크리너로 한국(KOSPI·KOSDAQ)과 미국 주식에서 강한 종목을 빠르게 추려 주는 무료 주식 도구입니다.\nVUEDOT\nstock.vuedot.co.kr›canslim\n국내 CAN SLIM 스크리너\n국내 CAN SLIM 스크리너 국내 RS 스크리너 종목을 C·A·N·S·L·I·M 7개 항목으로 0~11점 채점한다. 기준 한국 KR 미국 US 전체 468 5점+ 68 6점+ 25 7점+ 13 8점+ 2 필터 전체 · 468종목 종목↕ 종가↕ 시총↕ 점수▼ C·A·N·S·L·I·M RS↕ 코스맥스 + 192820 · KOSPI 343,500 -1.58 % 3.9조 중대형 8 C A N S...\nVUEDOT\nstock.vuedot.co.kr›MLCC 관련주\nMLCC 뜻·관련주·대장주 — 삼성전기 등 6종과 ETF 정리\nMLCC 관련주 — 대장주 삼성전기·삼화콘덴서·아바텍 ; MLCC 뜻부터 국내 관련주와 대장주, 미국 상장 MLCC ETF까지 한 페이지에 정리했습니다. 2026년 반기보고서로 MLCC 사업이 확인되는 6종을 직접 제조·유통·전극 소재로 나누고 공시된 MLCC 비중을 적었습니다.\nVUEDOT\nstock.vuedot.co.kr›etf\n비트코인 ETF 비교 | IBIT·FBTC·GBTC 현물 ETF와 국내 현황\n미국에 상장된 비트코인·이더리움 현물 ETF 9종과 선물 ETF BITO를 비교하고, 국내 증권사 중개에 대한 금융위원회 입장과 국내 현물 ETF 도입 논의를 공식 자료로 정리합니다.\nVUEDOT\nstock.vuedot.co.kr›dividend\n고배당주 순위 - VUEDOT\n코스피·코스닥 배당 종목을 최근 12개월 배당금과 현재가로 계산한 배당수익률 순으로 정리했습니다. 배당성향·연속 배당·일회성 배당과 주가 흐름을 함께 보세요.\nVUEDOT\nstock.vuedot.co.kr›marketcap\n미국 시가총액 순위\n나스닥·NYSE 등 미국 거래소에 상장된 보통주와 ADR을 시가총액 순으로 정리했다. 한 회사의 여러 클래스 주식은 한 줄로 묶었다.\nVUEDOT\nstock.vuedot.co.kr›etf\nETF 찾기 - VUEDOT\n기초지수로 찾아보기\n미국배당다우존스 · 국내 상장 4종 · →\n나스닥100 · 미국 상장 2종 · →\nVUEDOT\nstock.vuedot.co.kr›etf\nTIGER 미국배당다우존스(타이거) ETF 458730 - 월배당·수수료·SCHD 차이\n주식분할을 반영한 종가에 공식 분배금을 분배락일 종가로 재투자한 계산값입니다. 차트의 마지막 값은 최근 종가에 맞췄습니다. 세금·거래비용·환전비용은 포함하지 않습니다. 과거 성과가 미래 수익을 보장하지 않습니다. 총수익률 검증 구간: 2023.12.22 ~ 2026.12.24. 이 구간보다 긴 기간의 성과는 표시하지 않습니다.\nVUEDOT\nstock.vuedot.co.kr›etf\nTIGER 미국달러단기채권액티브 ETF 329750 - 주가·듀레이션·분배금\n잔존 1년 이하 미국 국채와 달러 표시 투자등급 회사채·한국계 외화채(KP)를 담아 듀레이션 6개월 안팎으로 운용하는 환노출 ETF입니다.\nVUEDOT\nstock.vuedot.co.kr›etf\nKODEX WTI원유선물(H) ETF 261220 - 롤오버·수익률\n주식분할을 반영한 종가에 공식 분배금을 분배락일 종가로 재투자한 계산값입니다. 차트의 마지막 값은 최근 종가에 맞췄습니다. 세금·거래비용·환전비용은 포함하지 않습니다. 과거 성과가 미래 수익을 보장하지 않습니다. 총수익률 검증 구간: 2021.12.24 ~ 2026.12.24. 이 구간보다 긴 기간의 성과는 표시하지 않습니다.\nVUEDOT\nstock.vuedot.co.kr›etf\nKODEX 200타겟위클리커버드콜 ETF 498400 - 월배당·구조·세금\n코스피 200 주식을 담고 코스피 200 위클리 콜옵션을 매도해 연 15% 수준의 옵션 프리미엄을 목표로 하는 ETF입니다.\nVUEDOT\nstock.vuedot.co.kr›etf\nTIGER 미국나스닥100레버리지(합성) ETF 418660 - QLD 차이·교육·예탁금\n주식분할을 반영한 종가에 공식 분배금을 분배락일 종가로 재투자한 계산값입니다. 차트의 마지막 값은 최근 종가에 맞췄습니다. 세금·거래비용·환전비용은 포함하지 않습니다. 과거 성과가 미래 수익을 보장하지 않습니다. 총수익률 검증 구간: 2022.02.22 ~ 2026.12.24. 이 구간보다 긴 기간의 성과는 표시하지 않습니다.\nVUEDOT\nstock.vuedot.co.kr›etf\nTIGER 원유선물Enhanced(H) ETF 130680 - 롤오버·수익률\nNYMEX WTI 원유 선물을 담고 가격차에 따라 다음 만기나 12월물로 옮기는 Enhanced 롤오버 규칙을 쓰는 환헤지 ETF입니다.\nVUEDOT\nstock.vuedot.co.kr›etf\nKODEX 미국AI전력핵심인프라 ETF 487230 - 주가·구성종목·분배금\n미국 전력 장비·데이터센터 전력·냉각 설비·전력망 시공·연료전지 회사 10종목을 담는 국내 상장 ETF로, 환헤지를 하지 않습니다.\nVUEDOT\nstock.vuedot.co.kr›etf\nTIGER 일본엔선물 ETF 292560 - 엔화 투자·롤오버\n주식분할을 반영한 종가에 공식 분배금을 분배락일 종가로 재투자한 계산값입니다. 차트의 마지막 값은 최근 종가에 맞췄습니다. 세금·거래비용·환전비용은 포함하지 않습니다. 과거 성과가 미래 수익을 보장하지 않습니다. 총수익률 검증 구간: 2021.12.24 ~ 2026.12.24. 이 구간보다 긴 기간의 성과는 표시하지 않습니다.\nVUEDOT\nstock.vuedot.co.kr›themes\n양자컴퓨터 관련주·대장주 — 양자암호·PQC·부품 10종 역할별 정리\n양자컴퓨터 관련주 — 대장주 우리넷·코위버·아이씨티케이 ; 양자컴퓨터 관련주와 대장주 후보를 양자암호통신 장비, 양자내성암호 보안, 광·극저온 부품으로 나눴습니다. 국내 상장사 가운데 양자컴퓨터 본체를 주력으로 파는 회사는 공시에서 확인되지 않아, 사업보고서에 적힌 양자 관련 제품과 공급·개발 단계를 함께 적었고 현재 RS·CAN SLIM 점수도 한 화면에서 비교합니.....\n이전페이지\n1 2 3 4 5\n다음페이지\n가폰트작게보기\n가폰트크게보기\n공유하기\n맨위로\n로그인 전체서비스 PC버전\n이용약관 개인정보처리방침 검색 고객센터\nNAVER",
-  "images": [
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fstock.vuedot.co.kr%2F_astro%2Fmlcc-structure-samsungsem.CNl9qfSh_WHvms.webp&type=fff208_208_ar",
-    208,
-    "MLCC 뜻·관련주·대장주 — 삼성전기 등 6종과 ETF 정리의 이미지"
-   ]
-  ]
- },
- {
-  "url": "https://www.bing.com/search?q=ondo99.com",
-  "final": "https://www.bing.com/search?q=ondo99.com",
-  "meta": {
-   "og:description": "Bing은 지능적인 검색 기능은 사용자가 원하는 정보를 빠르게 검색하고 보상을 제공합니다.",
-   "og:site_name": "Bing",
-   "og:title": "ondo99.com - Bing",
-   "og:url": "https://www.bing.com/search?q=ondo99.com",
-   "og:image": "http://www.bing.com/sa/simg/facebook_sharing_5.png",
-   "og:type": "website",
-   "og:image:width": "600",
-   "og:image:height": "315"
-  },
-  "text": "콘텐츠로 건너뛰기\n접근성 피드백\nRewards\n마지막 한 단계\n계속하려면 아래 과제 해결",
+  "url": "https://fchart.stock.naver.com/sise.nhn?symbol=498400&timeframe=month&count=30&requestType=0",
+  "final": "https://fchart.stock.naver.com/sise.nhn?symbol=498400&timeframe=month&count=30&requestType=0",
+  "meta": {},
+  "text": "This XML file does not appear to have any style information associated with it. The document tree is shown below.\n\n<protocol>\n<chartdata symbol=\"498400\" name=\"KODEX 200타겟위클리커버드콜\" count=\"25\" timeframe=\"month\" precision=\"0\" origintime=\"20241230\">\n<item data=\"20241230|7007|7109|6741|6865|23987507\"/>\n<item data=\"20250131|6862|7198|6815|7117|20753830\"/>\n<item data=\"20250228|7028|7396|6880|7098|33278567\"/>\n<item data=\"20250331|7066|7482|7002|7083|29881172\"/>\n<item data=\"20250430|7130|7233|6463|7201|41236283\"/>\n<item data=\"20250530|7204|7646|7157|7585|33492285\"/>\n<item data=\"20250630|7561|8707|7542|8640|51200749\"/>\n<item data=\"20250731|8667|9141|8484|9057|87373627\"/>\n<item data=\"20250829|8942|9051|8645|8903|68753442\"/>\n<item data=\"20250930|8847|9675|8750|9552|73004054\"/>\n<item data=\"20251031|9584|11390|9584|11369|88743890\"/>\n<item data=\"20251128|11399|11667|10558|10882|128214734\"/>\n<item data=\"20251230|10974|11713|10759|11687|85446873\"/>\n<item data=\"20260130|11687|14696|11687|14446|161743719\"/>\n<item data=\"20260227|14154|17561|13488|17316|199003989\"/>\n<item data=\"20260331|16966|17062|13911|13983|257296963\"/>\n<item data=\"20260430|14795|18755|14272|18467|194057223\"/>\n<item data=\"20260529|18789|24240|18687|24240|234720518\"/>\n<item data=\"20260630|24240|27070|20820|24744|246125365\"/>\n<item data=\"20260731|24948|25130|14946|19095|243573484\"/>\n<item data=\"20260831|18374|20559|17307|19444|144334455\"/>\n<item data=\"20260930|19343|20545|18360|19753|128200826\"/>\n<item data=\"20261030|19627|20319|15068|16479|187994441\"/>\n<item data=\"20261130|16254|17016|13065|14690|179605208\"/>\n<item data=\"20261208|14965|16170|14425|14735|45791979\"/>\n</chartdata>\n</protocol>",
   "images": []
  },
  {
-  "url": "https://search.naver.com/search.naver?where=web&query=ondo99.com",
-  "final": "https://m.search.naver.com/search.naver?where=m&query=ondo99.com&ssc=tab.m.all",
-  "meta": {
-   "og:title": "ondo99.com : 네이버 검색",
-   "og:image": "https://ssl.pstatic.net/sstatic/search/favicon/og_200x200_240820.png",
-   "og:description": "'ondo99.com'의 네이버 검색 결과입니다.",
-   "description": "'ondo99.com'의 네이버 검색 결과입니다."
-  },
-  "text": "본문 바로가기\nNaver\n이전페이지\n입력 내용 삭제\n음성검색\n검색\nAInew\n블로그\n카페\n클립\n이미지\n지식iN\n동영상\n쇼핑\n뉴스\n어학사전\n지도\n인플루언서\n검색옵션\nInstagram\nwww.instagram.com›gamsung.ondo\n감성온도광안 - Instagram\nrobots.txt로 인해 정보를 수집할 수 없습니다.\n네이버 클립\nclip.naver.com›@ondo99\nondo99\n네이버 클립 ondo99의 최신 클립을 확인해보세요. 지금까지 10 개의 클립을 만들었어요. 좋아하는 캐릭터를 재구성한 팬 클립입니다\nTradingView\nkr.tradingview.com›Ondo›마켓\nONDOUSD 시장: 거래소 및 주요 데이터 — 트레이딩뷰\n거래소 ; 사용 가능한 모든 시장에서 Ondo 요금을 받아보세요. 표의 쌍은 거래량별로 정렬되어 가장 활동적인 쌍을 먼저 찾는 데 도움이 됩니다. 다양한 지표를 기반으로 한 가격, 성과, 기술 등급과 같은 주요 통계를 확인하세요.\nArchiproducts\nwww.archiproducts.com›sofas-and-armchairs\nSofas and armchairs | Upholstered designer seating\nIn Stock: Here is a wide range of ready to ship products. While stocks last.\nimheal.store\nimheal.store›공지사항\n공지사항 - ONDO\n번호 : 1, 제목 : 몰 오픈을 축하합니다. 작성자 : E****, 작성일 : 2026-04-29 15:25:50, 조회 : 99\nBinance\nwww.binance.com›futures\nONDOUSDT USDⓈ-Margined Perpetual Chart | Binance Futures\nPositions (0) Open Orders (0) Order History Trade History Transaction History Position History Bots Assets\nCrypto Rob\n4일 전\nYouTube\nONDO Just Got Destroyed — Here's My Honest Game Plan ($0.08–$0.10 Watch)\n14:29\n99Bitcoins\n2025.10.10.\n99bitcoins.com›will-rwa-crypto-like-ondo-ever-make-it-or-will-meme-coins-keep-their-domination\n온도(ONDO)같은 RWA 코인, 주류로 자리잡을까?\n암호화폐는 고위험 자산군입니다. 본 기사는 정보 제공을 목적으로 하며, 투자 조언이 아닙니다. 변동성이 큰 암호화폐 산업 특성 상, 투자한 자금을 모두 잃을 수도 있기 때문에 충분한 사전 조사가 필요합니다. 99비트코인은 제휴 링크를 통해 추천 운영사를 방문할 경우, 광고 수수료를 받을 수 있습니다. 당사의 모든 추천은 철저한 검토 과정을 거쳐 이루어집니다.더 보기\n99Bitcoins\n2025.09.04.\n99bitcoins.com›News›Altcoins\nInside ONDO Crypto Plan To Take Wall Street On-Chain\nInside ONDO Crypto Plan To Take Wall Street On-Chain: Are Stocks Finished?\nPrice\n3주 전\nOndo Perps란? 토큰화 주식 담보 거래부터 수수료,포인트 총정리\nOndo Perps란? Ondo Perps는 미국 주식과 ETF, 지수, 원자재, 암호화폐 등의 가격을 추종하는 무기한 선물 거래 플랫폼입니다. 일반적인 주식 거래와 다른 점은 실제 주식을 직접... 지원 Ondo Perps는 Ondo Finance 생태계의 파생상품 거래 서비스입니다. 다만 Ondo Finance의 토큰화 자산 사업과 Ondo Perps의 거래 서비스는 구분해서 이해해야 합니다. 2. 핵심 기능...\nMetaMask\nmetamask.com›OSCRon/CSCOon\nOSCRon a CSCOon: convertir Oscar Health (Ondo Tokenized) a Cisco Systems (Ondo Tokenized)\nConvertir Oscar Health (Ondo Tokenized) a Cisco Systems (Ondo Tokenized) (OSCRon a CSCOon) OSCRon/CSCOon: 1 Oscar Health (Ondo Tokenized) equivale a 0,195673 CSCOon\n11v11\nwww.11v11.com›valery-oliver-ondo-130122\nValery Oliver Ondo Football Player Statistics\nQuick search:(Please type at least three letters) Quick search head to head:\nCoinPaprika\ncoinpaprika.com›Emittenten›Ondo\nOndo: Tokenisierte Aktien und Assets\nToken\n\t\nAsset\n\niShares China Large-Cap Tokenized ETF (Ondo) FXION\n\t\niShares China Large-Cap FXI · ETFs\n\nNVIDIA Tokenized Stock (Ondo) NVDAON\n\t\nNVIDIA NVDA · Aktien\n\nMeta Platforms Tokenized Stock (Ondo) METAON\n\t\nMeta META · Aktien\nMiiN Cosmetics\nmiin-cosmetics.com›947-multiacids-papaya-melting-cleansing-balm\nMultiacids & Papaya Melting Cleansing Balm - Ondo | MiiN Cosmetics España\nBálsamo desmaquillante con ingredientes activos. Desmaquilla, limpia en profundidad y exfolia ligeramente, sin dejar sensación grasa en el rostro. Ideal para todo tipo de pieles..\n4.8\n(259)\nCoinMarketCap\ncoinmarketcap.com›proshares-ultrapro-qqq-tokenized-stock-ondo\nProShares UltraPro QQQ Tokenized Stock (Ondo) (TQQQON) kurs PLN: cena TQQQON/PLN na żywo\nAktualny kurs ProShares UltraPro QQQ Tokenized Stock (Ondo) w PLN: 1 TQQQON = 216,99 zł. Cena na żywo, wykres, kapitalizacja rynkowa i wolumen 24h – aktualizowane w czasie rzeczywistym.\ngenrank.com\nwww.genrank.com›Ondo Finance\nOndo Finance: GenRank.com ranking\nHow often AI models recommend Ondo Finance. Ranked in Cryptocurrencies, Digital & Virtual Assets across 5 questions on GenRank.com.\n이전페이지\n1 2 3 4 5\n다음페이지\n가폰트작게보기\n가폰트크게보기\n공유하기\n맨위로\n로그인 전체서비스 PC버전\n이용약관 개인정보처리방침 검색 고객센터\nNAVER",
-  "images": [
-   [
-    "https://search.pstatic.net/common?src=https%3A%2F%2Fclip-service-phinf.pstatic.net%2FMjAyNjA4MTNfMTY1%2FMDAxNzg2NTg5MDA1Mzk2.yjNTHWOiytYIV4Ib36YQkFGEC7lDskTAp5kAxCuDqUgg.1auxXKF5mbfWCjRZ96ZCcCi6f0Xc6Adhcya_hK6SyBsg.JPEG%2Fimage.jpg%3Ftype%3Df110%402x&type=fff208_208_ar",
-    208,
-    "<mark>ondo99</mark>의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fcfg.archiproducts.com%2Fsharingimage%2F779.jpg&type=fff208_208_ar",
-    208,
-    "Sofas and armchairs | Upholstered designer seating의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny/?src=https%3A%2F%2Fi.ytimg.com%2Fvi%2F4Wor58Cd8wQ%2Fmaxresdefault.jpg&type=f280_156",
-    280,
-    "ONDO Just Got Destroyed — Here's My Honest Game Plan ($0.08–$0.10 Watch)"
-   ],
-   [
-    "https://search.pstatic.net/sunny/?src=https%3A%2F%2Fi.ytimg.com%2Fvi%2F4Wor58Cd8wQ%2Fmaxresdefault.jpg&type=f280_156",
-    280,
-    ""
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2F99bitcoins.com%2Fkr%2Fwp-content%2Fuploads%2Fsites%2F6%2F2025%2F10%2Fassets_task_01k73f66c9f5ytaea0yb344w7c_1759979561_img_1.jpg&type=fff208_208_ar",
-    208,
-    "온도(<mark>ONDO</mark>)같은 RWA 코인, 주류로 자리잡을까?의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2F99bitcoins.com%2Fwp-content%2Fuploads%2F2025%2F09%2Fondo-crypto.jpg&type=fff208_208_ar",
-    208,
-    "Inside <mark>ONDO</mark> Crypto Plan To Take Wall Street On-Chain의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fmiin-cosmetics.com%2F8725-product_zoom%2Fmultiacids-papaya-melting-cleansing-balm.jpg&type=fff208_208_ar",
-    208,
-    "Multiacids &amp; Papaya Melting Cleansing Balm - <mark>Ondo</mark> | MiiN Cosmetics España의 이미지"
-   ],
-   [
-    "https://search.pstatic.net/sunny?src=https%3A%2F%2Fs2.coinmarketcap.com%2Fstatic%2Fcloud%2Fimg%2Fsplash_600x315_1.png%3F_%3D2bff118&type=fff208_208_ar",
-    208,
-    "ProShares UltraPro QQQ Tokenized Stock (<mark>Ondo</mark>) (TQQQON) kurs PLN: cena TQQQON/PLN na żywo의 이미지"
-   ]
-  ]
+  "url": "https://fchart.stock.naver.com/sise.nhn?symbol=069500&timeframe=month&count=30&requestType=0",
+  "final": "https://fchart.stock.naver.com/sise.nhn?symbol=069500&timeframe=month&count=30&requestType=0",
+  "meta": {},
+  "text": "This XML file does not appear to have any style information associated with it. The document tree is shown below.\n\n<protocol>\n<chartdata symbol=\"069500\" name=\"KODEX 200\" count=\"30\" timeframe=\"month\" precision=\"0\" origintime=\"20021031\">\n<item data=\"20240731|36934|38667|35872|36824|122250726\"/>\n<item data=\"20240830|37125|37155|31337|35061|182471273\"/>\n<item data=\"20240930|35061|35180|32218|33537|111440330\"/>\n<item data=\"20241031|32996|34138|32934|33036|122594697\"/>\n<item data=\"20241129|32780|33497|30706|31636|152116469\"/>\n<item data=\"20241230|31946|32411|30531|31075|139314034\"/>\n<item data=\"20250131|30948|33104|30763|32524|132089937\"/>\n<item data=\"20250228|31828|34745|31389|32848|163377726\"/>\n<item data=\"20250331|32684|34979|32377|32932|140399710\"/>\n<item data=\"20250430|33180|33662|29989|33415|220467425\"/>\n<item data=\"20250530|33390|35956|33175|35587|139479039\"/>\n<item data=\"20250630|35488|41732|35399|41062|216492366\"/>\n<item data=\"20250731|41249|44025|40476|43426|257480979\"/>\n<item data=\"20250829|42799|43521|41360|42709|192284877\"/>\n<item data=\"20250930|42325|47976|41889|47096|229179575\"/>\n<item data=\"20251031|47303|57846|47303|57627|287996029\"/>\n<item data=\"20251128|57766|59476|53445|55155|344437355\"/>\n<item data=\"20251230|55709|60591|54584|60354|225308196\"/>\n<item data=\"20260130|60374|78123|60374|76699|311779552\"/>\n<item data=\"20260227|75086|94970|71539|93383|353337160\"/>\n<item data=\"20260331|91313|92062|74521|74839|527459738\"/>\n<item data=\"20260430|79308|101880|76415|99563|402387616\"/>\n<item data=\"20260529|102179|134487|101516|134354|431126099\"/>\n<item data=\"20260630|134537|151933|117437|138105|469510987\"/>\n<item data=\"20260731|139192|140074|82426|108666|538115430\"/>\n<item data=\"20260831|101836|114548|95584|107463|397442914\"/>\n<item data=\"20260930|106479|114473|99858|109389|467525705\"/>\n<item data=\"20261030|108560|112645|82927|90800|602781898\"/>\n<item data=\"20261130|89280|93855|71710|81665|517989128\"/>\n<item data=\"20261208|83075|89940|79800|81560|130655566\"/>\n</chartdata>\n</protocol>",
+  "images": []
  }
 ]
