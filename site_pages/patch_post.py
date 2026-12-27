@@ -14,6 +14,17 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 
 
+def table_px(t):
+    """표가 휴대폰에서 차지할 어림 폭(px). 12-27: 705·873·1739에서 오른쪽 칸이 잘림(실제 409px → 어림 426, 342px에 맞던 표는 402까지)."""
+    px = lambda x: sum(15 if ord(c) > 0x1100 else 9 for c in x)
+    width = {}
+    for r in re.findall(r"<tr[^>]*>(.*?)</tr>", t, re.S):
+        for i, (k, c) in enumerate(re.findall(r"<t([hd])\b[^>]*>(.*?)</t[hd]>", r, re.S)):
+            c = re.sub(r"<[^>]+>", " ", c).replace("&amp;", "&").strip()
+            width[i] = max(width.get(i, 0), 24 + (px(c) if k == "h" else max([px(x) for x in c.split()] or [0])))
+    return sum(width.values())
+
+
 def apply(content, patches, facts=""):
     """(새 본문, 문제 목록). facts: 그 글을 쓸 때 받은 계산 자료 - 여기 있는 숫자는 고칠 때 넣어도 됨(11-21 873)."""
     probs = []
@@ -40,6 +51,10 @@ def apply(content, patches, facts=""):
             continue        # 11-21 873: 지우기 고침이 이미 들어감(지운 덩어리는 다시 찾을 수 없음)
         if n != 1:
             probs.append(f"'{p['old'][:40]}…' 이 {n}번 있음(정확히 1번이어야 함)")
+            continue
+        wide = [t for t in re.findall(r"<table.*?</table>", p.get("new") or "", re.S) if t not in p["old"] and table_px(t) > 415]
+        if wide:
+            probs.append(f"표가 휴대폰(390px)에서 잘림(어림 {table_px(wide[0])}px, 415까지): 칸을 줄이거나 표를 둘로 나누거나 머리글을 짧게 - {re.sub(r'<[^>]+>', ' ', wide[0])[:60]}")
             continue
         _nohref = lambda t: re.sub(r'href="[^"]*"', "", t)    # 11-21: 링크 주소 속 날짜(2026/11/19)는 글 숫자가 아님
         new_nums = set(re.findall(r"\d[\d,.]*", _nohref(p["new"]))) - set(re.findall(r"\d[\d,.]*", _nohref(content))) - facts_nums
