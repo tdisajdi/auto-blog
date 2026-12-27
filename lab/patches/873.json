@@ -173,5 +173,25 @@
   "new": "VOO와 QQQ의 5년 수익률은 11월에 재면 VOO가, 12월에 재면 QQQ가 앞섰습니다. 재는 날·시작한 해·원화 기준으로 다시 계산하고, 최대 낙폭·보수·세금까지 같은 기준으로 비교했습니다.",
   "why": "요약에 답",
   "applied": true
+ },
+ {
+  "old": "<table> <tr><th>해</th><th>S&amp;P500 달러</th><th>S&amp;P500 원화</th><th>나스닥 달러</th><th>나스닥 원화</th></tr> <tr><td>2022</td><td>-18.2%</td><td>-15.4%</td><td>-32.6%</td><td>-30.5%</td></tr> <tr><td>2023</td><td>+26.3%</td><td>+29.9%</td><td>+54.9%</td><td>+61.2%</td></tr> <tr><td>2024</td><td>+25.0%</td><td>+43.6%</td><td>+25.6%</td><td>+45.2%</td></tr> <tr><td>2025</td><td>+17.8%</td><td>+14.3%</td><td>+20.8%</td><td>+16.5%</td></tr> <tr><td>2026</td><td>+9.8%</td><td>0.0%</td><td>+11.4%</td><td>+1.6%</td></tr> </table>",
+  "new": "<table> <tr><th>해</th><th>VOO(달러)</th><th>TIGER S&amp;P500(원화)</th></tr> <tr><td>2022</td><td>-18.2%</td><td>-15.4%</td></tr> <tr><td>2023</td><td>+26.3%</td><td>+29.9%</td></tr> <tr><td>2024</td><td>+25.0%</td><td>+43.6%</td></tr> <tr><td>2025</td><td>+17.8%</td><td>+14.3%</td></tr> <tr><td>2026</td><td>+9.8%</td><td>0.0%</td></tr> </table> <table> <tr><th>해</th><th>QQQ(달러)</th><th>TIGER 나스닥100(원화)</th></tr> <tr><td>2022</td><td>-32.6%</td><td>-30.5%</td></tr> <tr><td>2023</td><td>+54.9%</td><td>+61.2%</td></tr> <tr><td>2024</td><td>+25.6%</td><td>+45.2%</td></tr> <tr><td>2025</td><td>+20.8%</td><td>+16.5%</td></tr> <tr><td>2026</td><td>+11.4%</td><td>+1.6%</td></tr> </table>",
+  "why": "휴대폰에서 오른쪽 칸이 잘림 - 표 둘로 나눔"
+ },
+ {
+  "old": "달러 칸은 VOO와 QQQ, 원화 칸은 TIGER 두 종목이고 2026년은 12월 24일까지입니다.",
+  "new": "2026년은 12월 24일까지의 값입니다.",
+  "why": "표 머리글이 이미 말함"
+ },
+ {
+  "old": "<th>VOO (S&P 500)</th><th>QQQ (NASDAQ-100)</th>",
+  "new": "<th>VOO</th><th>QQQ</th>",
+  "why": "휴대폰에서 QQQ 칸이 잘림 - 이름 줄임"
+ },
+ {
+  "old": "<td>Standard & Poor's 500 Index</td><td>NASDAQ-100 Index</td>",
+  "new": "<td>S&P 500</td><td>나스닥 100</td>",
+  "why": "휴대폰에서 QQQ 칸이 잘림 - 이름 줄임"
  }
 ]
