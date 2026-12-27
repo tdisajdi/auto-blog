@@ -175,16 +175,15 @@ def _add_risk_scenarios(etf_data_cache, principal=100_000_000):
 """
         html += f'<div style="margin-top:20px;padding:15px;border:1px solid #ddd;border-left:4px solid #2166ac;border-radius:4px;background:#fff;">{cards_html}'
     else:
-        # 표형 레이아웃 (3개 이상 비교할 때 - 열 최소 너비 지정으로 가독성 확보)
+        # 표형 레이아웃 (3개 이상). 12-27: ETF를 옆으로 놓으면 휴대폰에서 셋째 칸이 가려짐(1739 GLD) → 한 줄에 ETF 하나
         html += """
 <div style="margin-top:20px;padding:15px;border:1px solid #ddd;border-left:4px solid #2166ac;border-radius:4px;background:#fafafa;overflow-x:auto;">
 <table style="width:100%;border-collapse:collapse;font-size:13px;">
 <tr style="background:#f5f5f5;">
 """
-        for ticker in etf_data_cache.keys():
-            ticker_clean = ticker.replace(".KS", "").replace(".US", "")
-            html += f'<th style="border:1px solid #ddd;padding:10px;min-width:130px;">{ticker_clean}</th>'
-        html += '</tr><tr>'
+        for _h in ("ETF", "실제 MDD", "최대 손실"):
+            html += f'<th style="border:1px solid #ddd;padding:8px;">{_h}</th>'
+        html += '</tr>'
 
         for ticker, d in etf_data_cache.items():
             mdd_val, mdd_ok = _mdd_value(d)
@@ -200,15 +199,19 @@ def _add_risk_scenarios(etf_data_cache, principal=100_000_000):
                 "remaining": round(remaining),
             }
 
-            html += '<td style="border:1px solid #ddd;padding:10px;text-align:center;min-width:130px;">'
+            ticker_clean = ticker.replace(".KS", "").replace(".US", "")
+            _td = '<td style="border:1px solid #ddd;padding:8px;text-align:center;">'
+            _b = _basis(ticker).lstrip(", ")
+            html += f'<tr><td style="border:1px solid #ddd;padding:8px;font-weight:bold;">{ticker_clean}</td>'
             if mdd_val == 0:
-                html += f'<span style="color:#666;">{_ZERO_MDD if mdd_ok else "MDD 데이터 없음"}</span>'
+                html += f'<td colspan="2" style="border:1px solid #ddd;padding:8px;color:#666;">{_ZERO_MDD if mdd_ok else "MDD 데이터 없음"}</td>'
             else:
-                html += f'<span style="color:#2166ac;font-weight:bold;">실제 MDD{_basis(ticker)}: {mdd_val*100:.2f}%</span><br/>'
-                html += f'<span style="color:#2166ac;font-weight:bold;">최대 손실: {int(loss_amount/10000):,}만원</span><br/>'
-                html += f'<span style="color:#666;font-size:11px;">잔액: {int(remaining/10000):,}만원</span>'
-            html += '</td>'
-        html += '</tr></table></div>'
+                html += f'{_td}<span style="color:#2166ac;font-weight:bold;">{mdd_val*100:.2f}%</span>'
+                html += f'<br/><span style="color:#666;font-size:11px;">{_b}</span></td>' if _b else '</td>'
+                html += f'{_td}<span style="color:#2166ac;font-weight:bold;">{int(loss_amount/10000):,}만원</span><br/>'
+                html += f'<span style="color:#666;font-size:11px;">잔액 {int(remaining/10000):,}만원</span></td>'
+            html += '</tr>'
+        html += '</table></div>'
 
     _ys = [d.get("cagr_years") for d in etf_data_cache.values()]   # 12-04: 짧은 상품이면 '최근 5년'이 틀린 말
     _short = [y for y in _ys if isinstance(y, (int, float)) and y < 4.9]
