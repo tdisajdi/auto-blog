@@ -1253,6 +1253,24 @@
     "ko": "조선 후기 화가 신윤복의 그림 '임하투호'. 숲 아래에서 화살을 항아리에 던져 넣는 투호 놀이를 하는 장면.",
     "en": "'Imha tuho' by late Joseon painter Shin Yun-bok: people playing tuho, throwing arrows into a jar, under the trees."
    }
+  },
+  {
+   "file": "korea/cma-169545.jpg",
+   "crop": [
+    0.055,
+    0.0,
+    0.617,
+    1.0
+   ],
+   "url": "https://clevelandart.org/art/2011.37",
+   "license": "CC0 (Cleveland Museum of Art)",
+   "auto": true,
+   "score": 1.037,
+   "credit": "Yi Taek-gyun, Books and Scholars’ Accoutrements (late 1800s) · CC0",
+   "about": {
+    "ko": "Yi Taek-gyun의 작품 「Books and Scholars’ Accoutrements」(late 1800s). 클리블랜드 미술관 소장 자료.",
+    "en": "“Books and Scholars’ Accoutrements” (late 1800s) by Yi Taek-gyun. From the Cleveland Museum of Art."
+   }
   }
  ],
  "japan": [
