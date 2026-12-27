@@ -70,11 +70,13 @@
  {
   "old": "<table> <tr><th>해</th><th>KODEX 골드선물(H)</th><th>ACE KRX금현물</th><th>GLD(원화)</th><th>GLD(달러)</th></tr> <tr><td>2022</td><td>-1.6%</td><td>+6.1%</td><td>+7.1%</td><td>-0.8%</td></tr> <tr><td>2023</td><td>+10.6%</td><td>+15.1%</td><td>+15.2%</td><td>+12.7%</td></tr> <tr><td>2024</td><td>+20.6%</td><td>+47.2%</td><td>+43.0%</td><td>+26.7%</td></tr> <tr><td>2025</td><td>+59.4%</td><td>+59.8%</td><td>+61.5%</td><td>+63.7%</td></tr> <tr><td>2026(12월 23일까지)</td><td>-21.0%</td><td>-25.5%</td><td>-22.6%</td><td>-16.4%</td></tr> <tr><td>5년 전체</td><td>+63.9%</td><td>+113.3%</td><td>+120.4%</td><td>+95.6%</td></tr> </table>",
   "new": "<table> <tr><th>해</th><th>골드선물(H)</th><th>KRX금현물</th></tr> <tr><td>2022</td><td>-1.6%</td><td>+6.1%</td></tr> <tr><td>2023</td><td>+10.6%</td><td>+15.1%</td></tr> <tr><td>2024</td><td>+20.6%</td><td>+47.2%</td></tr> <tr><td>2025</td><td>+59.4%</td><td>+59.8%</td></tr> <tr><td>2026</td><td>-21.0%</td><td>-25.5%</td></tr> <tr><td>5년 전체</td><td>+63.9%</td><td>+113.3%</td></tr> </table> <table> <tr><th>해</th><th>GLD(원화)</th><th>GLD(달러)</th></tr> <tr><td>2022</td><td>+7.1%</td><td>-0.8%</td></tr> <tr><td>2023</td><td>+15.2%</td><td>+12.7%</td></tr> <tr><td>2024</td><td>+43.0%</td><td>+26.7%</td></tr> <tr><td>2025</td><td>+61.5%</td><td>+63.7%</td></tr> <tr><td>2026</td><td>-22.6%</td><td>-16.4%</td></tr> <tr><td>5년 전체</td><td>+120.4%</td><td>+95.6%</td></tr> </table>",
-  "why": "휴대폰에서 다섯 칸이 잘림 - 표 둘로"
+  "why": "휴대폰에서 다섯 칸이 잘림 - 표 둘로",
+  "applied": true
  },
  {
   "old": "표의 GLD 두 칸은 같은 ETF를 원화와 달러로 각각 본 값입니다.",
   "new": "2026년은 12월 23일까지의 값이고, GLD 두 칸은 같은 ETF를 원화와 달러로 각각 본 값입니다.",
-  "why": "표에서 뺀 기준일을 문장으로"
+  "why": "표에서 뺀 기준일을 문장으로",
+  "applied": true
  }
 ]
