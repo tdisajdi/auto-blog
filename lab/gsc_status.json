@@ -1,17 +1,17 @@
 {
- "checked": "2026-12-22T02:08Z",
+ "checked": "2026-12-28T20:49Z",
  "indexed": 0,
- "total": 55,
+ "total": 59,
  "sitemaps": {
   "post-sitemap.xml": {
-   "downloaded": "2026-12-22T02:02:26.868Z",
+   "downloaded": "2026-12-28T20:43:05.631Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
-   "urls": 57
+   "urls": 61
   },
   "sitemap_index.xml": {
-   "downloaded": "2026-12-22T02:02:26.614Z",
+   "downloaded": "2026-12-28T20:43:03.879Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
@@ -19,6 +19,38 @@
   }
  },
  "posts": {
+  "1739": {
+   "url": "https://ondo99.com/2026/12/27/gold-etf-kodex-ace-gld-comparison/",
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1727": {
+   "url": "https://ondo99.com/2026/12/25/nuclear-etf-comparison-2026/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1698": {
+   "url": "https://ondo99.com/2026/12/24/etf-compare-auto-kodex-tiger-sol/",
+   "verdict": "NEUTRAL",
+   "state": "Discovered - currently not indexed",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
+  "1658": {
+   "url": "https://ondo99.com/2026/12/22/time-kospi-active-385720-analysis/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
   "1614": {
    "url": "https://ondo99.com/en/2026/12/18/tqqq-max-drawdown-81-26-recovery-time-return-tax/",
    "verdict": "NEUTRAL",
@@ -206,7 +238,7 @@
   "1136": {
    "url": "https://ondo99.com/2026/12/02/etf-comparison-395160-0182r0-475300/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -391,7 +423,7 @@
    "url": "https://ondo99.com/2026/11/21/apple-company-overview-revenue-mdd-dividend-etf/",
    "verdict": "NEUTRAL",
    "state": "Crawled - currently not indexed",
-   "last_crawl": "2026-12-17T00:48:28Z",
+   "last_crawl": "2026-12-23T06:31:43Z",
    "fetch": "SUCCESSFUL",
    "robots": "ALLOWED"
   },
