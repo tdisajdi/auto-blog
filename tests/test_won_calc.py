@@ -36,3 +36,16 @@ def test_income_lines_known_values():
     assert "HI: 산 값 $100.00, 산 해 배당률 4.00%, 받은 배당 합계 468.0만 원, 평가액 1,100만 원" in ten   # 4년×40 + 7년×44
     assert "2016 40.0" in ten and "2020 44.0" in ten and "2025 4.00" in ten
     assert "연평균 +10.0%" in ten and "산 해 배당률 0.50%" in ten
+
+
+def test_dist_lines_finds_missing_payment():
+    """12-30 KODEX 은행: 야후에 2022년 분배금이 없어도 수정주가 비율로 찾아 재투자 수익률에 넣는다."""
+    days = pd.bdate_range("2014-12-31", "2026-12-24")
+    raw = pd.Series(10000.0, index=days)
+    adj = raw.copy()
+    adj[days < "2022-04-28"] *= 0.95      # 500원 분배
+    adj[days < "2020-04-28"] *= 0.97      # 300원 분배
+    t = k.dist_lines("X", adj, raw, pd.Series({pd.Timestamp("2020-04-28"): 300.0}))
+    s = "\n".join(t)
+    assert "야후에 없음: 2022-04-28 약 500원(5.0%)" in s and "수정주가에 없음: 없음" in s
+    assert "2020 +3.1%" in s and "2022 +5.3%" in s and "2021 +0.0%" in s

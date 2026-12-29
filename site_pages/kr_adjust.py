@@ -204,6 +204,64 @@ def income(tickers):
     return 0
 
 
+def implied_dists(adj, raw, tol=0.002):
+    """수정주가(adj)/원주가(raw) 비율이 뛴 날 = 분배락일. → [(날짜, 추정 분배금)]. 야후 기록과 따로 구해 서로 대조한다."""
+    import pandas as pd
+    df = pd.DataFrame({"a": adj, "r": raw}).dropna()
+    q = df["a"] / df["r"]
+    # 하루 반올림 흔들림을 빼려고 앞뒤 3일 가운데값끼리 견준다
+    out = []
+    for i in range(3, len(q) - 3):
+        a, b = q.iloc[i - 3:i].median(), q.iloc[i:i + 3].median()
+        step = q.iloc[i] / q.iloc[i - 1] - 1
+        if step > tol and b / a - 1 > tol:
+            out.append((q.index[i], (1 - a / b) * df["r"].iloc[i - 1]))
+    return out
+
+
+def dist_lines(name, adj, raw, divs):
+    """두 자료의 분배금을 합쳐(한쪽에만 있으면 표시) 해마다 가격만·분배금 재투자 수익률. 12-30: 야후에 KODEX 은행 2022년 분배금이 통째로 없었음."""
+    import pandas as pd
+    raw = raw.dropna()
+    own = implied_dists(adj, raw)
+    near = lambda d, xs: any(abs((d - x).days) <= 5 for x in xs)
+    miss = [(d, v) for d, v in own if not near(d, divs.index)]
+    only = [d for d in divs.index if raw.index[0] < d and not near(d, [x for x, _ in own])]
+    allv = pd.concat([divs, pd.Series({d: v for d, v in miss}, dtype=float)]).sort_index()
+    allv = allv[(allv.index > raw.index[0]) & (allv.index <= raw.index[-1])]
+    tr = raw.copy().astype(float)
+    for d, v in allv.items():
+        p = raw[raw.index < d].iloc[-1]
+        tr[tr.index < d] *= 1 - v / p
+    out = [f"[분배금 대조] {name} {raw.index[0].date()}~{raw.index[-1].date()}",
+           "  야후에 없음: " + (", ".join(f"{d.date()} 약 {v:,.0f}원({v / raw[raw.index < d].iloc[-1] * 100:.1f}%)" for d, v in miss) or "없음"),
+           "  수정주가에 없음: " + (", ".join(f"{d.date()} {divs[d]:,.0f}원" for d in only) or "없음"),
+           "  해마다 분배금(원): " + ", ".join(f"{y} {v:,.0f}" for y, v in allv.groupby(allv.index.year).sum().items())]
+    for tag, c in (("가격만", raw), ("분배금 재투자", tr)):
+        ys = [(y, g.iloc[-1], c[c.index.year < y]) for y, g in c.groupby(c.index.year)]
+        out.append(f"  {tag}: " + ", ".join(f"{y} {e / b.iloc[-1] * 100 - 100:+.1f}%" for y, e, b in ys if len(b)))
+        for y0 in sorted({raw.index[-1].year - 11, raw.index[-1].year - 10}):
+            w = c[c.index.year <= y0]
+            if len(w):
+                full, x = c[c.index.year < raw.index[-1].year].iloc[-1], c[c.index >= w.index[-1]]
+                dd = x / x.cummax() - 1
+                out.append(f"    {w.index[-1].date()} → 지난해 말 {full / w.iloc[-1] * 100 - 100:+.1f}% · 마지막 날 {c.iloc[-1] / w.iloc[-1] * 100 - 100:+.1f}% · 최대 낙폭 {dd.min() * 100:.1f}% ({x[:dd.idxmin()].idxmax().date()}→{dd.idxmin().date()})")
+    return out
+
+
+def dist(codes):
+    """site_pages=kr-adjust:dist,091170,069500"""
+    import FinanceDataReader as fdr
+    import yfinance as yf
+    from ondo.kr_prices import closed_only
+    for c in codes:
+        h = yf.Ticker(f"{c}.KS").history(start="2014-06-01", auto_adjust=False)
+        h.index = h.index.tz_localize(None).normalize()
+        a = closed_only(fdr.DataReader(c, "2014-06-01"))["Close"]
+        print("\n".join(dist_lines(c, a, closed_only(h)["Close"], h["Dividends"][h["Dividends"] > 0])))
+    return 0
+
+
 def fees(codes):
     """site_pages=kr-adjust:fee,277630,...  네이버 모바일의 두 보수 값(펀드보수·totalFee) 대조. 12-29 1801: 0.12%와 0.15%로 다름."""
     from ondo.etf import universe as u
@@ -226,6 +284,8 @@ def main(codes):
         return hedge(codes[1:])
     if codes and codes[0] == "fee":
         return fees(codes[1:])
+    if codes and codes[0] == "dist":
+        return dist(codes[1:])
     if codes and codes[0] == "div":
         return income(codes[1:])
     if codes and codes[0] == "won":
