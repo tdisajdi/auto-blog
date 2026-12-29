@@ -16,3 +16,11 @@ def test_wide_table_blocked():
     assert p and "휴대폰" in p[0]
     c, p = apply("<p>앞 문단</p>", [{"old": "앞 문단", "new": OK}])
     assert not p and OK in c
+
+
+def test_fact_number_before_comma_is_known():
+    """12-29 771: 자료의 '28.7,'·'485.4.'가 새 숫자로 잡혀 멈춤 → 문장부호를 떼고 대조. 자료에 없는 숫자는 그대로 막음."""
+    from site_pages import patch_post as m
+    p = [{"old": "가", "new": "가 28.7만 원, 485.4만 원"}]
+    assert m.apply("<p>가</p>", p, "해마다: 2017 28.7, 합계 485.4.")[1] == []
+    assert m.apply("<p>가</p>", p, "해마다: 2017 28.7,")[1]

@@ -20,3 +20,19 @@ def test_won_lines_known_values():
     assert "회복 2022-01-03" in won
     assert "2024 +0.0%" in t.split("원화 분배금")[0]      # 달러로는 그대로
     assert "A > B" in won
+
+
+def test_income_lines_known_values():
+    """12-29 771: 100달러에 산 종목이 해마다 4달러 → 4%, 원/달러 1,000에서 1,000만 원이면 해마다 40만 원."""
+    days = pd.bdate_range("2014-12-31", "2026-12-24")
+    px = pd.Series(100.0, index=days)
+    fx = pd.Series(1000.0, index=days)
+    fx[days >= "2020-01-01"] = 1100.0
+    hi = pd.Series(4.0, index=pd.to_datetime([f"{y}-06-15" for y in range(2015, 2027)]))
+    up = pd.Series([1.0 * 1.1 ** i for i in range(12)], index=hi.index)
+    t = k.income_lines({"HI": px, "UP": px * 2}, {"HI": hi, "UP": up}, fx)
+    ten = "\n".join(t).split("[배당 5년]")[0]
+    assert "2015-12-31 종가에 1,000만 원씩" in ten
+    assert "HI: 산 값 $100.00, 산 해 배당률 4.00%, 받은 배당 합계 468.0만 원, 평가액 1,100만 원" in ten   # 4년×40 + 7년×44
+    assert "2016 40.0" in ten and "2020 44.0" in ten and "2025 4.00" in ten
+    assert "연평균 +10.0%" in ten and "산 해 배당률 0.50%" in ten

@@ -155,6 +155,55 @@ def won(tickers):
     return 0
 
 
+def income_lines(price, divs, fx, years=10, won=1000):
+    """{이름: 분할만 맞춘 달러 종가}, {이름: 주당 배당} → years년 전 마지막 거래일에 won만 원씩 샀을 때 해마다 받은 배당(세전, 배당은 다시 넣지 않음).
+    배당 글 보강용(12-29 771): '배당률이 높은 쪽과 배당이 빨리 느는 쪽 중 실제로 더 받은 쪽은'. 다 찬 해만 '해마다'에, 올해는 따로."""
+    import pandas as pd
+    p = pd.DataFrame(price).dropna()
+    fx = fx.dropna()
+    last = p.index[-1]
+    out = []
+    for y0 in (years, 5):
+        buy = p[p.index.year < last.year - y0].index
+        if not len(buy):
+            out.append(f"[배당 {y0}년] 자료 짧음(첫날 {p.index[0].date()})")
+            continue
+        buy = buy[-1]
+        f0 = fx.asof(buy)
+        out.append(f"[배당 {y0}년] {buy.date()} 종가에 {won:,}만 원씩(원/달러 {f0:,.1f}), {last.date()}까지, 세전·배당은 다시 넣지 않음")
+        for n in p:
+            d = divs[n][(divs[n].index > buy) & (divs[n].index <= last)]
+            sh = won / (p[n][buy] * f0)                      # 만 원 단위
+            w = d * [fx.asof(x) for x in d.index] * sh
+            yw, yd = w.groupby(w.index.year).sum(), d.groupby(d.index.year).sum()
+            prev = divs[n][divs[n].index.year == buy.year].sum()
+            full = [y for y in yd.index if y < last.year]
+            out.append(f"  {n}: 산 값 ${p[n][buy]:.2f}, 산 해 배당률 {prev / p[n][buy] * 100:.2f}%, 받은 배당 합계 {w.sum():,.1f}만 원, 평가액 {sh * p[n].iloc[-1] * fx.asof(last):,.0f}만 원"
+                       + f", 주당 배당 {buy.year}→{full[-1]} 연평균 {((yd[full[-1]] / prev) ** (1 / (full[-1] - buy.year)) - 1) * 100:+.1f}%" if prev and full else f"  {n}: 산 해 배당 기록 없음")
+            out.append(f"    해마다 만 원: " + ", ".join(f"{y} {v:.1f}" for y, v in yw.items()))
+            cnt = divs[n].groupby(divs[n].index.year).size()      # 12-29: 야후에 지급 한 번이 빠지면 그 해 배당·증가율이 틀림
+            odd = [y for y in cnt.index if buy.year <= y <= last.year and cnt[y] != cnt.mode().max()]
+            for y in odd:
+                out.append(f"    ⚠️ {y} 지급 {cnt[y]}번(보통 {cnt.mode().max()}번): " + ", ".join(f"{i.date()} ${v:.4f}" for i, v in divs[n][divs[n].index.year == y].items()))
+            out.append(f"    산 값 대비(달러) %: " + ", ".join(f"{y} {v / p[n][buy] * 100:.2f}" for y, v in yd.items()))
+    return out
+
+
+def income(tickers):
+    """site_pages=kr-adjust:div,SCHD,VYM,DGRO,VIG (맨 앞에 9 같은 숫자를 넣으면 9년 전부터)"""
+    years = int(tickers.pop(0)) if tickers[0].isdigit() else 10
+    import yfinance as yf
+
+    def day(c):
+        c = c.dropna()
+        c.index = c.index.tz_localize(None).normalize()
+        return c[~c.index.duplicated()]
+    fx = day(yf.Ticker("KRW=X").history(period="max")["Close"])
+    h = {t: yf.Ticker(t).history(period="max", auto_adjust=False) for t in tickers}
+    print("\n".join(income_lines({t: day(h[t]["Close"]) for t in tickers}, {t: day(h[t]["Dividends"][h[t]["Dividends"] > 0]) for t in tickers}, fx, years)))
+    return 0
+
+
 def fees(codes):
     """site_pages=kr-adjust:fee,277630,...  네이버 모바일의 두 보수 값(펀드보수·totalFee) 대조. 12-29 1801: 0.12%와 0.15%로 다름."""
     from ondo.etf import universe as u
@@ -177,6 +226,8 @@ def main(codes):
         return hedge(codes[1:])
     if codes and codes[0] == "fee":
         return fees(codes[1:])
+    if codes and codes[0] == "div":
+        return income(codes[1:])
     if codes and codes[0] == "won":
         return won(codes[1:])
     if codes and codes[0] == "long":         # kr-adjust:long,277630,069500 - 가장 늦게 상장한 날부터 전부

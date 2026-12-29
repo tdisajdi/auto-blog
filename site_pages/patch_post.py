@@ -28,7 +28,8 @@ def table_px(t):
 def apply(content, patches, facts=""):
     """(새 본문, 문제 목록). facts: 그 글을 쓸 때 받은 계산 자료 - 여기 있는 숫자는 고칠 때 넣어도 됨(11-21 873)."""
     probs = []
-    facts_nums = set(re.findall(r"\d[\d,.]*", facts or ""))
+    nums = lambda t: {x.rstrip(".,") for x in re.findall(r"\d[\d,.]*", t or "")}    # 12-29: '28.7,'·'1980.'처럼 문장부호가 붙으면 자료에 있는 숫자도 새 숫자로 봄(2번째)
+    facts_nums = nums(facts)
     def _done_later(k, text):
         """11-22: 나중 고침이 k번 고침의 새 문구를 통째로(11-24: 또는 그 일부를) 덮어썼고, 그 나중 고침도 이미 들어갔거나 또 덮어쓰였나(여러 번 겹쳐도 따라감)."""
         nk = patches[k].get("new")
@@ -57,7 +58,7 @@ def apply(content, patches, facts=""):
             probs.append(f"표가 휴대폰(390px)에서 잘림(어림 {table_px(wide[0])}px, 415까지): 칸을 줄이거나 표를 둘로 나누거나 머리글을 짧게 - {re.sub(r'<[^>]+>', ' ', wide[0])[:60]}")
             continue
         _nohref = lambda t: re.sub(r'href="[^"]*"', "", t)    # 11-21: 링크 주소 속 날짜(2026/11/19)는 글 숫자가 아님
-        new_nums = set(re.findall(r"\d[\d,.]*", _nohref(p["new"]))) - set(re.findall(r"\d[\d,.]*", _nohref(content))) - facts_nums
+        new_nums = nums(_nohref(p["new"])) - nums(_nohref(content)) - facts_nums
         if new_nums:   # 11-22 852: '1,080,000원' → '108만 원'처럼 단위만 바꾼 같은 값은 새 숫자가 아님
             have = re.sub(r"[,\s]", "", _nohref(content) + " " + (facts or ""))
             def _same_value(x):
