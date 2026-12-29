@@ -155,11 +155,28 @@ def won(tickers):
     return 0
 
 
+def fees(codes):
+    """site_pages=kr-adjust:fee,277630,...  네이버 모바일의 두 보수 값(펀드보수·totalFee) 대조. 12-29 1801: 0.12%와 0.15%로 다름."""
+    from ondo.etf import universe as u
+    import requests
+    for c in codes:
+        try:
+            j = requests.get(u.NAVER_KR_INFO_URL.format(code=c), timeout=15, headers={"User-Agent": "Mozilla/5.0"}).json()
+            a, b = u._naver_kr_pairs(j).get("펀드보수"), (u._find_key(j, "etfKeyIndicator") or {}).get("totalFee")
+            same = a and b is not None and abs(float(str(a).strip("%")) - float(b)) < 1e-6
+            print(f"[보수] {c} 펀드보수 {a} · 총보수 {b} {'같음' if same else '다름'}")
+        except Exception as e:
+            print(f"[보수] {c} 확인 못 함: {type(e).__name__}")
+    return 0
+
+
 def main(codes):
     import FinanceDataReader as fdr
     import yfinance as yf
     if codes and codes[0] == "hedge":
         return hedge(codes[1:])
+    if codes and codes[0] == "fee":
+        return fees(codes[1:])
     if codes and codes[0] == "won":
         return won(codes[1:])
     if codes and codes[0] == "long":         # kr-adjust:long,277630,069500 - 가장 늦게 상장한 날부터 전부

@@ -139,6 +139,19 @@ _js = {"totalInfos": [{"code": "nav", "key": "NAV", "value": "24,708.04"}, {"cod
                       {"code": "etfBaseIdx", "key": "기초지수", "value": "S&P 500"}], "other": {"deep": [{"key": "시총", "value": "10조"}]}}
 _pp = _ea._naver_kr_pairs(_js)
 assert _pp["펀드보수"] == "0.007%" and _pp["기초지수"] == "S&P 500" and _pp["시총"] == "10조", _pp
+# 12-29 1801: 보수는 totalFee(총보수)가 '펀드보수'보다 먼저, totalFee가 없으면 있던 값
+class _R:
+    status_code = 200
+    def __init__(self, extra): self._j = dict(_js, **extra)
+    def json(self): return self._j
+_g0 = _ea.requests.get
+try:
+    _ea.requests.get = lambda *a, **k: _R({"etfKeyIndicator": {"totalFee": 0.0047}})
+    assert _ea._naver_kr_info("433330")["펀드보수"] == "0.0047%"
+    _ea.requests.get = lambda *a, **k: _R({})
+    assert _ea._naver_kr_info("433330")["펀드보수"] == "0.007%"
+finally:
+    _ea.requests.get = _g0
 print("naver kr pairs ok")
 
 # 2026-11-08 운용사 비교 재시험: 쌍둥이 비교엔 '고를 때 남는 차이'(보수 원화 차이·거래대금·세금 같음)를 코드가 주고, 상장일 CAGR·0.1%p 가정은 뺌
