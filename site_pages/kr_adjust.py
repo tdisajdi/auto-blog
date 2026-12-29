@@ -190,7 +190,8 @@ def income_lines(price, divs, fx, years=10, won=1000):
 
 
 def income(tickers):
-    """site_pages=kr-adjust:div,SCHD,VYM,DGRO,VIG"""
+    """site_pages=kr-adjust:div,SCHD,VYM,DGRO,VIG (맨 앞에 9 같은 숫자를 넣으면 9년 전부터)"""
+    years = int(tickers.pop(0)) if tickers[0].isdigit() else 10
     import yfinance as yf
 
     def day(c):
@@ -199,7 +200,7 @@ def income(tickers):
         return c[~c.index.duplicated()]
     fx = day(yf.Ticker("KRW=X").history(period="max")["Close"])
     h = {t: yf.Ticker(t).history(period="max", auto_adjust=False) for t in tickers}
-    print("\n".join(income_lines({t: day(h[t]["Close"]) for t in tickers}, {t: day(h[t]["Dividends"][h[t]["Dividends"] > 0]) for t in tickers}, fx)))
+    print("\n".join(income_lines({t: day(h[t]["Close"]) for t in tickers}, {t: day(h[t]["Dividends"][h[t]["Dividends"] > 0]) for t in tickers}, fx, years)))
     return 0
 
 
