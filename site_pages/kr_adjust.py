@@ -115,6 +115,9 @@ def main(codes):
     import yfinance as yf
     if codes and codes[0] == "hedge":
         return hedge(codes[1:])
+    if codes and codes[0] == "long":         # kr-adjust:long,277630,069500 - 가장 늦게 상장한 날부터 전부
+        compare(codes[1:], "max")
+        return 0
     if codes and codes[0] == "audit":
         return audit(codes[1:])
     if codes and codes[0] == "returns":      # kr-adjust:returns,395160=2026-12-01,...
@@ -162,16 +165,16 @@ def price_only(series, label="가격만(분배금 뺌)"):
     return out
 
 
-def compare(codes):
+def compare(codes, period="5y"):
     import requests
     import yfinance as yf
     series, adj = {}, {}
     for c in codes:
         t = yf.Ticker(f"{c}.KS")
-        h = t.history(period="5y", auto_adjust=False)["Close"].dropna()
+        h = t.history(period=period, auto_adjust=False)["Close"].dropna()
         h.index = h.index.tz_localize(None).normalize()
         series[c] = h
-        a = t.history(period="5y", auto_adjust=True)["Close"].dropna()
+        a = t.history(period=period, auto_adjust=True)["Close"].dropna()
         a.index = a.index.tz_localize(None).normalize()
         adj[c] = a
         dv = t.dividends
