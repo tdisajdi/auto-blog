@@ -103,6 +103,9 @@ def _naver_kr_info(code):
         if isinstance(ki, dict):
             if isinstance(ki.get("dividendYieldTtm"), (int, float)):
                 out["_div_ttm"] = float(ki["dividendYieldTtm"])
+            # 12-29 1801: 짝 목록의 '펀드보수'는 운용사 몫만이거나 옛 값(241180 0.29%, 운용사 화면 총보수 0.35%) → totalFee
+            if isinstance(ki.get("totalFee"), (int, float)) and ki["totalFee"] > 0:
+                out["펀드보수"] = f"{ki['totalFee']:g}%"
             if ki.get("marketValue"):
                 out["_market_value"] = str(ki["marketValue"])
         return out
