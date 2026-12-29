@@ -119,7 +119,8 @@ def check(result, numbered, canary_n, mode):
         return {"caught": caught, "invented": invented,
                 "missing": sorted(set(range(1, len(numbered) + 1)) - {it.get("n") for it in result.get("items", [])})}
     for f in result.get("findings", []):
-        n, q = f.get("n"), norm(f.get("quote"))
+        # 모델이 인용 앞에 줄 번호("57. ")까지 적기도 한다 - 떼고 대조(12-28 함정을 잡고도 '못 잡음'으로 셈)
+        n, q = f.get("n"), norm(re.sub(r"^\s*#?\d+\s*[.):]\s+", "", f.get("quote") or ""))
         ok = isinstance(n, int) and 1 <= n <= len(numbered) and len(q) >= 10 and q in norm(numbered[n - 1])
         f["quote_ok"] = ok
         if not ok:

@@ -44,9 +44,9 @@
   "mode": "audit",
   "model": "gemini-3.6-flash",
   "changes": 68,
-  "canary_caught": false,
-  "invented": 3,
+  "canary_caught": true,
+  "invented": 0,
   "findings": 3,
-  "chair_right": null
+  "chair_right": "함정 잡음(인용 앞 줄 번호 때문에 코드가 '못 잡음'으로 셈 - 고침). 지적 7 중 맞음 4(852 세율 원문 대조·1264 영어 상자·첫 판 통과율·휴대폰 표 - 모두 이미 적어 둔 일), 틀림 3(영어 간격 = 함정, 색인 조치 없음, 수익률 기준은 12-23에 통일)"
  }
 ]

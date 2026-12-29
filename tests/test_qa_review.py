@@ -26,3 +26,11 @@ def test_ox_canary():
 
 def test_inputs_not_empty():
     assert "목표" in q.goals_text() and q.changes(days=30)
+
+
+def test_quote_with_line_number_prefix():
+    """12-28: 인용 앞에 '2. '가 붙어도 원문이면 인정하고 함정도 잡은 것으로 센다."""
+    import qa_review as q
+    lines = ["12-22 무엇: 가나다라마바사 / 왜: 아자차카", "12-22 무엇: 영어판을 같은 분에 바로 공개 / 왜: 한 번에"]
+    r = q.check({"findings": [{"n": 2, "quote": "2. 12-22 무엇: 영어판을 같은 분에 바로 공개"}, {"n": 1, "quote": "1. 없는 문장을 지어냄 지어냄"}]}, lines, 2, "audit")
+    assert r["caught"] and r["invented"] == [1]
