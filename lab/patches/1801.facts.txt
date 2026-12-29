@@ -39,3 +39,4 @@ TIGER 코스피(277630) 상위 5대 보유 종목 순위 종목명 (티커) 비�
 [계산] 1,000만 원 × 2.637 = 약 2,637만 원 · 1,000만 원 × 3.090 = 약 3,090만 원 · 앞선 해 코스피200 5번, 코스피 4번
 [지수 원문] 한국거래소 영문: KOSPI is calculated based on the market capitalization with its base index at 100 on January 4, 1980. https://global.krx.co.kr/contents/GLB/02/0201/0201010100/GLB0201010100.jsp
 [지수 원문] 삼성자산운용 KODEX 200: KOSPI200지수는 유가증권시장에 상장된 전체 종목 중에서 시장대표성,업종대표성, 유동성 등을 감안하여 선정된 200개 종목을 시가총액 가중방식으로 산출한 지수. https://www.samsungfund.com/etf/product/view.do?id=2ETF01
+[지수 기준] 코스피지수 기준: 1980년 1월 4일 = 100
