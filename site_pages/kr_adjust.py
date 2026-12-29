@@ -110,11 +110,58 @@ def hedge(pairs):
     return 0
 
 
+def won_lines(series, fx, years=10):
+    """{이름: 분배금 재투자 달러 종가}, 원/달러 → 원화로 바꾼 해마다·최대 낙폭과, 첫 종목이 나머지보다 나았던 시작일 비율.
+    회사 글 보강용(12-29 768): '그 주식을 직접 산 것과 그 주식이 든 ETF 중 어느 쪽이 나았나'."""
+    import pandas as pd
+    usd = pd.DataFrame(series).dropna()
+    won = usd.mul(fx.dropna().reindex(usd.index, method="ffill"), axis=0).dropna()
+    last = won.index[-1]
+    out, first = [], list(won)[0]
+    for tag, df in (("달러", usd), ("원화", won)):
+        # 해마다는 전년도 마지막 거래일 대비라 시작 해의 앞 해 마지막 날을 넣는다
+        d = df[df.index >= df[df.index <= last - pd.DateOffset(years=years)].index[-1]] if df.index[0] <= last - pd.DateOffset(years=years) else df
+        out.append(f"{tag} 분배금 재투자 {d.index[0].date()}~{d.index[-1].date()}")
+        for n in d:
+            c, dd = d[n], d[n] / d[n].cummax() - 1
+            low = dd.idxmin()
+            top = c[:low].idxmax()
+            back = c[low:][c[low:] >= c[top]]
+            ys = {y: g.iloc[-1] / df[n][df.index.year < y].iloc[-1] * 100 - 100 for y, g in c.groupby(c.index.year) if (df.index.year < y).any() and y > c.index[0].year}
+            out.append(f"  {n}: {c.iloc[-1] / c.iloc[0] * 100 - 100:+.1f}% (100만 원 → {c.iloc[-1] / c.iloc[0] * 100:,.0f}만 원), 최대 낙폭 {dd.min() * 100:.1f}% ({top.date()}→{low.date()}, 회복 {back.index[0].date() if len(back) else '아직'}), 해마다 "
+                       + ", ".join(f"{y} {v:+.1f}%" for y, v in ys.items()))
+    # 보유 기간별: 최근 years년 안에 산 모든 날 가운데 첫 종목이 더 나았던 비율
+    w = won[won.index >= last - pd.DateOffset(years=years)]
+    for y in (1, 3, 5):
+        a = w[w.index <= last - pd.DateOffset(years=y)]
+        b = w.reindex(a.index + pd.DateOffset(years=y), method="ffill")
+        r = b.values / a.values
+        k = list(w).index(first)
+        out.append(f"  {y}년 보유 시작일 {len(a)}개: " + " · ".join(f"{first} > {n} {(r[:, k] > r[:, i]).mean() * 100:.1f}%" for i, n in enumerate(w) if i != k)
+                   + " · 손실로 끝난 비율 " + " ".join(f"{n} {(r[:, i] < 1).mean() * 100:.1f}%" for i, n in enumerate(w)))
+    return out
+
+
+def won(tickers):
+    """site_pages=kr-adjust:won,AAPL,SPY,QQQ,XLK"""
+    import yfinance as yf
+
+    def us(t):
+        c = yf.Ticker(t).history(period="max", auto_adjust=True)["Close"].dropna()
+        c.index = c.index.tz_localize(None).normalize()
+        return c[~c.index.duplicated()]
+    fx = us("KRW=X")
+    print("\n".join(won_lines({t: us(t) for t in tickers}, fx)))
+    return 0
+
+
 def main(codes):
     import FinanceDataReader as fdr
     import yfinance as yf
     if codes and codes[0] == "hedge":
         return hedge(codes[1:])
+    if codes and codes[0] == "won":
+        return won(codes[1:])
     if codes and codes[0] == "long":         # kr-adjust:long,277630,069500 - 가장 늦게 상장한 날부터 전부
         compare(codes[1:], "max")
         return 0
