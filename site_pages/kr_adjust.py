@@ -181,6 +181,10 @@ def income_lines(price, divs, fx, years=10, won=1000):
             out.append(f"  {n}: 산 값 ${p[n][buy]:.2f}, 산 해 배당률 {prev / p[n][buy] * 100:.2f}%, 받은 배당 합계 {w.sum():,.1f}만 원, 평가액 {sh * p[n].iloc[-1] * fx.asof(last):,.0f}만 원"
                        + f", 주당 배당 {buy.year}→{full[-1]} 연평균 {((yd[full[-1]] / prev) ** (1 / (full[-1] - buy.year)) - 1) * 100:+.1f}%" if prev and full else f"  {n}: 산 해 배당 기록 없음")
             out.append(f"    해마다 만 원: " + ", ".join(f"{y} {v:.1f}" for y, v in yw.items()))
+            cnt = divs[n].groupby(divs[n].index.year).size()      # 12-29: 야후에 지급 한 번이 빠지면 그 해 배당·증가율이 틀림
+            odd = [y for y in cnt.index if buy.year <= y <= last.year and cnt[y] != cnt.mode().max()]
+            for y in odd:
+                out.append(f"    ⚠️ {y} 지급 {cnt[y]}번(보통 {cnt.mode().max()}번): " + ", ".join(f"{i.date()} ${v:.4f}" for i, v in divs[n][divs[n].index.year == y].items()))
             out.append(f"    산 값 대비(달러) %: " + ", ".join(f"{y} {v / p[n][buy] * 100:.2f}" for y, v in yd.items()))
     return out
 
