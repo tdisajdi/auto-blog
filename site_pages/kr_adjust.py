@@ -228,8 +228,8 @@ def close_gaps(adj, raw, tol=0.003):
     return [(d, df["a"][d], df["r"][d], v * 100) for d, v in r.items() if abs(v) > tol and d.year == df.index[-1].year]
 
 
-def dist_lines(name, adj, raw, divs):
-    """두 자료의 분배금을 합쳐(한쪽에만 있으면 표시) 해마다 가격만·분배금 재투자 수익률. 12-30: 야후에 KODEX 은행 2022년 분배금이 통째로 없었음."""
+def total_return(adj, raw, divs):
+    """두 자료의 분배금을 합쳐 재투자 기준 시리즈를 만든다 → (원주가, 재투자, 분배금, 야후에 없던 것, 수정주가에 없던 것)."""
     import pandas as pd
     raw = raw.dropna()
     own = implied_dists(adj, raw)
@@ -242,6 +242,68 @@ def dist_lines(name, adj, raw, divs):
     for d, v in allv.items():
         p = raw[raw.index < d].iloc[-1]
         tr[tr.index < d] *= 1 - v / p
+    return raw, tr, allv, miss, only
+
+
+def rotate_lines(series, bench, names, start):
+    """해마다 전년도 1등(꼴찌)을 다음 해 1년 드는 것과 기준 ETF 견주기. series: {코드: 재투자 시리즈}, start: 첫 순위를 매기는 해.
+    12-30 회의(IDEAS 28). 마지막 해가 안 끝났으면 그 날까지."""
+    yr = {}
+    for c, x in series.items():
+        ends = x.groupby(x.index.year).last()
+        yr[c] = (ends / ends.shift(1) - 1).dropna()
+    pick = [c for c in series if c != bench]
+    short = [c for c in pick if start not in yr[c].index]
+    pick = [c for c in pick if c not in short]
+    last = max(yr[bench].index)
+    nm = lambda c: f"{names.get(c, c)}({c})"
+    cum, win, out = {"1등": 1.0, "꼴찌": 1.0, "평균": 1.0, "기준": 1.0}, [0, 0], []
+    out.append(f"[1등 갈아타기] 업종 ETF {len(pick)}개: " + ", ".join(nm(c) for c in pick) + f" / 기준 {nm(bench)} / 분배금 재투자·세전·매매 비용 뺌"
+               + (f" / 자료 짧아 뺀 것 {short}" if short else ""))
+    for y in range(start, last):
+        o = sorted(pick, key=lambda c: -yr[c][y])
+        n = {c: yr[c][y + 1] for c in pick}
+        rank = sorted(pick, key=lambda c: -n[c]).index(o[0]) + 1
+        got = {"1등": n[o[0]], "꼴찌": n[o[-1]], "평균": sum(n.values()) / len(n), "기준": yr[bench][y + 1]}
+        for k, v in got.items():
+            cum[k] *= 1 + v
+        win[0] += got["1등"] > got["기준"]
+        win[1] += got["꼴찌"] > got["기준"]
+        out.append(f"  {y}년 1등 {nm(o[0])} {yr[o[0]][y] * 100:+.1f}% → {y + 1}년 {got['1등'] * 100:+.1f}%({len(pick)}개 중 {rank}등) | "
+                   f"{y}년 꼴찌 {nm(o[-1])} {yr[o[-1]][y] * 100:+.1f}% → {y + 1}년 {got['꼴찌'] * 100:+.1f}% | 기준 {y + 1}년 {got['기준'] * 100:+.1f}% | {len(pick)}개 평균 {got['평균'] * 100:+.1f}%")
+        if y + 1 >= last - 1:
+            out.append(f"  누적 {start + 1}~{y + 1}년: " + " · ".join(f"{k} {v * 100 - 100:+.1f}%" for k, v in cum.items())
+                       + f" (기준을 이긴 해: 1등 {win[0]}번, 꼴찌 {win[1]}번 / {y + 1 - start}번)")
+    return out
+
+
+def rotate(args):
+    """site_pages=kr-adjust:rotate,2015,069500,091160,... (첫 순위 해, 기준, 업종들)"""
+    import FinanceDataReader as fdr
+    import yfinance as yf
+    from ondo.kr_prices import closed_only
+    start, bench, codes = int(args[0]), args[1], args[1:]
+    ser, end = {}, set()
+    for c in codes:
+        h = yf.Ticker(f"{c}.KS").history(start="2014-06-01", auto_adjust=False)
+        h.index = h.index.tz_localize(None).normalize()
+        a = closed_only(fdr.DataReader(c, "2014-06-01"))["Close"]
+        ser[c] = total_return(a, closed_only(h)["Close"], h["Dividends"][h["Dividends"] > 0])[1]
+        end.add(str(ser[c].index[-1].date()))
+    try:
+        lst = fdr.StockListing("ETF/KR")
+        names = dict(zip(lst["Symbol"].astype(str), lst["Name"]))
+    except Exception:
+        names = {}
+    print("\n".join(rotate_lines(ser, bench, names, start)))
+    print(f"  끝 날짜: {sorted(end)}")
+    return 0
+
+
+def dist_lines(name, adj, raw, divs):
+    """두 자료의 분배금을 합쳐(한쪽에만 있으면 표시) 해마다 가격만·분배금 재투자 수익률. 12-30: 야후에 KODEX 은행 2022년 분배금이 통째로 없었음."""
+    import pandas as pd
+    raw, tr, allv, miss, only = total_return(adj, raw, divs)
     out = [f"[분배금 대조] {name} {raw.index[0].date()}~{raw.index[-1].date()}",
            "  야후에 없음: " + (", ".join(f"{d.date()} 약 {v:,.0f}원({v / raw[raw.index < d].iloc[-1] * 100:.1f}%)" for d, v in miss) or "없음"),
            "  수정주가에 없음: " + (", ".join(f"{d.date()} {divs[d]:,.0f}원" for d in only) or "없음"),
@@ -298,6 +360,8 @@ def main(codes):
         return fees(codes[1:])
     if codes and codes[0] == "dist":
         return dist(codes[1:])
+    if codes and codes[0] == "rotate":
+        return rotate(codes[1:])
     if codes and codes[0] == "div":
         return income(codes[1:])
     if codes and codes[0] == "won":

@@ -60,3 +60,17 @@ def test_dist_on_last_day_is_found():
     adj.iloc[-1] = 10000.0
     got = k.implied_dists(adj, raw)
     assert [d for d, _ in got] == [ix[-1]] and abs(got[0][1] - 100) < 1
+
+
+def test_rotate_lines():
+    """12-30 IDEAS 28: 전년도 1등을 다음 해 드는 계산 - 손으로 셈한 값과 맞는지."""
+    import pandas as pd
+    from site_pages import kr_adjust as k
+    d = pd.to_datetime(["2019-12-30", "2020-12-30", "2021-12-30", "2022-06-30"])
+    s = {"B": pd.Series([100, 110, 121, 121.0], d), "X": pd.Series([100, 150, 135, 148.5], d), "Y": pd.Series([100, 90, 180, 90.0], d),
+         "Z": pd.Series([100.0, 50], d[2:])}
+    t = "\n".join(k.rotate_lines(s, "B", {}, 2020))
+    assert "2020년 1등 X(X) +50.0% → 2021년 -10.0%(2개 중 2등)" in t and "['Z']" in t
+    assert "2021년 1등 Y(Y) +100.0% → 2022년 -50.0%" in t
+    assert "누적 2021~2022년: 1등 -55.0% · 꼴찌 +120.0% · 평균 +16.0% · 기준 +10.0%" in t
+    assert "1등 0번, 꼴찌 2번 / 2번" in t
