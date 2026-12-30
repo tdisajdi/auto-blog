@@ -1,0 +1,8 @@
+{
+ "post": "1854",
+ "status": "draft",
+ "model": "gemini-3.6-flash",
+ "log": "30-guide-last-year-winner.json",
+ "issues": [],
+ "patch_applied": true
+}
