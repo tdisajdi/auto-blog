@@ -3,6 +3,13 @@
  "status": "draft",
  "model": "gemini-3.6-flash",
  "log": "30-guide-last-year-winner.json",
- "issues": [],
+ "issues": [
+  {
+   "severity": "사소",
+   "quote": "분배금(ETF가 투자자에게 나눠 주는 돈)",
+   "problem": "용어 풀이에 안내된 '주식의 배당과 비슷하다'라는 설명 내용이 일부 누락되었습니다.",
+   "fix": "'분배금(ETF가 투자자에게 나눠 주는 돈. 주식의 배당과 비슷하다)'으로 전체 풀이를 작성하세요."
+  }
+ ],
  "patch_applied": true
 }
