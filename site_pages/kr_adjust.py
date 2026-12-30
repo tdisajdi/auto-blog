@@ -211,7 +211,8 @@ def implied_dists(adj, raw, tol=0.002):
     q = df["a"] / df["r"]
     # 하루 반올림 흔들림을 빼려고 앞뒤 3일 가운데값끼리 견준다
     out = []
-    for i in range(3, len(q) - 3):
+    # 끝의 며칠도 본다(12-30: 12-29 분배락을 놓쳐 069500 2026년이 +36.0% 대신 +34.4%로 나옴 - 야후는 며칠 늦게 적는다)
+    for i in range(3, len(q)):
         a, b = q.iloc[i - 3:i].median(), q.iloc[i:i + 3].median()
         step = q.iloc[i] / q.iloc[i - 1] - 1
         if step > tol and b / a - 1 > tol:

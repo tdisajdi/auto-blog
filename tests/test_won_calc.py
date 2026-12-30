@@ -49,3 +49,14 @@ def test_dist_lines_finds_missing_payment():
     s = "\n".join(t)
     assert "야후에 없음: 2022-04-28 약 500원(5.0%)" in s and "수정주가에 없음: 없음" in s
     assert "2020 +3.1%" in s and "2022 +5.3%" in s and "2021 +0.0%" in s
+
+
+def test_dist_on_last_day_is_found():
+    """12-30 1834: 마지막 날(12-29)이 분배락이면 놓쳐 069500 2026년이 +36.0% 대신 +34.4%로 나옴."""
+    from site_pages import kr_adjust as k
+    ix = pd.bdate_range("2026-01-02", "2026-12-29")
+    raw = pd.Series(10000.0, index=ix)
+    adj = raw * 0.99
+    adj.iloc[-1] = 10000.0
+    got = k.implied_dists(adj, raw)
+    assert [d for d, _ in got] == [ix[-1]] and abs(got[0][1] - 100) < 1
