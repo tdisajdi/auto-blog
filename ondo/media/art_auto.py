@@ -90,7 +90,7 @@ def best_square(im, steps=9):
 
 def _clean_artist(a):
     a = re.sub(r"\s*\(.*?\)", "", str(a or "")).split("\n")[0].strip(" ,")
-    return a or "작자 미상"
+    return "작자 미상" if not a or re.match(r"(anonymous|unknown)\b", a, re.I) else a
 
 
 def describe(c):
@@ -98,7 +98,9 @@ def describe(c):
     artist = _clean_artist(c.get("artist"))
     artist_en = "an unknown artist" if artist == "작자 미상" else artist   # 12-23: 영어 설명에 '작자 미상'이 섞였음
     title = re.sub(r"\s+", " ", str(c.get("title") or "Untitled")).strip()[:90]
-    date = re.sub(r"\s+", " ", str(c.get("date") or "")).strip()[:30]
+    title = re.sub(r"\s*\(image \d+ of \d+\)", "", title)
+    # 12-30 1834: 위키미디어 날짜에 기계용 꼬리표('19th centurydate QS:P571,+1850')가 섞여 표지 설명에 나감
+    date = re.sub(r"\s+", " ", re.sub(r"date QS:.*", "", str(c.get("date") or ""))).strip()[:30]
     if re.match(r"(before|after|by)\b", date, re.I):   # 박물관 정리 연도('before 1956' = 소장 등록)라 제작 연도로 오해됨 → 뺌
         date = ""
     lic = str(c.get("license") or "")

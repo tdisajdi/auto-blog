@@ -99,3 +99,9 @@ def test_same_painting_other_scan_is_caught(monkeypatch):
     im = Image.open(os.path.join(P, "korea/commons-24936597.jpg"))
     assert art_auto.same_art(im, {"korea": [{"file": "korea/commons-2799961.jpg"}]}) == "korea/commons-2799961.jpg"
     assert art_auto.same_art(im, {"korea": [{"file": "korea/commons-61100755.jpg"}]}) is None
+
+
+def test_describe_drops_wiki_markup():
+    from ondo.media import art_auto
+    d = art_auto.describe({"src": "commons", "artist": "anonymous", "title": "Scholar's Books (image 1 of 3)", "date": "19th centurydate QS:P571,+1850", "license": "public domain"})
+    assert d["credit"] == "작자 미상, Scholar's Books (19th century) · Public domain" and "QS" not in str(d)
