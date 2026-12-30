@@ -803,6 +803,77 @@ def render_accounts():
 
 
 # ------------------------------------------------------------
+# 작년 1등 업종 ETF를 다음 해에 들면 (last-year-winner, 12-30 IDEAS 28)
+# ------------------------------------------------------------
+
+# 2015년 말에 이미 있었고 지금도 거래되는 국내 업종 ETF, 업종마다 하나(KODEX·TIGER). 끝 날짜까지 분배금 재투자.
+ROTATION = {"start": 2015, "bench": "069500", "sectors": {
+    "091160": ("반도체", "KODEX 반도체"), "091170": ("은행", "KODEX 은행"), "091180": ("자동차", "KODEX 자동차"),
+    "102970": ("증권", "KODEX 증권"), "117700": ("건설", "KODEX 건설"), "117680": ("철강", "KODEX 철강"),
+    "117460": ("에너지화학", "KODEX 에너지화학"), "139260": ("IT", "TIGER 200 IT"), "139230": ("중공업", "TIGER 200 중공업"),
+    "140700": ("보험", "KODEX 보험"), "140710": ("운송", "KODEX 운송"), "139280": ("경기방어", "TIGER 경기방어")}}
+
+
+def calc_rotation(series, bench, start):
+    """series: {코드: 분배금 재투자 시리즈}. 해마다 그해 1등(꼴찌)을 다음 해 1년 드는 것 vs 기준·전체 평균. 안 끝난 해는 뺌.
+    순위를 매기는 첫 해(start) 수익률이 없는 ETF는 short로 빼서 알려 준다. 해가 2개 미만이면 None."""
+    yr = {}
+    for c, x in series.items():
+        ends = x.groupby(x.index.year).last()
+        yr[c] = (ends / ends.shift(1) - 1).dropna()
+    end = series[bench].index[-1]
+    last = end.year if (end.month, end.day) >= (12, 28) else end.year - 1
+    pick = [c for c in series if c != bench and start in yr[c].index and last in yr[c].index]
+    if len(pick) < 2 or last - start < 2:
+        return None
+    rows, cum, snaps = [], dict.fromkeys(("win", "lose", "avg", "bench"), 1.0), {}
+    for y in range(start, last):
+        o = sorted(pick, key=lambda c: -yr[c][y])
+        n = {c: float(yr[c][y + 1]) for c in pick}
+        r = {"win": n[o[0]], "lose": n[o[-1]], "avg": sum(n.values()) / len(n), "bench": float(yr[bench][y + 1])}
+        for k, v in r.items():
+            cum[k] *= 1 + v
+        snaps[y + 1] = {k: (v - 1) * 100 for k, v in cum.items()}
+        rows.append({"year": y, "top": o[0], "top_ret": float(yr[o[0]][y]) * 100, "bottom": o[-1], "bottom_ret": float(yr[o[-1]][y]) * 100,
+                     "rank": sorted(pick, key=lambda c: -n[c]).index(o[0]) + 1, **{k: v * 100 for k, v in r.items()}})
+    return {"rows": rows, "cum": snaps, "n": len(pick), "codes": pick, "short": [c for c in series if c != bench and c not in pick],
+            "end": f"{end:%Y-%m-%d}", "last": last,
+            "beat": {k: sum(r[k] > r["bench"] for r in rows) for k in ("win", "lose", "avg")}}
+
+
+def render_rotation(r, amount=10_000_000):
+    from ondo.media import charts
+    if not r:
+        return "", ""
+    nm = lambda c: ROTATION["sectors"].get(c, (c, c))[0]
+    full = ", ".join(f"{ROTATION['sectors'].get(c, (c, c))[1]}({c})" for c in r["codes"])
+    y0, y1, last, prev = r["rows"][0]["year"] + 1, r["last"], r["cum"][r["last"]], r["cum"].get(r["last"] - 1)
+    k = len(r["rows"])
+    names = {"win": "해마다 작년 1등 업종으로 갈아탐", "bench": "코스피200(KODEX 200)을 계속 듦",
+             "avg": f"{r['n']}개 업종을 해마다 같은 금액으로 나눔", "lose": "해마다 작년 꼴찌 업종으로 갈아탐"}
+    note = (f"{y0}년 초부터 {y1}년 말까지, 해마다 전년도 순위로 골라 1년씩 든 값. 분배금 재투자, 세금·매매 비용 제외, ondo 계산. "
+            f"업종 ETF {r['n']}개는 {y0 - 1}년에 이미 있었고 지금도 거래되는 것 가운데 업종마다 하나. " + PAST_NOTE)
+    lines = [f"- 고른 방법: {full}. 기준은 KODEX 200(069500). 그사이 없어진 ETF는 자료에 없음",
+             f"- 작년 1등이 다음 해에 코스피200보다 더 오른 해: {k}번 중 {r['beat']['win']}번 / 작년 꼴찌는 {r['beat']['lose']}번 / {r['n']}개 평균은 {r['beat']['avg']}번",
+             f"- {y0}~{y1}년({k}년) 누적 수익률: " + ", ".join(f"{names[x]} {_pct(last[x])}" for x in names)]
+    if prev:
+        lines.append(f"- 마지막 해를 뺀 {y0}~{y1 - 1}년({k - 1}년) 누적: " + ", ".join(f"{names[x]} {_pct(prev[x])}" for x in names))
+    lines.append(f"- {_won(amount)}을 넣었다면 {y1}년 말: " + ", ".join(f"{names[x]} {_won(amount * (1 + last[x] / 100))}" for x in names))
+    lines += [f"- {x['year']}년 1등 {nm(x['top'])} {_pct(x['top_ret'])} → {x['year'] + 1}년 {_pct(x['win'])}({r['n']}개 중 {x['rank']}등), "
+              f"{x['year']}년 꼴찌 {nm(x['bottom'])} {_pct(x['bottom_ret'])} → {x['year'] + 1}년 {_pct(x['lose'])}, "
+              f"{x['year'] + 1}년 코스피200 {_pct(x['bench'])}, {r['n']}개 평균 {_pct(x['avg'])}" for x in r["rows"]]
+    t1 = charts.table_html("작년 1등 업종 ETF, 다음 해 성적", ["순위를 매긴 해", "1등(그해)", "다음 해", "코스피200(다음 해)"],
+                           [[f"{x['year']}년", f"{nm(x['top'])} {_pct(x['top_ret'])}", _pct(x["win"]), _pct(x["bench"])] for x in r["rows"]], note)
+    t2 = charts.table_html(f"{y0}~{y1}년, 고르는 방법별 누적 수익률", ["방법", "누적", f"{_won(amount)}이면"],
+                           [[names[x], _pct(last[x]), _won(amount * (1 + last[x] / 100))] for x in names], note)
+    facts = (HEAD + "\n" + "\n".join(lines) + f"\n- {note}\n"
+             "[쓸 때 지킬 것]\n"
+             "- 꼴찌를 고른 쪽의 결과는 숨기지 말고 보이되, 꼴찌를 사라는 뜻으로 쓰지 않는다. 몇 해의 큰 반등이 결과를 좌우했고 해가 적다.\n"
+             "- 왜 그 업종이 올랐거나 내렸는지는 이 자료에 없으니 쓰지 않는다.\n")
+    return facts, t1 + t2
+
+
+# ------------------------------------------------------------
 # 가격 받기 + 주제별 연결 (인터넷이 필요한 부분은 여기만)
 # ------------------------------------------------------------
 
@@ -831,6 +902,9 @@ def guide_facts(topic_id, data_cache, rates_effect=None):
             if b is None or l is None:
                 return "", ""
             return render_leverage(calc_leverage(b["Close"], l["Close"]), "QQQ", "TQQQ")
+        if topic_id == "last-year-winner":
+            from site_pages.kr_adjust import reinvested
+            return render_rotation(calc_rotation(reinvested([ROTATION["bench"], *ROTATION["sectors"]]), ROTATION["bench"], ROTATION["start"]))
         if topic_id == "dca-vs-lump":
             res = {}
             for t in ("SPY", "QQQ"):
