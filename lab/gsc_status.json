@@ -1,17 +1,31 @@
 {
- "checked": "2026-12-29T02:59Z",
+ "checked": "2026-12-30T04:47Z",
  "indexed": 0,
- "total": 59,
+ "total": 60,
  "sitemaps": {
-  "post-sitemap.xml": {
-   "downloaded": "2026-12-29T02:52:59.264Z",
+  "en/feed/": {
+   "downloaded": "2026-12-30T04:41:18.429Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
-   "urls": 61
+   "urls": 11
+  },
+  "feed/": {
+   "downloaded": "2026-12-30T04:41:20.625Z",
+   "pending": false,
+   "errors": "0",
+   "warnings": "0",
+   "urls": 11
+  },
+  "post-sitemap.xml": {
+   "downloaded": "2026-12-30T04:41:19.005Z",
+   "pending": false,
+   "errors": "0",
+   "warnings": "0",
+   "urls": 62
   },
   "sitemap_index.xml": {
-   "downloaded": "2026-12-29T02:52:58.976Z",
+   "downloaded": "2026-12-30T04:41:17.724Z",
    "pending": false,
    "errors": "0",
    "warnings": "0",
@@ -19,6 +33,14 @@
   }
  },
  "posts": {
+  "1763": {
+   "url": "https://ondo99.com/2026/12/30/tiger-200-it-numbers-check/",
+   "verdict": "NEUTRAL",
+   "state": "URL is unknown to Google",
+   "last_crawl": null,
+   "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
+   "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
+  },
   "1739": {
    "url": "https://ondo99.com/2026/12/27/gold-etf-kodex-ace-gld-comparison/",
    "verdict": "NEUTRAL",
@@ -182,7 +204,7 @@
   "1264": {
    "url": "https://ondo99.com/en/2026/12/08/korean-semiconductor-etfs-395160-0182r0-475300-compared/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -222,7 +244,7 @@
   "1184": {
    "url": "https://ondo99.com/en/2026/12/03/japan-etf-korea-listed-vs-us-listed-won-returns-yen/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
@@ -230,7 +252,7 @@
   "846": {
    "url": "https://ondo99.com/2026/12/03/japanese-etf-domestic-vs-us-listed-exchange-rate/",
    "verdict": "NEUTRAL",
-   "state": "URL is unknown to Google",
+   "state": "Discovered - currently not indexed",
    "last_crawl": null,
    "fetch": "PAGE_FETCH_STATE_UNSPECIFIED",
    "robots": "ROBOTS_TXT_STATE_UNSPECIFIED"
