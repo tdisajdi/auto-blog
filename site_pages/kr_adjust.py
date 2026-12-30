@@ -219,6 +219,14 @@ def implied_dists(adj, raw, tol=0.002):
     return out
 
 
+def close_gaps(adj, raw, tol=0.003):
+    """수정주가와 원주가의 하루 변동률이 크게 다른 날(분배락 말고 종가 자체가 다름). 12-30 1834: 두 자료의 069500 2026년이 +36.0%와 +34.4%."""
+    import pandas as pd
+    df = pd.DataFrame({"a": adj, "r": raw}).dropna()
+    r = (df["a"].pct_change() - df["r"].pct_change())
+    return [(d, df["a"][d], df["r"][d], v * 100) for d, v in r.items() if abs(v) > tol and d.year == df.index[-1].year]
+
+
 def dist_lines(name, adj, raw, divs):
     """두 자료의 분배금을 합쳐(한쪽에만 있으면 표시) 해마다 가격만·분배금 재투자 수익률. 12-30: 야후에 KODEX 은행 2022년 분배금이 통째로 없었음."""
     import pandas as pd
@@ -258,7 +266,10 @@ def dist(codes):
         h = yf.Ticker(f"{c}.KS").history(start="2014-06-01", auto_adjust=False)
         h.index = h.index.tz_localize(None).normalize()
         a = closed_only(fdr.DataReader(c, "2014-06-01"))["Close"]
-        print("\n".join(dist_lines(c, a, closed_only(h)["Close"], h["Dividends"][h["Dividends"] > 0])))
+        r = closed_only(h)["Close"]
+        print("\n".join(dist_lines(c, a, r, h["Dividends"][h["Dividends"] > 0])))
+        print("  종가가 다른 날(수정주가·원주가·하루 변동 차이%p): " + (", ".join(f"{d.date()} {x:,.0f}/{y:,.0f} {v:+.2f}" for d, x, y, v in close_gaps(a, r)) or "없음"))
+        print("  마지막 5일: " + ", ".join(f"{d.date()} {a.get(d, float('nan')):,.0f}/{v:,.0f}" for d, v in r.tail(5).items()))
     return 0
 
 
