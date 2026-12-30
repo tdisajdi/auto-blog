@@ -56,6 +56,22 @@ def used_keys():
     return keys
 
 
+def dhash(im):
+    im = im.convert("L").resize((9, 8))
+    return [im.getpixel((c, r)) > im.getpixel((c + 1, r)) for r in range(8) for c in range(8)]
+
+
+def same_art(im, picks, limit=10):
+    """이미 표지로 고른 그림과 같은 작품(다른 스캔·다른 파일 번호)인가 → 그 파일. 12-30: 무녀신무 스캔 두 장이 1801·1834에, 76323881·169545도 같은 그림."""
+    from PIL import Image
+    h = dhash(im)
+    for a in (x for v in picks.values() for x in v):
+        f = os.path.join(POOL, a["file"])
+        if os.path.exists(f) and sum(x != y for x, y in zip(h, dhash(Image.open(f)))) <= limit:
+            return a["file"]
+    return None
+
+
 def best_square(im, steps=9):
     """긴 쪽을 따라 정사각 창을 밀며 색이 가장 꽉 찬 자리 → [x0, y0, x1, y1] (0~1 비율)."""
     from site_pages.art_pool import score
@@ -131,6 +147,9 @@ def _from_pool(country, log):
             log.append(f"거름(낱말) {f}")
             continue
         im = Image.open(os.path.join(POOL, f)).convert("RGB")
+        if same_art(im, picks):
+            log.append(f"같은작품 {f} = {same_art(im, picks)}")
+            continue
         pick = {"file": f, "crop": best_square(im), "url": c.get("url"), "license": c.get("license"),
                 "auto": True, "score": c.get("score"), **describe(c)}
         picks.setdefault(country, []).append(pick)
@@ -171,6 +190,9 @@ def find(country, log=None):
         s, color, full = ap.score(im)
         if color < ap.MIN_COLOR or s < MIN_SCORE:
             log.append(f"점수 미달 {key} {s}")
+            continue
+        if same_art(im, _load("picks.json", {})):
+            log.append(f"같은작품 {key}")
             continue
         im.thumbnail((640, 640))
         os.makedirs(os.path.join(POOL, country), exist_ok=True)

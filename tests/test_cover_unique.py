@@ -88,3 +88,14 @@ def test_find_uses_stored_candidates_first(tmp_path, monkeypatch):
     monkeypatch.setattr(art_auto, "_candidates", lambda *a, **k: (_ for _ in ()).throw(AssertionError("네트워크로 감")))
     p = art_auto.find("usa")
     assert p["file"] == "usa/cma-1.jpg" and p["auto"] and "Autumn Hills" in p["credit"]
+
+
+def test_same_painting_other_scan_is_caught(monkeypatch):
+    """12-30: 신윤복 무녀신무가 스캔만 다른 두 파일로 1801·1834 표지에 둘 다 배정됨."""
+    from PIL import Image
+    from ondo.media import art_auto
+    P = os.path.join(ROOT, "lab/art/pool")
+    monkeypatch.setattr(art_auto, "POOL", P)   # 앞 시험이 cover로 임시 폴더를 넣어 둠
+    im = Image.open(os.path.join(P, "korea/commons-24936597.jpg"))
+    assert art_auto.same_art(im, {"korea": [{"file": "korea/commons-2799961.jpg"}]}) == "korea/commons-2799961.jpg"
+    assert art_auto.same_art(im, {"korea": [{"file": "korea/commons-61100755.jpg"}]}) is None
