@@ -36,7 +36,7 @@ def main(spec):
         return 0
     if name == "gsc":         # 12-17 글·페이지별 구글 색인 판정 자세히 - gsc:all
         import gsc
-        return gsc.inspect_all()
+        return gsc.main() if arg.strip() == "submit" else gsc.inspect_all()   # gsc:submit = 사이트맵·RSS 지금 다시 제출
     if name not in TOOLS:
         print(f"모르는 도구: {name} (가능: {', '.join(TOOLS)})")
         return 1
