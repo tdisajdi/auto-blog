@@ -751,5 +751,13 @@
       "gemini-3.6-flash": 1
     },
     "model_switch_events": {}
+  },
+  {
+    "timestamp": "2026-12-30T00:17:30.204400",
+    "total_calls": 1,
+    "by_model": {
+      "gemini-3.5-flash": 1
+    },
+    "model_switch_events": {}
   }
 ]
