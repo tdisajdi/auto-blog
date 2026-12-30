@@ -836,7 +836,15 @@ def calc_rotation(series, bench, start):
         snaps[y + 1] = {k: (v - 1) * 100 for k, v in cum.items()}
         rows.append({"year": y, "top": o[0], "top_ret": float(yr[o[0]][y]) * 100, "bottom": o[-1], "bottom_ret": float(yr[o[-1]][y]) * 100,
                      "rank": sorted(pick, key=lambda c: -n[c]).index(o[0]) + 1, **{k: v * 100 for k, v in r.items()}})
-    return {"rows": rows, "cum": snaps, "n": len(pick), "codes": pick, "short": [c for c in series if c != bench and c not in pick],
+    now = sorted(((float(yr[c][last]) * 100, c) for c in pick), reverse=True)
+    ex = {}                                    # 한 해를 빼면(한 해가 결과를 좌우하는지)
+    for x in rows:
+        w = b = 1.0
+        for z in rows:
+            if z is not x:
+                w, b = w * (1 + z["win"] / 100), b * (1 + z["bench"] / 100)
+        ex[x["year"] + 1] = ((w - 1) * 100, (b - 1) * 100)
+    return {"now": now, "without": ex, "rows": rows, "cum": snaps, "n": len(pick), "codes": pick, "short": [c for c in series if c != bench and c not in pick],
             "end": f"{end:%Y-%m-%d}", "last": last,
             "beat": {k: sum(r[k] > r["bench"] for r in rows) for k in ("win", "lose", "avg")}}
 
@@ -858,11 +866,15 @@ def render_rotation(r, amount=10_000_000):
              f"- {y0}~{y1}년({k}년) 누적 수익률: " + ", ".join(f"{names[x]} {_pct(last[x])}" for x in names)]
     if prev:
         lines.append(f"- 마지막 해를 뺀 {y0}~{y1 - 1}년({k - 1}년) 누적: " + ", ".join(f"{names[x]} {_pct(prev[x])}" for x in names))
+    lines.append(f"- 막 끝난 {y1}년 순위(다음 해 성적은 아직 없음): " + ", ".join(f"{i}등 {nm(c)} {_pct(v)}" for i, (v, c) in enumerate(r["now"], 1)))
+    big = max(r["rows"], key=lambda x: x["win"])["year"] + 1
+    lines.append(f"- 작년 1등 쪽이 가장 많이 번 {big}년을 빼면 누적: 작년 1등 {_pct(r['without'][big][0])}, 코스피200 {_pct(r['without'][big][1])} "
+                 f"/ 어느 한 해를 빼도 코스피200이 앞선 경우: {k}번 중 {sum(b > w for w, b in r['without'].values())}번")
     lines.append(f"- {_won(amount)}을 넣었다면 {y1}년 말: " + ", ".join(f"{names[x]} {_won(amount * (1 + last[x] / 100))}" for x in names))
     lines += [f"- {x['year']}년 1등 {nm(x['top'])} {_pct(x['top_ret'])} → {x['year'] + 1}년 {_pct(x['win'])}({r['n']}개 중 {x['rank']}등), "
               f"{x['year']}년 꼴찌 {nm(x['bottom'])} {_pct(x['bottom_ret'])} → {x['year'] + 1}년 {_pct(x['lose'])}, "
               f"{x['year'] + 1}년 코스피200 {_pct(x['bench'])}, {r['n']}개 평균 {_pct(x['avg'])}" for x in r["rows"]]
-    t1 = charts.table_html("작년 1등 업종 ETF, 다음 해 성적", ["순위를 매긴 해", "1등(그해)", "다음 해", "코스피200(다음 해)"],
+    t1 = charts.table_html("작년 1등 업종 ETF, 다음 해 성적", ["순위 해", "그해 1등", "다음 해", "코스피200"],
                            [[f"{x['year']}년", f"{nm(x['top'])} {_pct(x['top_ret'])}", _pct(x["win"]), _pct(x["bench"])] for x in r["rows"]], note)
     t2 = charts.table_html(f"{y0}~{y1}년, 고르는 방법별 누적 수익률", ["방법", "누적", f"{_won(amount)}이면"],
                            [[names[x], _pct(last[x]), _won(amount * (1 + last[x] / 100))] for x in names], note)

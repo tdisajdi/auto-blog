@@ -74,6 +74,10 @@ def test_rotation():
     assert [(x["top"], round(x["win"], 1), x["rank"]) for x in r["rows"]] == [("X", -10.0, 2), ("Y", -50.0, 2)]
     assert {k: round(v, 1) for k, v in r["cum"][2022].items()} == {"win": -55.0, "lose": 120.0, "avg": 16.0, "bench": 10.0}
     assert r["beat"] == {"win": 0, "lose": 2, "avg": 1}
+    assert [c for _, c in r["now"]] == ["X", "Y"] and [round(v, 1) for v in r["without"][2021]] == [-50.0, 0.0]
     facts, html = g.render_rotation(r)
+    from site_pages.patch_post import table_px
+    import re
+    assert all(table_px(t) <= 415 for t in re.findall(r"<table.*?</table>", html, re.S))      # 12-30 1854: 휴대폰에서 잘림
     assert "2번 중 0번" in facts and "450만 원" in facts and html.count("<table") == 2
     assert g.calc_rotation({k: v[:3] for k, v in s.items() if k != "Z"}, "B", 2020) is None
