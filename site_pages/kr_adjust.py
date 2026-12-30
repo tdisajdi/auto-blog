@@ -228,8 +228,8 @@ def close_gaps(adj, raw, tol=0.003):
     return [(d, df["a"][d], df["r"][d], v * 100) for d, v in r.items() if abs(v) > tol and d.year == df.index[-1].year]
 
 
-def dist_lines(name, adj, raw, divs):
-    """두 자료의 분배금을 합쳐(한쪽에만 있으면 표시) 해마다 가격만·분배금 재투자 수익률. 12-30: 야후에 KODEX 은행 2022년 분배금이 통째로 없었음."""
+def total_return(adj, raw, divs):
+    """두 자료의 분배금을 합쳐 재투자 기준 시리즈를 만든다 → (원주가, 재투자, 분배금, 야후에 없던 것, 수정주가에 없던 것)."""
     import pandas as pd
     raw = raw.dropna()
     own = implied_dists(adj, raw)
@@ -242,6 +242,38 @@ def dist_lines(name, adj, raw, divs):
     for d, v in allv.items():
         p = raw[raw.index < d].iloc[-1]
         tr[tr.index < d] *= 1 - v / p
+    return raw, tr, allv, miss, only
+
+
+def reinvested(codes, start="2014-06-01"):
+    """{코드: 분배금 재투자 시리즈}. 야후 분배금과 수정주가를 대조해 합친 값."""
+    import FinanceDataReader as fdr
+    import yfinance as yf
+    from ondo.kr_prices import closed_only
+    out = {}
+    for c in codes:
+        h = yf.Ticker(f"{c}.KS").history(start=start, auto_adjust=False)
+        h.index = h.index.tz_localize(None).normalize()
+        a = closed_only(fdr.DataReader(c, start))["Close"]
+        out[c] = total_return(a, closed_only(h)["Close"], h["Dividends"][h["Dividends"] > 0])[1]
+    return out
+
+
+def rotate(args):
+    """site_pages=kr-adjust:rotate[,2015,069500,091160,...] (첫 순위 해, 기준, 업종들 - 없으면 글에 쓰는 12개)"""
+    import guide_calcs as g
+    start = int(args[0]) if args else g.ROTATION["start"]
+    codes = args[1:] or [g.ROTATION["bench"], *g.ROTATION["sectors"]]
+    ser = reinvested(codes)
+    print("[1등 갈아타기]\n" + g.render_rotation(g.calc_rotation(ser, codes[0], start))[0])
+    print(f"  끝 날짜: {sorted({str(x.index[-1].date()) for x in ser.values()})}")
+    return 0
+
+
+def dist_lines(name, adj, raw, divs):
+    """두 자료의 분배금을 합쳐(한쪽에만 있으면 표시) 해마다 가격만·분배금 재투자 수익률. 12-30: 야후에 KODEX 은행 2022년 분배금이 통째로 없었음."""
+    import pandas as pd
+    raw, tr, allv, miss, only = total_return(adj, raw, divs)
     out = [f"[분배금 대조] {name} {raw.index[0].date()}~{raw.index[-1].date()}",
            "  야후에 없음: " + (", ".join(f"{d.date()} 약 {v:,.0f}원({v / raw[raw.index < d].iloc[-1] * 100:.1f}%)" for d, v in miss) or "없음"),
            "  수정주가에 없음: " + (", ".join(f"{d.date()} {divs[d]:,.0f}원" for d in only) or "없음"),
@@ -298,6 +330,8 @@ def main(codes):
         return fees(codes[1:])
     if codes and codes[0] == "dist":
         return dist(codes[1:])
+    if codes and codes[0] == "rotate":
+        return rotate(codes[1:])
     if codes and codes[0] == "div":
         return income(codes[1:])
     if codes and codes[0] == "won":

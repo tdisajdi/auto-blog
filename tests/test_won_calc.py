@@ -60,3 +60,20 @@ def test_dist_on_last_day_is_found():
     adj.iloc[-1] = 10000.0
     got = k.implied_dists(adj, raw)
     assert [d for d, _ in got] == [ix[-1]] and abs(got[0][1] - 100) < 1
+
+
+def test_rotation():
+    """12-30 IDEAS 28: 전년도 1등을 다음 해 드는 계산 - 손으로 셈한 값과 맞는지, 안 끝난 해는 빼는지."""
+    import pandas as pd
+    import guide_calcs as g
+    d = pd.to_datetime(["2019-12-30", "2020-12-30", "2021-12-30", "2022-12-30", "2023-01-05"])
+    mk = lambda *v: pd.Series([float(x) for x in v], d[-len(v):])
+    s = {"B": mk(100, 110, 121, 121, 500), "X": mk(100, 150, 135, 148.5, 900), "Y": mk(100, 90, 180, 90, 1), "Z": mk(100, 50, 50)}
+    r = g.calc_rotation(s, "B", 2020)
+    assert (r["last"], r["n"], r["short"]) == (2022, 2, ["Z"])
+    assert [(x["top"], round(x["win"], 1), x["rank"]) for x in r["rows"]] == [("X", -10.0, 2), ("Y", -50.0, 2)]
+    assert {k: round(v, 1) for k, v in r["cum"][2022].items()} == {"win": -55.0, "lose": 120.0, "avg": 16.0, "bench": 10.0}
+    assert r["beat"] == {"win": 0, "lose": 2, "avg": 1}
+    facts, html = g.render_rotation(r)
+    assert "2번 중 0번" in facts and "450만 원" in facts and html.count("<table") == 2
+    assert g.calc_rotation({k: v[:3] for k, v in s.items() if k != "Z"}, "B", 2020) is None
