@@ -104,43 +104,51 @@
  {
   "old": "<p>미국 10년물 국채 금리가 4.06%에서 4.91%로 0.85%p(퍼센트포인트: 비율끼리 뺀 차이) 상승하는 동안 기존 발행 채권의 이자 매력이 떨어지며 장기 채권 ETF인 TLT 가격은 -4.7% 하락했습니다. 시장 금리가 오르면 상대적으로 낮은 이자를 주는 기존 채권의 매도가 늘어나 가격이 하락하며, 듀레이션(금리가 움직일 때 채권 가격이 얼마나 크게 움직인지 보여 주는 값)이 길수록 그 영향이 커집니다.</p>",
   "new": "<p>금리가 오르면 새로 나오는 채권이 이자를 더 주기 때문에, 이자가 낮은 옛 채권은 값을 깎아야 팔립니다. 그래서 채권을 담은 ETF도 떨어지고, 듀레이션(금리가 움직일 때 채권 가격이 얼마나 크게 움직인지 보여 주는 값)이 길수록 더 크게 떨어집니다. 지난 10년을 해마다 재 보니 만기 20년이 넘는 미국 국채를 담은 TLT는 금리가 오른 다섯 해에 달러로 모두 떨어졌습니다.</p>",
-  "why": "첫 답에 이유와 10년 결과"
+  "why": "첫 답에 이유와 10년 결과",
+  "applied": true
  },
  {
   "old": "<p>반면 만기가 1년에서 3년 사이인 SHY는 같은 기간 +1.9%의 가격 변화를 보여 만기가 길수록 금리 상승기 가격 하락 위험이 크다는 점이 드러납니다. 2026년 11월 21일 기준 공개된 시장 데이터와 주요 미국 채권 ETF를 통해 금리 변화가 채권 가격에 미치는 영향과 만기별 낙폭 차이를 정리했습니다.</p>",
   "new": "<p>그런데 한국에서 원화로 산 사람에게도 그랬을까요? 원화로 바꾸면 그 다섯 해 가운데 세 해는 오히려 플러스였습니다. 금리 변화와 해마다 수익률을 TLT(20년 이상)·IEF(7~10년)·SHY(1~3년) 세 ETF로 비교합니다. 금리 변화는 %p(퍼센트포인트: 비율끼리 뺀 차이)로 적었습니다.</p>",
-  "why": "원화 질문 + 비교 대상"
+  "why": "원화 질문 + 비교 대상",
+  "applied": true
  },
  {
   "old": "<p>이처럼 만기가 길수록 듀레이션이 커지고, 금리가 오를 때 가격이 더 많이 떨어졌습니다. 같은 원리로 금리가 내린 주에는 초장기 채권 ETF가 더 많이 올랐고, 금리가 크게 오른 기간에는 TLT처럼 5년 최대 낙폭이 -50.04%까지 커졌습니다. 만기 구조가 다른 종목을 선택할 때 가격 변동의 크기를 사전에 가늠해 보는 것이 중요합니다.</p>",
   "new": "<p>이처럼 만기가 길수록 듀레이션이 커지고, 금리가 오를 때 가격이 더 많이 떨어졌습니다.</p>",
-  "why": "-50.04% 되풀이·일반론 줄임"
+  "why": "-50.04% 되풀이·일반론 줄임",
+  "applied": true
  },
  {
   "old": "<h3 id=\"만기와-듀레이션에-따라-하락-폭이-다른-이유는\">",
   "new": "<h3 id=\"지난-10년-금리가-오른-해마다-정말-떨어졌을까\">지난 10년, 금리가 오른 해마다 정말 떨어졌을까</h3> <p><strong>달러로 보면 10년 내내 TLT는 금리와 반대로 움직였습니다.</strong> 금리가 오른 다섯 해(2018·2021·2022·2024·2026년)에는 모두 떨어졌고, 내린 다섯 해에는 모두 올랐습니다. 금리가 2.37%p 오른 2022년에는 -31.2%로 가장 크게 떨어졌습니다.</p> <div class=\"ondo-calc\" style=\"margin:24px 0;overflow-x:auto;\"><p style=\"font-weight:700;margin:0 0 8px;\">해마다 미국 10년물 금리와 TLT 수익률</p><table style=\"width:100%;border-collapse:collapse;font-size:14px;\"><tr><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">해</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">금리(%p)</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">TLT 달러</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">TLT 원화</th></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2017</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-0.04</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+9.2%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-3.1%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2018</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+0.28</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-1.6%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+2.7%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2019</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-0.77</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+14.1%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+18.2%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2020</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-1.00</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+18.2%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+11.0%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2021</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+0.60</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-4.6%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+4.5%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2022</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+2.37</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-31.2%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-27.2%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2023</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-0.01</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+2.8%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+4.2%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2024</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+0.71</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-8.1%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+5.6%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2025</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-0.41</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+4.2%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+2.2%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2026</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+0.90</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-4.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-11.6%</td></tr></table><p style=\"font-size:12px;color:#8a96b0;margin-top:6px;\">금리는 미국 10년물 국채 금리가 한 해 동안 움직인 폭. 수익률은 이자(분배금)를 다시 투자한 기준, 세전. 2026년은 12월 29일까지. 자료: Yahoo Finance, ondo 계산.</p></div> <p>원화로 바꾸면 그림이 달라집니다. 금리가 오른 다섯 해 가운데 2018·2021·2024년에는 달러 값이 원화보다 비싸진 덕분에 원화 수익률이 플러스였습니다. 반대로 2017년에는 금리가 조금 내려 달러로는 +9.2%였는데도, 달러가 싸져 원화로는 -3.1%였습니다. 환헤지를 하지 않은 미국 채권 ETF에서는 금리와 환율 두 가지가 함께 결과를 정합니다.</p> <div class=\"ondo-calc\" style=\"margin:24px 0;overflow-x:auto;\"><p style=\"font-weight:700;margin:0 0 8px;\">10년 동안 들고 있었다면</p><table style=\"width:100%;border-collapse:collapse;font-size:14px;\"><tr><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">ETF</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">달러</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">원화</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">1년 손실 비율</th></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">TLT</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-10.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-1.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">50.4%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">IEF</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+10.4%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+21.4%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">34.5%</td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">SHY</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+19.3%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+31.2%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">26.1%</td></tr></table><p style=\"font-size:12px;color:#8a96b0;margin-top:6px;\">2016년 12월 29일~2026년 12월 29일, 이자(분배금) 재투자, 세전. '1년 손실 비율'은 이 10년 안의 아무 날에나 사서 1년 들고 있었을 때 원화로 손실이었던 날의 비율. 자료: Yahoo Finance, ondo 계산.</p></div> <p>10년을 통틀어 보면 만기가 가장 긴 TLT는 이자까지 다시 넣고도 달러와 원화 모두 손실이었고, 만기가 가장 짧은 SHY가 셋 중 가장 많이 남았습니다. 2016년 말 2.45%였던 10년물 금리가 2026년 12월 29일 5.06%까지 오른 기간의 결과라서, 금리가 내리는 시기에는 순서가 달라질 수 있습니다.</p> <div style=\"width:100%; height:1px; background-color:#ddd; margin:40px 0;\"></div> <h3 id=\"만기와-듀레이션에-따라-하락-폭이-다른-이유는\">",
-  "why": "10년 해마다 금리·TLT 달러/원화 표, 10년 합계 표"
+  "why": "10년 해마다 금리·TLT 달러/원화 표, 10년 합계 표",
+  "applied": true
  },
  {
   "old": "<li><a href=\"#만기와-듀레이션에-따라-하락-폭이-다른-이유는\">",
   "new": "<li><a href=\"#지난-10년-금리가-오른-해마다-정말-떨어졌을까\">지난 10년, 금리가 오른 해마다 정말 떨어졌을까</a></li><li><a href=\"#만기와-듀레이션에-따라-하락-폭이-다른-이유는\">",
-  "why": "목차"
+  "why": "목차",
+  "applied": true
  },
  {
   "old": "채권 ETF는 만기가 길수록 같은 금리 변화에 더 크게 움직였고, 5년 최대 낙폭도 같은 순서였습니다.",
   "new": "채권 ETF는 금리가 오르면 떨어지고 만기가 길수록 더 떨어졌지만, 원화로 산 사람의 결과는 환율이 바꾸기도 했습니다.",
-  "why": "한 줄 정리"
+  "why": "한 줄 정리",
+  "applied": true
  },
  {
   "old": "채권 ETF는 왜 금리가 오르면 떨어질까: 만기와 듀레이션 기초",
   "new": "채권 ETF는 왜 금리가 오르면 떨어질까: TLT 10년을 달러와 원화로 보기",
   "why": "새 내용에 맞춤",
-  "field": "title"
+  "field": "title",
+  "applied": true
  },
  {
   "old": "미국 10년물 국채 금리가 4.06%에서 4.91%로 0.85%p 상승하는 동안 기존 발행 채권의 이자 매력이 떨어지며 장기 채권 ETF인 TLT 가격은 -4.7% 하락했습니다.",
   "new": "금리가 오르면 이자가 낮은 옛 채권의 값이 떨어지기 때문입니다. TLT는 지난 10년 동안 금리가 오른 다섯 해에 달러로 모두 떨어졌지만, 원화로는 세 해가 플러스였습니다. IEF·SHY와 함께 해마다 비교합니다.",
   "why": "요약문",
-  "field": "excerpt"
+  "field": "excerpt",
+  "applied": true
  }
 ]
