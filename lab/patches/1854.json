@@ -69,11 +69,13 @@
  {
   "old": "<tr><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">순위를 매긴 해</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">1등(그해)</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">다음 해</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">코스피200(다음 해)</th></tr>",
   "new": "<tr><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">순위 해</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">그해 1등</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">다음 해</th><th style=\"border:1px solid #ddd;padding:8px;background:#f3f5f9;\">코스피200</th></tr>",
-  "why": "표가 휴대폰에서 잘림(어림 486px → 360px): 머리글 줄임"
+  "why": "표가 휴대폰에서 잘림(어림 486px → 360px): 머리글 줄임",
+  "applied": true
  },
  {
   "old": "꼴찌였습니다. 코스피200이 그해 +33.6%였으니, 11번 중 코스피200에 가장 크게 뒤진 해이기도 합니다.",
   "new": "꼴찌였고, 코스피200이 그해 +33.6%여서 11번 중 가장 크게 뒤진 해가 됐습니다.",
-  "why": "문단 4문장(R2)"
+  "why": "문단 4문장(R2)",
+  "applied": true
  }
 ]
