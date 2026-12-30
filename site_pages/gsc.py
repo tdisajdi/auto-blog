@@ -14,7 +14,8 @@ from datetime import datetime, timezone
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SITE = os.environ.get("GSC_SITE_URL") or "https://ondo99.com/"
-SITEMAPS = ["sitemap_index.xml", "post-sitemap.xml"]
+# 12-30: 사이트맵은 매일 읽히는데 공개 주소 84개 중 67개를 '모름' - 구글 안내(2014-10 공식 블로그)대로 RSS도 같이 낸다(새 글·바뀐 글 알림용)
+SITEMAPS = ["sitemap_index.xml", "post-sitemap.xml", "feed/", "en/feed/"]
 
 
 def _service():
