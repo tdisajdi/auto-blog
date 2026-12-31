@@ -270,7 +270,7 @@ def rotate(args):
     return 0
 
 
-def dist_lines(name, adj, raw, divs):
+def dist_lines(name, adj, raw, divs, since=None):
     """두 자료의 분배금을 합쳐(한쪽에만 있으면 표시) 해마다 가격만·분배금 재투자 수익률. 12-30: 야후에 KODEX 은행 2022년 분배금이 통째로 없었음."""
     import pandas as pd
     raw, tr, allv, miss, only = total_return(adj, raw, divs)
@@ -283,6 +283,8 @@ def dist_lines(name, adj, raw, divs):
         out.append(f"  {tag}: " + ", ".join(f"{y} {e / b.iloc[-1] * 100 - 100:+.1f}%" for y, e, b in ys if len(b)))
         for y0 in sorted({raw.index[-1].year - 11, raw.index[-1].year - 10}):
             w = c[c.index.year <= y0]
+            if y0 == raw.index[-1].year - 10 and since:      # 12-31: 이 날(또는 바로 앞 거래일)부터도 잼
+                w = c[c.index <= since]
             if len(w):
                 full, x = c[c.index.year < raw.index[-1].year].iloc[-1], c[c.index >= w.index[-1]]
                 dd = x / x.cummax() - 1
@@ -291,7 +293,9 @@ def dist_lines(name, adj, raw, divs):
 
 
 def dist(codes):
-    """site_pages=kr-adjust:dist,091170,069500"""
+    """site_pages=kr-adjust:dist,091170,069500 (from20170831을 섞으면 그 날부터 누적도)"""
+    since = next((c[4:] for c in codes if c.startswith("from")), None)
+    codes = [c for c in codes if not c.startswith("from")]
     import FinanceDataReader as fdr
     import yfinance as yf
     from ondo.kr_prices import closed_only
@@ -300,7 +304,7 @@ def dist(codes):
         h.index = h.index.tz_localize(None).normalize()
         a = closed_only(fdr.DataReader(c, "2014-06-01"))["Close"]
         r = closed_only(h)["Close"]
-        print("\n".join(dist_lines(c, a, r, h["Dividends"][h["Dividends"] > 0])))
+        print("\n".join(dist_lines(c, a, r, h["Dividends"][h["Dividends"] > 0], since)))
         print("  종가가 다른 날(수정주가·원주가·하루 변동 차이%p): " + (", ".join(f"{d.date()} {x:,.0f}/{y:,.0f} {v:+.2f}" for d, x, y, v in close_gaps(a, r)) or "없음"))
         print("  마지막 5일: " + ", ".join(f"{d.date()} {a.get(d, float('nan')):,.0f}/{v:,.0f}" for d, v in r.tail(5).items()))
     return 0
