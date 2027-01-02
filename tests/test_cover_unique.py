@@ -106,3 +106,12 @@ def test_describe_drops_wiki_markup():
     from ondo.media import art_auto
     d = art_auto.describe({"src": "commons", "artist": "anonymous", "title": "Scholar's Books (image 1 of 3)", "date": "19th centurydate QS:P571,+1850", "license": "public domain"})
     assert d["credit"] == "작자 미상, Scholar's Books (19th century) · Public domain" and "QS" not in str(d)
+
+
+def test_file_name_is_not_a_title():
+    """27-01-02 1903: 사진 파일 이름·촬영 시각이 작품 이름·제작 연도로 표지에 나가지 않게."""
+    from ondo.media.art_auto import describe, file_title
+    assert file_title("BN-UV163 KOREAN 750RV 20170825120825") and file_title("IMG_2031") and file_title("DSC01234")
+    assert not file_title("Scholar's Books and Objects (Chaekkeori)") and not file_title("책거리 병풍") and not file_title("View in 1867")
+    d = describe({"title": "책거리", "artist": "Unknown", "date": "2016-04-27 11:33:03", "license": "public domain", "src": "commons"})
+    assert "2016" not in d["credit"] + d["about"]["ko"]
