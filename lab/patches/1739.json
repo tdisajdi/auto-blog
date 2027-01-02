@@ -84,5 +84,31 @@
   "new": "<table style=\"width:100%;border-collapse:collapse;font-size:13px;\">\n<tr style=\"background:#f5f5f5;\">\n<th style=\"border:1px solid #ddd;padding:8px;\">ETF</th><th style=\"border:1px solid #ddd;padding:8px;\">실제 MDD</th><th style=\"border:1px solid #ddd;padding:8px;\">최대 손실</th></tr><tr><td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;\">132030</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\"><span style=\"color:#2166ac;font-weight:bold;\">-38.80%</span></td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\"><span style=\"color:#2166ac;font-weight:bold;\">-3,879만원</span><br/><span style=\"color:#666;font-size:11px;\">잔액 6,120만원</span></td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;\">411060</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\"><span style=\"color:#2166ac;font-weight:bold;\">-44.13%</span></td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\"><span style=\"color:#2166ac;font-weight:bold;\">-4,413만원</span><br/><span style=\"color:#666;font-size:11px;\">잔액 5,587만원</span></td></tr><tr><td style=\"border:1px solid #ddd;padding:8px;font-weight:bold;\">GLD</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\"><span style=\"color:#2166ac;font-weight:bold;\">-34.89%</span><br/><span style=\"color:#666;font-size:11px;\">달러 가격 기준</span></td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\"><span style=\"color:#2166ac;font-weight:bold;\">-3,489만원</span><br/><span style=\"color:#666;font-size:11px;\">잔액 6,511만원</span></td></tr></table>",
   "why": "휴대폰에서 위기 상자의 셋째 ETF 칸이 가려짐 → 한 줄에 ETF 하나(숫자 그대로)",
   "applied": true
+ },
+ {
+  "old": "\">올해 1월 고점 뒤, 얼마를 되찾아야 하나</a>",
+  "new": "\">2026년 1월 고점 뒤, 얼마를 되찾아야 하나</a>",
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)"
+ },
+ {
+  "old": "\">올해 1월 고점 뒤, 얼마를 되찾아야 하나</h3>",
+  "new": "\">2026년 1월 고점 뒤, 얼마를 되찾아야 하나</h3>",
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)"
+ },
+ {
+  "old": "앞섰지만, 올해는 거꾸로",
+  "new": "앞섰지만, 2026년에는 거꾸로",
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)"
+ },
+ {
+  "old": "올해 하락은 환",
+  "new": "2026년 하락은 환",
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)"
+ },
+ {
+  "old": "올해 1월 고점 뒤",
+  "new": "2026년 1월 고점 뒤",
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)",
+  "field": "excerpt"
  }
 ]
