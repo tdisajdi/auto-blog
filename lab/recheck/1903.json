@@ -1,0 +1,8 @@
+{
+ "post": "1903",
+ "status": "draft",
+ "model": "gemini-3.6-flash",
+ "log": "02-guide-productive-isa.json",
+ "issues": [],
+ "patch_applied": true
+}

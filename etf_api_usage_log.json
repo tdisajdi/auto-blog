@@ -1,54 +1,5 @@
 [
   {
-    "timestamp": "2026-12-12T12:04:51.096672",
-    "total_calls": 1,
-    "by_model": {
-      "gemini-3.6-flash": 1
-    },
-    "model_switch_events": {}
-  },
-  {
-    "timestamp": "2026-12-12T23:47:12.369158",
-    "total_calls": 11,
-    "by_model": {
-      "gemini-3.5-flash-lite": 7,
-      "gemini-3.6-flash": 4
-    },
-    "model_switch_events": {}
-  },
-  {
-    "timestamp": "2026-12-12T23:53:46.653763",
-    "total_calls": 1,
-    "by_model": {
-      "gemini-3.6-flash": 1
-    },
-    "model_switch_events": {}
-  },
-  {
-    "timestamp": "2026-12-12T23:56:58.317859",
-    "total_calls": 1,
-    "by_model": {
-      "gemini-3.6-flash": 1
-    },
-    "model_switch_events": {}
-  },
-  {
-    "timestamp": "2026-12-13T00:06:36.627023",
-    "total_calls": 1,
-    "by_model": {
-      "gemini-3.6-flash": 1
-    },
-    "model_switch_events": {}
-  },
-  {
-    "timestamp": "2026-12-13T00:12:30.792405",
-    "total_calls": 1,
-    "by_model": {
-      "gemini-3.6-flash": 1
-    },
-    "model_switch_events": {}
-  },
-  {
     "timestamp": "2026-12-13T00:17:45.751955",
     "total_calls": 1,
     "by_model": {
@@ -739,6 +690,54 @@
       "gemini-3.5-flash-lite": 10,
       "gemini-3.5-flash": 1,
       "gemini-3.6-flash": 3
+    },
+    "model_switch_events": {}
+  },
+  {
+    "timestamp": "2027-01-02T08:28:43.358915",
+    "total_calls": 1,
+    "by_model": {
+      "gemini-3.5-flash": 1
+    },
+    "model_switch_events": {}
+  },
+  {
+    "timestamp": "2027-01-02T08:37:07.722248",
+    "total_calls": 1,
+    "by_model": {
+      "gemini-3.6-flash": 1
+    },
+    "model_switch_events": {}
+  },
+  {
+    "timestamp": "2027-01-02T08:50:01.027596",
+    "total_calls": 1,
+    "by_model": {
+      "gemini-3.6-flash": 1
+    },
+    "model_switch_events": {}
+  },
+  {
+    "timestamp": "2027-01-02T08:59:58.394477",
+    "total_calls": 1,
+    "by_model": {
+      "gemini-3.6-flash": 1
+    },
+    "model_switch_events": {}
+  },
+  {
+    "timestamp": "2027-01-02T09:06:56.321114",
+    "total_calls": 1,
+    "by_model": {
+      "gemini-3.6-flash": 1
+    },
+    "model_switch_events": {}
+  },
+  {
+    "timestamp": "2027-01-02T09:11:39.372946",
+    "total_calls": 1,
+    "by_model": {
+      "gemini-3.6-flash": 1
     },
     "model_switch_events": {}
   }
