@@ -27,6 +27,7 @@ def test_pick_art_never_reuses(tmp_path, monkeypatch):
     # 12-25 1727: 한국 테마 ETF 글이 미국 그림으로 감
     assert cover.country_for("원자력 ETF 4종, 두산에너빌리티 주식보다 덜 떨어졌을까?") == "korea"
     assert cover.country_for("원자력 ETF 비교", ["KODEX원자력SMR"]) == "korea"
+    assert cover.country_for("생산적금융 ISA에 국내 주식 ETF를 담으면, 세금이 얼마나 줄까?") == "korea"   # 1-02 1903: 후지산이 배정됨
     assert cover.country_for("IVV, TIGER 미국S&P500 비교") == "usa"
 
 
