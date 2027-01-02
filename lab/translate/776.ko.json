@@ -1,10 +1,10 @@
 {
  "ID": 776,
- "title": "채권 ETF는 왜 금리가 오르면 떨어질까: 만기와 듀레이션 기초",
+ "title": "채권 ETF는 왜 금리가 오르면 떨어질까: TLT 10년을 달러와 원화로 보기",
  "slug": "bond-etf-interest-rate-duration-guide",
  "status": "publish",
  "URL": "https://ondo99.com/2026/11/24/bond-etf-interest-rate-duration-guide/",
- "excerpt": "미국 10년물 국채 금리가 4.06%에서 4.91%로 0.85%p 상승하는 동안 기존 발행 채권의 이자 매력이 떨어지며 장기 채권 ETF인 TLT 가격은 -4.7% 하락했습니다.",
+ "excerpt": "금리가 오르면 이자가 낮은 옛 채권의 값이 떨어지기 때문입니다. TLT는 지난 10년 동안 금리가 오른 다섯 해에 달러로 모두 떨어졌지만, 원화로는 세 해가 플러스였습니다. IEF·SHY와 함께 해마다 비교합니다.",
  "categories": [
   "etf"
  ],
@@ -14,5 +14,6 @@
   "금리상승",
   "채권ETF",
   "TLT"
- ]
+ ],
+ "featured_image": ""
 }
