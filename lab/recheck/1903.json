@@ -3,13 +3,6 @@
  "status": "draft",
  "model": "gemini-3.6-flash",
  "log": "02-guide-productive-isa.json",
- "issues": [
-  {
-   "severity": "중요",
-   "quote": "기존 ISA 세금이 PLUS 고배당주는 192만 원, KODEX 은행은 170만 원, KODEX 200은 53만 원, TIGER 200 IT는 4만 원이기 때문입니다.",
-   "problem": "세금 금액 예시를 적었으나 기준 금액(1억 원 납입 등)이 해당 문장이나 바로 앞 문장에 명시되어 있지 않습니다.",
-   "fix": "해당 문장에 '1억 원을 넣었을 때'와 같이 계산 기준 금액을 함께 적어 주세요."
-  }
- ],
+ "issues": [],
  "patch_applied": true
 }
