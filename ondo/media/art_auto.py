@@ -93,6 +93,11 @@ def _clean_artist(a):
     return "작자 미상" if not a or re.match(r"(anonymous|unknown)\b", a, re.I) else a
 
 
+def file_title(title):
+    """작품 이름이 아니라 사진 파일 이름인가(27-01-02 1903: 'BN-UV163 KOREAN 750RV 20170825120825'가 표지 설명에 나감)."""
+    return bool(re.search(r"\d{8,}|^(IMG|DSC[NF]?|PXL|P\d{6,}|scan)[-_ ]?\d+|\.(jpe?g|tiff?|png)$", str(title or "").strip(), re.I))
+
+
 def describe(c):
     """박물관 정보만으로 credit·about(지어낸 묘사 없음)."""
     artist = _clean_artist(c.get("artist"))
@@ -102,6 +107,8 @@ def describe(c):
     # 12-30 1834: 위키미디어 날짜에 기계용 꼬리표('19th centurydate QS:P571,+1850')가 섞여 표지 설명에 나감
     date = re.sub(r"\s+", " ", re.sub(r"date QS:.*", "", str(c.get("date") or ""))).strip()[:30]
     if re.match(r"(before|after|by)\b", date, re.I):   # 박물관 정리 연도('before 1956' = 소장 등록)라 제작 연도로 오해됨 → 뺌
+        date = ""
+    if re.search(r"\d\d:\d\d", date):   # 시:분이 있으면 그린 날이 아니라 사진 찍은 때
         date = ""
     lic = str(c.get("license") or "")
     short = "CC0" if "cc0" in lic.lower() else ("공공누리 제1유형" if "kogl" in lic.lower() or "공공누리" in lic else "Public domain")
@@ -145,7 +152,7 @@ def _from_pool(country, log):
         f = c.get("file")
         if not f or f in have or (c.get("score") or 0) < MIN_SCORE or not os.path.exists(os.path.join(POOL, f)):
             continue
-        if BAN.search(f"{c.get('title', '')} {c.get('artist_display', '')}"):
+        if file_title(c.get("title")) or BAN.search(f"{c.get('title', '')} {c.get('artist_display', '')}"):
             log.append(f"거름(낱말) {f}")
             continue
         im = Image.open(os.path.join(POOL, f)).convert("RGB")
@@ -178,7 +185,7 @@ def find(country, log=None):
         if tries >= MAX_DOWNLOADS or time.time() - start > TIME_LIMIT:
             break
         key = f"{c['src']}-{c['id']}"
-        if key in seen or BAN.search(f"{c.get('title', '')} {c.get('artist_display', '')}"):
+        if key in seen or file_title(c.get("title")) or BAN.search(f"{c.get('title', '')} {c.get('artist_display', '')}"):
             continue
         seen.add(key)
         tries += 1
