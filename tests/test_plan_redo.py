@@ -29,3 +29,17 @@ def test_redo_note_and_fallback(monkeypatch):
     assert len(sent) == len(desk.ANGLES)
     assert "앞 설계를 버린 이유" not in sent[0] and "앞 설계를 버린 이유" in sent[1] and "어떤 계좌로 살까" in sent[1]
     assert [s["heading"] for s in plan["sections"]] == ["엔화와 원화 수익", "지수 차이", "낙폭"]   # 기본 설계가 아님
+
+
+def test_tax_guide_keeps_tax_section(monkeypatch):
+    """1-02 1903: 제목이 세금·계좌인 가이드는 세금 섹션 때문에 기획을 버리지 않는다."""
+    secs = [{"heading": h, "goal": "g 판단 기준", "chars": 1200} for h in ("두 계좌의 차이", "세금은 얼마나 줄까", "담을 수 없는 것")]
+    monkeypatch.setattr(desk.llm, "call", lambda text, **kw: SimpleNamespace(text=json.dumps({"title": "t", "sections": secs}), model="fake"))
+    why = lambda seed: [kw.get("reason", "") for n, kw in run(seed).steps if "다시" in n]
+
+    def run(seed):
+        log = _Log()
+        desk.make_plan("기초 가이드", seed, "facts", "", log, must=["q"])
+        return log
+    assert any("세금·계좌 섹션" in x for x in why("엔화와 일본 ETF"))
+    assert not any("세금·계좌 섹션" in x for x in why("생산적금융 ISA에 담으면 세금이 얼마나 줄까"))

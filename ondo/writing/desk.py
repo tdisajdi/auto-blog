@@ -223,6 +223,7 @@ def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=
     redo = []          # 12-02 846 2차: 버린 이유를 다음 요청에 알려 줌(관점만 바꿔 같은 요청 5번 → 5번 같은 이유로 버려짐)
     kept = None        # 검사에 걸렸지만 형식은 맞는 마지막 기획 - 다 버려도 뉴스용 기본 설계 대신 이것을 손봐 씀
     last = len(angles) - 1
+    ask = [*(must or []), *([title_seed] if kind_label == "기초 가이드" else [])]   # 1-02 1903: 제목이 세금·계좌인 가이드는 세금 섹션이 본론
     for attempt, angle in enumerate(angles):
         note = ("[앞 설계를 버린 이유 - 이번 설계에서 고치세요]\n" + "\n".join(f"- {x}" for x in redo[-3:]) + "\n") if redo else ""
         r = llm.call(prompt("plan", kind_label=kind_label, title_seed=title_seed, today=_today(), angle=angle,
@@ -237,7 +238,7 @@ def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=
             continue
         kept = (plan, raw, r, angle)
         why = None
-        bad_tax = _stray_tax_heading(plan, must)
+        bad_tax = _stray_tax_heading(plan, ask)
         if bad_tax:     # 12-02: 846·1136 기획이 plan.txt '세금·계좌 섹션 따로 만들지 말 것'을 안 지킴
             why = (f"필수 질문에 없는 세금·계좌 섹션 '{bad_tax[:40]}' - 소제목에 세금·계좌·ISA·연금을 넣지 말고, "
                    "계좌 차이는 다른 섹션 안에서 한 문장으로만")
@@ -256,9 +257,9 @@ def make_plan(kind_label, title_seed, facts_text, memo, log, drawer=None, avoid=
             log.step("기획 다시", attempt=attempt + 1, reason=why[:80])
             redo.append(why)
             continue
-        return _plan_done(plan, raw, r, angle, drawer, avoid, must, log)
+        return _plan_done(plan, raw, r, angle, drawer, avoid, ask, log)
     if kept:
-        return _plan_done(*kept, drawer, avoid, must, log, fallback=True)
+        return _plan_done(*kept, drawer, avoid, ask, log, fallback=True)
     plan = dict(DEFAULT_PLAN)
     plan["visuals"] = choose_visuals([], drawer, len(plan["sections"]), avoid) if drawer else []
     log.step("기획", sections=[s["heading"] for s in plan["sections"]], reason="기본 설계도 사용")
