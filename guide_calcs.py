@@ -786,13 +786,13 @@ def render_accounts():
                                                f'{html.escape(f"{law} {art}")}</a>')])   # 12-08: 전엔 table_html이 escape해 공개 852에 코드 글자로 보임
         lines.append(f"- [{acc}] {item}: {val} (근거: {name})")
     ex = ar.credit_examples()
-    note = (f"국가법령정보센터 현행 법령 원문에서 확인({ar.AS_OF}). 세액공제율은 법조문의 소득세 기준이며 지방소득세는 따로. "
+    note = (f"국가법령정보센터 현행 법령 원문에서 확인({ar.AS_OF}). 세액공제율은 법조문의 소득세 기준이며 지방소득세까지 더하면 13.2%·16.5%. "
             "법이 바뀌면 달라질 수 있으니 가입 전 금융회사·국세청 안내로 다시 확인.")
     table = charts.table_html("ISA·연금저축·IRP 규칙 한눈에 (법령 원문 기준)", ["계좌", "항목", "내용", "근거 조문"], rows, note)
     facts = ("[계좌 규칙 - 법령 원문에서 확인한 값. 이 표는 시스템이 본문에 넣으므로 표로 다시 만들지 말고 문장으로 해석하세요]\n"
              + "\n".join(lines) + "\n"
              f"- 계산 예시(코드 계산): 연금저축+IRP에 연 {_won(ex['amount'])}을 넣으면 세액공제는 공제율 12%일 때 {_won(ex['low'])}, "
-             f"15%일 때 {_won(ex['high'])}(소득세 기준, 지방소득세 제외)\n"   # 11-22 852: '9,000,000원'이 '900만 원'과 섞여 표기 지적
+             f"15%일 때 {_won(ex['high'])}(소득세 기준, 지방소득세는 그 10%를 더 뺌)\n"   # 11-22 852: '9,000,000원'이 '900만 원'과 섞여 표기 지적
              f"- {note}\n"
              "[이 자료에 없는 숫자 - 글에 숫자로 쓰지 말 것. 필요하면 '금융회사·국세청 안내에서 확인'으로만]\n"
              + "\n".join(f"- {u}" for u in ar.UNCONFIRMED) + "\n"
@@ -886,6 +886,67 @@ def render_rotation(r, amount=10_000_000):
 
 
 # ------------------------------------------------------------
+# 생산적금융 ISA에 국내 주식형 ETF를 담으면 세금이 얼마나 줄까 (productive-isa, 1-02)
+# ------------------------------------------------------------
+
+# 국내 주식만 담는 ETF(살 때와 팔 때 차익은 어느 계좌든 비과세라 계좌가 줄이는 건 분배금 세금뿐)
+ISA_ETFS = {"069500": "KODEX 200", "161510": "PLUS 고배당주", "091170": "KODEX 은행", "139260": "TIGER 200 IT"}
+
+
+def calc_isa_dist(data, per_year=20_000_000, years=5, free=(2_000_000, 4_000_000)):
+    """data: {코드: (종가, 분배금)}. 해마다 그 전해 마지막 종가에 per_year원씩 사서 들고만 있음(분배금은 다시 넣지 않음).
+    받은 분배금에 붙는 세금: 일반 계좌 15.4% / ISA는 비과세 한도를 넘는 몫만 9.9%(9%+지방소득세) / 생산적금융 ISA 0."""
+    out = []
+    for c, (px, dv) in data.items():
+        px = px.dropna()
+        end = px.index[-1]
+        last = end.year if (end.month, end.day) >= (12, 28) else end.year - 1
+        px = px[px.index.year <= last]
+        sh = got = 0.0
+        by = {}
+        for y in range(last - years + 1, last + 1):
+            prev = px[px.index.year == y - 1]
+            if prev.empty:
+                break
+            sh += per_year / float(prev.iloc[-1])
+            by[y] = sh * float(dv[dv.index.year == y].sum())
+            got += by[y]
+        else:
+            out.append({"code": c, "dist": got, "by": by, "value": sh * float(px.iloc[-1]), "paid": per_year * years, "normal": got * 0.154,
+                        "isa": [max(0.0, got - f) * 0.099 for f in free], "end": f"{px.index[-1]:%Y-%m-%d}", "y0": last - years + 1, "y1": last})
+    return {"rows": out, "per_year": per_year, "years": years, "free": free} if out else None
+
+
+def render_isa_dist(r):
+    from ondo import account_rules as ar
+    from ondo.media import charts
+    if not r:
+        return "", ""
+    nm = lambda c: ISA_ETFS.get(c, c)
+    man = lambda v: f"{v / 10_000:,.0f}만 원" if v >= 5_000 else "0원"
+    x0 = r["rows"][0]
+    note = (f"{x0['y0']}년부터 해마다 {_won(r['per_year'])}씩 {r['years']}번(모두 {_won(x0['paid'])}), 그 전해 마지막 거래일 종가에 사서 {x0['end']}까지 들고 있은 경우. "
+            f"받은 분배금은 다시 넣지 않음. 일반 계좌는 분배금의 15.4%, 기존 ISA는 비과세 {_won(r['free'][0])}을 넘는 몫의 9.9%(지방소득세 포함, 다른 손실을 빼지 않음), ondo 계산. " + PAST_NOTE)
+    lines = [f"- {nm(x['code'])}({x['code']}): 받은 분배금 {man(x['dist'])} → 세금 일반 계좌 {man(x['normal'])}, 기존 ISA {man(x['isa'][0])}(서민형 {man(x['isa'][1])}), 생산적금융 ISA 0원 "
+             f"/ 기존 ISA 대신 생산적금융 ISA로 더 줄어드는 세금 {man(x['isa'][0])} / 해마다 분배금 " + ", ".join(f"{y}년 {man(v)}" for y, v in x["by"].items())
+             + f" / 마지막 날 평가액 {man(x['value'])}(넣은 돈 {man(x['paid'])})" for x in r["rows"]]
+    t1 = charts.table_html(f"{r['years']}년 동안 분배금에 붙는 세금", ["ETF", "분배금", "일반 계좌", "기존 ISA"],
+                           [[nm(x["code"]), man(x["dist"]), man(x["normal"]), man(x["isa"][0])] for x in r["rows"]], "생산적금융 ISA는 모두 0원. " + note)
+    t2 = charts.table_html("기존 ISA와 생산적금융 ISA (2027년 1월 1일 시행 법)", ["항목", "기존 ISA", "생산적금융 ISA"], [
+        ["이자·배당", "200만 원까지 비과세, 넘으면 9%", "전부 비과세"], ["모두 넣을 수 있는 돈", "1억 원", "2억 원"],
+        ["1년 한도", "2,000만 원, 남으면 다음 해로", "2,000만 원, 남으면 다음 해로"], ["계약 기간", "3년 이상", "3년 이상"],
+        ["미국 지수 ETF(국내 상장)", "담을 수 있음", "담을 수 없음"]], f"조세특례제한법 제91조의18·제91조의29(국가법령정보센터, {ar.AS_OF} 확인). 서민형·농어민은 비과세 400만 원.")
+    rules = "\n".join(f"- [{a}] {i}: {v} (근거: {ar.source_line(l, k)[0]})" for a, i, v, l, k in ar.RULES if "ISA" in a)
+    facts = (HEAD + "\n" + "\n".join(lines) + f"\n- {note}\n"
+             "- 국내 주식형 ETF는 사고판 차익이 일반 계좌에서도 비과세라, 어느 ISA든 줄여 주는 세금은 분배금에 붙는 것뿐이다.\n"
+             "[계좌 규칙 - 법령 원문에서 확인한 값]\n" + rules + "\n"
+             "- 2026년 정부 개편안을 다룬 기사에는 '기존 ISA 계약 기간 최장 5년', '못 쓴 한도 이월 폐지'가 있으나, 2027년 1월 1일 시행된 법 조문(제91조의18 ③4·③5, 제91조의29 ②)에는 최장 기간이 없고 이월 계산식이 그대로 있다.\n"
+             "[쓸 때 지킬 것]\n- 아직 정해지지 않은 것(숫자로 쓰지 말 것): " + " / ".join(u for u in ar.UNCONFIRMED if "생산적금융" in u) + "\n"
+             "- 어느 계좌를 만들라고 권하지 않는다. 가입 자격과 시작일은 금융회사에서 확인하라고만 쓴다.\n")
+    return facts, t2 + t1
+
+
+# ------------------------------------------------------------
 # 가격 받기 + 주제별 연결 (인터넷이 필요한 부분은 여기만)
 # ------------------------------------------------------------
 
@@ -914,6 +975,9 @@ def guide_facts(topic_id, data_cache, rates_effect=None):
             if b is None or l is None:
                 return "", ""
             return render_leverage(calc_leverage(b["Close"], l["Close"]), "QQQ", "TQQQ")
+        if topic_id == "productive-isa":
+            from site_pages.kr_adjust import kr_total
+            return render_isa_dist(calc_isa_dist({c: (v[0], v[2]) for c, v in kr_total(list(ISA_ETFS), "2021-06-01").items()}))
         if topic_id == "last-year-winner":
             from site_pages.kr_adjust import reinvested
             return render_rotation(calc_rotation(reinvested([ROTATION["bench"], *ROTATION["sectors"]]), ROTATION["bench"], ROTATION["start"]))

@@ -64,6 +64,8 @@ GUIDE_TOPICS = [
      "tickers": ["459580.KS", "488770.KS"], "tax": True},
     {"id": "last-year-winner", "title": "작년에 가장 많이 오른 업종 ETF를 사면, 다음 해엔 어땠을까",
      "tickers": ["069500.KS"], "manual": True},      # 12-30 IDEAS 28: 회장이 맡길 때만(자동으로 고르지 않음)
+    {"id": "productive-isa", "title": "생산적금융 ISA에 국내 주식 ETF를 담으면 세금이 얼마나 줄까",
+     "tickers": ["069500.KS"], "manual": True},      # 1-02: 2027-01-01 시행 새 계좌
 ]
 
 TAX_TABLE_TOPICS = {"overseas-vs-domestic-tax"}   # 세금 계산표를 받는 주제(11-22 tax-accounts는 계좌 규칙 자료로 바꿈)
@@ -82,7 +84,7 @@ SEARCH_SEEDS = {"overseas-vs-domestic-tax": "해외 ETF 세금", "expense-ratio"
                 "hedged-vs-unhedged": "환헤지 ETF", "tr-vs-pr": "TR ETF", "dca-vs-lump": "적립식 거치식",
                 "mdd-risk": "MDD 최대낙폭", "tax-accounts": "ISA 연금저축 ETF", "dividend-growth": "배당성장률",
                 "bond-duration": "채권 ETF 금리", "leverage-decay": "레버리지 ETF", "parking-etf": "파킹형 ETF",
-                "fx": "환율 해외 ETF", "market-japan": "일본 ETF", "market-india": "인도 ETF", "market-china": "중국 ETF", "market-taiwan": "대만 ETF", "last-year-winner": "ETF 수익률 순위", "rates": "금리 채권 ETF", "sentiment": "공포탐욕지수"}
+                "fx": "환율 해외 ETF", "market-japan": "일본 ETF", "market-india": "인도 ETF", "market-china": "중국 ETF", "market-taiwan": "대만 ETF", "last-year-winner": "ETF 수익률 순위", "productive-isa": "생산적금융 ISA", "rates": "금리 채권 ETF", "sentiment": "공포탐욕지수"}
 
 ISSUE_KINDS = {
     # 11-08 재시험 2번 미통과: 제목('확인할 것')이 넓어 작가가 빈자리를 일반 지식(환전 전략·야간 선물·iNAV)으로 채움.

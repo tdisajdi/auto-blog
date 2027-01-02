@@ -81,3 +81,21 @@ def test_rotation():
     assert all(table_px(t) <= 415 for t in re.findall(r"<table.*?</table>", html, re.S))      # 12-30 1854: 휴대폰에서 잘림
     assert "2번 중 0번" in facts and "450만 원" in facts and html.count("<table") == 2
     assert g.calc_rotation({k: v[:3] for k, v in s.items() if k != "Z"}, "B", 2020) is None
+
+
+def test_isa_dist():
+    """1-02 생산적금융 ISA: 해마다 사 모은 분배금과 계좌별 세금 - 손으로 셈한 값과 맞는지."""
+    import re
+    import pandas as pd
+    import guide_calcs as g
+    from site_pages.patch_post import table_px
+    d = pd.to_datetime(["2020-12-30", "2021-12-30", "2022-12-30", "2023-01-05"])
+    px = pd.Series([10_000.0, 20_000.0, 25_000.0, 1.0], d)
+    dv = pd.Series([500.0, 1000.0, 9999.0], pd.to_datetime(["2021-04-29", "2022-04-28", "2023-01-04"]))
+    r = g.calc_isa_dist({"069500": (px, dv), "161510": (px[1:], dv)}, years=2)
+    x, = r["rows"]                                # 앞 해 종가가 없는 ETF는 뺌
+    assert x["by"] == {2021: 1_000_000, 2022: 3_000_000} and x["value"] == 75_000_000      # 2,000주 → 3,000주
+    assert round(x["normal"]) == 616_000 and [round(v) for v in x["isa"]] == [198_000, 0]
+    facts, html = g.render_isa_dist(r)
+    assert "일반 계좌 62만 원, 기존 ISA 20만 원(서민형 0원)" in facts and "이월 계산식이 그대로" in facts
+    assert all(table_px(t) <= 415 for t in re.findall(r"<table.*?</table>", html, re.S))

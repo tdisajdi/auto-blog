@@ -245,8 +245,8 @@ def total_return(adj, raw, divs):
     return raw, tr, allv, miss, only
 
 
-def reinvested(codes, start="2014-06-01"):
-    """{코드: 분배금 재투자 시리즈}. 야후 분배금과 수정주가를 대조해 합친 값."""
+def kr_total(codes, start="2014-06-01"):
+    """{코드: total_return 결과(원주가, 재투자, 분배금, ...)}. 야후 분배금과 수정주가를 대조해 합친 값."""
     import FinanceDataReader as fdr
     import yfinance as yf
     from ondo.kr_prices import closed_only
@@ -255,8 +255,21 @@ def reinvested(codes, start="2014-06-01"):
         h = yf.Ticker(f"{c}.KS").history(start=start, auto_adjust=False)
         h.index = h.index.tz_localize(None).normalize()
         a = closed_only(fdr.DataReader(c, start))["Close"]
-        out[c] = total_return(a, closed_only(h)["Close"], h["Dividends"][h["Dividends"] > 0])[1]
+        out[c] = total_return(a, closed_only(h)["Close"], h["Dividends"][h["Dividends"] > 0])
     return out
+
+
+def reinvested(codes, start="2014-06-01"):
+    """{코드: 분배금 재투자 시리즈}."""
+    return {c: v[1] for c, v in kr_total(codes, start).items()}
+
+
+def isa(args):
+    """site_pages=kr-adjust:isa - 생산적금융 ISA 글감(guide:productive-isa)의 계산을 그대로 보여 줌"""
+    import guide_calcs as g
+    res = g.calc_isa_dist({c: (v[0], v[2]) for c, v in kr_total(list(g.ISA_ETFS), "2021-06-01").items()})
+    print("[생산적금융 ISA]\n" + g.render_isa_dist(res)[0])
+    return 0
 
 
 def rotate(args):
@@ -336,6 +349,8 @@ def main(codes):
         return dist(codes[1:])
     if codes and codes[0] == "rotate":
         return rotate(codes[1:])
+    if codes and codes[0] == "isa":
+        return isa(codes[1:])
     if codes and codes[0] == "div":
         return income(codes[1:])
     if codes and codes[0] == "won":
