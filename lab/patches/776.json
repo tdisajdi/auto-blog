@@ -154,36 +154,43 @@
  {
   "old": "<tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2026</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+0.90</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-4.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-11.6%</td></tr>",
   "new": "<tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">2026</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+1.04</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-6.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-13.3%</td></tr>",
-  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)"
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)",
+  "applied": true
  },
  {
   "old": "2026년은 12월 29일까지. 자료",
   "new": "해마다 마지막 거래일끼리 비교. 자료",
-  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)"
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)",
+  "applied": true
  },
  {
   "old": "<tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">TLT</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-10.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-1.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">50.4%</td></tr>",
   "new": "<tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">TLT</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-12.5%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">-3.2%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">50.4%</td></tr>",
-  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)"
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)",
+  "applied": true
  },
  {
   "old": "<tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">IEF</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+10.4%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+21.4%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">34.5%</td></tr>",
   "new": "<tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">IEF</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+9.0%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+20.6%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">34.5%</td></tr>",
-  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)"
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)",
+  "applied": true
  },
  {
   "old": "<tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">SHY</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+19.3%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+31.2%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">26.1%</td></tr>",
   "new": "<tr><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">SHY</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+19.0%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">+31.7%</td><td style=\"border:1px solid #ddd;padding:8px;text-align:center;\">26.1%</td></tr>",
-  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)"
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)",
+  "applied": true
  },
  {
   "old": "2016년 12월 29일~2026년 12월 29일, 이자",
   "new": "2016년 12월 30일~2026년 12월 31일, 이자",
-  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)"
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)",
+  "applied": true
  },
  {
   "old": "2026년 12월 29일 5.06%까지",
   "new": "2026년 말 5.20%까지",
-  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)"
+  "why": "회장 1-02: 2026년 장이 끝나 한 해 마감값으로(해마다는 전년 말 기준)",
+  "applied": true
  }
 ]
