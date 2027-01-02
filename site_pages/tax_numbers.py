@@ -16,8 +16,8 @@ from ondo import account_rules as ar  # noqa: E402
 
 SLUG = "tax-account-numbers"
 TITLE = "세금·계좌 숫자와 날짜 - 법령 원문으로 확인한 것만"
-LOCAL_TAX = ("지방세법 [시행 2026. 7. 1.]",
-             "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=282559&efYd=20260701&chrClsCd=010202&ancYnChk=0")
+LOCAL_TAX = ("지방세법 [시행 2027. 1. 1.]",
+             "https://www.law.go.kr/LSW/lsInfoR.do?lsiSeq=294261&efYd=20270101&chrClsCd=010202&ancYnChk=0")
 
 # (항목, 내용, 법 키 또는 'local', 조문) - lab/official/701-tax-check.txt · income-tax-70/105/110.txt에서 확인
 TAX = {
@@ -35,7 +35,7 @@ TAX = {
     ],
 }
 
-NOT_YET = [x.replace("지방소득세를 더한 공제율·세율", "연금계좌 세액공제·연금소득세에 지방소득세를 더한 비율(양도세 22%·배당 15.4%의 지방소득세는 위에서 확인함)") for x in ar.UNCONFIRMED] + [
+NOT_YET = list(ar.UNCONFIRMED) + [
     "국내 상장 해외지수 ETF의 매매차익이 배당소득으로 과세되는 근거(소득세법 시행령 집합투자기구 조항 - 아직 받지 않음)",
     "미국 주식 배당에 미국에서 떼는 15%(한미 조세조약 - 아직 받지 않음)",
 ]
@@ -70,12 +70,12 @@ def build_html():
     for title, rows in TAX.items():
         out.append(f"<h3>{html.escape(title)}</h3>")
         out.append(_table([(html.escape(a), html.escape(b), _src(k, c)) for a, b, k, c in rows], ("항목", "내용", "근거 조문")))
-    out.append("<h3>ISA·연금저축·IRP 계좌 규칙</h3>")
+    out.append("<h3>ISA·생산적금융 ISA·연금저축·IRP 계좌 규칙</h3>")
     out.append(_table([(html.escape(acc), html.escape(item), html.escape(val), _src(k, art)) for acc, item, val, k, art in ar.RULES],
                       ("계좌", "항목", "내용", "근거 조문")))
     out.append(f"<p>예를 들어 연금저축·IRP에 한 해 {ex['amount'] // 10000:,}만 원을 넣어 세액공제 한도를 채우면, 공제율 12%일 때 "
                f"{ex['low'] // 10000:,}만 원, 15%일 때 {ex['high'] // 10000:,}만 원을 세금에서 뺍니다"
-               f"(소득세 기준, 지방소득세는 아래 '아직 확인 못 함').</p>")
+               f"(소득세 기준, 지방소득세까지 더하면 {ex['low'] * 11 // 100000:,}만 {ex['low'] * 11 % 100000 // 10:,}원과 {ex['high'] * 11 // 100000:,}만 {ex['high'] * 11 % 100000 // 10:,}원).</p>")
     out.append("<h3>아직 확인 못 한 것</h3>")
     out.append("<p>아래는 원문을 받지 못했거나 원문에서 표·그림으로만 나와 글자로 확인하지 못한 것입니다. 새 글에는 확인 전까지 숫자로 쓰지 않고, 이미 쓴 글(예: 해외 상장 ETF 세금 글의 미국 배당 15%)은 원문을 확인하는 대로 근거를 붙이거나 고칩니다.</p>")
     out.append("<ul>" + "".join(f"<li>{html.escape(x)}</li>" for x in NOT_YET) + "</ul>")
