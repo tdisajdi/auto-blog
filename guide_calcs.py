@@ -923,9 +923,12 @@ def render_isa_dist(r):
     if not r:
         return "", ""
     nm = lambda c: ISA_ETFS.get(c, c)
-    man = lambda v: f"{v / 10_000:,.0f}만 원" if v >= 5_000 else "0원"
+
+    def man(v):                     # 21,386만 원 → 2억 1,386만 원
+        e, m = divmod(round(v / 10_000), 10_000)
+        return (" ".join(([f"{e}억"] if e else []) + ([f"{m:,}만"] if m else [])) + " 원") if e or m else "0원"
     x0 = r["rows"][0]
-    note = (f"{x0['y0']}년부터 해마다 {_won(r['per_year'])}씩 {r['years']}번(모두 {_won(x0['paid'])}), 그 전해 마지막 거래일 종가에 사서 {x0['end']}까지 들고 있은 경우. "
+    note = (f"{x0['y0']}년부터 해마다 {_won(r['per_year'])}씩 {r['years']}번(모두 {man(x0['paid'])}), 그 전해 마지막 거래일 종가에 사서 {x0['end']}까지 들고 있은 경우. "
             f"받은 분배금은 다시 넣지 않음. 일반 계좌는 분배금의 15.4%, 기존 ISA는 비과세 {_won(r['free'][0])}을 넘는 몫의 9.9%(지방소득세 포함, 다른 손실을 빼지 않음), ondo 계산. " + PAST_NOTE)
     lines = [f"- {nm(x['code'])}({x['code']}): 받은 분배금 {man(x['dist'])} → 세금 일반 계좌 {man(x['normal'])}, 기존 ISA {man(x['isa'][0])}(서민형 {man(x['isa'][1])}), 생산적금융 ISA 0원 "
              f"/ 기존 ISA 대신 생산적금융 ISA로 더 줄어드는 세금 {man(x['isa'][0])} / 해마다 분배금 " + ", ".join(f"{y}년 {man(v)}" for y, v in x["by"].items())

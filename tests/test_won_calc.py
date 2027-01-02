@@ -98,4 +98,6 @@ def test_isa_dist():
     assert round(x["normal"]) == 616_000 and [round(v) for v in x["isa"]] == [198_000, 0]
     facts, html = g.render_isa_dist(r)
     assert "일반 계좌 62만 원, 기존 ISA 20만 원(서민형 0원)" in facts and "이월 계산식이 그대로" in facts
+    big = g.render_isa_dist(g.calc_isa_dist({"069500": (px, dv)}, per_year=60_000_000, years=2))[0]
+    assert "마지막 날 평가액 2억 2,500만 원(넣은 돈 1억 2,000만 원)" in big
     assert all(table_px(t) <= 415 for t in re.findall(r"<table.*?</table>", html, re.S))
